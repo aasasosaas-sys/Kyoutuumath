@@ -1,0 +1,2453 @@
+{
+ "unit": "IIBC.statistics",
+ "name": "数B 統計的な推測",
+ "skills": [
+  {
+   "id": "IIBC.statistics.S01",
+   "name": "確率分布表を作り、期待値を値×確率の和で求める",
+   "description": "さいころ・カード・くじ・表の設定から取りうる値と確率を数えて表にし、E(X)=Σ x·P(X=x) を計算する。確率の総和が1になることの確認、最小値などの事象を差で数える工夫も含む。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [
+    "X.modeling",
+    "X.calc_accuracy",
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "NEW:確率分布表は条件の排反を確認してから枚数で作る",
+    "NEW:度数分布から確率分布と平均を分母共通で計算する",
+    "NEW:確率の総和=1 から定数を決める",
+    "NEW:最小値=k の確率は『すべて k 以上』の差で出す",
+    "NEW:分布が反転関係なら中央に関して対称な事象の確率は等しい",
+    "NEW:データ表から境界値に注意して確率分布を作る"
+   ],
+   "diagnostic_idea": "「1〜6 の目に応じて得点が決まるさいころ」の確率分布表と期待値だけを答えさせる。"
+  },
+  {
+   "id": "IIBC.statistics.S02",
+   "name": "aX+b の期待値・分散・標準偏差",
+   "description": "E(aX+b)=aE(X)+b、V(aX+b)=a²V(X)、σ(aX+b)=|a|σ(X)。定数 b は散らばりに影響しない。",
+   "kind": "知識",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [
+    "X.calc_accuracy",
+    "X.reuse_previous"
+   ],
+   "aliases": [
+    "stat-s1",
+    "stat-m3"
+   ],
+   "diagnostic_idea": "「E(X)=3, V(X)=4 のとき Y=−2X+5 の平均・分散・標準偏差」。"
+  },
+  {
+   "id": "IIBC.statistics.S03",
+   "name": "分散の公式 V=E(X²)−{E(X)}² と E(X²) の逆算",
+   "description": "E(X²) を作って分散を出す、または V と E から E(X²)=V+E² を求める。2乗の忘れ・混同に注意。分布が対称なら平均は中央。",
+   "kind": "知識",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.statistics.S01"
+   ],
+   "cross_skills": [
+    "X.calc_accuracy",
+    "X.symmetry"
+   ],
+   "aliases": [
+    "stat-s8",
+    "stat-m10",
+    "NEW:分布が対称なら平均は中央、分散は偏差の2乗の期待値"
+   ],
+   "diagnostic_idea": "「E(X)=3、標準偏差2のとき E(X²)」。"
+  },
+  {
+   "id": "IIBC.statistics.S04",
+   "name": "E((X−a)²) を V と平均のずれで表す",
+   "description": "E((X−a)²)=V(X)+(E(X)−a)²。期待値の中の2乗を外に出さない。",
+   "kind": "知識",
+   "importance": "C",
+   "depends_on": [
+    "IIBC.statistics.S03"
+   ],
+   "cross_skills": [
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "stat-s18",
+    "stat-m11"
+   ],
+   "diagnostic_idea": "「E(X)=2, V(X)=1 のとき E((X−5)²)」。"
+  },
+  {
+   "id": "IIBC.statistics.S05",
+   "name": "独立な確率変数の和の分散・積の期待値",
+   "description": "独立なら V(aX+bY)=a²V(X)+b²V(Y)、E(XY)=E(X)E(Y)。独立でない(例 Y=7−X)ときは E(XY) を直接計算する。",
+   "kind": "知識",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.statistics.S02"
+   ],
+   "cross_skills": [
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "stat-s16",
+    "stat-s17",
+    "stat-m12"
+   ],
+   "diagnostic_idea": "「X と Y が独立/従属の2場面で E(XY) と V(X+Y) を求める」。"
+  },
+  {
+   "id": "IIBC.statistics.S06",
+   "name": "二項分布の識別と平均・標準偏差",
+   "description": "n 回の独立な試行で成功の回数を数えると B(n,p)。E=np、σ=√(np(1−p))。復元・非復元の違い、二項分布の表記と P(X=k)=nCk pᵏ(1−p)ⁿ⁻ᵏ も含む。",
+   "kind": "知識",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [
+    "X.modeling",
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "stat-s2",
+    "stat-m15",
+    "stat-m4"
+   ],
+   "diagnostic_idea": "「確率 0.1 で当たる試行を900回。当たりの回数の平均と標準偏差」。"
+  },
+  {
+   "id": "IIBC.statistics.S07",
+   "name": "求める量を回数 X の1次式に言い換えて二項分布に帰着する",
+   "description": "合計得点や人数を、成功回数 X の1次式(例 Y=aX+b(n−X))に直してから E, σ を出す。外れの人数を n のままにしない。",
+   "kind": "発想",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.statistics.S02",
+    "IIBC.statistics.S06"
+   ],
+   "cross_skills": [
+    "X.modeling",
+    "X.reuse_previous"
+   ],
+   "aliases": [
+    "stat-s10",
+    "stat-s11",
+    "stat-m9"
+   ],
+   "diagnostic_idea": "「当たり X 人は5kg、外れは1kg。300人の総重量 Y を X で表し、平均を求めよ」。"
+  },
+  {
+   "id": "IIBC.statistics.S08",
+   "name": "平均と分散から二項分布の n, p を逆算する",
+   "description": "V/E=1−p で p、n=E/p。p と 1−p の取り違えに注意。",
+   "kind": "手順",
+   "importance": "C",
+   "depends_on": [
+    "IIBC.statistics.S06"
+   ],
+   "cross_skills": [
+    "X.back_solve",
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "stat-s12",
+    "stat-m14"
+   ],
+   "diagnostic_idea": "「B(n,p) の平均216、分散144のとき n と p」。"
+  },
+  {
+   "id": "IIBC.statistics.S09",
+   "name": "0/1 の確率変数(指示変数)で平均・分散を簡約する",
+   "description": "X が 0 か 1 しかとらないとき X²=X、E(X)=p、V(X)=p(1−p)。個数の期待値は指示変数の和の線形性で出す。",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.statistics.S03"
+   ],
+   "cross_skills": [
+    "X.reuse_previous",
+    "X.modeling"
+   ],
+   "aliases": [
+    "NEW:0/1 の変数は Xᵢ²=Xᵢ で分散を簡約する",
+    "NEW:期待値の線形性(指示変数)で連続個数の期待値",
+    "NEW:2値の確率変数(差が1)は 0/1 型として分散 p(1−p)",
+    "IA-PR-S10"
+   ],
+   "diagnostic_idea": "「0/1 をとる X で E(X²)=E(X)=p を使って V(X) を出せ」。"
+  },
+  {
+   "id": "IIBC.statistics.S10",
+   "name": "正規分布の標準化と標準正規分布表の読み(0.5 との足し引き)",
+   "description": "Z=(X−m)/σ(σ は標準偏差。分散で割らない)。表は P(0≦Z≦z) なので上側確率は 0.5−表の値。対称性で両側・規格外の確率も出す。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [
+    "X.graph_thinking",
+    "X.symmetry",
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "stat-s3",
+    "stat-m1",
+    "stat-m2",
+    "NEW:規格外(両側)の確率を対称性で求める"
+   ],
+   "diagnostic_idea": "「N(50,10²) で P(X≧65)(P(0≦Z≦1.5)=0.4332)」。"
+  },
+  {
+   "id": "IIBC.statistics.S11",
+   "name": "正規分布表の逆引き(上側確率から c を求める)",
+   "description": "確率から表の値を作り、近い z を探す。0.5 との関係と、両側・片側の変換に注意。",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.statistics.S10"
+   ],
+   "cross_skills": [
+    "X.back_solve",
+    "X.graph_thinking"
+   ],
+   "aliases": [
+    "stat-s14"
+   ],
+   "diagnostic_idea": "「P(Z≧c)=0.04 となる c」。"
+  },
+  {
+   "id": "IIBC.statistics.S12",
+   "name": "二項分布の正規近似で確率を求める",
+   "description": "平均 np、標準偏差 √(np(1−p)) の正規分布で近似して標準化。境界の値が整数の z になるよう作られていることが多い。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.statistics.S06",
+    "IIBC.statistics.S10"
+   ],
+   "cross_skills": [
+    "X.reuse_previous",
+    "X.calc_accuracy",
+    "X.estimation"
+   ],
+   "aliases": [
+    "stat-s9"
+   ],
+   "diagnostic_idea": "「B(600,0.4) で Y≦216 の確率(正規近似)」。"
+  },
+  {
+   "id": "IIBC.statistics.S13",
+   "name": "連続型確率変数(密度関数の面積・全確率1・平均)",
+   "description": "確率は密度関数のグラフの下の面積。全体の面積が1。1次関数や折れ線なので図形(台形・三角形)で計算する。平均は ∫x f(x)dx。",
+   "kind": "手順",
+   "importance": "C",
+   "depends_on": [],
+   "cross_skills": [
+    "X.graph_thinking",
+    "X.back_solve"
+   ],
+   "aliases": [],
+   "diagnostic_idea": "「f(x)=ax (0≦x≦2) で a と P(0≦X≦1)」。"
+  },
+  {
+   "id": "IIBC.statistics.S14",
+   "name": "標本平均の分布(平均 m、標準偏差 σ/√n)",
+   "description": "E(X̄)=m、σ(X̄)=σ/√n。n が大きければ N(m, σ²/n)。標準化して確率を出す。",
+   "kind": "知識",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.statistics.S10"
+   ],
+   "cross_skills": [
+    "X.reuse_previous",
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "NEW:標本平均の標準偏差 σ/√n",
+    "NEW:標本平均の分布と標準化・上側確率の計算"
+   ],
+   "diagnostic_idea": "「母平均50、母標準偏差10、n=25 の標本平均の平均と標準偏差」。"
+  },
+  {
+   "id": "IIBC.statistics.S15",
+   "name": "母平均の信頼区間",
+   "description": "x̄±1.96σ/√n(95%)。σ/√n を先に計算し、指示の位で四捨五入。区間の中心は標本平均。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.statistics.S14"
+   ],
+   "cross_skills": [
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "stat-s4"
+   ],
+   "diagnostic_idea": "「n=100、x̄=50、σ=30 の母平均の95%信頼区間」。"
+  },
+  {
+   "id": "IIBC.statistics.S16",
+   "name": "母比率の信頼区間と標本比率の標準偏差",
+   "description": "r±1.96√(r(1−r)/n)。√ の中をまとめると割り切れることが多い。母平均の区間との違いは標準偏差の出し方。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.statistics.S15"
+   ],
+   "cross_skills": [
+    "X.calc_accuracy",
+    "X.modeling"
+   ],
+   "aliases": [
+    "stat-s6",
+    "NEW:E(Y)=3p の区間を作って 3 で割る"
+   ],
+   "diagnostic_idea": "「400人中320人賛成。母比率の95%信頼区間」。"
+  },
+  {
+   "id": "IIBC.statistics.S17",
+   "name": "信頼区間の幅・必要な標本の大きさ",
+   "description": "幅=2×1.96σ/√n(片側の2倍)。幅を 1/k にするには n を k² 倍。必要な n は不等式を解いて切り上げる。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.statistics.S15"
+   ],
+   "cross_skills": [
+    "X.calc_accuracy",
+    "X.back_solve",
+    "X.estimation"
+   ],
+   "aliases": [
+    "stat-s5",
+    "stat-s13",
+    "stat-m6"
+   ],
+   "diagnostic_idea": "「σ=10 で幅を4以下にする最小の n(95%)」。"
+  },
+  {
+   "id": "IIBC.statistics.S18",
+   "name": "信頼区間の意味と判断(含む回数・仮説の値が入るか)",
+   "description": "信頼区間が母平均を含む回数は B(n, 信頼度)。区間に仮説の値が入るかどうかで判断する。",
+   "kind": "読解",
+   "importance": "C",
+   "depends_on": [
+    "IIBC.statistics.S15"
+   ],
+   "cross_skills": [
+    "X.reading_dialogue",
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "NEW:信頼区間が母平均を含む回数を二項分布 B(n, 信頼度) と見る",
+    "NEW:信頼区間に仮説の値が入るかで判断する(基準文の論理を当てはめる)"
+   ],
+   "diagnostic_idea": "「95%信頼区間を3回作ったとき、すべてが母平均を含む確率」。"
+  },
+  {
+   "id": "IIBC.statistics.S19",
+   "name": "仮説検定の定型(片側)",
+   "description": "帰無仮説の下の分布→標準化→片側確率と有意水準5%を比較→棄却なら「いえる」。主張したいことが対立仮説。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.statistics.S10",
+    "IIBC.statistics.S16"
+   ],
+   "cross_skills": [
+    "X.reading_dialogue",
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "stat-s7",
+    "stat-m7"
+   ],
+   "diagnostic_idea": "「100回中60回表。表が出やすいといえるか(有意水準5%・片側)」。"
+  },
+  {
+   "id": "IIBC.statistics.S20",
+   "name": "両側検定(|Z| を 1.96・2.58 と比べる)",
+   "description": "棄却域は |Z|≧1.96(5%)、2.58(1%)。母比率・母平均のどちらでも帰無仮説の下の標準偏差を使う。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.statistics.S19"
+   ],
+   "cross_skills": [
+    "X.check_conditions",
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "stat-s15"
+   ],
+   "diagnostic_idea": "「Z=−2.2 のとき5%・1%の両側検定の結論」。"
+  },
+  {
+   "id": "IIBC.statistics.S21",
+   "name": "信頼度・有意水準と係数(1.64/1.96/2.58)の対応",
+   "description": "片側5%は1.64、両側5%は1.96、両側1%は2.58、信頼度90%は1.64。取り違えない。",
+   "kind": "知識",
+   "importance": "B",
+   "depends_on": [],
+   "cross_skills": [
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "stat-m5"
+   ],
+   "diagnostic_idea": "「信頼度90%の母平均の区間に使う係数」。"
+  },
+  {
+   "id": "IIBC.statistics.S22",
+   "name": "会話文・誤った推測の読解",
+   "description": "会話文の主張が統計的に正しいか、どの根拠で言えるかを見極める。",
+   "kind": "読解",
+   "importance": "B",
+   "depends_on": [],
+   "cross_skills": [
+    "X.reading_dialogue"
+   ],
+   "aliases": [
+    "x-dialog"
+   ],
+   "diagnostic_idea": "「花子の推測のどこが検定の論理と合わないか」。"
+  },
+  {
+   "id": "IIBC.statistics.S23",
+   "name": "指示された位での四捨五入・数値処理",
+   "description": "小数第何位かを読み、途中で丸めすぎない。",
+   "kind": "速度",
+   "importance": "C",
+   "depends_on": [],
+   "cross_skills": [
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "stat-m8"
+   ],
+   "diagnostic_idea": "「1.96×0.037 を小数第2位まで」。"
+  },
+  {
+   "id": "IIBC.statistics.S24",
+   "name": "時間配分・最終小問の見切り",
+   "description": "検算や後回しの判断。",
+   "kind": "速度",
+   "importance": "C",
+   "depends_on": [],
+   "cross_skills": [
+    "X.skip_judgment"
+   ],
+   "aliases": [
+    "x-lastmark",
+    "x-time"
+   ],
+   "diagnostic_idea": "時間制限つきの複数問から取る順序を選ばせる。"
+  },
+  {
+   "id": "IIBC.statistics.S25",
+   "name": "場合の数・反復試行から確率を求める",
+   "description": "組合せ(nCk)や並べ方で確率を数える。非復元抽出・「ちょうど○人」型。",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [],
+   "cross_skills": [
+    "X.modeling",
+    "X.case_split"
+   ],
+   "aliases": [
+    "IA-PR-S1",
+    "NEW:反復試行の確率は組合せを列挙して並べ方の数を掛ける",
+    "NEW:反復試行の確率と因数定理"
+   ],
+   "diagnostic_idea": "「3人から1人だけ「はい」の確率を p で表せ」。"
+  }
+ ],
+ "patterns": [
+  {
+   "id": "IIBC.statistics.P01",
+   "name": "確率分布を作って平均を求める(さいころ・カード・くじ)",
+   "description": "設定から確率分布表を作り、期待値を値×確率の和で出す。",
+   "typical_flow": "取りうる値を列挙→確率を数える→表→E(X)",
+   "key_skills": [
+    "IIBC.statistics.S01",
+    "IIBC.statistics.S24"
+   ],
+   "frequency_note": "小問数 24(新課程の本試・追試 1、旧課程の本試・追試 10、黒本 13)。ほぼ毎年。新課程の追試・黒本で定番。",
+   "question_ids": [
+    "IIBC_2025_追試_D5_Q1",
+    "IIB_2015_本試_D5_Q1",
+    "IIB_2015_本試_D5_Q2",
+    "IIB_2015_追試_D5_Q1",
+    "IIB_2015_追試_D5_Q2",
+    "IIB_2015_追試_D5_Q3",
+    "IIB_2016_本試_D5_Q1",
+    "IIB_2018_本試_D5_Q1",
+    "IIB_2022_追試_D3_Q3",
+    "IIB_2023_追試_D3_Q2",
+    "IIB_2023_追試_D3_Q3",
+    "黒本2023_IIB_第1回_D3_Q1",
+    "黒本2023_IIB_第2回_D3_Q1",
+    "黒本2023_IIB_第5回_D5_Q1",
+    "黒本2023_IIB_第5回_D5_Q2",
+    "黒本2024_IIB_第3回_D3_Q3",
+    "黒本2024_IIB_第4回_D3_Q1",
+    "黒本2024_IIB_第5回_D3_1_Q1",
+    "黒本2025_IIBC_第1回_D5_Q1",
+    "黒本2025_IIBC_第2回_D5_Q1",
+    "黒本2025_IIBC_第3回_D5_Q1",
+    "黒本2026_IIBC_第1回_D5_1_Q1",
+    "黒本2026_IIBC_第2回_D5_Q1",
+    "黒本2026_IIBC_第4回_D5_Q2"
+   ]
+  },
+  {
+   "id": "IIBC.statistics.P02",
+   "name": "確率変数の1次変換 aX+b(平行移動・得点の換算)",
+   "description": "Y=aX+b の平均・分散・標準偏差。得点や賞金の差し引き。",
+   "typical_flow": "Y を X で表す→E(Y)=aE(X)+b→V(Y)=a²V(X)",
+   "key_skills": [
+    "IIBC.statistics.S02"
+   ],
+   "frequency_note": "小問数 14(新課程の本試・追試 1、旧課程の本試・追試 6、黒本 7)。ほぼ毎年。",
+   "question_ids": [
+    "IIBC_2025_追試_D5_Q2",
+    "IIB_2016_本試_D5_Q2",
+    "IIB_2017_追試_D5_Q2",
+    "IIB_2018_追試_D5_Q3",
+    "IIB_2019_本試_D5_Q1",
+    "IIB_2020_本試_D5_Q4",
+    "IIB_2023_追試_D3_Q2",
+    "黒本2023_IIB_第2回_D3_Q2",
+    "黒本2023_IIB_第3回_D3_Q1",
+    "黒本2023_IIB_第5回_D5_Q6",
+    "黒本2023_IIB_第5回_D5_Q7",
+    "黒本2024_IIB_第1回_D3_Q3",
+    "黒本2024_IIB_第2回_D3_Q2",
+    "黒本2024_IIB_第3回_D3_Q2"
+   ]
+  },
+  {
+   "id": "IIBC.statistics.P03",
+   "name": "二項分布の平均・標準偏差",
+   "description": "成功回数 X が B(n,p) に従うことを見抜いて平均・標準偏差を出す。",
+   "typical_flow": "試行の独立性と n, p を読む→E=np→σ=√(np(1−p))",
+   "key_skills": [
+    "IIBC.statistics.S06"
+   ],
+   "frequency_note": "小問数 26(新課程の本試・追試 1、旧課程の本試・追試 12、黒本 13)。ほぼ毎年。",
+   "question_ids": [
+    "IIBC_2026_追試_D5_Q2",
+    "IIB_2016_本試_D5_Q1",
+    "IIB_2016_追試_D5_Q4",
+    "IIB_2017_追試_D5_Q1",
+    "IIB_2018_本試_D5_Q2",
+    "IIB_2019_追試_D5_Q1",
+    "IIB_2020_本試_D5_Q3",
+    "IIB_2021_本試_D3_Q1",
+    "IIB_2022_本試_D3_Q1",
+    "IIB_2022_本試_D3_Q2",
+    "IIB_2022_追試_D3_Q1",
+    "IIB_2023_本試_D3_Q3",
+    "IIB_2024_追試_D3_Q2",
+    "黒本2023_IIB_第2回_D3_Q2",
+    "黒本2023_IIB_第3回_D3_Q2",
+    "黒本2023_IIB_第4回_D3_Q1",
+    "黒本2023_IIB_第5回_D5_Q4",
+    "黒本2024_IIB_第1回_D3_Q2",
+    "黒本2024_IIB_第2回_D3_Q2",
+    "黒本2024_IIB_第3回_D3_Q1",
+    "黒本2024_IIB_第4回_D3_Q2",
+    "黒本2025_IIBC_第1回_D5_Q2",
+    "黒本2025_IIBC_第2回_D5_Q3",
+    "黒本2025_IIBC_第4回_D5_Q1",
+    "黒本2026_IIBC_第1回_D5_2_Q1",
+    "黒本2026_IIBC_第2回_D5_Q2"
+   ]
+  },
+  {
+   "id": "IIBC.statistics.P04",
+   "name": "求める量を回数の1次式に言い換えて二項分布に帰着する",
+   "description": "合計得点・人数・余りなどを X の1次式にして E, σ を出す。",
+   "typical_flow": "1回あたりの増分を表にする→Y=aX+b(n−X)→E, σ",
+   "key_skills": [
+    "IIBC.statistics.S07",
+    "IIBC.statistics.S02",
+    "IIBC.statistics.S06"
+   ],
+   "frequency_note": "小問数 16(新課程の本試・追試 1、旧課程の本試・追試 5、黒本 10)。黒本・本試で頻出。",
+   "question_ids": [
+    "IIBC_2026_追試_D5_Q2",
+    "IIB_2016_本試_D5_Q2",
+    "IIB_2016_本試_D5_Q3",
+    "IIB_2017_追試_D5_Q2",
+    "IIB_2023_本試_D3_Q2",
+    "IIB_2024_追試_D3_Q2",
+    "黒本2023_IIB_第1回_D3_Q2",
+    "黒本2023_IIB_第2回_D3_Q3",
+    "黒本2023_IIB_第4回_D3_Q1",
+    "黒本2023_IIB_第5回_D5_Q4",
+    "黒本2023_IIB_第5回_D5_Q5",
+    "黒本2024_IIB_第1回_D3_Q3",
+    "黒本2024_IIB_第3回_D3_Q2",
+    "黒本2025_IIBC_第1回_D5_Q2",
+    "黒本2025_IIBC_第1回_D5_Q3",
+    "黒本2026_IIBC_第2回_D5_Q2"
+   ]
+  },
+  {
+   "id": "IIBC.statistics.P05",
+   "name": "二項分布の正規近似で確率を求める",
+   "description": "B(n,p) を正規分布で近似し標準化して確率を出す。",
+   "typical_flow": "np と σ→標準化→表→0.5 との足し引き",
+   "key_skills": [
+    "IIBC.statistics.S12",
+    "IIBC.statistics.S06",
+    "IIBC.statistics.S10"
+   ],
+   "frequency_note": "小問数 23(新課程の本試・追試 1、旧課程の本試・追試 10、黒本 12)。旧課程の本試・追試で毎年。黒本で頻出。",
+   "question_ids": [
+    "IIBC_2026_追試_D5_Q3",
+    "IIB_2016_本試_D5_Q3",
+    "IIB_2017_本試_D5_Q2",
+    "IIB_2018_本試_D5_Q2",
+    "IIB_2019_追試_D5_Q1",
+    "IIB_2020_本試_D5_Q2",
+    "IIB_2020_追試_D5_Q2",
+    "IIB_2021_本試_D3_Q2",
+    "IIB_2021_追試_D3_Q2",
+    "IIB_2023_本試_D3_Q3",
+    "IIB_2023_本試_D3_Q4",
+    "黒本2023_IIB_第1回_D3_Q2",
+    "黒本2023_IIB_第2回_D3_Q3",
+    "黒本2023_IIB_第3回_D3_Q2",
+    "黒本2023_IIB_第5回_D5_Q8",
+    "黒本2023_IIB_第5回_D5_Q9",
+    "黒本2024_IIB_第1回_D3_Q4",
+    "黒本2024_IIB_第3回_D3_Q1",
+    "黒本2024_IIB_第4回_D3_Q2",
+    "黒本2024_IIB_第5回_D3_2_Q2",
+    "黒本2025_IIBC_第2回_D5_Q4",
+    "黒本2025_IIBC_第4回_D5_Q2",
+    "黒本2026_IIBC_第4回_D5_Q5"
+   ]
+  },
+  {
+   "id": "IIBC.statistics.P06",
+   "name": "平均・分散から二項分布の n, p を逆算する",
+   "description": "E=np、V=np(1−p) の連立で n, p を決める。",
+   "typical_flow": "V/E=1−p→p→n=E/p",
+   "key_skills": [
+    "IIBC.statistics.S08",
+    "IIBC.statistics.S06"
+   ],
+   "frequency_note": "小問数 3(新課程の本試・追試 0、旧課程の本試・追試 1、黒本 2)。2017本試・黒本で出題。",
+   "question_ids": [
+    "IIB_2017_本試_D5_Q1",
+    "黒本2024_IIB_第5回_D3_2_Q1",
+    "黒本2025_IIBC_第4回_D5_Q2"
+   ]
+  },
+  {
+   "id": "IIBC.statistics.P07",
+   "name": "正規分布の標準化と確率(上側・下側・対称・逆引き)",
+   "description": "N(m,σ²) の確率を標準化して標準正規分布表で出す。逆引きや対称性、規格外の確率も。",
+   "typical_flow": "Z=(X−m)/σ→表→0.5 との足し引き→(逆引き)",
+   "key_skills": [
+    "IIBC.statistics.S10",
+    "IIBC.statistics.S11"
+   ],
+   "frequency_note": "小問数 18(新課程の本試・追試 5、旧課程の本試・追試 9、黒本 4)。新課程の本試・追試でも毎回出題。",
+   "question_ids": [
+    "IIBC_2025_本試_D5_Q1",
+    "IIBC_2025_本試_D5_Q5",
+    "IIBC_2025_追試_D5_Q3",
+    "IIBC_2026_本試_D5_Q1",
+    "IIBC_2026_追試_D5_Q1",
+    "IIB_2015_本試_D5_Q3",
+    "IIB_2015_追試_D5_Q4",
+    "IIB_2016_追試_D5_Q1",
+    "IIB_2018_追試_D5_Q1",
+    "IIB_2018_追試_D5_Q2",
+    "IIB_2019_本試_D5_Q2",
+    "IIB_2022_本試_D3_Q2",
+    "IIB_2023_本試_D3_Q1",
+    "IIB_2023_本試_D3_Q2",
+    "黒本2023_IIB_第4回_D3_Q2",
+    "黒本2024_IIB_第2回_D3_Q3",
+    "黒本2025_IIBC_第3回_D5_Q3",
+    "黒本2026_IIBC_第4回_D5_Q3"
+   ]
+  },
+  {
+   "id": "IIBC.statistics.P08",
+   "name": "標本平均の分布(σ/√n)と確率",
+   "description": "標本平均の平均・標準偏差を出し、標準化して確率を求める。",
+   "typical_flow": "E(X̄)=m、σ/√n→N(m,σ²/n)→標準化",
+   "key_skills": [
+    "IIBC.statistics.S14",
+    "IIBC.statistics.S10"
+   ],
+   "frequency_note": "小問数 9(新課程の本試・追試 4、旧課程の本試・追試 4、黒本 1)。新課程の本試・追試・黒本で出題。",
+   "question_ids": [
+    "IIBC_2025_本試_D5_Q2",
+    "IIBC_2025_本試_D5_Q5",
+    "IIBC_2025_追試_D5_Q3",
+    "IIBC_2026_追試_D5_Q4",
+    "IIB_2016_追試_D5_Q2",
+    "IIB_2019_本試_D5_Q3",
+    "IIB_2022_追試_D3_Q4",
+    "IIB_2023_追試_D3_Q4",
+    "黒本2024_IIB_第3回_D3_Q3"
+   ]
+  },
+  {
+   "id": "IIBC.statistics.P09",
+   "name": "母平均の信頼区間",
+   "description": "x̄±1.96σ/√n で区間を作る。",
+   "typical_flow": "σ/√n→1.96 倍→区間→指定の位で丸める",
+   "key_skills": [
+    "IIBC.statistics.S15",
+    "IIBC.statistics.S14"
+   ],
+   "frequency_note": "小問数 14(新課程の本試・追試 1、旧課程の本試・追試 8、黒本 5)。ほぼ毎年。",
+   "question_ids": [
+    "IIBC_2025_本試_D5_Q2",
+    "IIB_2015_追試_D5_Q5",
+    "IIB_2016_追試_D5_Q3",
+    "IIB_2018_追試_D5_Q4",
+    "IIB_2019_追試_D5_Q1",
+    "IIB_2020_本試_D5_Q4",
+    "IIB_2021_本試_D3_Q3",
+    "IIB_2021_追試_D3_Q3",
+    "IIB_2023_追試_D3_Q4",
+    "黒本2023_IIB_第4回_D3_Q2",
+    "黒本2024_IIB_第3回_D3_Q4",
+    "黒本2025_IIBC_第3回_D5_Q4",
+    "黒本2026_IIBC_第2回_D5_Q3",
+    "黒本2026_IIBC_第4回_D5_Q4"
+   ]
+  },
+  {
+   "id": "IIBC.statistics.P10",
+   "name": "母比率の信頼区間",
+   "description": "標本比率 r から r±1.96√(r(1−r)/n) を作る。",
+   "typical_flow": "r を出す→√(r(1−r)/n)→1.96 倍→区間",
+   "key_skills": [
+    "IIBC.statistics.S16"
+   ],
+   "frequency_note": "小問数 10(新課程の本試・追試 0、旧課程の本試・追試 5、黒本 5)。旧課程・黒本で頻出。",
+   "question_ids": [
+    "IIB_2016_本試_D5_Q4",
+    "IIB_2018_本試_D5_Q3",
+    "IIB_2020_追試_D5_Q3",
+    "IIB_2024_本試_D3_Q1",
+    "IIB_2024_追試_D3_Q3",
+    "黒本2023_IIB_第3回_D3_Q3",
+    "黒本2024_IIB_第4回_D3_Q3",
+    "黒本2025_IIBC_第4回_D5_Q3",
+    "黒本2026_IIBC_第2回_D5_Q4",
+    "黒本2026_IIBC_第3回_D5_Q2"
+   ]
+  },
+  {
+   "id": "IIBC.statistics.P11",
+   "name": "信頼区間の幅・必要な標本の大きさ・区間の意味と判断",
+   "description": "幅は 2·1.96σ/√n。n や信頼度を変えたときの幅の比や必要な n、区間が母平均を含む回数、仮説の値が区間に入るかの判断。",
+   "typical_flow": "幅の式→不等式→√n の評価→切り上げ/区間の定義→含む確率 0.95 or 仮説値との比較",
+   "key_skills": [
+    "IIBC.statistics.S17",
+    "IIBC.statistics.S18",
+    "IIBC.statistics.S15"
+   ],
+   "frequency_note": "小問数 14(新課程の本試・追試 2、旧課程の本試・追試 9、黒本 3)。2025本試で出題。旧課程・黒本で頻出。",
+   "question_ids": [
+    "IIBC_2025_本試_D5_Q3",
+    "IIBC_2026_本試_D5_Q4",
+    "IIB_2015_本試_D5_Q4",
+    "IIB_2016_追試_D5_Q4",
+    "IIB_2017_追試_D5_Q5",
+    "IIB_2017_追試_D5_Q6",
+    "IIB_2018_本試_D5_Q3",
+    "IIB_2018_追試_D5_Q4",
+    "IIB_2020_追試_D5_Q3",
+    "IIB_2021_本試_D3_Q4",
+    "IIB_2023_追試_D3_Q5",
+    "黒本2023_IIB_第3回_D3_Q3",
+    "黒本2025_IIBC_第3回_D5_Q5",
+    "黒本2026_IIBC_第3回_D5_Q2"
+   ]
+  },
+  {
+   "id": "IIBC.statistics.P12",
+   "name": "片側検定(母比率・二項分布)",
+   "description": "対立仮説が一方向の検定。p 値と有意水準を比較して結論を述べる。",
+   "typical_flow": "帰無仮説の分布→標準化→片側確率→5%と比較→結論",
+   "key_skills": [
+    "IIBC.statistics.S19",
+    "IIBC.statistics.S16"
+   ],
+   "frequency_note": "小問数 5(新課程の本試・追試 5、旧課程の本試・追試 0、黒本 0)。新課程の本試・追試(2025・2026)で毎回出題。最重要。",
+   "question_ids": [
+    "IIBC_2025_本試_D5_Q4",
+    "IIBC_2025_本試_D5_Q6",
+    "IIBC_2026_本試_D5_Q3",
+    "IIBC_2026_本試_D5_Q4",
+    "IIBC_2026_追試_D5_Q3"
+   ]
+  },
+  {
+   "id": "IIBC.statistics.P13",
+   "name": "両側検定(母比率・母平均)",
+   "description": "棄却域 |Z|≧1.96 などで判断。",
+   "typical_flow": "帰無仮説の分布→Z→|Z| と 1.96, 2.58 を比較",
+   "key_skills": [
+    "IIBC.statistics.S20",
+    "IIBC.statistics.S19"
+   ],
+   "frequency_note": "小問数 7(新課程の本試・追試 1、旧課程の本試・追試 0、黒本 6)。新課程の黒本(2026)で頻出。本試・追試では2026追試に出題。",
+   "question_ids": [
+    "IIBC_2026_追試_D5_Q4",
+    "黒本2026_IIBC_第1回_D5_2_Q1",
+    "黒本2026_IIBC_第1回_D5_2_Q2",
+    "黒本2026_IIBC_第2回_D5_Q4",
+    "黒本2026_IIBC_第2回_D5_Q5",
+    "黒本2026_IIBC_第3回_D5_Q3",
+    "黒本2026_IIBC_第4回_D5_Q5"
+   ]
+  },
+  {
+   "id": "IIBC.statistics.P14",
+   "name": "連続型確率変数(密度関数)",
+   "description": "面積で確率を求め、全確率1から係数を決め、平均を求める。",
+   "typical_flow": "グラフの面積→全確率1→係数→平均",
+   "key_skills": [
+    "IIBC.statistics.S13"
+   ],
+   "frequency_note": "小問数 4(新課程の本試・追試 0、旧課程の本試・追試 4、黒本 0)。旧課程(2017本試・2022本試)で出題。新課程では確認されていない。",
+   "question_ids": [
+    "IIB_2017_本試_D5_Q3",
+    "IIB_2017_本試_D5_Q4",
+    "IIB_2022_本試_D3_Q3",
+    "IIB_2022_本試_D3_Q4"
+   ]
+  },
+  {
+   "id": "IIBC.statistics.P15",
+   "name": "独立な確率変数の和・積",
+   "description": "独立なら分散は和、E(XY)=E(X)E(Y)。従属なら直接計算。",
+   "typical_flow": "独立か確認→V の和→E(XY)",
+   "key_skills": [
+    "IIBC.statistics.S05"
+   ],
+   "frequency_note": "小問数 4(新課程の本試・追試 0、旧課程の本試・追試 1、黒本 3)。黒本・2018追試で出題。",
+   "question_ids": [
+    "IIB_2018_追試_D5_Q3",
+    "黒本2023_IIB_第2回_D3_Q1",
+    "黒本2025_IIBC_第2回_D5_Q2",
+    "黒本2025_IIBC_第3回_D5_Q2"
+   ]
+  },
+  {
+   "id": "IIBC.statistics.P16",
+   "name": "0/1 の確率変数・指示変数の線形性",
+   "description": "X²=X を使った分散の簡約や、個数の期待値を指示変数の和で出す。",
+   "typical_flow": "0/1 を見抜く→E=p、V=p(1−p)→和の線形性",
+   "key_skills": [
+    "IIBC.statistics.S09"
+   ],
+   "frequency_note": "小問数 7(新課程の本試・追試 1、旧課程の本試・追試 3、黒本 3)。2024本試・2026本試・黒本2026で出題。",
+   "question_ids": [
+    "IIBC_2026_本試_D5_Q2",
+    "IIB_2017_追試_D5_Q4",
+    "IIB_2024_本試_D3_Q1",
+    "IIB_2024_本試_D3_Q2",
+    "黒本2023_IIB_第1回_D3_Q1",
+    "黒本2024_IIB_第2回_D3_Q1",
+    "黒本2026_IIBC_第3回_D5_Q1"
+   ]
+  },
+  {
+   "id": "IIBC.statistics.P17",
+   "name": "場合の数を伴う確率・反復試行・非復元抽出",
+   "description": "組合せで確率を数える。「ちょうど○人」「最小値が k」など。",
+   "typical_flow": "全体の数→該当する数→確率→(多項式の評価・因数定理)",
+   "key_skills": [
+    "IIBC.statistics.S25"
+   ],
+   "frequency_note": "小問数 7(新課程の本試・追試 2、旧課程の本試・追試 4、黒本 1)。旧課程の追試・2025追試で出題。",
+   "question_ids": [
+    "IIBC_2025_追試_D5_Q1",
+    "IIBC_2025_追試_D5_Q4",
+    "IIB_2015_本試_D5_Q1",
+    "IIB_2017_追試_D5_Q3",
+    "IIB_2023_追試_D3_Q1",
+    "IIB_2024_追試_D3_Q1",
+    "黒本2025_IIBC_第2回_D5_Q3"
+   ]
+  },
+  {
+   "id": "IIBC.statistics.P18",
+   "name": "分散・E(X²) の公式の使い分け",
+   "description": "V=E(X²)−E² と E(X²)=V+E² の使い分け。E((X−a)²) や対称な分布の分散。",
+   "typical_flow": "E(X)→E(X²)→V→(必要なら E((X−a)²))",
+   "key_skills": [
+    "IIBC.statistics.S03",
+    "IIBC.statistics.S04"
+   ],
+   "frequency_note": "小問数 18(新課程の本試・追試 1、旧課程の本試・追試 7、黒本 10)。ほぼ毎年の小問。",
+   "question_ids": [
+    "IIBC_2026_本試_D5_Q2",
+    "IIB_2015_本試_D5_Q2",
+    "IIB_2015_追試_D5_Q3",
+    "IIB_2018_本試_D5_Q1",
+    "IIB_2019_本試_D5_Q1",
+    "IIB_2021_追試_D3_Q1",
+    "IIB_2022_追試_D3_Q2",
+    "IIB_2022_追試_D3_Q3",
+    "黒本2023_IIB_第5回_D5_Q3",
+    "黒本2024_IIB_第2回_D3_Q1",
+    "黒本2024_IIB_第4回_D3_Q1",
+    "黒本2024_IIB_第5回_D3_1_Q1",
+    "黒本2024_IIB_第5回_D3_1_Q2",
+    "黒本2025_IIBC_第1回_D5_Q1",
+    "黒本2026_IIBC_第1回_D5_1_Q2",
+    "黒本2026_IIBC_第2回_D5_Q1",
+    "黒本2026_IIBC_第3回_D5_Q1",
+    "黒本2026_IIBC_第4回_D5_Q2"
+   ]
+  },
+  {
+   "id": "IIBC.statistics.P19",
+   "name": "度数分布・表データから確率分布を作る",
+   "description": "割合の表や度数分布を確率に直して平均・分散を求める。",
+   "typical_flow": "合計で割って確率→値×確率→E→V",
+   "key_skills": [
+    "IIBC.statistics.S01",
+    "IIBC.statistics.S03"
+   ],
+   "frequency_note": "小問数 5(新課程の本試・追試 0、旧課程の本試・追試 4、黒本 1)。旧課程の追試・2022追試で出題。",
+   "question_ids": [
+    "IIB_2020_本試_D5_Q1",
+    "IIB_2020_追試_D5_Q1",
+    "IIB_2021_追試_D3_Q1",
+    "IIB_2022_追試_D3_Q2",
+    "黒本2026_IIBC_第4回_D5_Q1"
+   ]
+  }
+ ],
+ "question_map": {
+  "IIBC_2025_本試_D5_Q1": {
+   "patterns": [
+    "IIBC.statistics.P07"
+   ],
+   "skills": [
+    "IIBC.statistics.S10",
+    "IIBC.statistics.S06"
+   ]
+  },
+  "IIBC_2025_本試_D5_Q2": {
+   "patterns": [
+    "IIBC.statistics.P08",
+    "IIBC.statistics.P09"
+   ],
+   "skills": [
+    "IIBC.statistics.S15",
+    "IIBC.statistics.S17"
+   ]
+  },
+  "IIBC_2025_本試_D5_Q3": {
+   "patterns": [
+    "IIBC.statistics.P11"
+   ],
+   "skills": [
+    "IIBC.statistics.S17"
+   ]
+  },
+  "IIBC_2025_本試_D5_Q4": {
+   "patterns": [
+    "IIBC.statistics.P12"
+   ],
+   "skills": [
+    "IIBC.statistics.S19"
+   ]
+  },
+  "IIBC_2025_本試_D5_Q5": {
+   "patterns": [
+    "IIBC.statistics.P08",
+    "IIBC.statistics.P07"
+   ],
+   "skills": [
+    "IIBC.statistics.S10"
+   ]
+  },
+  "IIBC_2025_本試_D5_Q6": {
+   "patterns": [
+    "IIBC.statistics.P12"
+   ],
+   "skills": [
+    "IIBC.statistics.S19"
+   ]
+  },
+  "IIBC_2025_追試_D5_Q1": {
+   "patterns": [
+    "IIBC.statistics.P01",
+    "IIBC.statistics.P17"
+   ],
+   "skills": [
+    "IIBC.statistics.S01"
+   ]
+  },
+  "IIBC_2025_追試_D5_Q2": {
+   "patterns": [
+    "IIBC.statistics.P02"
+   ],
+   "skills": [
+    "IIBC.statistics.S02"
+   ]
+  },
+  "IIBC_2025_追試_D5_Q3": {
+   "patterns": [
+    "IIBC.statistics.P08",
+    "IIBC.statistics.P07"
+   ],
+   "skills": [
+    "IIBC.statistics.S10",
+    "IIBC.statistics.S12"
+   ]
+  },
+  "IIBC_2025_追試_D5_Q4": {
+   "patterns": [
+    "IIBC.statistics.P17"
+   ],
+   "skills": [
+    "IIBC.statistics.S15",
+    "IIBC.statistics.S21",
+    "IIBC.statistics.S25"
+   ]
+  },
+  "IIBC_2026_本試_D5_Q1": {
+   "patterns": [
+    "IIBC.statistics.P07"
+   ],
+   "skills": [
+    "IIBC.statistics.S10"
+   ]
+  },
+  "IIBC_2026_本試_D5_Q2": {
+   "patterns": [
+    "IIBC.statistics.P16",
+    "IIBC.statistics.P18"
+   ],
+   "skills": [
+    "IIBC.statistics.S03"
+   ]
+  },
+  "IIBC_2026_本試_D5_Q3": {
+   "patterns": [
+    "IIBC.statistics.P12"
+   ],
+   "skills": [
+    "IIBC.statistics.S19",
+    "IIBC.statistics.S16"
+   ]
+  },
+  "IIBC_2026_本試_D5_Q4": {
+   "patterns": [
+    "IIBC.statistics.P12",
+    "IIBC.statistics.P11"
+   ],
+   "skills": [
+    "IIBC.statistics.S17",
+    "IIBC.statistics.S22"
+   ]
+  },
+  "IIBC_2026_追試_D5_Q1": {
+   "patterns": [
+    "IIBC.statistics.P07"
+   ],
+   "skills": [
+    "IIBC.statistics.S10"
+   ]
+  },
+  "IIBC_2026_追試_D5_Q2": {
+   "patterns": [
+    "IIBC.statistics.P03",
+    "IIBC.statistics.P04"
+   ],
+   "skills": [
+    "IIBC.statistics.S06",
+    "IIBC.statistics.S07"
+   ]
+  },
+  "IIBC_2026_追試_D5_Q3": {
+   "patterns": [
+    "IIBC.statistics.P12",
+    "IIBC.statistics.P05"
+   ],
+   "skills": [
+    "IIBC.statistics.S19",
+    "IIBC.statistics.S12",
+    "IIBC.statistics.S21"
+   ]
+  },
+  "IIBC_2026_追試_D5_Q4": {
+   "patterns": [
+    "IIBC.statistics.P08",
+    "IIBC.statistics.P13"
+   ],
+   "skills": [
+    "IIBC.statistics.S20",
+    "IIBC.statistics.S15"
+   ]
+  },
+  "IIB_2015_本試_D5_Q1": {
+   "patterns": [
+    "IIBC.statistics.P01",
+    "IIBC.statistics.P17"
+   ],
+   "skills": [
+    "IIBC.statistics.S01"
+   ]
+  },
+  "IIB_2015_本試_D5_Q2": {
+   "patterns": [
+    "IIBC.statistics.P01",
+    "IIBC.statistics.P18"
+   ],
+   "skills": [
+    "IIBC.statistics.S01",
+    "IIBC.statistics.S03"
+   ]
+  },
+  "IIB_2015_本試_D5_Q3": {
+   "patterns": [
+    "IIBC.statistics.P07"
+   ],
+   "skills": [
+    "IIBC.statistics.S10",
+    "IIBC.statistics.S20"
+   ]
+  },
+  "IIB_2015_本試_D5_Q4": {
+   "patterns": [
+    "IIBC.statistics.P11"
+   ],
+   "skills": [
+    "IIBC.statistics.S17",
+    "IIBC.statistics.S15"
+   ]
+  },
+  "IIB_2015_追試_D5_Q1": {
+   "patterns": [
+    "IIBC.statistics.P01"
+   ],
+   "skills": [
+    "IIBC.statistics.S03"
+   ]
+  },
+  "IIB_2015_追試_D5_Q2": {
+   "patterns": [
+    "IIBC.statistics.P01"
+   ],
+   "skills": [
+    "IIBC.statistics.S03",
+    "IIBC.statistics.S01"
+   ]
+  },
+  "IIB_2015_追試_D5_Q3": {
+   "patterns": [
+    "IIBC.statistics.P01",
+    "IIBC.statistics.P18"
+   ],
+   "skills": [
+    "IIBC.statistics.S03",
+    "IIBC.statistics.S07"
+   ]
+  },
+  "IIB_2015_追試_D5_Q4": {
+   "patterns": [
+    "IIBC.statistics.P07"
+   ],
+   "skills": [
+    "IIBC.statistics.S10",
+    "IIBC.statistics.S11"
+   ]
+  },
+  "IIB_2015_追試_D5_Q5": {
+   "patterns": [
+    "IIBC.statistics.P09"
+   ],
+   "skills": [
+    "IIBC.statistics.S15",
+    "IIBC.statistics.S17"
+   ]
+  },
+  "IIB_2016_本試_D5_Q1": {
+   "patterns": [
+    "IIBC.statistics.P01",
+    "IIBC.statistics.P03"
+   ],
+   "skills": [
+    "IIBC.statistics.S06"
+   ]
+  },
+  "IIB_2016_本試_D5_Q2": {
+   "patterns": [
+    "IIBC.statistics.P04",
+    "IIBC.statistics.P02"
+   ],
+   "skills": [
+    "IIBC.statistics.S02",
+    "IIBC.statistics.S07"
+   ]
+  },
+  "IIB_2016_本試_D5_Q3": {
+   "patterns": [
+    "IIBC.statistics.P05",
+    "IIBC.statistics.P04"
+   ],
+   "skills": [
+    "IIBC.statistics.S12",
+    "IIBC.statistics.S10"
+   ]
+  },
+  "IIB_2016_本試_D5_Q4": {
+   "patterns": [
+    "IIBC.statistics.P10"
+   ],
+   "skills": [
+    "IIBC.statistics.S16",
+    "IIBC.statistics.S15"
+   ]
+  },
+  "IIB_2016_追試_D5_Q1": {
+   "patterns": [
+    "IIBC.statistics.P07"
+   ],
+   "skills": [
+    "IIBC.statistics.S10"
+   ]
+  },
+  "IIB_2016_追試_D5_Q2": {
+   "patterns": [
+    "IIBC.statistics.P08"
+   ],
+   "skills": [
+    "IIBC.statistics.S14"
+   ]
+  },
+  "IIB_2016_追試_D5_Q3": {
+   "patterns": [
+    "IIBC.statistics.P09"
+   ],
+   "skills": [
+    "IIBC.statistics.S15"
+   ]
+  },
+  "IIB_2016_追試_D5_Q4": {
+   "patterns": [
+    "IIBC.statistics.P11",
+    "IIBC.statistics.P03"
+   ],
+   "skills": [
+    "IIBC.statistics.S06",
+    "IIBC.statistics.S12",
+    "IIBC.statistics.S10",
+    "IIBC.statistics.S18"
+   ]
+  },
+  "IIB_2017_本試_D5_Q1": {
+   "patterns": [
+    "IIBC.statistics.P06"
+   ],
+   "skills": [
+    "IIBC.statistics.S08",
+    "IIBC.statistics.S06"
+   ]
+  },
+  "IIB_2017_本試_D5_Q2": {
+   "patterns": [
+    "IIBC.statistics.P05"
+   ],
+   "skills": [
+    "IIBC.statistics.S10",
+    "IIBC.statistics.S12"
+   ]
+  },
+  "IIB_2017_本試_D5_Q3": {
+   "patterns": [
+    "IIBC.statistics.P14"
+   ],
+   "skills": [
+    "IIBC.statistics.S01"
+   ]
+  },
+  "IIB_2017_本試_D5_Q4": {
+   "patterns": [
+    "IIBC.statistics.P14"
+   ],
+   "skills": [
+    "IIBC.statistics.S01",
+    "IIBC.statistics.S03"
+   ]
+  },
+  "IIB_2017_追試_D5_Q1": {
+   "patterns": [
+    "IIBC.statistics.P03"
+   ],
+   "skills": [
+    "IIBC.statistics.S06"
+   ]
+  },
+  "IIB_2017_追試_D5_Q2": {
+   "patterns": [
+    "IIBC.statistics.P04",
+    "IIBC.statistics.P02"
+   ],
+   "skills": [
+    "IIBC.statistics.S02",
+    "IIBC.statistics.S07"
+   ]
+  },
+  "IIB_2017_追試_D5_Q3": {
+   "patterns": [
+    "IIBC.statistics.P17"
+   ],
+   "skills": [
+    "IIBC.statistics.S25"
+   ]
+  },
+  "IIB_2017_追試_D5_Q4": {
+   "patterns": [
+    "IIBC.statistics.P16"
+   ],
+   "skills": [
+    "IIBC.statistics.S09"
+   ]
+  },
+  "IIB_2017_追試_D5_Q5": {
+   "patterns": [
+    "IIBC.statistics.P11"
+   ],
+   "skills": [
+    "IIBC.statistics.S16",
+    "IIBC.statistics.S17"
+   ]
+  },
+  "IIB_2017_追試_D5_Q6": {
+   "patterns": [
+    "IIBC.statistics.P11"
+   ],
+   "skills": [
+    "IIBC.statistics.S17",
+    "IIBC.statistics.S16"
+   ]
+  },
+  "IIB_2018_本試_D5_Q1": {
+   "patterns": [
+    "IIBC.statistics.P01",
+    "IIBC.statistics.P18"
+   ],
+   "skills": [
+    "IIBC.statistics.S01",
+    "IIBC.statistics.S03"
+   ]
+  },
+  "IIB_2018_本試_D5_Q2": {
+   "patterns": [
+    "IIBC.statistics.P03",
+    "IIBC.statistics.P05"
+   ],
+   "skills": [
+    "IIBC.statistics.S06",
+    "IIBC.statistics.S12",
+    "IIBC.statistics.S10"
+   ]
+  },
+  "IIB_2018_本試_D5_Q3": {
+   "patterns": [
+    "IIBC.statistics.P10",
+    "IIBC.statistics.P11"
+   ],
+   "skills": [
+    "IIBC.statistics.S15",
+    "IIBC.statistics.S16",
+    "IIBC.statistics.S17"
+   ]
+  },
+  "IIB_2018_追試_D5_Q1": {
+   "patterns": [
+    "IIBC.statistics.P07"
+   ],
+   "skills": [
+    "IIBC.statistics.S10"
+   ]
+  },
+  "IIB_2018_追試_D5_Q2": {
+   "patterns": [
+    "IIBC.statistics.P07"
+   ],
+   "skills": [
+    "IIBC.statistics.S11",
+    "IIBC.statistics.S10"
+   ]
+  },
+  "IIB_2018_追試_D5_Q3": {
+   "patterns": [
+    "IIBC.statistics.P15",
+    "IIBC.statistics.P02"
+   ],
+   "skills": [
+    "IIBC.statistics.S02",
+    "IIBC.statistics.S05",
+    "IIBC.statistics.S10"
+   ]
+  },
+  "IIB_2018_追試_D5_Q4": {
+   "patterns": [
+    "IIBC.statistics.P09",
+    "IIBC.statistics.P11"
+   ],
+   "skills": [
+    "IIBC.statistics.S15",
+    "IIBC.statistics.S17"
+   ]
+  },
+  "IIB_2019_本試_D5_Q1": {
+   "patterns": [
+    "IIBC.statistics.P18",
+    "IIBC.statistics.P02"
+   ],
+   "skills": [
+    "IIBC.statistics.S02",
+    "IIBC.statistics.S03"
+   ]
+  },
+  "IIB_2019_本試_D5_Q2": {
+   "patterns": [
+    "IIBC.statistics.P07"
+   ],
+   "skills": [
+    "IIBC.statistics.S10",
+    "IIBC.statistics.S06",
+    "IIBC.statistics.S23"
+   ]
+  },
+  "IIB_2019_本試_D5_Q3": {
+   "patterns": [
+    "IIBC.statistics.P08"
+   ],
+   "skills": [
+    "IIBC.statistics.S15",
+    "IIBC.statistics.S17",
+    "IIBC.statistics.S21",
+    "IIBC.statistics.S10"
+   ]
+  },
+  "IIB_2019_追試_D5_Q1": {
+   "patterns": [
+    "IIBC.statistics.P03",
+    "IIBC.statistics.P05",
+    "IIBC.statistics.P09"
+   ],
+   "skills": [
+    "IIBC.statistics.S01"
+   ]
+  },
+  "IIB_2020_本試_D5_Q1": {
+   "patterns": [
+    "IIBC.statistics.P19"
+   ],
+   "skills": [
+    "IIBC.statistics.S03",
+    "IIBC.statistics.S01"
+   ]
+  },
+  "IIB_2020_本試_D5_Q2": {
+   "patterns": [
+    "IIBC.statistics.P05"
+   ],
+   "skills": [
+    "IIBC.statistics.S12",
+    "IIBC.statistics.S06",
+    "IIBC.statistics.S10"
+   ]
+  },
+  "IIB_2020_本試_D5_Q3": {
+   "patterns": [
+    "IIBC.statistics.P03"
+   ],
+   "skills": [
+    "IIBC.statistics.S06",
+    "IIBC.statistics.S17"
+   ]
+  },
+  "IIB_2020_本試_D5_Q4": {
+   "patterns": [
+    "IIBC.statistics.P02",
+    "IIBC.statistics.P09"
+   ],
+   "skills": [
+    "IIBC.statistics.S02",
+    "IIBC.statistics.S15"
+   ]
+  },
+  "IIB_2020_追試_D5_Q1": {
+   "patterns": [
+    "IIBC.statistics.P19"
+   ],
+   "skills": [
+    "IIBC.statistics.S01"
+   ]
+  },
+  "IIB_2020_追試_D5_Q2": {
+   "patterns": [
+    "IIBC.statistics.P05"
+   ],
+   "skills": [
+    "IIBC.statistics.S06",
+    "IIBC.statistics.S10",
+    "IIBC.statistics.S12"
+   ]
+  },
+  "IIB_2020_追試_D5_Q3": {
+   "patterns": [
+    "IIBC.statistics.P11",
+    "IIBC.statistics.P10"
+   ],
+   "skills": [
+    "IIBC.statistics.S17",
+    "IIBC.statistics.S16"
+   ]
+  },
+  "IIB_2021_本試_D3_Q1": {
+   "patterns": [
+    "IIBC.statistics.P03"
+   ],
+   "skills": [
+    "IIBC.statistics.S06",
+    "IIBC.statistics.S07"
+   ]
+  },
+  "IIB_2021_本試_D3_Q2": {
+   "patterns": [
+    "IIBC.statistics.P05"
+   ],
+   "skills": [
+    "IIBC.statistics.S10",
+    "IIBC.statistics.S12"
+   ]
+  },
+  "IIB_2021_本試_D3_Q3": {
+   "patterns": [
+    "IIBC.statistics.P09"
+   ],
+   "skills": [
+    "IIBC.statistics.S15",
+    "IIBC.statistics.S17"
+   ]
+  },
+  "IIB_2021_本試_D3_Q4": {
+   "patterns": [
+    "IIBC.statistics.P11"
+   ],
+   "skills": [
+    "IIBC.statistics.S17",
+    "IIBC.statistics.S15"
+   ]
+  },
+  "IIB_2021_追試_D3_Q1": {
+   "patterns": [
+    "IIBC.statistics.P19",
+    "IIBC.statistics.P18"
+   ],
+   "skills": [
+    "IIBC.statistics.S01",
+    "IIBC.statistics.S03"
+   ]
+  },
+  "IIB_2021_追試_D3_Q2": {
+   "patterns": [
+    "IIBC.statistics.P05"
+   ],
+   "skills": [
+    "IIBC.statistics.S06",
+    "IIBC.statistics.S12",
+    "IIBC.statistics.S10"
+   ]
+  },
+  "IIB_2021_追試_D3_Q3": {
+   "patterns": [
+    "IIBC.statistics.P09"
+   ],
+   "skills": [
+    "IIBC.statistics.S15",
+    "IIBC.statistics.S17"
+   ]
+  },
+  "IIB_2022_本試_D3_Q1": {
+   "patterns": [
+    "IIBC.statistics.P03"
+   ],
+   "skills": [
+    "IIBC.statistics.S06"
+   ]
+  },
+  "IIB_2022_本試_D3_Q2": {
+   "patterns": [
+    "IIBC.statistics.P03",
+    "IIBC.statistics.P07"
+   ],
+   "skills": [
+    "IIBC.statistics.S06",
+    "IIBC.statistics.S10",
+    "IIBC.statistics.S11"
+   ]
+  },
+  "IIB_2022_本試_D3_Q3": {
+   "patterns": [
+    "IIBC.statistics.P14"
+   ],
+   "skills": [
+    "IIBC.statistics.S03"
+   ]
+  },
+  "IIB_2022_本試_D3_Q4": {
+   "patterns": [
+    "IIBC.statistics.P14"
+   ],
+   "skills": [
+    "IIBC.statistics.S03"
+   ]
+  },
+  "IIB_2022_追試_D3_Q1": {
+   "patterns": [
+    "IIBC.statistics.P03"
+   ],
+   "skills": [
+    "IIBC.statistics.S06",
+    "IIBC.statistics.S02"
+   ]
+  },
+  "IIB_2022_追試_D3_Q2": {
+   "patterns": [
+    "IIBC.statistics.P19",
+    "IIBC.statistics.P18"
+   ],
+   "skills": [
+    "IIBC.statistics.S03",
+    "IIBC.statistics.S01"
+   ]
+  },
+  "IIB_2022_追試_D3_Q3": {
+   "patterns": [
+    "IIBC.statistics.P01",
+    "IIBC.statistics.P18"
+   ],
+   "skills": [
+    "IIBC.statistics.S03",
+    "IIBC.statistics.S01"
+   ]
+  },
+  "IIB_2022_追試_D3_Q4": {
+   "patterns": [
+    "IIBC.statistics.P08"
+   ],
+   "skills": [
+    "IIBC.statistics.S10",
+    "IIBC.statistics.S17",
+    "IIBC.statistics.S01",
+    "IIBC.statistics.S14"
+   ]
+  },
+  "IIB_2023_本試_D3_Q1": {
+   "patterns": [
+    "IIBC.statistics.P07"
+   ],
+   "skills": [
+    "IIBC.statistics.S15",
+    "IIBC.statistics.S10",
+    "IIBC.statistics.S11"
+   ]
+  },
+  "IIB_2023_本試_D3_Q2": {
+   "patterns": [
+    "IIBC.statistics.P07",
+    "IIBC.statistics.P04"
+   ],
+   "skills": [
+    "IIBC.statistics.S10",
+    "IIBC.statistics.S07"
+   ]
+  },
+  "IIB_2023_本試_D3_Q3": {
+   "patterns": [
+    "IIBC.statistics.P03",
+    "IIBC.statistics.P05"
+   ],
+   "skills": [
+    "IIBC.statistics.S06",
+    "IIBC.statistics.S12"
+   ]
+  },
+  "IIB_2023_本試_D3_Q4": {
+   "patterns": [
+    "IIBC.statistics.P05"
+   ],
+   "skills": [
+    "IIBC.statistics.S12",
+    "IIBC.statistics.S17",
+    "IIBC.statistics.S24"
+   ]
+  },
+  "IIB_2023_追試_D3_Q1": {
+   "patterns": [
+    "IIBC.statistics.P17"
+   ],
+   "skills": [
+    "IIBC.statistics.S01",
+    "IIBC.statistics.S25"
+   ]
+  },
+  "IIB_2023_追試_D3_Q2": {
+   "patterns": [
+    "IIBC.statistics.P01",
+    "IIBC.statistics.P02"
+   ],
+   "skills": [
+    "IIBC.statistics.S01"
+   ]
+  },
+  "IIB_2023_追試_D3_Q3": {
+   "patterns": [
+    "IIBC.statistics.P01"
+   ],
+   "skills": [
+    "IIBC.statistics.S01"
+   ]
+  },
+  "IIB_2023_追試_D3_Q4": {
+   "patterns": [
+    "IIBC.statistics.P08",
+    "IIBC.statistics.P09"
+   ],
+   "skills": [
+    "IIBC.statistics.S15",
+    "IIBC.statistics.S17"
+   ]
+  },
+  "IIB_2023_追試_D3_Q5": {
+   "patterns": [
+    "IIBC.statistics.P11"
+   ],
+   "skills": [
+    "IIBC.statistics.S18"
+   ]
+  },
+  "IIB_2024_本試_D3_Q1": {
+   "patterns": [
+    "IIBC.statistics.P16",
+    "IIBC.statistics.P10"
+   ],
+   "skills": [
+    "IIBC.statistics.S16",
+    "IIBC.statistics.S15",
+    "IIBC.statistics.S03",
+    "IIBC.statistics.S09"
+   ]
+  },
+  "IIB_2024_本試_D3_Q2": {
+   "patterns": [
+    "IIBC.statistics.P16"
+   ],
+   "skills": [
+    "IIBC.statistics.S09",
+    "IIBC.statistics.S05"
+   ]
+  },
+  "IIB_2024_追試_D3_Q1": {
+   "patterns": [
+    "IIBC.statistics.P17"
+   ],
+   "skills": [
+    "IIBC.statistics.S25"
+   ]
+  },
+  "IIB_2024_追試_D3_Q2": {
+   "patterns": [
+    "IIBC.statistics.P03",
+    "IIBC.statistics.P04"
+   ],
+   "skills": [
+    "IIBC.statistics.S07",
+    "IIBC.statistics.S06"
+   ]
+  },
+  "IIB_2024_追試_D3_Q3": {
+   "patterns": [
+    "IIBC.statistics.P10"
+   ],
+   "skills": [
+    "IIBC.statistics.S15",
+    "IIBC.statistics.S16"
+   ]
+  },
+  "黒本2023_IIB_第1回_D3_Q1": {
+   "patterns": [
+    "IIBC.statistics.P16",
+    "IIBC.statistics.P01"
+   ],
+   "skills": [
+    "IIBC.statistics.S03",
+    "IIBC.statistics.S01",
+    "IIBC.statistics.S09"
+   ]
+  },
+  "黒本2023_IIB_第1回_D3_Q2": {
+   "patterns": [
+    "IIBC.statistics.P04",
+    "IIBC.statistics.P05"
+   ],
+   "skills": [
+    "IIBC.statistics.S07",
+    "IIBC.statistics.S06",
+    "IIBC.statistics.S02",
+    "IIBC.statistics.S12",
+    "IIBC.statistics.S10"
+   ]
+  },
+  "黒本2023_IIB_第2回_D3_Q1": {
+   "patterns": [
+    "IIBC.statistics.P01",
+    "IIBC.statistics.P15"
+   ],
+   "skills": [
+    "IIBC.statistics.S03",
+    "IIBC.statistics.S05",
+    "IIBC.statistics.S01"
+   ]
+  },
+  "黒本2023_IIB_第2回_D3_Q2": {
+   "patterns": [
+    "IIBC.statistics.P03",
+    "IIBC.statistics.P02"
+   ],
+   "skills": [
+    "IIBC.statistics.S06",
+    "IIBC.statistics.S02",
+    "IIBC.statistics.S07"
+   ]
+  },
+  "黒本2023_IIB_第2回_D3_Q3": {
+   "patterns": [
+    "IIBC.statistics.P04",
+    "IIBC.statistics.P05"
+   ],
+   "skills": [
+    "IIBC.statistics.S07",
+    "IIBC.statistics.S12",
+    "IIBC.statistics.S10",
+    "IIBC.statistics.S11"
+   ]
+  },
+  "黒本2023_IIB_第3回_D3_Q1": {
+   "patterns": [
+    "IIBC.statistics.P02"
+   ],
+   "skills": [
+    "IIBC.statistics.S02",
+    "IIBC.statistics.S03"
+   ]
+  },
+  "黒本2023_IIB_第3回_D3_Q2": {
+   "patterns": [
+    "IIBC.statistics.P03",
+    "IIBC.statistics.P05"
+   ],
+   "skills": [
+    "IIBC.statistics.S06",
+    "IIBC.statistics.S12",
+    "IIBC.statistics.S10",
+    "IIBC.statistics.S07"
+   ]
+  },
+  "黒本2023_IIB_第3回_D3_Q3": {
+   "patterns": [
+    "IIBC.statistics.P10",
+    "IIBC.statistics.P11"
+   ],
+   "skills": [
+    "IIBC.statistics.S16",
+    "IIBC.statistics.S17"
+   ]
+  },
+  "黒本2023_IIB_第4回_D3_Q1": {
+   "patterns": [
+    "IIBC.statistics.P03",
+    "IIBC.statistics.P04"
+   ],
+   "skills": [
+    "IIBC.statistics.S06",
+    "IIBC.statistics.S02",
+    "IIBC.statistics.S07"
+   ]
+  },
+  "黒本2023_IIB_第4回_D3_Q2": {
+   "patterns": [
+    "IIBC.statistics.P07",
+    "IIBC.statistics.P09"
+   ],
+   "skills": [
+    "IIBC.statistics.S10",
+    "IIBC.statistics.S15",
+    "IIBC.statistics.S17",
+    "IIBC.statistics.S11"
+   ]
+  },
+  "黒本2023_IIB_第5回_D5_Q1": {
+   "patterns": [
+    "IIBC.statistics.P01"
+   ],
+   "skills": [
+    "IIBC.statistics.S22",
+    "IIBC.statistics.S02"
+   ]
+  },
+  "黒本2023_IIB_第5回_D5_Q2": {
+   "patterns": [
+    "IIBC.statistics.P01"
+   ],
+   "skills": [
+    "IIBC.statistics.S01"
+   ]
+  },
+  "黒本2023_IIB_第5回_D5_Q3": {
+   "patterns": [
+    "IIBC.statistics.P18"
+   ],
+   "skills": [
+    "IIBC.statistics.S03",
+    "IIBC.statistics.S01"
+   ]
+  },
+  "黒本2023_IIB_第5回_D5_Q4": {
+   "patterns": [
+    "IIBC.statistics.P03",
+    "IIBC.statistics.P04"
+   ],
+   "skills": [
+    "IIBC.statistics.S06",
+    "IIBC.statistics.S07"
+   ]
+  },
+  "黒本2023_IIB_第5回_D5_Q5": {
+   "patterns": [
+    "IIBC.statistics.P04"
+   ],
+   "skills": [
+    "IIBC.statistics.S07",
+    "IIBC.statistics.S02"
+   ]
+  },
+  "黒本2023_IIB_第5回_D5_Q6": {
+   "patterns": [
+    "IIBC.statistics.P02"
+   ],
+   "skills": [
+    "IIBC.statistics.S02"
+   ]
+  },
+  "黒本2023_IIB_第5回_D5_Q7": {
+   "patterns": [
+    "IIBC.statistics.P02"
+   ],
+   "skills": [
+    "IIBC.statistics.S02"
+   ]
+  },
+  "黒本2023_IIB_第5回_D5_Q8": {
+   "patterns": [
+    "IIBC.statistics.P05"
+   ],
+   "skills": [
+    "IIBC.statistics.S12",
+    "IIBC.statistics.S10"
+   ]
+  },
+  "黒本2023_IIB_第5回_D5_Q9": {
+   "patterns": [
+    "IIBC.statistics.P05"
+   ],
+   "skills": [
+    "IIBC.statistics.S10",
+    "IIBC.statistics.S12"
+   ]
+  },
+  "黒本2024_IIB_第1回_D3_Q2": {
+   "patterns": [
+    "IIBC.statistics.P03"
+   ],
+   "skills": [
+    "IIBC.statistics.S06"
+   ]
+  },
+  "黒本2024_IIB_第1回_D3_Q3": {
+   "patterns": [
+    "IIBC.statistics.P04",
+    "IIBC.statistics.P02"
+   ],
+   "skills": [
+    "IIBC.statistics.S02",
+    "IIBC.statistics.S07"
+   ]
+  },
+  "黒本2024_IIB_第1回_D3_Q4": {
+   "patterns": [
+    "IIBC.statistics.P05"
+   ],
+   "skills": [
+    "IIBC.statistics.S10",
+    "IIBC.statistics.S12"
+   ]
+  },
+  "黒本2024_IIB_第2回_D3_Q1": {
+   "patterns": [
+    "IIBC.statistics.P16",
+    "IIBC.statistics.P18"
+   ],
+   "skills": [
+    "IIBC.statistics.S03",
+    "IIBC.statistics.S05",
+    "IIBC.statistics.S10"
+   ]
+  },
+  "黒本2024_IIB_第2回_D3_Q2": {
+   "patterns": [
+    "IIBC.statistics.P03",
+    "IIBC.statistics.P02"
+   ],
+   "skills": [
+    "IIBC.statistics.S06",
+    "IIBC.statistics.S10",
+    "IIBC.statistics.S02"
+   ]
+  },
+  "黒本2024_IIB_第2回_D3_Q3": {
+   "patterns": [
+    "IIBC.statistics.P07"
+   ],
+   "skills": [
+    "IIBC.statistics.S10",
+    "IIBC.statistics.S11",
+    "IIBC.statistics.S21"
+   ]
+  },
+  "黒本2024_IIB_第3回_D3_Q1": {
+   "patterns": [
+    "IIBC.statistics.P03",
+    "IIBC.statistics.P05"
+   ],
+   "skills": [
+    "IIBC.statistics.S06",
+    "IIBC.statistics.S10",
+    "IIBC.statistics.S12"
+   ]
+  },
+  "黒本2024_IIB_第3回_D3_Q2": {
+   "patterns": [
+    "IIBC.statistics.P04",
+    "IIBC.statistics.P02"
+   ],
+   "skills": [
+    "IIBC.statistics.S02",
+    "IIBC.statistics.S07"
+   ]
+  },
+  "黒本2024_IIB_第3回_D3_Q3": {
+   "patterns": [
+    "IIBC.statistics.P01",
+    "IIBC.statistics.P08"
+   ],
+   "skills": [
+    "IIBC.statistics.S01"
+   ]
+  },
+  "黒本2024_IIB_第3回_D3_Q4": {
+   "patterns": [
+    "IIBC.statistics.P09"
+   ],
+   "skills": [
+    "IIBC.statistics.S15",
+    "IIBC.statistics.S17"
+   ]
+  },
+  "黒本2024_IIB_第4回_D3_Q1": {
+   "patterns": [
+    "IIBC.statistics.P01",
+    "IIBC.statistics.P18"
+   ],
+   "skills": [
+    "IIBC.statistics.S03"
+   ]
+  },
+  "黒本2024_IIB_第4回_D3_Q2": {
+   "patterns": [
+    "IIBC.statistics.P03",
+    "IIBC.statistics.P05"
+   ],
+   "skills": [
+    "IIBC.statistics.S06",
+    "IIBC.statistics.S10",
+    "IIBC.statistics.S12"
+   ]
+  },
+  "黒本2024_IIB_第4回_D3_Q3": {
+   "patterns": [
+    "IIBC.statistics.P10"
+   ],
+   "skills": [
+    "IIBC.statistics.S16",
+    "IIBC.statistics.S17",
+    "IIBC.statistics.S11"
+   ]
+  },
+  "黒本2024_IIB_第5回_D3_1_Q1": {
+   "patterns": [
+    "IIBC.statistics.P01",
+    "IIBC.statistics.P18"
+   ],
+   "skills": [
+    "IIBC.statistics.S03",
+    "IIBC.statistics.S01"
+   ]
+  },
+  "黒本2024_IIB_第5回_D3_1_Q2": {
+   "patterns": [
+    "IIBC.statistics.P18"
+   ],
+   "skills": [
+    "IIBC.statistics.S04",
+    "IIBC.statistics.S03",
+    "IIBC.statistics.S01"
+   ]
+  },
+  "黒本2024_IIB_第5回_D3_2_Q1": {
+   "patterns": [
+    "IIBC.statistics.P06"
+   ],
+   "skills": [
+    "IIBC.statistics.S08",
+    "IIBC.statistics.S06"
+   ]
+  },
+  "黒本2024_IIB_第5回_D3_2_Q2": {
+   "patterns": [
+    "IIBC.statistics.P05"
+   ],
+   "skills": [
+    "IIBC.statistics.S10",
+    "IIBC.statistics.S12"
+   ]
+  },
+  "黒本2025_IIBC_第1回_D5_Q1": {
+   "patterns": [
+    "IIBC.statistics.P01",
+    "IIBC.statistics.P18"
+   ],
+   "skills": [
+    "IIBC.statistics.S03",
+    "IIBC.statistics.S01"
+   ]
+  },
+  "黒本2025_IIBC_第1回_D5_Q2": {
+   "patterns": [
+    "IIBC.statistics.P03",
+    "IIBC.statistics.P04"
+   ],
+   "skills": [
+    "IIBC.statistics.S06",
+    "IIBC.statistics.S07",
+    "IIBC.statistics.S08"
+   ]
+  },
+  "黒本2025_IIBC_第1回_D5_Q3": {
+   "patterns": [
+    "IIBC.statistics.P04"
+   ],
+   "skills": [
+    "IIBC.statistics.S02",
+    "IIBC.statistics.S07",
+    "IIBC.statistics.S06"
+   ]
+  },
+  "黒本2025_IIBC_第2回_D5_Q1": {
+   "patterns": [
+    "IIBC.statistics.P01"
+   ],
+   "skills": [
+    "IIBC.statistics.S03",
+    "IIBC.statistics.S01"
+   ]
+  },
+  "黒本2025_IIBC_第2回_D5_Q2": {
+   "patterns": [
+    "IIBC.statistics.P15"
+   ],
+   "skills": [
+    "IIBC.statistics.S05",
+    "IIBC.statistics.S02"
+   ]
+  },
+  "黒本2025_IIBC_第2回_D5_Q3": {
+   "patterns": [
+    "IIBC.statistics.P17",
+    "IIBC.statistics.P03"
+   ],
+   "skills": [
+    "IIBC.statistics.S06",
+    "IIBC.statistics.S07",
+    "IIBC.statistics.S12"
+   ]
+  },
+  "黒本2025_IIBC_第2回_D5_Q4": {
+   "patterns": [
+    "IIBC.statistics.P05"
+   ],
+   "skills": [
+    "IIBC.statistics.S12",
+    "IIBC.statistics.S10"
+   ]
+  },
+  "黒本2025_IIBC_第3回_D5_Q1": {
+   "patterns": [
+    "IIBC.statistics.P01"
+   ],
+   "skills": [
+    "IIBC.statistics.S03",
+    "IIBC.statistics.S01"
+   ]
+  },
+  "黒本2025_IIBC_第3回_D5_Q2": {
+   "patterns": [
+    "IIBC.statistics.P15"
+   ],
+   "skills": [
+    "IIBC.statistics.S05",
+    "IIBC.statistics.S03"
+   ]
+  },
+  "黒本2025_IIBC_第3回_D5_Q3": {
+   "patterns": [
+    "IIBC.statistics.P07"
+   ],
+   "skills": [
+    "IIBC.statistics.S10"
+   ]
+  },
+  "黒本2025_IIBC_第3回_D5_Q4": {
+   "patterns": [
+    "IIBC.statistics.P09"
+   ],
+   "skills": [
+    "IIBC.statistics.S15"
+   ]
+  },
+  "黒本2025_IIBC_第3回_D5_Q5": {
+   "patterns": [
+    "IIBC.statistics.P11"
+   ],
+   "skills": [
+    "IIBC.statistics.S17"
+   ]
+  },
+  "黒本2025_IIBC_第4回_D5_Q1": {
+   "patterns": [
+    "IIBC.statistics.P03"
+   ],
+   "skills": [
+    "IIBC.statistics.S06",
+    "IIBC.statistics.S02"
+   ]
+  },
+  "黒本2025_IIBC_第4回_D5_Q2": {
+   "patterns": [
+    "IIBC.statistics.P05",
+    "IIBC.statistics.P06"
+   ],
+   "skills": [
+    "IIBC.statistics.S12",
+    "IIBC.statistics.S10",
+    "IIBC.statistics.S08",
+    "IIBC.statistics.S06"
+   ]
+  },
+  "黒本2025_IIBC_第4回_D5_Q3": {
+   "patterns": [
+    "IIBC.statistics.P10"
+   ],
+   "skills": [
+    "IIBC.statistics.S16",
+    "IIBC.statistics.S15",
+    "IIBC.statistics.S24"
+   ]
+  },
+  "黒本2026_IIBC_第1回_D5_1_Q1": {
+   "patterns": [
+    "IIBC.statistics.P01"
+   ],
+   "skills": [
+    "IIBC.statistics.S01"
+   ]
+  },
+  "黒本2026_IIBC_第1回_D5_1_Q2": {
+   "patterns": [
+    "IIBC.statistics.P18"
+   ],
+   "skills": [
+    "IIBC.statistics.S03"
+   ]
+  },
+  "黒本2026_IIBC_第1回_D5_2_Q1": {
+   "patterns": [
+    "IIBC.statistics.P13",
+    "IIBC.statistics.P03"
+   ],
+   "skills": [
+    "IIBC.statistics.S06"
+   ]
+  },
+  "黒本2026_IIBC_第1回_D5_2_Q2": {
+   "patterns": [
+    "IIBC.statistics.P13"
+   ],
+   "skills": [
+    "IIBC.statistics.S20",
+    "IIBC.statistics.S19"
+   ]
+  },
+  "黒本2026_IIBC_第2回_D5_Q1": {
+   "patterns": [
+    "IIBC.statistics.P01",
+    "IIBC.statistics.P18"
+   ],
+   "skills": [
+    "IIBC.statistics.S03"
+   ]
+  },
+  "黒本2026_IIBC_第2回_D5_Q2": {
+   "patterns": [
+    "IIBC.statistics.P03",
+    "IIBC.statistics.P04"
+   ],
+   "skills": [
+    "IIBC.statistics.S06",
+    "IIBC.statistics.S07"
+   ]
+  },
+  "黒本2026_IIBC_第2回_D5_Q3": {
+   "patterns": [
+    "IIBC.statistics.P09"
+   ],
+   "skills": [
+    "IIBC.statistics.S15",
+    "IIBC.statistics.S17"
+   ]
+  },
+  "黒本2026_IIBC_第2回_D5_Q4": {
+   "patterns": [
+    "IIBC.statistics.P13",
+    "IIBC.statistics.P10"
+   ],
+   "skills": [
+    "IIBC.statistics.S16",
+    "IIBC.statistics.S20",
+    "IIBC.statistics.S19"
+   ]
+  },
+  "黒本2026_IIBC_第2回_D5_Q5": {
+   "patterns": [
+    "IIBC.statistics.P13"
+   ],
+   "skills": [
+    "IIBC.statistics.S20",
+    "IIBC.statistics.S24"
+   ]
+  },
+  "黒本2026_IIBC_第3回_D5_Q1": {
+   "patterns": [
+    "IIBC.statistics.P16",
+    "IIBC.statistics.P18"
+   ],
+   "skills": [
+    "IIBC.statistics.S03",
+    "IIBC.statistics.S06",
+    "IIBC.statistics.S05"
+   ]
+  },
+  "黒本2026_IIBC_第3回_D5_Q2": {
+   "patterns": [
+    "IIBC.statistics.P10",
+    "IIBC.statistics.P11"
+   ],
+   "skills": [
+    "IIBC.statistics.S16",
+    "IIBC.statistics.S17"
+   ]
+  },
+  "黒本2026_IIBC_第3回_D5_Q3": {
+   "patterns": [
+    "IIBC.statistics.P13"
+   ],
+   "skills": [
+    "IIBC.statistics.S20",
+    "IIBC.statistics.S19"
+   ]
+  },
+  "黒本2026_IIBC_第4回_D5_Q1": {
+   "patterns": [
+    "IIBC.statistics.P19"
+   ],
+   "skills": [
+    "IIBC.statistics.S01"
+   ]
+  },
+  "黒本2026_IIBC_第4回_D5_Q2": {
+   "patterns": [
+    "IIBC.statistics.P01",
+    "IIBC.statistics.P18"
+   ],
+   "skills": [
+    "IIBC.statistics.S03",
+    "IIBC.statistics.S01"
+   ]
+  },
+  "黒本2026_IIBC_第4回_D5_Q3": {
+   "patterns": [
+    "IIBC.statistics.P07"
+   ],
+   "skills": [
+    "IIBC.statistics.S10"
+   ]
+  },
+  "黒本2026_IIBC_第4回_D5_Q4": {
+   "patterns": [
+    "IIBC.statistics.P09"
+   ],
+   "skills": [
+    "IIBC.statistics.S15",
+    "IIBC.statistics.S17"
+   ]
+  },
+  "黒本2026_IIBC_第4回_D5_Q5": {
+   "patterns": [
+    "IIBC.statistics.P13",
+    "IIBC.statistics.P05"
+   ],
+   "skills": [
+    "IIBC.statistics.S06",
+    "IIBC.statistics.S12",
+    "IIBC.statistics.S20"
+   ]
+  }
+ }
+}

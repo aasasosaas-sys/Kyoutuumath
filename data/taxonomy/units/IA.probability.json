@@ -1,0 +1,2371 @@
+{
+ "unit": "IA.probability",
+ "name": "確率(数A・新課程の第4問)",
+ "skills": [
+  {
+   "id": "IA.probability.S01",
+   "name": "余事象で確率を出す(「少なくとも」「でない」)",
+   "description": "直接数えにくい事象は 1−(反対の事象の確率) で出す。「n 回以内」「少なくとも 1 つ」が合図。",
+   "kind": "発想",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [
+    "X.back_solve"
+   ],
+   "aliases": [
+    "IA-PR-S1"
+   ],
+   "diagnostic_idea": "「さいころ 3 回で少なくとも 1 回 6 が出る確率」を余事象で出させる。"
+  },
+  {
+   "id": "IA.probability.S02",
+   "name": "反復試行 ₙCᵣ pʳ(1−p)ⁿ⁻ʳ を使う",
+   "description": "独立な試行で「ちょうど r 回」は ₙCᵣ を掛ける。毎回確率が同じかを確認する。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "IA-PR-S2",
+    "IA-PR-M1"
+   ],
+   "diagnostic_idea": "「硬貨 4 回でちょうど 2 回表」の確率を式で書かせ、₄C₂ の意味を答えさせる。"
+  },
+  {
+   "id": "IA.probability.S03",
+   "name": "条件付き確率の定義を使う(分母は条件の確率)",
+   "description": "P_A(B)=P(A∩B)/P(A)。分母は条件の側の事象。P_A(B) と P_B(A) を取り違えない。場合の数で数えるときは分母を条件を満たす場合の数にする。",
+   "kind": "知識",
+   "importance": "A",
+   "depends_on": [
+    "IA.probability.S12"
+   ],
+   "cross_skills": [
+    "X.reuse_previous",
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "IA-PR-M2",
+    "IA-PR-M3"
+   ],
+   "diagnostic_idea": "「P(A)=1/2, P(A∩B)=1/6」から P_A(B) と P_B(A)(P(B)=1/3)を求めさせる。"
+  },
+  {
+   "id": "IA.probability.S04",
+   "name": "原因の確率:全確率を分母にして比で出す",
+   "description": "結果から原因を問う確率は、各原因を経由した確率(原因の確率×その原因での結果の確率)の比で出す。共通因子は約して比だけで比べられる。",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [
+    "IA.probability.S03"
+   ],
+   "cross_skills": [
+    "X.reuse_previous"
+   ],
+   "aliases": [
+    "IA-PR-S3"
+   ],
+   "diagnostic_idea": "「箱 A(当たり 3/8)・箱 B(4/9)から等確率で選んで当たった。箱 A だった確率」を求めさせる。"
+  },
+  {
+   "id": "IA.probability.S05",
+   "name": "独立と排反・戻す戻さない(確率が変わるか)を区別する",
+   "description": "戻す取り出しは独立で積、戻さない取り出しは 1 回ごとに母数が変わる。排反は和、独立は積。独立でない事象を積で計算しない。",
+   "kind": "知識",
+   "importance": "B",
+   "depends_on": [],
+   "cross_skills": [
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "IA-PR-M4",
+    "IA-PR-M5"
+   ],
+   "diagnostic_idea": "「戻す」と「戻さない」で 2 回続けて赤の確率を比べさせる。"
+  },
+  {
+   "id": "IA.probability.S06",
+   "name": "戻す試行で重複の有無により場合分けする",
+   "description": "戻す試行で複数回の結果が同じかどうかで、集合の要素数や確率が変わる。同じ数を引く場合と異なる数を引く場合に分ける。",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [
+    "IA.probability.S05"
+   ],
+   "cross_skills": [
+    "X.case_split"
+   ],
+   "aliases": [
+    "NEW:戻す試行では重複の有無で場合分けする"
+   ],
+   "diagnostic_idea": "「1〜6 のカードを 2 回戻して引き、集合 {a,b} が 1 個になる確率と 2 個になる確率」を求めさせる。"
+  },
+  {
+   "id": "IA.probability.S07",
+   "name": "くじ引きの公平性で計算を省く",
+   "description": "くじは引く順番によらず当たる確率が同じ。1 回目の結果で場合分けして足すと同じ値になる。",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [
+    "IA.probability.S05"
+   ],
+   "cross_skills": [
+    "X.symmetry"
+   ],
+   "aliases": [
+    "IA-PR-S4"
+   ],
+   "diagnostic_idea": "「10 本中当たり 3 本、2 番目の人が当たる確率」を場合分けなしで答えさせる。"
+  },
+  {
+   "id": "IA.probability.S08",
+   "name": "期待値:値×確率の和、金額・確率と比べて判断する",
+   "description": "期待値は(値)×(確率)の和。参加料や戦略の損得は期待値と比べて決める。値の範囲で期待値を検算する。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [
+    "IA.probability.S12"
+   ],
+   "cross_skills": [
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "IA-PR-S7"
+   ],
+   "diagnostic_idea": "「当たれば 600 円、外れれば 0 円。当たる確率 1/3 で参加料 250 円は妥当か」を判断させる。"
+  },
+  {
+   "id": "IA.probability.S09",
+   "name": "期待値の線形性:各事象が起こる確率の和で出す",
+   "description": "個数・回数の期待値は、各対象が数えられる確率の和。分布表を作らず指示関数に分解する。",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [
+    "IA.probability.S08"
+   ],
+   "cross_skills": [
+    "X.back_solve"
+   ],
+   "aliases": [
+    "IA-PR-S10",
+    "IA-PR-M12"
+   ],
+   "diagnostic_idea": "「3 回投げて表の回数の期待値」を、各回の期待値の和で出させる。"
+  },
+  {
+   "id": "IA.probability.S10",
+   "name": "「初めて」「ちょうど n 回目」「当たったら終了」を差や最後の 1 回で処理する",
+   "description": "ちょうど n 回目=(n 回以内)−(n−1 回以内)。「初めてそろう」は最後の 1 種類が最後に出る。終了条件で場合分けして重複を防ぐ。",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [
+    "IA.probability.S01",
+    "IA.probability.S12"
+   ],
+   "cross_skills": [
+    "X.case_split"
+   ],
+   "aliases": [
+    "IA-PR-S9",
+    "IA-PR-S12",
+    "NEW:最初に条件を満たした時点で場合分けして重複を防ぐ",
+    "NEW:「当たったら終了」型の排反事象を分母をそろえて足す"
+   ],
+   "diagnostic_idea": "「さいころを 3 回までに初めて 6 が出る確率」を 1 回目・2 回目・3 回目の各場合の和で求めさせる。"
+  },
+  {
+   "id": "IA.probability.S11",
+   "name": "状態推移図で確率・回数の分布を作る",
+   "description": "状態(個数・位置・持ち点)を節点にして推移を書き、終了までの経路の確率を積と和で出す。合流点と終了条件の見落としに注意。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [
+    "IA.probability.S12"
+   ],
+   "cross_skills": [
+    "X.graph_thinking"
+   ],
+   "aliases": [
+    "IA-PR-S11"
+   ],
+   "diagnostic_idea": "「持ち点 0 から表で+2、裏で−1。3 回後の持ち点の分布」を推移図で作らせる。"
+  },
+  {
+   "id": "IA.probability.S12",
+   "name": "漏れなく数え上げる(表・樹形図・列挙)",
+   "description": "場合を表・樹形図で書き出し、重複や除外すべき場合を整理する。数え終わったら確率の和などで検算する。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "IA-PR-S14",
+    "IA-PR-M6"
+   ],
+   "diagnostic_idea": "「さいころ 2 個の和が 7 以上になる目の組」を表で数えさせ、全体 36 との比を出させる。"
+  },
+  {
+   "id": "IA.probability.S13",
+   "name": "並べ方・順列で等確率な列を数える",
+   "description": "等確率な並びの個数×1 列の確率で求める。順序・対称性の倍数を掛け忘れない。",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [],
+   "cross_skills": [
+    "X.symmetry"
+   ],
+   "aliases": [
+    "IA-PR-S6",
+    "IA-PR-M7",
+    "NEW:等確率な列の個数×1列の確率で確率を出す"
+   ],
+   "diagnostic_idea": "「A,B,C の 3 枚を引く順が全部違う並びの数とその確率」を求めさせる。"
+  },
+  {
+   "id": "IA.probability.S14",
+   "name": "一方を固定して対称性で数える(2人の一致など)",
+   "description": "2 人の結果が同じになる確率は、一方の結果を固定して他方がそれと一致する確率を数える。",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [
+    "IA.probability.S13"
+   ],
+   "cross_skills": [
+    "X.symmetry"
+   ],
+   "aliases": [
+    "NEW:2人の一致の確率は一方を固定して数える"
+   ],
+   "diagnostic_idea": "「2 人が 6 枚から 2 枚ずつ取り同じ組になる確率」を一方を固定して出させる。"
+  },
+  {
+   "id": "IA.probability.S15",
+   "name": "トーナメント・リーグ戦の対戦表を書いて確率を積み上げる",
+   "description": "対戦表に相手と勝率を書き込み、勝ち上がりを積で出す。同率の抽選は同率の人数を確定してから 1/k を掛ける。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [
+    "IA.probability.S12"
+   ],
+   "cross_skills": [
+    "X.case_split",
+    "X.graph_thinking"
+   ],
+   "aliases": [
+    "NEW:トーナメント表に相手と勝率を書き込み、勝ち上がりを積で計算する",
+    "NEW:同率の抽選は同率の人数を確定させてから 1/k を掛ける",
+    "NEW:リーグ戦は勝ち数の合計=試合数で同率の人数を決める"
+   ],
+   "diagnostic_idea": "「A が 2 試合勝てば優勝するトーナメントで、A の勝率が相手によって変わる」場合の優勝確率を出させる。"
+  },
+  {
+   "id": "IA.probability.S16",
+   "name": "目の組を一方を固定して場合分けし数える(さいころ・カード)",
+   "description": "2 つの目の大小・和・積・判別式などの条件を、小さい側の目や b の値で場合分けして数える。",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [
+    "IA.probability.S12"
+   ],
+   "cross_skills": [
+    "X.case_split"
+   ],
+   "aliases": [
+    "NEW:サイコロの大小比較は小さい側の目で場合分けする",
+    "NEW:上界(最大値)から場合を絞って数え上げる",
+    "NEW:余りで分類して確率を出す",
+    "IA-QF-S6"
+   ],
+   "diagnostic_idea": "「大小 2 つのさいころで x<y となる確率」を小さい側の目ごとに数えさせる。"
+  },
+  {
+   "id": "IA.probability.S17",
+   "name": "2回ずつの組(増分)・ブロックに分けて動点や並びを扱う",
+   "description": "奇数回目・偶数回目で規則が変わる動点は 2 回ずつの組の増分に分ける。連続する並びはブロックにまとめる。",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [
+    "IA.probability.S12"
+   ],
+   "cross_skills": [
+    "X.modeling"
+   ],
+   "aliases": [
+    "IA-PR-S13",
+    "NEW:2回ずつの組(増分)に分けて確率を扱う",
+    "NEW:2回ずつの組に分けて確率を扱い、途中の条件は個別の目で調べる"
+   ],
+   "diagnostic_idea": "「1 回目に −a、2 回目に +b と動く点の 2 回後の増分」の取り得る値を表で出させる。"
+  },
+  {
+   "id": "IA.probability.S18",
+   "name": "袋・箱の中身の分布を作って場合分けで全確率を出す",
+   "description": "袋ごとの移し替え結果の分布を積で作り、箱の中身で場合分けして全確率を足す。内訳(A 由来・B 由来)を表にして混合の組を数える。",
+   "kind": "手順",
+   "importance": "C",
+   "depends_on": [
+    "IA.probability.S04"
+   ],
+   "cross_skills": [
+    "X.case_split"
+   ],
+   "aliases": [
+    "NEW:箱の中身の分布を袋ごとの分布の積で作る",
+    "NEW:箱の中身の分布で場合分けする全確率",
+    "NEW:赤の内訳(A 赤・B 赤)を分けた表で混合の組を数える"
+   ],
+   "diagnostic_idea": "「袋 A,B から 1 個ずつ箱へ移す。箱の赤の個数の分布」を作らせる。"
+  },
+  {
+   "id": "IA.probability.S19",
+   "name": "到達点から各回の回数を連立で逆算し、偶奇でありえない場合を除く",
+   "description": "移動の総数と到達点から表・裏の回数を連立方程式で逆算する。距離と回数の偶奇が合わない場合は除外する。",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [
+    "IA.probability.S02"
+   ],
+   "cross_skills": [
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "NEW:移動回数と距離の偶奇でありえない場合を除く"
+   ],
+   "diagnostic_idea": "「表で +1、裏で −1。7 回後に位置 3」となる表・裏の回数を求めさせる。"
+  },
+  {
+   "id": "IA.probability.S20",
+   "name": "完全順列などの既知の個数を使って確率を出す",
+   "description": "完全順列 W(2)=1, W(3)=2, W(4)=9 を使い、条件付き確率の分子・分母に使う。",
+   "kind": "知識",
+   "importance": "C",
+   "depends_on": [
+    "IA.probability.S12",
+    "IA.probability.S13"
+   ],
+   "cross_skills": [
+    "X.reuse_previous"
+   ],
+   "aliases": [
+    "IA-PR-S5"
+   ],
+   "diagnostic_idea": "「4 人が自分以外のものを受け取る確率」を W(4)/4! で出させる。"
+  },
+  {
+   "id": "IA.probability.S21",
+   "name": "ゲームのルール・設定を読んで式や図に直す",
+   "description": "長い設定文から、試行・状態・終了条件を読み取り、図や式に落とす。会話文の指示も方針として読む。",
+   "kind": "読解",
+   "importance": "B",
+   "depends_on": [],
+   "cross_skills": [
+    "X.reading_dialogue",
+    "X.modeling"
+   ],
+   "aliases": [
+    "IA-X1"
+   ],
+   "diagnostic_idea": "ルール文だけを読ませ、1 回の試行で起こる結果を列挙させる。"
+  },
+  {
+   "id": "IA.probability.S22",
+   "name": "選択肢・断定の判断を具体値や数え直しで確かめる",
+   "description": "選択肢の消去、「つねに」「直感では大きい」を計算で確認する。比べるだけなら共通の分母を省く。",
+   "kind": "速度",
+   "importance": "B",
+   "depends_on": [],
+   "cross_skills": [
+    "X.choice_elimination",
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "IA-X2",
+    "IA-X7"
+   ],
+   "diagnostic_idea": "「先に引く人のほうが有利」という主張を数値で検証させる。"
+  },
+  {
+   "id": "IA.probability.S23",
+   "name": "前問の結果を使い、具体例から一般化する",
+   "description": "小さい場合の結果を部品にして次を導く。限定条件が外れたのに前問の値を流用しない。",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [],
+   "cross_skills": [
+    "X.reuse_previous"
+   ],
+   "aliases": [
+    "IA-X5",
+    "IA-PR-M13"
+   ],
+   "diagnostic_idea": "「n=2,3 の個数から n=4 を導く」誘導を答えさせる。"
+  },
+  {
+   "id": "IA.probability.S24",
+   "name": "時間配分・見切り(後半の難問は後回しにする)",
+   "description": "確率の大問は最後の小問ほど難しい。数え上げが長引くものは後に回し、確実な小問を先に取る。",
+   "kind": "速度",
+   "importance": "B",
+   "depends_on": [],
+   "cross_skills": [
+    "X.skip_judgment"
+   ],
+   "aliases": [
+    "IA-X3",
+    "IA-X6",
+    "IA-PR-M10",
+    "x-lastmark",
+    "x-time"
+   ],
+   "diagnostic_idea": "大問の 5 つの小問の難度を示し、解く順序を決めさせる。"
+  }
+ ],
+ "patterns": [
+  {
+   "id": "IA.probability.P01",
+   "name": "余事象・「少なくとも」の確率",
+   "description": "反対の事象を数えて 1 から引く。",
+   "typical_flow": "「少なくとも」を見つける → 余事象の確率 → 引く",
+   "key_skills": [
+    "IA.probability.S01",
+    "IA.probability.S12"
+   ],
+   "frequency_note": "本試4問・追試4問・黒本0問(うち新課程2025〜0問)",
+   "question_ids": [
+    "IA_2016_本試_D3_Q1",
+    "IA_2016_追試_D3_Q1",
+    "IA_2017_本試_D3_Q1",
+    "IA_2017_本試_D3_Q4",
+    "IA_2017_追試_D3_1_Q2",
+    "IA_2020_追試_D3_Q3",
+    "IA_2021_追試_D3_Q1",
+    "IA_2022_本試_D3_Q2"
+   ]
+  },
+  {
+   "id": "IA.probability.P02",
+   "name": "反復試行・独立試行の確率",
+   "description": "さいころ・カード・硬貨を戻しながら繰り返し、ちょうど r 回の確率を出す。",
+   "typical_flow": "独立か確認 → ₙCᵣ → 確率の積",
+   "key_skills": [
+    "IA.probability.S02",
+    "IA.probability.S12"
+   ],
+   "frequency_note": "本試3問・追試9問・黒本3問(うち新課程2025〜0問)",
+   "question_ids": [
+    "IA_2015_追試_D4_Q1",
+    "IA_2015_追試_D4_Q2",
+    "IA_2015_追試_D4_Q3",
+    "IA_2015_追試_D4_Q4",
+    "IA_2017_追試_D3_1_Q1",
+    "IA_2017_追試_D3_1_Q2",
+    "IA_2017_追試_D3_1_Q3",
+    "IA_2018_本試_D3_Q4",
+    "IA_2018_本試_D3_Q5",
+    "IA_2019_追試_D3_Q1",
+    "IA_2021_本試_D3_Q1",
+    "IA_2023_追試_D3_Q6",
+    "黒本2024_IA_第1回_D3_Q1",
+    "黒本2024_IA_第1回_D3_Q2",
+    "黒本2024_IA_第1回_D3_Q3"
+   ]
+  },
+  {
+   "id": "IA.probability.P03",
+   "name": "条件付き確率(乗法定理・定義・分母)",
+   "description": "条件付き確率を定義で出す。分母は条件の確率。前問の確率を利用する。",
+   "typical_flow": "条件の事象を特定 → P(A∩B) → P(A) → 割る",
+   "key_skills": [
+    "IA.probability.S03",
+    "IA.probability.S23"
+   ],
+   "frequency_note": "本試11問・追試10問・黒本12問(うち新課程2025〜6問) (確率の基本で全時期に出る。)",
+   "question_ids": [
+    "IA_2016_本試_D3_Q2",
+    "IA_2016_本試_D3_Q3",
+    "IA_2016_本試_D3_Q4",
+    "IA_2016_追試_D3_Q2",
+    "IA_2016_追試_D3_Q3",
+    "IA_2016_追試_D3_Q4",
+    "IA_2017_本試_D3_Q3",
+    "IA_2017_追試_D3_1_Q4",
+    "IA_2018_本試_D3_Q1",
+    "IA_2018_本試_D3_Q2",
+    "IA_2018_本試_D3_Q3",
+    "IA_2018_本試_D3_Q4",
+    "IA_2018_追試_D3_Q3",
+    "IA_2019_本試_D3_Q3",
+    "IA_2019_追試_D3_Q2",
+    "IA_2020_本試_D3_2_Q5",
+    "IA_2020_追試_D3_Q4",
+    "IA_2022_本試_D3_Q5",
+    "IA_2023_追試_D3_Q4",
+    "IA_2023_追試_D3_Q8",
+    "IA_2024_追試_D3_Q4",
+    "黒本2023_IA_第1回_D3_Q2",
+    "黒本2023_IA_第2回_D3_Q5",
+    "黒本2023_IA_第3回_D3_Q6",
+    "黒本2023_IA_第5回_D3_Q1",
+    "黒本2024_IA_第1回_D3_Q3",
+    "黒本2024_IA_第5回_D3_Q1",
+    "黒本2025_IA_第1回_D4_Q3",
+    "黒本2025_IA_第3回_D4_Q4",
+    "黒本2025_IA_第4回_D4_Q5",
+    "黒本2026_IA_第1回_D4_Q2",
+    "黒本2026_IA_第2回_D4_Q4",
+    "黒本2026_IA_第4回_D4_Q4"
+   ]
+  },
+  {
+   "id": "IA.probability.P04",
+   "name": "原因の確率(ベイズ型)",
+   "description": "結果から原因を問う。箱や壺を等確率で選び、全確率を分母に比を出す。",
+   "typical_flow": "原因ごとの確率 → 全確率 → 比",
+   "key_skills": [
+    "IA.probability.S04",
+    "IA.probability.S22"
+   ],
+   "frequency_note": "本試6問・追試1問・黒本2問(うち新課程2025〜0問)",
+   "question_ids": [
+    "IA_2016_本試_D3_Q4",
+    "IA_2016_本試_D3_Q6",
+    "IA_2017_追試_D3_2_Q1",
+    "IA_2021_本試_D3_Q2",
+    "IA_2021_本試_D3_Q3",
+    "IA_2021_本試_D3_Q4",
+    "IA_2021_本試_D3_Q5",
+    "黒本2024_IA_第4回_D3_Q3",
+    "黒本2024_IA_第4回_D3_Q4"
+   ]
+  },
+  {
+   "id": "IA.probability.P05",
+   "name": "くじ引き・戻さない取り出し",
+   "description": "戻さない取り出し、くじの公平性、同時取り出しを扱う。",
+   "typical_flow": "母数の変化を追う → 順に積 / 公平性で一発",
+   "key_skills": [
+    "IA.probability.S05",
+    "IA.probability.S07",
+    "IA.probability.S12"
+   ],
+   "frequency_note": "本試5問・追試3問・黒本7問(うち新課程2025〜2問)",
+   "question_ids": [
+    "IA_2016_本試_D3_Q5",
+    "IA_2017_本試_D3_Q1",
+    "IA_2017_本試_D3_Q2",
+    "IA_2017_本試_D3_Q4",
+    "IA_2017_本試_D3_Q5",
+    "IA_2020_追試_D3_Q1",
+    "IA_2020_追試_D3_Q2",
+    "IA_2020_追試_D3_Q5",
+    "黒本2023_IA_第2回_D3_Q1",
+    "黒本2023_IA_第2回_D3_Q2",
+    "黒本2024_IA_第2回_D3_Q1",
+    "黒本2024_IA_第2回_D3_Q2",
+    "黒本2024_IA_第2回_D3_Q3",
+    "黒本2026_IA_第1回_D4_Q1",
+    "黒本2026_IA_第1回_D4_Q2"
+   ]
+  },
+  {
+   "id": "IA.probability.P06",
+   "name": "期待値(分布・参加料・損得判断)",
+   "description": "値の分布を作り期待値を出し、金額と比べる。",
+   "typical_flow": "分布表 → 値×確率 → 比較",
+   "key_skills": [
+    "IA.probability.S08"
+   ],
+   "frequency_note": "本試3問・追試1問・黒本4問(うち新課程2025〜7問) (新課程 2025 本試から期待値が新出、2026 も続出。)",
+   "question_ids": [
+    "IA_2025_本試_D4_Q2",
+    "IA_2025_本試_D4_Q3",
+    "IA_2025_本試_D4_Q4",
+    "IA_2026_追試_D4_Q4",
+    "黒本2024_IA_第2回_D3_Q3",
+    "黒本2025_IA_第1回_D4_Q2",
+    "黒本2025_IA_第3回_D4_Q3",
+    "黒本2026_IA_第1回_D4_Q4"
+   ]
+  },
+  {
+   "id": "IA.probability.P07",
+   "name": "期待値の線形性",
+   "description": "各対象が数えられる確率の和で期待値を出す。",
+   "typical_flow": "指示関数に分解 → 各確率の和",
+   "key_skills": [
+    "IA.probability.S09",
+    "IA.probability.S08"
+   ],
+   "frequency_note": "本試0問・追試0問・黒本5問(うち新課程2025〜5問)",
+   "question_ids": [
+    "黒本2025_IA_第4回_D4_Q2",
+    "黒本2026_IA_第1回_D4_Q3",
+    "黒本2026_IA_第2回_D4_Q5",
+    "黒本2026_IA_第3回_D4_Q4",
+    "黒本2026_IA_第4回_D4_Q5"
+   ]
+  },
+  {
+   "id": "IA.probability.P08",
+   "name": "「初めて〜」「ちょうど n 回目」「終了条件」の確率",
+   "description": "最後の 1 回に注目して数える。差の形で出す。",
+   "typical_flow": "最後の 1 回の条件 → 前までの場合の数 → 全体で割る",
+   "key_skills": [
+    "IA.probability.S10",
+    "IA.probability.S01",
+    "IA.probability.S12"
+   ],
+   "frequency_note": "本試6問・追試1問・黒本4問(うち新課程2025〜4問)",
+   "question_ids": [
+    "IA_2017_追試_D3_1_Q4",
+    "IA_2022_本試_D3_Q2",
+    "IA_2024_本試_D3_Q1",
+    "IA_2024_本試_D3_Q2",
+    "IA_2024_本試_D3_Q3",
+    "IA_2024_本試_D3_Q4",
+    "IA_2025_本試_D4_Q1",
+    "黒本2023_IA_第5回_D3_Q4",
+    "黒本2025_IA_第3回_D4_Q1",
+    "黒本2025_IA_第3回_D4_Q2",
+    "黒本2025_IA_第3回_D4_Q3"
+   ]
+  },
+  {
+   "id": "IA.probability.P09",
+   "name": "状態推移・経路の書き込みで確率を出す",
+   "description": "状態の推移図や書き込みで到達確率を数える。",
+   "typical_flow": "状態を決める → 推移を書く → 積と和",
+   "key_skills": [
+    "IA.probability.S11",
+    "IA.probability.S12",
+    "IA.probability.S19"
+   ],
+   "frequency_note": "本試0問・追試10問・黒本12問(うち新課程2025〜4問) (新課程の黒本・追試で頻出。)",
+   "question_ids": [
+    "IA_2023_追試_D3_Q1",
+    "IA_2023_追試_D3_Q2",
+    "IA_2023_追試_D3_Q3",
+    "IA_2023_追試_D3_Q5",
+    "IA_2023_追試_D3_Q7",
+    "IA_2024_追試_D3_Q1",
+    "IA_2024_追試_D3_Q2",
+    "IA_2024_追試_D3_Q3",
+    "IA_2024_追試_D3_Q4",
+    "IA_2024_追試_D3_Q5",
+    "黒本2023_IA_第3回_D3_Q3",
+    "黒本2023_IA_第3回_D3_Q4",
+    "黒本2023_IA_第3回_D3_Q5",
+    "黒本2023_IA_第3回_D3_Q6",
+    "黒本2023_IA_第4回_D3_Q1",
+    "黒本2023_IA_第4回_D3_Q2",
+    "黒本2023_IA_第4回_D3_Q3",
+    "黒本2023_IA_第4回_D3_Q4",
+    "黒本2025_IA_第1回_D4_Q1",
+    "黒本2025_IA_第1回_D4_Q3",
+    "黒本2025_IA_第1回_D4_Q4",
+    "黒本2025_IA_第1回_D4_Q5"
+   ]
+  },
+  {
+   "id": "IA.probability.P10",
+   "name": "さいころ・カードの目の組を数える",
+   "description": "和・積・大小・判別式・余りなどの条件を満たす組を場合分けして数える。",
+   "typical_flow": "条件を言い換える → 片方を固定 → 組を数える",
+   "key_skills": [
+    "IA.probability.S16",
+    "IA.probability.S12"
+   ],
+   "frequency_note": "本試0問・追試4問・黒本6問(うち新課程2025〜4問)",
+   "question_ids": [
+    "IA_2026_追試_D4_Q1",
+    "IA_2026_追試_D4_Q2",
+    "IA_2026_追試_D4_Q3",
+    "IA_2026_追試_D4_Q4",
+    "黒本2023_IA_第5回_D3_Q1",
+    "黒本2023_IA_第5回_D3_Q2",
+    "黒本2023_IA_第5回_D3_Q3",
+    "黒本2024_IA_第2回_D3_Q4",
+    "黒本2024_IA_第4回_D3_Q1",
+    "黒本2024_IIB_第1回_D3_Q1"
+   ]
+  },
+  {
+   "id": "IA.probability.P11",
+   "name": "トーナメント・リーグ戦の勝ち上がり確率",
+   "description": "対戦表を書いて勝ち上がりを積で計算し、同率は抽選で処理する。",
+   "typical_flow": "表に書き込む → 相手で場合分け → 積",
+   "key_skills": [
+    "IA.probability.S15",
+    "IA.probability.S03"
+   ],
+   "frequency_note": "本試5問・追試0問・黒本4問(うち新課程2025〜9問) (新課程 2026 の黒本・本試で新出。)",
+   "question_ids": [
+    "IA_2026_本試_D4_Q1",
+    "IA_2026_本試_D4_Q2",
+    "IA_2026_本試_D4_Q3",
+    "IA_2026_本試_D4_Q4",
+    "IA_2026_本試_D4_Q5",
+    "黒本2026_IA_第2回_D4_Q1",
+    "黒本2026_IA_第2回_D4_Q2",
+    "黒本2026_IA_第2回_D4_Q3",
+    "黒本2026_IA_第2回_D4_Q4"
+   ]
+  },
+  {
+   "id": "IA.probability.P12",
+   "name": "並べ方・順列・同じものを含む順列の確率",
+   "description": "順列を数えて確率にする。完全順列を使う。",
+   "typical_flow": "列の個数 → 1 列の確率 → 掛ける",
+   "key_skills": [
+    "IA.probability.S13",
+    "IA.probability.S20"
+   ],
+   "frequency_note": "本試1問・追試1問・黒本2問(うち新課程2025〜0問)",
+   "question_ids": [
+    "IA_2018_追試_D3_Q2",
+    "IA_2022_本試_D3_Q5",
+    "黒本2023_IA_第2回_D3_Q3",
+    "黒本2023_IA_第2回_D3_Q4"
+   ]
+  },
+  {
+   "id": "IA.probability.P13",
+   "name": "2回ずつの組に分けた動点の確率",
+   "description": "奇数回・偶数回で規則が違う動点を、2 回ずつの増分で扱う。",
+   "typical_flow": "増分の表 → 組合せで数える → 条件付き",
+   "key_skills": [
+    "IA.probability.S17",
+    "IA.probability.S12"
+   ],
+   "frequency_note": "本試0問・追試0問・黒本3問(うち新課程2025〜0問)",
+   "question_ids": [
+    "黒本2023_IA_第1回_D3_Q1",
+    "黒本2023_IA_第1回_D3_Q2",
+    "黒本2023_IA_第1回_D3_Q3"
+   ]
+  },
+  {
+   "id": "IA.probability.P14",
+   "name": "同時に取り出す・集合の共通部分の確率",
+   "description": "2 人が取り出した集合の共通部分や一致の確率を数える。",
+   "typical_flow": "一方を固定 → 重複の有無で場合分け",
+   "key_skills": [
+    "IA.probability.S14",
+    "IA.probability.S06"
+   ],
+   "frequency_note": "本試0問・追試6問・黒本0問(うち新課程2025〜6問)",
+   "question_ids": [
+    "IA_2025_追試_D4_Q1",
+    "IA_2025_追試_D4_Q2",
+    "IA_2025_追試_D4_Q3",
+    "IA_2025_追試_D4_Q4",
+    "IA_2025_追試_D4_Q5",
+    "IA_2025_追試_D4_Q6"
+   ]
+  },
+  {
+   "id": "IA.probability.P15",
+   "name": "規則に従う数え上げ(誘導つきの一般化)",
+   "description": "規則を理解し、小さい場合から一般化する。",
+   "typical_flow": "規則の確認 → 小さい場合 → 一般式",
+   "key_skills": [
+    "IA.probability.S12",
+    "IA.probability.S23"
+   ],
+   "frequency_note": "本試0問・追試4問・黒本8問(うち新課程2025〜6問)",
+   "question_ids": [
+    "IA_2015_追試_D4_Q2",
+    "IA_2015_追試_D4_Q3",
+    "IA_2015_追試_D4_Q4",
+    "IA_2016_追試_D3_Q4",
+    "黒本2024_IA_第5回_D3_Q2",
+    "黒本2024_IA_第5回_D3_Q3",
+    "黒本2025_IA_第2回_D4_Q1",
+    "黒本2025_IA_第2回_D4_Q2",
+    "黒本2025_IA_第2回_D4_Q3",
+    "黒本2026_IA_第3回_D4_Q1",
+    "黒本2026_IA_第3回_D4_Q2",
+    "黒本2026_IA_第3回_D4_Q3"
+   ]
+  },
+  {
+   "id": "IA.probability.P16",
+   "name": "確率の記述の正誤・選択肢判断",
+   "description": "確率の記述を計算で確かめる。",
+   "typical_flow": "各記述を 1 つずつ計算 → 正誤判定",
+   "key_skills": [
+    "IA.probability.S22",
+    "IA.probability.S01"
+   ],
+   "frequency_note": "本試1問・追試1問・黒本0問(うち新課程2025〜1問)",
+   "question_ids": [
+    "IA_2020_本試_D3_1_Q1",
+    "IA_2025_追試_D4_Q6"
+   ]
+  },
+  {
+   "id": "IA.probability.P17",
+   "name": "袋・箱の移し替えと混合の確率",
+   "description": "袋から箱へ移して取り出す確率を、中身の分布で場合分けして出す。",
+   "typical_flow": "中身の分布 → 場合分け → 全確率",
+   "key_skills": [
+    "IA.probability.S18",
+    "IA.probability.S04"
+   ],
+   "frequency_note": "本試2問・追試5問・黒本0問(うち新課程2025〜0問)",
+   "question_ids": [
+    "IA_2019_本試_D3_Q1",
+    "IA_2019_本試_D3_Q2",
+    "IA_2021_追試_D3_Q1",
+    "IA_2021_追試_D3_Q2",
+    "IA_2021_追試_D3_Q3",
+    "IA_2021_追試_D3_Q4",
+    "IA_2021_追試_D3_Q5"
+   ]
+  },
+  {
+   "id": "IA.probability.P18",
+   "name": "格子・街路の経路と確率",
+   "description": "経路の数×1 本の確率で確率を出し、経由点や移動回数を考える。",
+   "typical_flow": "経路の数 → 1 本の確率 → 場合分け",
+   "key_skills": [
+    "IA.probability.S13",
+    "IA.probability.S19",
+    "IA.probability.S10"
+   ],
+   "frequency_note": "本試0問・追試0問・黒本5問(うち新課程2025〜5問)",
+   "question_ids": [
+    "黒本2025_IA_第4回_D4_Q3",
+    "黒本2025_IA_第4回_D4_Q4",
+    "黒本2025_IA_第4回_D4_Q5",
+    "黒本2026_IA_第4回_D4_Q3",
+    "黒本2026_IA_第4回_D4_Q4"
+   ]
+  },
+  {
+   "id": "IA.probability.P19",
+   "name": "2回目を行うかの最適戦略",
+   "description": "1 回目の結果ごとに投げるか否かを期待値や確率で比べる。",
+   "typical_flow": "1 回目ごとに比較 → 表にして最大・最小",
+   "key_skills": [
+    "IA.probability.S08",
+    "IA.probability.S12"
+   ],
+   "frequency_note": "本試0問・追試3問・黒本0問(うち新課程2025〜0問)",
+   "question_ids": [
+    "IA_2022_追試_D3_Q1",
+    "IA_2022_追試_D3_Q2",
+    "IA_2022_追試_D3_Q3"
+   ]
+  },
+  {
+   "id": "IA.probability.P20",
+   "name": "持ち点の推移・再び 0 で終了するゲーム",
+   "description": "持ち点の推移を表・回数の連立で数え、終了時点を決める。",
+   "typical_flow": "回数の連立 → 並べ方 → 途中終了を除く",
+   "key_skills": [
+    "IA.probability.S11",
+    "IA.probability.S19",
+    "IA.probability.S10"
+   ],
+   "frequency_note": "本試5問・追試0問・黒本0問(うち新課程2025〜0問)",
+   "question_ids": [
+    "IA_2020_本試_D3_2_Q1",
+    "IA_2020_本試_D3_2_Q2",
+    "IA_2020_本試_D3_2_Q3",
+    "IA_2020_本試_D3_2_Q4",
+    "IA_2020_本試_D3_2_Q5"
+   ]
+  }
+ ],
+ "question_map": {
+  "IA_2015_追試_D4_Q1": {
+   "patterns": [
+    "IA.probability.P02"
+   ],
+   "skills": [
+    "IA.probability.S02",
+    "IA.probability.S12"
+   ]
+  },
+  "IA_2015_追試_D4_Q2": {
+   "patterns": [
+    "IA.probability.P02",
+    "IA.probability.P15"
+   ],
+   "skills": [
+    "IA.probability.S02",
+    "IA.probability.S12"
+   ]
+  },
+  "IA_2015_追試_D4_Q3": {
+   "patterns": [
+    "IA.probability.P02",
+    "IA.probability.P15"
+   ],
+   "skills": [
+    "IA.probability.S02",
+    "IA.probability.S12"
+   ]
+  },
+  "IA_2015_追試_D4_Q4": {
+   "patterns": [
+    "IA.probability.P02",
+    "IA.probability.P15"
+   ],
+   "skills": [
+    "IA.probability.S02",
+    "IA.probability.S12"
+   ]
+  },
+  "IA_2016_本試_D3_Q1": {
+   "patterns": [
+    "IA.probability.P01"
+   ],
+   "skills": [
+    "IA.probability.S01"
+   ]
+  },
+  "IA_2016_本試_D3_Q2": {
+   "patterns": [
+    "IA.probability.P03"
+   ],
+   "skills": [
+    "IA.probability.S03"
+   ]
+  },
+  "IA_2016_本試_D3_Q3": {
+   "patterns": [
+    "IA.probability.P03"
+   ],
+   "skills": [
+    "IA.probability.S03"
+   ]
+  },
+  "IA_2016_本試_D3_Q4": {
+   "patterns": [
+    "IA.probability.P03",
+    "IA.probability.P04"
+   ],
+   "skills": [
+    "IA.probability.S03",
+    "IA.probability.S04"
+   ]
+  },
+  "IA_2016_本試_D3_Q5": {
+   "patterns": [
+    "IA.probability.P05"
+   ],
+   "skills": [
+    "IA.probability.S07",
+    "IA.probability.S03"
+   ]
+  },
+  "IA_2016_本試_D3_Q6": {
+   "patterns": [
+    "IA.probability.P04"
+   ],
+   "skills": [
+    "IA.probability.S04"
+   ]
+  },
+  "IA_2016_追試_D3_Q1": {
+   "patterns": [
+    "IA.probability.P01"
+   ],
+   "skills": [
+    "IA.probability.S12",
+    "IA.probability.S01"
+   ]
+  },
+  "IA_2016_追試_D3_Q2": {
+   "patterns": [
+    "IA.probability.P03"
+   ],
+   "skills": [
+    "IA.probability.S03",
+    "IA.probability.S01"
+   ]
+  },
+  "IA_2016_追試_D3_Q3": {
+   "patterns": [
+    "IA.probability.P03"
+   ],
+   "skills": [
+    "IA.probability.S03",
+    "IA.probability.S12",
+    "IA.probability.S22"
+   ]
+  },
+  "IA_2016_追試_D3_Q4": {
+   "patterns": [
+    "IA.probability.P03",
+    "IA.probability.P15"
+   ],
+   "skills": [
+    "IA.probability.S03",
+    "IA.probability.S12",
+    "IA.probability.S23"
+   ]
+  },
+  "IA_2017_本試_D3_Q1": {
+   "patterns": [
+    "IA.probability.P01",
+    "IA.probability.P05"
+   ],
+   "skills": [
+    "IA.probability.S01",
+    "IA.probability.S05"
+   ]
+  },
+  "IA_2017_本試_D3_Q2": {
+   "patterns": [
+    "IA.probability.P05"
+   ],
+   "skills": [
+    "IA.probability.S07"
+   ]
+  },
+  "IA_2017_本試_D3_Q3": {
+   "patterns": [
+    "IA.probability.P03"
+   ],
+   "skills": [
+    "IA.probability.S03"
+   ]
+  },
+  "IA_2017_本試_D3_Q4": {
+   "patterns": [
+    "IA.probability.P05",
+    "IA.probability.P01"
+   ],
+   "skills": [
+    "IA.probability.S01",
+    "IA.probability.S07"
+   ]
+  },
+  "IA_2017_本試_D3_Q5": {
+   "patterns": [
+    "IA.probability.P05"
+   ],
+   "skills": [
+    "IA.probability.S07",
+    "IA.probability.S22"
+   ]
+  },
+  "IA_2017_追試_D3_1_Q1": {
+   "patterns": [
+    "IA.probability.P02"
+   ],
+   "skills": [
+    "IA.probability.S02"
+   ]
+  },
+  "IA_2017_追試_D3_1_Q2": {
+   "patterns": [
+    "IA.probability.P01",
+    "IA.probability.P02"
+   ],
+   "skills": [
+    "IA.probability.S01",
+    "IA.probability.S02"
+   ]
+  },
+  "IA_2017_追試_D3_1_Q3": {
+   "patterns": [
+    "IA.probability.P02"
+   ],
+   "skills": [
+    "IA.probability.S02",
+    "IA.probability.S13"
+   ]
+  },
+  "IA_2017_追試_D3_1_Q4": {
+   "patterns": [
+    "IA.probability.P08",
+    "IA.probability.P03"
+   ],
+   "skills": [
+    "IA.probability.S03",
+    "IA.probability.S10"
+   ]
+  },
+  "IA_2017_追試_D3_2_Q1": {
+   "patterns": [
+    "IA.probability.P04"
+   ],
+   "skills": [
+    "IA.probability.S04"
+   ]
+  },
+  "IA_2018_本試_D3_Q1": {
+   "patterns": [
+    "IA.probability.P03"
+   ],
+   "skills": [
+    "IA.probability.S12",
+    "IA.probability.S22"
+   ]
+  },
+  "IA_2018_本試_D3_Q2": {
+   "patterns": [
+    "IA.probability.P03"
+   ],
+   "skills": [
+    "IA.probability.S03"
+   ]
+  },
+  "IA_2018_本試_D3_Q3": {
+   "patterns": [
+    "IA.probability.P03"
+   ],
+   "skills": [
+    "IA.probability.S03",
+    "IA.probability.S05"
+   ]
+  },
+  "IA_2018_本試_D3_Q4": {
+   "patterns": [
+    "IA.probability.P02",
+    "IA.probability.P03"
+   ],
+   "skills": [
+    "IA.probability.S05",
+    "IA.probability.S02",
+    "IA.probability.S03"
+   ]
+  },
+  "IA_2018_本試_D3_Q5": {
+   "patterns": [
+    "IA.probability.P02"
+   ],
+   "skills": [
+    "IA.probability.S02",
+    "IA.probability.S12",
+    "IA.probability.S13"
+   ]
+  },
+  "IA_2018_追試_D3_Q2": {
+   "patterns": [
+    "IA.probability.P12"
+   ],
+   "skills": [
+    "IA.probability.S13",
+    "IA.probability.S01"
+   ]
+  },
+  "IA_2018_追試_D3_Q3": {
+   "patterns": [
+    "IA.probability.P03"
+   ],
+   "skills": [
+    "IA.probability.S03",
+    "IA.probability.S07"
+   ]
+  },
+  "IA_2019_本試_D3_Q1": {
+   "patterns": [
+    "IA.probability.P17"
+   ],
+   "skills": [
+    "IA.probability.S04",
+    "IA.probability.S01"
+   ]
+  },
+  "IA_2019_本試_D3_Q2": {
+   "patterns": [
+    "IA.probability.P17"
+   ],
+   "skills": [
+    "IA.probability.S03",
+    "IA.probability.S12"
+   ]
+  },
+  "IA_2019_本試_D3_Q3": {
+   "patterns": [
+    "IA.probability.P03"
+   ],
+   "skills": [
+    "IA.probability.S03"
+   ]
+  },
+  "IA_2019_追試_D3_Q1": {
+   "patterns": [
+    "IA.probability.P02"
+   ],
+   "skills": [
+    "IA.probability.S02",
+    "IA.probability.S01"
+   ]
+  },
+  "IA_2019_追試_D3_Q2": {
+   "patterns": [
+    "IA.probability.P03"
+   ],
+   "skills": [
+    "IA.probability.S03"
+   ]
+  },
+  "IA_2020_本試_D3_1_Q1": {
+   "patterns": [
+    "IA.probability.P16"
+   ],
+   "skills": [
+    "IA.probability.S01",
+    "IA.probability.S03"
+   ]
+  },
+  "IA_2020_本試_D3_2_Q1": {
+   "patterns": [
+    "IA.probability.P20"
+   ],
+   "skills": [
+    "IA.probability.S12",
+    "IA.probability.S02"
+   ]
+  },
+  "IA_2020_本試_D3_2_Q2": {
+   "patterns": [
+    "IA.probability.P20"
+   ],
+   "skills": [
+    "IA.probability.S11",
+    "IA.probability.S19"
+   ]
+  },
+  "IA_2020_本試_D3_2_Q3": {
+   "patterns": [
+    "IA.probability.P20"
+   ],
+   "skills": [
+    "IA.probability.S02",
+    "IA.probability.S11"
+   ]
+  },
+  "IA_2020_本試_D3_2_Q4": {
+   "patterns": [
+    "IA.probability.P20"
+   ],
+   "skills": [
+    "IA.probability.S11",
+    "IA.probability.S10"
+   ]
+  },
+  "IA_2020_本試_D3_2_Q5": {
+   "patterns": [
+    "IA.probability.P20",
+    "IA.probability.P03"
+   ],
+   "skills": [
+    "IA.probability.S03",
+    "IA.probability.S11"
+   ]
+  },
+  "IA_2020_追試_D3_Q1": {
+   "patterns": [
+    "IA.probability.P05"
+   ],
+   "skills": [
+    "IA.probability.S05",
+    "IA.probability.S07"
+   ]
+  },
+  "IA_2020_追試_D3_Q2": {
+   "patterns": [
+    "IA.probability.P05"
+   ],
+   "skills": [
+    "IA.probability.S05",
+    "IA.probability.S12"
+   ]
+  },
+  "IA_2020_追試_D3_Q3": {
+   "patterns": [
+    "IA.probability.P01"
+   ],
+   "skills": [
+    "IA.probability.S01",
+    "IA.probability.S03",
+    "IA.probability.S12"
+   ]
+  },
+  "IA_2020_追試_D3_Q4": {
+   "patterns": [
+    "IA.probability.P03"
+   ],
+   "skills": [
+    "IA.probability.S03",
+    "IA.probability.S12"
+   ]
+  },
+  "IA_2020_追試_D3_Q5": {
+   "patterns": [
+    "IA.probability.P05"
+   ],
+   "skills": [
+    "IA.probability.S05",
+    "IA.probability.S07"
+   ]
+  },
+  "IA_2021_本試_D3_Q1": {
+   "patterns": [
+    "IA.probability.P02"
+   ],
+   "skills": [
+    "IA.probability.S02"
+   ]
+  },
+  "IA_2021_本試_D3_Q2": {
+   "patterns": [
+    "IA.probability.P04"
+   ],
+   "skills": [
+    "IA.probability.S04"
+   ]
+  },
+  "IA_2021_本試_D3_Q3": {
+   "patterns": [
+    "IA.probability.P04"
+   ],
+   "skills": [
+    "IA.probability.S04",
+    "IA.probability.S22"
+   ]
+  },
+  "IA_2021_本試_D3_Q4": {
+   "patterns": [
+    "IA.probability.P04"
+   ],
+   "skills": [
+    "IA.probability.S04",
+    "IA.probability.S02"
+   ]
+  },
+  "IA_2021_本試_D3_Q5": {
+   "patterns": [
+    "IA.probability.P04"
+   ],
+   "skills": [
+    "IA.probability.S04",
+    "IA.probability.S22"
+   ]
+  },
+  "IA_2021_追試_D3_Q1": {
+   "patterns": [
+    "IA.probability.P01",
+    "IA.probability.P17"
+   ],
+   "skills": [
+    "IA.probability.S01"
+   ]
+  },
+  "IA_2021_追試_D3_Q2": {
+   "patterns": [
+    "IA.probability.P17"
+   ],
+   "skills": [
+    "IA.probability.S04",
+    "IA.probability.S01"
+   ]
+  },
+  "IA_2021_追試_D3_Q3": {
+   "patterns": [
+    "IA.probability.P17"
+   ],
+   "skills": [
+    "IA.probability.S18",
+    "IA.probability.S01"
+   ]
+  },
+  "IA_2021_追試_D3_Q4": {
+   "patterns": [
+    "IA.probability.P17"
+   ],
+   "skills": [
+    "IA.probability.S18",
+    "IA.probability.S04"
+   ]
+  },
+  "IA_2021_追試_D3_Q5": {
+   "patterns": [
+    "IA.probability.P17"
+   ],
+   "skills": [
+    "IA.probability.S18",
+    "IA.probability.S04",
+    "IA.probability.S03"
+   ]
+  },
+  "IA_2022_本試_D3_Q2": {
+   "patterns": [
+    "IA.probability.P01",
+    "IA.probability.P08"
+   ],
+   "skills": [
+    "IA.probability.S01",
+    "IA.probability.S10"
+   ]
+  },
+  "IA_2022_本試_D3_Q5": {
+   "patterns": [
+    "IA.probability.P12",
+    "IA.probability.P03"
+   ],
+   "skills": [
+    "IA.probability.S03",
+    "IA.probability.S20",
+    "IA.probability.S24"
+   ]
+  },
+  "IA_2022_追試_D3_Q1": {
+   "patterns": [
+    "IA.probability.P19"
+   ],
+   "skills": [
+    "IA.probability.S12",
+    "IA.probability.S16"
+   ]
+  },
+  "IA_2022_追試_D3_Q2": {
+   "patterns": [
+    "IA.probability.P19"
+   ],
+   "skills": [
+    "IA.probability.S08",
+    "IA.probability.S21"
+   ]
+  },
+  "IA_2022_追試_D3_Q3": {
+   "patterns": [
+    "IA.probability.P19"
+   ],
+   "skills": [
+    "IA.probability.S08",
+    "IA.probability.S12",
+    "IA.probability.S21"
+   ]
+  },
+  "IA_2023_追試_D3_Q1": {
+   "patterns": [
+    "IA.probability.P09"
+   ],
+   "skills": [
+    "IA.probability.S11",
+    "IA.probability.S23"
+   ]
+  },
+  "IA_2023_追試_D3_Q2": {
+   "patterns": [
+    "IA.probability.P09"
+   ],
+   "skills": [
+    "IA.probability.S12",
+    "IA.probability.S11"
+   ]
+  },
+  "IA_2023_追試_D3_Q3": {
+   "patterns": [
+    "IA.probability.P09"
+   ],
+   "skills": [
+    "IA.probability.S12"
+   ]
+  },
+  "IA_2023_追試_D3_Q4": {
+   "patterns": [
+    "IA.probability.P03"
+   ],
+   "skills": [
+    "IA.probability.S03"
+   ]
+  },
+  "IA_2023_追試_D3_Q5": {
+   "patterns": [
+    "IA.probability.P09"
+   ],
+   "skills": [
+    "IA.probability.S19"
+   ]
+  },
+  "IA_2023_追試_D3_Q6": {
+   "patterns": [
+    "IA.probability.P02"
+   ],
+   "skills": [
+    "IA.probability.S02",
+    "IA.probability.S19"
+   ]
+  },
+  "IA_2023_追試_D3_Q7": {
+   "patterns": [
+    "IA.probability.P09"
+   ],
+   "skills": [
+    "IA.probability.S11",
+    "IA.probability.S23"
+   ]
+  },
+  "IA_2023_追試_D3_Q8": {
+   "patterns": [
+    "IA.probability.P03"
+   ],
+   "skills": [
+    "IA.probability.S03"
+   ]
+  },
+  "IA_2024_本試_D3_Q1": {
+   "patterns": [
+    "IA.probability.P08"
+   ],
+   "skills": [
+    "IA.probability.S01",
+    "IA.probability.S12"
+   ]
+  },
+  "IA_2024_本試_D3_Q2": {
+   "patterns": [
+    "IA.probability.P08"
+   ],
+   "skills": [
+    "IA.probability.S10",
+    "IA.probability.S12"
+   ]
+  },
+  "IA_2024_本試_D3_Q3": {
+   "patterns": [
+    "IA.probability.P08"
+   ],
+   "skills": [
+    "IA.probability.S10",
+    "IA.probability.S12",
+    "IA.probability.S23"
+   ]
+  },
+  "IA_2024_本試_D3_Q4": {
+   "patterns": [
+    "IA.probability.P08"
+   ],
+   "skills": [
+    "IA.probability.S10",
+    "IA.probability.S13"
+   ]
+  },
+  "IA_2024_追試_D3_Q1": {
+   "patterns": [
+    "IA.probability.P09"
+   ],
+   "skills": [
+    "IA.probability.S11",
+    "IA.probability.S23"
+   ]
+  },
+  "IA_2024_追試_D3_Q2": {
+   "patterns": [
+    "IA.probability.P09"
+   ],
+   "skills": [
+    "IA.probability.S11",
+    "IA.probability.S12"
+   ]
+  },
+  "IA_2024_追試_D3_Q3": {
+   "patterns": [
+    "IA.probability.P09"
+   ],
+   "skills": [
+    "IA.probability.S11"
+   ]
+  },
+  "IA_2024_追試_D3_Q4": {
+   "patterns": [
+    "IA.probability.P03",
+    "IA.probability.P09"
+   ],
+   "skills": [
+    "IA.probability.S03",
+    "IA.probability.S11"
+   ]
+  },
+  "IA_2024_追試_D3_Q5": {
+   "patterns": [
+    "IA.probability.P09"
+   ],
+   "skills": [
+    "IA.probability.S11",
+    "IA.probability.S12",
+    "IA.probability.S23"
+   ]
+  },
+  "IA_2025_本試_D4_Q1": {
+   "patterns": [
+    "IA.probability.P08"
+   ],
+   "skills": [
+    "IA.probability.S01",
+    "IA.probability.S10"
+   ]
+  },
+  "IA_2025_本試_D4_Q2": {
+   "patterns": [
+    "IA.probability.P06"
+   ],
+   "skills": [
+    "IA.probability.S08"
+   ]
+  },
+  "IA_2025_本試_D4_Q3": {
+   "patterns": [
+    "IA.probability.P06"
+   ],
+   "skills": [
+    "IA.probability.S09",
+    "IA.probability.S08"
+   ]
+  },
+  "IA_2025_本試_D4_Q4": {
+   "patterns": [
+    "IA.probability.P06"
+   ],
+   "skills": [
+    "IA.probability.S09",
+    "IA.probability.S08"
+   ]
+  },
+  "IA_2025_追試_D4_Q1": {
+   "patterns": [
+    "IA.probability.P14"
+   ],
+   "skills": [
+    "IA.probability.S14",
+    "IA.probability.S07"
+   ]
+  },
+  "IA_2025_追試_D4_Q2": {
+   "patterns": [
+    "IA.probability.P14"
+   ],
+   "skills": [
+    "IA.probability.S14"
+   ]
+  },
+  "IA_2025_追試_D4_Q3": {
+   "patterns": [
+    "IA.probability.P14"
+   ],
+   "skills": [
+    "IA.probability.S06",
+    "IA.probability.S02"
+   ]
+  },
+  "IA_2025_追試_D4_Q4": {
+   "patterns": [
+    "IA.probability.P14"
+   ],
+   "skills": [
+    "IA.probability.S06",
+    "IA.probability.S01"
+   ]
+  },
+  "IA_2025_追試_D4_Q5": {
+   "patterns": [
+    "IA.probability.P14"
+   ],
+   "skills": [
+    "IA.probability.S06",
+    "IA.probability.S21"
+   ]
+  },
+  "IA_2025_追試_D4_Q6": {
+   "patterns": [
+    "IA.probability.P14",
+    "IA.probability.P16"
+   ],
+   "skills": [
+    "IA.probability.S01",
+    "IA.probability.S22"
+   ]
+  },
+  "IA_2026_本試_D4_Q1": {
+   "patterns": [
+    "IA.probability.P11"
+   ],
+   "skills": [
+    "IA.probability.S02"
+   ]
+  },
+  "IA_2026_本試_D4_Q2": {
+   "patterns": [
+    "IA.probability.P11"
+   ],
+   "skills": [
+    "IA.probability.S15"
+   ]
+  },
+  "IA_2026_本試_D4_Q3": {
+   "patterns": [
+    "IA.probability.P11"
+   ],
+   "skills": [
+    "IA.probability.S15",
+    "IA.probability.S12"
+   ]
+  },
+  "IA_2026_本試_D4_Q4": {
+   "patterns": [
+    "IA.probability.P11"
+   ],
+   "skills": [
+    "IA.probability.S15",
+    "IA.probability.S01",
+    "IA.probability.S10"
+   ]
+  },
+  "IA_2026_本試_D4_Q5": {
+   "patterns": [
+    "IA.probability.P11"
+   ],
+   "skills": [
+    "IA.probability.S01",
+    "IA.probability.S22"
+   ]
+  },
+  "IA_2026_追試_D4_Q1": {
+   "patterns": [
+    "IA.probability.P10"
+   ],
+   "skills": [
+    "IA.probability.S08",
+    "IA.probability.S16"
+   ]
+  },
+  "IA_2026_追試_D4_Q2": {
+   "patterns": [
+    "IA.probability.P10"
+   ],
+   "skills": [
+    "IA.probability.S16"
+   ]
+  },
+  "IA_2026_追試_D4_Q3": {
+   "patterns": [
+    "IA.probability.P10"
+   ],
+   "skills": [
+    "IA.probability.S01"
+   ]
+  },
+  "IA_2026_追試_D4_Q4": {
+   "patterns": [
+    "IA.probability.P10",
+    "IA.probability.P06"
+   ],
+   "skills": [
+    "IA.probability.S09",
+    "IA.probability.S16"
+   ]
+  },
+  "黒本2023_IA_第1回_D3_Q1": {
+   "patterns": [
+    "IA.probability.P13"
+   ],
+   "skills": [
+    "IA.probability.S17",
+    "IA.probability.S12"
+   ]
+  },
+  "黒本2023_IA_第1回_D3_Q2": {
+   "patterns": [
+    "IA.probability.P13",
+    "IA.probability.P03"
+   ],
+   "skills": [
+    "IA.probability.S17",
+    "IA.probability.S03"
+   ]
+  },
+  "黒本2023_IA_第1回_D3_Q3": {
+   "patterns": [
+    "IA.probability.P13"
+   ],
+   "skills": [
+    "IA.probability.S17",
+    "IA.probability.S12"
+   ]
+  },
+  "黒本2023_IA_第2回_D3_Q1": {
+   "patterns": [
+    "IA.probability.P05"
+   ],
+   "skills": [
+    "IA.probability.S12",
+    "IA.probability.S05"
+   ]
+  },
+  "黒本2023_IA_第2回_D3_Q2": {
+   "patterns": [
+    "IA.probability.P05"
+   ],
+   "skills": [
+    "IA.probability.S12",
+    "IA.probability.S05"
+   ]
+  },
+  "黒本2023_IA_第2回_D3_Q3": {
+   "patterns": [
+    "IA.probability.P12"
+   ],
+   "skills": [
+    "IA.probability.S13",
+    "IA.probability.S12"
+   ]
+  },
+  "黒本2023_IA_第2回_D3_Q4": {
+   "patterns": [
+    "IA.probability.P12"
+   ],
+   "skills": [
+    "IA.probability.S12",
+    "IA.probability.S21"
+   ]
+  },
+  "黒本2023_IA_第2回_D3_Q5": {
+   "patterns": [
+    "IA.probability.P03"
+   ],
+   "skills": [
+    "IA.probability.S03",
+    "IA.probability.S12"
+   ]
+  },
+  "黒本2023_IA_第3回_D3_Q3": {
+   "patterns": [
+    "IA.probability.P09"
+   ],
+   "skills": [
+    "IA.probability.S11",
+    "IA.probability.S12"
+   ]
+  },
+  "黒本2023_IA_第3回_D3_Q4": {
+   "patterns": [
+    "IA.probability.P09"
+   ],
+   "skills": [
+    "IA.probability.S11",
+    "IA.probability.S10"
+   ]
+  },
+  "黒本2023_IA_第3回_D3_Q5": {
+   "patterns": [
+    "IA.probability.P09"
+   ],
+   "skills": [
+    "IA.probability.S11",
+    "IA.probability.S21"
+   ]
+  },
+  "黒本2023_IA_第3回_D3_Q6": {
+   "patterns": [
+    "IA.probability.P03",
+    "IA.probability.P09"
+   ],
+   "skills": [
+    "IA.probability.S03",
+    "IA.probability.S11"
+   ]
+  },
+  "黒本2023_IA_第4回_D3_Q1": {
+   "patterns": [
+    "IA.probability.P09"
+   ],
+   "skills": [
+    "IA.probability.S11",
+    "IA.probability.S02"
+   ]
+  },
+  "黒本2023_IA_第4回_D3_Q2": {
+   "patterns": [
+    "IA.probability.P09"
+   ],
+   "skills": [
+    "IA.probability.S11",
+    "IA.probability.S02"
+   ]
+  },
+  "黒本2023_IA_第4回_D3_Q3": {
+   "patterns": [
+    "IA.probability.P09"
+   ],
+   "skills": [
+    "IA.probability.S11",
+    "IA.probability.S03",
+    "IA.probability.S01"
+   ]
+  },
+  "黒本2023_IA_第4回_D3_Q4": {
+   "patterns": [
+    "IA.probability.P09"
+   ],
+   "skills": [
+    "IA.probability.S11",
+    "IA.probability.S12",
+    "IA.probability.S17"
+   ]
+  },
+  "黒本2023_IA_第5回_D3_Q1": {
+   "patterns": [
+    "IA.probability.P10",
+    "IA.probability.P03"
+   ],
+   "skills": [
+    "IA.probability.S16",
+    "IA.probability.S03"
+   ]
+  },
+  "黒本2023_IA_第5回_D3_Q2": {
+   "patterns": [
+    "IA.probability.P10"
+   ],
+   "skills": [
+    "IA.probability.S16",
+    "IA.probability.S02",
+    "IA.probability.S01"
+   ]
+  },
+  "黒本2023_IA_第5回_D3_Q3": {
+   "patterns": [
+    "IA.probability.P10"
+   ],
+   "skills": [
+    "IA.probability.S16",
+    "IA.probability.S01",
+    "IA.probability.S02"
+   ]
+  },
+  "黒本2023_IA_第5回_D3_Q4": {
+   "patterns": [
+    "IA.probability.P08"
+   ],
+   "skills": [
+    "IA.probability.S10"
+   ]
+  },
+  "黒本2024_IA_第1回_D3_Q1": {
+   "patterns": [
+    "IA.probability.P02"
+   ],
+   "skills": [
+    "IA.probability.S02",
+    "IA.probability.S01",
+    "IA.probability.S12"
+   ]
+  },
+  "黒本2024_IA_第1回_D3_Q2": {
+   "patterns": [
+    "IA.probability.P02"
+   ],
+   "skills": [
+    "IA.probability.S12",
+    "IA.probability.S23"
+   ]
+  },
+  "黒本2024_IA_第1回_D3_Q3": {
+   "patterns": [
+    "IA.probability.P03",
+    "IA.probability.P02"
+   ],
+   "skills": [
+    "IA.probability.S03",
+    "IA.probability.S12",
+    "IA.probability.S01",
+    "IA.probability.S24"
+   ]
+  },
+  "黒本2024_IA_第2回_D3_Q1": {
+   "patterns": [
+    "IA.probability.P05"
+   ],
+   "skills": [
+    "IA.probability.S07",
+    "IA.probability.S05"
+   ]
+  },
+  "黒本2024_IA_第2回_D3_Q2": {
+   "patterns": [
+    "IA.probability.P05"
+   ],
+   "skills": [
+    "IA.probability.S12",
+    "IA.probability.S05"
+   ]
+  },
+  "黒本2024_IA_第2回_D3_Q3": {
+   "patterns": [
+    "IA.probability.P05",
+    "IA.probability.P06"
+   ],
+   "skills": [
+    "IA.probability.S12",
+    "IA.probability.S01",
+    "IA.probability.S23"
+   ]
+  },
+  "黒本2024_IA_第2回_D3_Q4": {
+   "patterns": [
+    "IA.probability.P10"
+   ],
+   "skills": [
+    "IA.probability.S16",
+    "IA.probability.S03"
+   ]
+  },
+  "黒本2024_IA_第4回_D3_Q1": {
+   "patterns": [
+    "IA.probability.P10"
+   ],
+   "skills": [
+    "IA.probability.S16",
+    "IA.probability.S12"
+   ]
+  },
+  "黒本2024_IA_第4回_D3_Q3": {
+   "patterns": [
+    "IA.probability.P04"
+   ],
+   "skills": [
+    "IA.probability.S04",
+    "IA.probability.S01"
+   ]
+  },
+  "黒本2024_IA_第4回_D3_Q4": {
+   "patterns": [
+    "IA.probability.P04"
+   ],
+   "skills": [
+    "IA.probability.S04",
+    "IA.probability.S03"
+   ]
+  },
+  "黒本2024_IA_第5回_D3_Q1": {
+   "patterns": [
+    "IA.probability.P03"
+   ],
+   "skills": [
+    "IA.probability.S03",
+    "IA.probability.S01"
+   ]
+  },
+  "黒本2024_IA_第5回_D3_Q2": {
+   "patterns": [
+    "IA.probability.P15"
+   ],
+   "skills": [
+    "IA.probability.S12",
+    "IA.probability.S01"
+   ]
+  },
+  "黒本2024_IA_第5回_D3_Q3": {
+   "patterns": [
+    "IA.probability.P15"
+   ],
+   "skills": [
+    "IA.probability.S12",
+    "IA.probability.S22"
+   ]
+  },
+  "黒本2024_IIB_第1回_D3_Q1": {
+   "patterns": [
+    "IA.probability.P10"
+   ],
+   "skills": [
+    "IA.probability.S16",
+    "IA.probability.S24"
+   ]
+  },
+  "黒本2025_IA_第1回_D4_Q1": {
+   "patterns": [
+    "IA.probability.P09"
+   ],
+   "skills": [
+    "IA.probability.S11"
+   ]
+  },
+  "黒本2025_IA_第1回_D4_Q2": {
+   "patterns": [
+    "IA.probability.P06"
+   ],
+   "skills": [
+    "IA.probability.S08"
+   ]
+  },
+  "黒本2025_IA_第1回_D4_Q3": {
+   "patterns": [
+    "IA.probability.P09",
+    "IA.probability.P03"
+   ],
+   "skills": [
+    "IA.probability.S03"
+   ]
+  },
+  "黒本2025_IA_第1回_D4_Q4": {
+   "patterns": [
+    "IA.probability.P09"
+   ],
+   "skills": [
+    "IA.probability.S11"
+   ]
+  },
+  "黒本2025_IA_第1回_D4_Q5": {
+   "patterns": [
+    "IA.probability.P09"
+   ],
+   "skills": [
+    "IA.probability.S11",
+    "IA.probability.S01",
+    "IA.probability.S24"
+   ]
+  },
+  "黒本2025_IA_第2回_D4_Q1": {
+   "patterns": [
+    "IA.probability.P15"
+   ],
+   "skills": [
+    "IA.probability.S12",
+    "IA.probability.S13"
+   ]
+  },
+  "黒本2025_IA_第2回_D4_Q2": {
+   "patterns": [
+    "IA.probability.P15"
+   ],
+   "skills": [
+    "IA.probability.S12",
+    "IA.probability.S23"
+   ]
+  },
+  "黒本2025_IA_第2回_D4_Q3": {
+   "patterns": [
+    "IA.probability.P15"
+   ],
+   "skills": [
+    "IA.probability.S12"
+   ]
+  },
+  "黒本2025_IA_第3回_D4_Q1": {
+   "patterns": [
+    "IA.probability.P08"
+   ],
+   "skills": [
+    "IA.probability.S11",
+    "IA.probability.S10"
+   ]
+  },
+  "黒本2025_IA_第3回_D4_Q2": {
+   "patterns": [
+    "IA.probability.P08"
+   ],
+   "skills": [
+    "IA.probability.S11"
+   ]
+  },
+  "黒本2025_IA_第3回_D4_Q3": {
+   "patterns": [
+    "IA.probability.P08",
+    "IA.probability.P06"
+   ],
+   "skills": [
+    "IA.probability.S09",
+    "IA.probability.S08",
+    "IA.probability.S11"
+   ]
+  },
+  "黒本2025_IA_第3回_D4_Q4": {
+   "patterns": [
+    "IA.probability.P03"
+   ],
+   "skills": [
+    "IA.probability.S03"
+   ]
+  },
+  "黒本2025_IA_第4回_D4_Q2": {
+   "patterns": [
+    "IA.probability.P07"
+   ],
+   "skills": [
+    "IA.probability.S09"
+   ]
+  },
+  "黒本2025_IA_第4回_D4_Q3": {
+   "patterns": [
+    "IA.probability.P18"
+   ],
+   "skills": [
+    "IA.probability.S13"
+   ]
+  },
+  "黒本2025_IA_第4回_D4_Q4": {
+   "patterns": [
+    "IA.probability.P18"
+   ],
+   "skills": [
+    "IA.probability.S10",
+    "IA.probability.S12"
+   ]
+  },
+  "黒本2025_IA_第4回_D4_Q5": {
+   "patterns": [
+    "IA.probability.P18",
+    "IA.probability.P03"
+   ],
+   "skills": [
+    "IA.probability.S19",
+    "IA.probability.S03"
+   ]
+  },
+  "黒本2026_IA_第1回_D4_Q1": {
+   "patterns": [
+    "IA.probability.P05"
+   ],
+   "skills": [
+    "IA.probability.S07"
+   ]
+  },
+  "黒本2026_IA_第1回_D4_Q2": {
+   "patterns": [
+    "IA.probability.P05",
+    "IA.probability.P03"
+   ],
+   "skills": [
+    "IA.probability.S07",
+    "IA.probability.S03"
+   ]
+  },
+  "黒本2026_IA_第1回_D4_Q3": {
+   "patterns": [
+    "IA.probability.P07"
+   ],
+   "skills": [
+    "IA.probability.S12",
+    "IA.probability.S13"
+   ]
+  },
+  "黒本2026_IA_第1回_D4_Q4": {
+   "patterns": [
+    "IA.probability.P06"
+   ],
+   "skills": [
+    "IA.probability.S09",
+    "IA.probability.S08"
+   ]
+  },
+  "黒本2026_IA_第2回_D4_Q1": {
+   "patterns": [
+    "IA.probability.P11"
+   ],
+   "skills": [
+    "IA.probability.S15"
+   ]
+  },
+  "黒本2026_IA_第2回_D4_Q2": {
+   "patterns": [
+    "IA.probability.P11"
+   ],
+   "skills": [
+    "IA.probability.S15"
+   ]
+  },
+  "黒本2026_IA_第2回_D4_Q3": {
+   "patterns": [
+    "IA.probability.P11"
+   ],
+   "skills": [
+    "IA.probability.S15",
+    "IA.probability.S12"
+   ]
+  },
+  "黒本2026_IA_第2回_D4_Q4": {
+   "patterns": [
+    "IA.probability.P11",
+    "IA.probability.P03"
+   ],
+   "skills": [
+    "IA.probability.S03",
+    "IA.probability.S15"
+   ]
+  },
+  "黒本2026_IA_第2回_D4_Q5": {
+   "patterns": [
+    "IA.probability.P07"
+   ],
+   "skills": [
+    "IA.probability.S09",
+    "IA.probability.S08",
+    "IA.probability.S15"
+   ]
+  },
+  "黒本2026_IA_第3回_D4_Q1": {
+   "patterns": [
+    "IA.probability.P15"
+   ],
+   "skills": [
+    "IA.probability.S12"
+   ]
+  },
+  "黒本2026_IA_第3回_D4_Q2": {
+   "patterns": [
+    "IA.probability.P15"
+   ],
+   "skills": [
+    "IA.probability.S12"
+   ]
+  },
+  "黒本2026_IA_第3回_D4_Q3": {
+   "patterns": [
+    "IA.probability.P15"
+   ],
+   "skills": [
+    "IA.probability.S12",
+    "IA.probability.S23"
+   ]
+  },
+  "黒本2026_IA_第3回_D4_Q4": {
+   "patterns": [
+    "IA.probability.P07"
+   ],
+   "skills": [
+    "IA.probability.S09"
+   ]
+  },
+  "黒本2026_IA_第4回_D4_Q3": {
+   "patterns": [
+    "IA.probability.P18"
+   ],
+   "skills": [
+    "IA.probability.S02"
+   ]
+  },
+  "黒本2026_IA_第4回_D4_Q4": {
+   "patterns": [
+    "IA.probability.P18",
+    "IA.probability.P03"
+   ],
+   "skills": [
+    "IA.probability.S17",
+    "IA.probability.S03"
+   ]
+  },
+  "黒本2026_IA_第4回_D4_Q5": {
+   "patterns": [
+    "IA.probability.P07"
+   ],
+   "skills": [
+    "IA.probability.S09",
+    "IA.probability.S08"
+   ]
+  }
+ }
+}

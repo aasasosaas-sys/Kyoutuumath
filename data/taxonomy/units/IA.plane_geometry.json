@@ -437,10 +437,9 @@
    "key_skills": [
     "IA.plane_geometry.S01"
    ],
-   "frequency_note": "全28問(本試15・追試5・黒本8)",
+   "frequency_note": "全24問(本試12・追試5・黒本7)",
    "question_ids": [
     "IA_2015_本試_D6_Q1",
-    "IA_2015_本試_D6_Q4",
     "IA_2016_本試_D5_Q4",
     "IA_2017_本試_D5_Q1",
     "IA_2019_追試_D5_Q1",
@@ -449,10 +448,8 @@
     "IA_2020_本試_D5_Q6",
     "IA_2020_追試_D5_Q1",
     "IA_2021_本試_D5_Q3",
-    "IA_2022_本試_D5_Q3",
     "IA_2022_追試_D5_Q1",
     "IA_2022_追試_D5_Q4",
-    "IA_2024_本試_D5_Q2",
     "IA_2024_本試_D5_Q3",
     "IA_2024_本試_D5_Q4",
     "IA_2024_本試_D5_Q5",
@@ -460,7 +457,6 @@
     "IA_2025_本試_D3_Q3",
     "IA_2026_本試_D3_Q2",
     "黒本2023_IA_第1回_D5_Q1",
-    "黒本2023_IA_第2回_D5_Q4",
     "黒本2023_IA_第3回_D5_Q1",
     "黒本2023_IA_第3回_D5_Q2",
     "黒本2023_IA_第3回_D5_Q5",
@@ -477,13 +473,16 @@
    "key_skills": [
     "IA.plane_geometry.S01"
    ],
-   "frequency_note": "全9問(本試3・追試1・黒本5)",
+   "frequency_note": "全12問(本試4・追試1・黒本7)",
    "question_ids": [
     "IA_2017_本試_D5_Q1",
     "IA_2018_本試_D5_Q1",
     "IA_2018_追試_D5_1_Q1",
+    "IA_2021_本試_D5_Q2",
     "IA_2022_本試_D5_Q3",
+    "黒本2023_IA_第2回_D5_Q4",
     "黒本2023_IA_第4回_D5_Q3",
+    "黒本2023_IA_第4回_D5_Q4",
     "黒本2024_IA_第4回_D5_Q4",
     "黒本2025_IA_第2回_D3_Q3",
     "黒本2025_IA_第3回_D3_Q1",
@@ -499,26 +498,32 @@
     "IA.plane_geometry.S03",
     "IA.plane_geometry.S11"
    ],
-   "frequency_note": "全22問(本試12・追試4・黒本6)",
+   "frequency_note": "全28問(本試17・追試3・黒本8)",
    "question_ids": [
     "IA_2015_本試_D6_Q3",
     "IA_2015_本試_D6_Q4",
     "IA_2016_本試_D5_Q3",
     "IA_2016_本試_D5_Q6",
     "IA_2017_本試_D5_Q2",
-    "IA_2017_追試_D5_Q1",
     "IA_2017_追試_D5_Q3",
+    "IA_2018_本試_D5_Q2",
     "IA_2018_本試_D5_Q3",
     "IA_2020_本試_D5_Q2",
     "IA_2020_本試_D5_Q3",
+    "IA_2022_本試_D5_Q1",
+    "IA_2022_本試_D5_Q2",
     "IA_2022_本試_D5_Q4",
+    "IA_2022_本試_D5_Q5",
     "IA_2023_追試_D5_Q4",
     "IA_2024_本試_D5_Q1",
     "IA_2024_本試_D5_Q2",
     "IA_2024_追試_D5_Q2",
+    "IA_2026_本試_D3_Q3",
     "IA_2026_本試_D3_Q5",
+    "黒本2023_IA_第1回_D5_Q2",
     "黒本2023_IA_第2回_D5_Q6",
     "黒本2023_IA_第5回_D5_Q4",
+    "黒本2024_IA_第1回_D5_Q1",
     "黒本2024_IA_第4回_D5_Q2",
     "黒本2024_IA_第5回_D5_Q3",
     "黒本2025_IA_第1回_D3_Q4",
@@ -534,10 +539,11 @@
     "IA.plane_geometry.S04",
     "IA.plane_geometry.S03"
    ],
-   "frequency_note": "全5問(本試2・追試2・黒本1)",
+   "frequency_note": "全6問(本試3・追試2・黒本1)",
    "question_ids": [
     "IA_2016_本試_D5_Q4",
     "IA_2018_追試_D5_1_Q2",
+    "IA_2019_本試_D5_Q2",
     "IA_2020_本試_D5_Q1",
     "IA_2023_追試_D5_Q1",
     "黒本2026_IA_第1回_D3_Q2"
@@ -552,7 +558,7 @@
     "IA.plane_geometry.S03",
     "IA.plane_geometry.S11"
    ],
-   "frequency_note": "全15問(本試2・追試3・黒本10)",
+   "frequency_note": "全14問(本試2・追試3・黒本9)",
    "question_ids": [
     "IA_2016_本試_D5_Q6",
     "IA_2020_本試_D5_Q4",
@@ -565,7 +571,6 @@
     "黒本2023_IA_第5回_D5_Q5",
     "黒本2024_IA_第2回_D5_Q2",
     "黒本2024_IA_第4回_D5_Q3",
-    "黒本2025_IA_第2回_D3_Q4",
     "黒本2026_IA_第1回_D3_Q4",
     "黒本2026_IA_第1回_D3_Q6",
     "黒本2026_IA_第2回_D3_Q4"
@@ -579,14 +584,20 @@
    "key_skills": [
     "IA.plane_geometry.S05"
    ],
-   "frequency_note": "全13問(本試6・追試3・黒本4)",
+   "frequency_note": "全19問(本試6・追試9・黒本4)",
    "question_ids": [
+    "IA_2015_追試_D6_Q1",
     "IA_2015_追試_D6_Q2",
+    "IA_2015_追試_D6_Q3",
+    "IA_2015_追試_D6_Q4",
     "IA_2016_追試_D5_Q2",
+    "IA_2016_追試_D5_Q3",
     "IA_2017_本試_D5_Q4",
     "IA_2019_本試_D5_Q1",
     "IA_2019_本試_D5_Q2",
     "IA_2023_追試_D5_Q2",
+    "IA_2023_追試_D5_Q3",
+    "IA_2025_追試_D3_Q1",
     "IA_2026_本試_D1_2_Q5",
     "IA_2026_本試_D1_2_Q6",
     "IA_2026_本試_D3_Q1",
@@ -605,29 +616,30 @@
     "IA.plane_geometry.S06",
     "IA.plane_geometry.S09"
    ],
-   "frequency_note": "全21問(本試4・追試7・黒本10)",
+   "frequency_note": "全22問(本試5・追試4・黒本13)",
    "question_ids": [
-    "IA_2015_追試_D6_Q1",
     "IA_2016_本試_D5_Q2",
     "IA_2016_本試_D5_Q3",
-    "IA_2017_追試_D5_Q1",
     "IA_2017_追試_D5_Q2",
     "IA_2018_本試_D5_Q1",
     "IA_2018_本試_D5_Q3",
+    "IA_2021_本試_D5_Q1",
     "IA_2021_追試_D5_Q3",
     "IA_2022_追試_D5_Q2",
     "IA_2022_追試_D5_Q3",
-    "IA_2025_追試_D3_Q2",
+    "黒本2023_IA_第1回_D1_2_Q2",
     "黒本2023_IA_第2回_D5_Q3",
     "黒本2023_IA_第5回_D5_Q2",
     "黒本2024_IA_第1回_D5_Q1",
+    "黒本2024_IA_第2回_D5_Q2",
     "黒本2024_IA_第4回_D5_Q1",
     "黒本2025_IA_第1回_D3_Q2",
     "黒本2025_IA_第3回_D3_Q1",
     "黒本2026_IA_第1回_D3_Q1",
     "黒本2026_IA_第2回_D3_Q3",
     "黒本2026_IA_第3回_D3_Q2",
-    "黒本2026_IA_第4回_D3_Q2"
+    "黒本2026_IA_第4回_D3_Q2",
+    "黒本2026_IA_第4回_D3_Q3"
    ]
   },
   {
@@ -639,20 +651,18 @@
     "IA.plane_geometry.S06",
     "IA.plane_geometry.S07"
    ],
-   "frequency_note": "全16問(本試4・追試7・黒本5)",
+   "frequency_note": "全14問(本試3・追試7・黒本4)",
    "question_ids": [
     "IA_2015_追試_D6_Q5",
     "IA_2016_追試_D5_Q1",
     "IA_2017_本試_D5_Q4",
-    "IA_2024_追試_D5_Q4",
-    "IA_2024_追試_D5_Q5",
+    "IA_2025_追試_D3_Q2",
+    "IA_2025_追試_D3_Q3",
     "IA_2025_追試_D3_Q4",
     "IA_2025_追試_D3_Q5",
     "IA_2025_追試_D3_Q6",
     "IA_2026_本試_D3_Q1",
     "IA_2026_本試_D3_Q2",
-    "IA_2026_本試_D3_Q3",
-    "黒本2023_IA_第1回_D1_2_Q2",
     "黒本2024_IA_第1回_D5_Q2",
     "黒本2024_IA_第2回_D5_Q1",
     "黒本2024_IA_第2回_D5_Q3",
@@ -668,9 +678,12 @@
     "IA.plane_geometry.S02",
     "IA.plane_geometry.S14"
    ],
-   "frequency_note": "全6問(本試1・追試2・黒本3)",
+   "frequency_note": "全9問(本試4・追試2・黒本3)",
    "question_ids": [
+    "IA_2020_本試_D5_Q7",
+    "IA_2021_本試_D5_Q3",
     "IA_2022_追試_D5_Q4",
+    "IA_2023_本試_D5_Q1",
     "IA_2023_本試_D5_Q4",
     "IA_2025_追試_D3_Q5",
     "黒本2024_IA_第1回_D5_Q3",
@@ -687,13 +700,15 @@
     "IA.plane_geometry.S12",
     "IA.plane_geometry.S11"
    ],
-   "frequency_note": "全8問(本試3・追試2・黒本3)",
+   "frequency_note": "全10問(本試4・追試3・黒本3)",
    "question_ids": [
     "IA_2015_本試_D6_Q2",
     "IA_2022_本試_D5_Q1",
+    "IA_2022_本試_D5_Q5",
     "IA_2026_本試_D3_Q4",
     "IA_2026_追試_D3_Q1",
     "IA_2026_追試_D3_Q3",
+    "IA_2026_追試_D3_Q4",
     "黒本2023_IA_第2回_D5_Q2",
     "黒本2024_IA_第1回_D5_Q2",
     "黒本2025_IA_第3回_D3_Q4"
@@ -708,10 +723,11 @@
     "IA.plane_geometry.S07",
     "IA.plane_geometry.S08"
    ],
-   "frequency_note": "全6問(本試1・追試2・黒本3)",
+   "frequency_note": "全7問(本試0・追試4・黒本3)",
    "question_ids": [
     "IA_2020_追試_D5_Q4",
-    "IA_2021_本試_D5_Q3",
+    "IA_2024_追試_D5_Q1",
+    "IA_2024_追試_D5_Q5",
     "IA_2026_追試_D3_Q1",
     "黒本2024_IA_第2回_D5_Q4",
     "黒本2025_IA_第2回_D3_Q1",
@@ -727,18 +743,14 @@
     "IA.plane_geometry.S08",
     "IA.plane_geometry.S13"
    ],
-   "frequency_note": "全22問(本試4・追試5・黒本13)",
+   "frequency_note": "全18問(本試3・追試3・黒本12)",
    "question_ids": [
     "IA_2016_本試_D5_Q5",
     "IA_2016_追試_D5_Q1",
     "IA_2021_本試_D5_Q1",
-    "IA_2021_本試_D5_Q2",
     "IA_2023_本試_D5_Q5",
     "IA_2024_追試_D5_Q1",
     "IA_2024_追試_D5_Q4",
-    "IA_2025_追試_D3_Q3",
-    "IA_2026_追試_D3_Q5",
-    "黒本2023_IA_第2回_D5_Q5",
     "黒本2023_IA_第3回_D5_Q4",
     "黒本2023_IA_第4回_D5_Q1",
     "黒本2024_IA_第3回_D5_Q1",
@@ -762,30 +774,15 @@
     "IA.plane_geometry.S08",
     "IA.plane_geometry.S13"
    ],
-   "frequency_note": "全22問(本試4・追試6・黒本12)",
+   "frequency_note": "全7問(本試0・追試1・黒本6)",
    "question_ids": [
-    "IA_2015_追試_D6_Q4",
-    "IA_2016_追試_D5_Q3",
-    "IA_2022_本試_D5_Q1",
-    "IA_2022_本試_D5_Q2",
-    "IA_2022_本試_D5_Q5",
-    "IA_2024_追試_D5_Q1",
-    "IA_2025_本試_D3_Q6",
     "IA_2026_追試_D3_Q2",
-    "IA_2026_追試_D3_Q4",
-    "IA_2026_追試_D3_Q5",
-    "黒本2023_IA_第1回_D5_Q2",
-    "黒本2023_IA_第2回_D5_Q1",
-    "黒本2023_IA_第2回_D5_Q2",
     "黒本2023_IA_第3回_D5_Q3",
     "黒本2023_IA_第3回_D5_Q5",
     "黒本2023_IA_第4回_D5_Q1",
-    "黒本2024_IA_第3回_D5_Q4",
-    "黒本2025_IA_第2回_D3_Q2",
     "黒本2026_IA_第3回_D3_Q1",
     "黒本2026_IA_第3回_D3_Q2",
-    "黒本2026_IA_第4回_D3_Q3",
-    "黒本2026_IA_第4回_D3_Q5"
+    "黒本2026_IA_第4回_D3_Q3"
    ]
   },
   {
@@ -797,19 +794,13 @@
     "IA.plane_geometry.S14",
     "IA.plane_geometry.S13"
    ],
-   "frequency_note": "全27問(本試5・追試9・黒本13)",
+   "frequency_note": "全21問(本試3・追試5・黒本13)",
    "question_ids": [
-    "IA_2015_追試_D6_Q3",
-    "IA_2015_追試_D6_Q4",
     "IA_2016_追試_D5_Q2",
     "IA_2019_本試_D5_Q1",
-    "IA_2019_本試_D5_Q2",
     "IA_2019_本試_D5_Q3",
     "IA_2021_追試_D5_Q2",
-    "IA_2023_本試_D5_Q1",
     "IA_2023_追試_D5_Q2",
-    "IA_2023_追試_D5_Q3",
-    "IA_2025_追試_D3_Q1",
     "IA_2025_追試_D3_Q4",
     "IA_2025_追試_D3_Q6",
     "IA_2026_本試_D1_2_Q6",
@@ -836,9 +827,10 @@
    "key_skills": [
     "IA.plane_geometry.S14"
    ],
-   "frequency_note": "全5問(本試4・追試1・黒本0)",
+   "frequency_note": "全6問(本試4・追試2・黒本0)",
    "question_ids": [
     "IA_2016_本試_D5_Q1",
+    "IA_2017_追試_D5_Q1",
     "IA_2017_追試_D5_Q2",
     "IA_2019_本試_D5_Q3",
     "IA_2023_本試_D5_Q2",
@@ -854,13 +846,11 @@
     "IA.plane_geometry.S10",
     "IA.plane_geometry.S05"
    ],
-   "frequency_note": "全6問(本試2・追試2・黒本2)",
+   "frequency_note": "全4問(本試1・追試2・黒本1)",
    "question_ids": [
     "IA_2020_追試_D5_Q2",
-    "IA_2021_本試_D5_Q1",
     "IA_2021_本試_D5_Q2",
     "IA_2021_追試_D5_Q2",
-    "黒本2023_IA_第2回_D5_Q4",
     "黒本2024_IA_第3回_D5_Q3"
    ]
   },
@@ -872,13 +862,17 @@
    "key_skills": [
     "IA.plane_geometry.S15"
    ],
-   "frequency_note": "全5問(本試5・追試0・黒本0)",
+   "frequency_note": "全9問(本試8・追試0・黒本1)",
    "question_ids": [
     "IA_2025_本試_D3_Q1",
     "IA_2025_本試_D3_Q2",
     "IA_2025_本試_D3_Q3",
     "IA_2025_本試_D3_Q4",
-    "IA_2025_本試_D3_Q5"
+    "IA_2025_本試_D3_Q5",
+    "IA_2025_本試_D3_Q6",
+    "IA_2026_本試_D3_Q4",
+    "IA_2026_本試_D3_Q5",
+    "黒本2026_IA_第4回_D3_Q5"
    ]
   },
   {
@@ -950,9 +944,12 @@
     "IA.plane_geometry.S08",
     "IA.plane_geometry.S12"
    ],
-   "frequency_note": "全1問(本試0・追試0・黒本1)",
+   "frequency_note": "全4問(本試0・追試2・黒本2)",
    "question_ids": [
-    "黒本2024_IA_第1回_D5_Q3"
+    "IA_2026_追試_D3_Q4",
+    "IA_2026_追試_D3_Q5",
+    "黒本2024_IA_第1回_D5_Q3",
+    "黒本2024_IA_第3回_D5_Q4"
    ]
   },
   {
@@ -964,16 +961,19 @@
     "IA.plane_geometry.S20",
     "IA.plane_geometry.S19"
    ],
-   "frequency_note": "全8問(本試1・追試3・黒本4)",
+   "frequency_note": "全11問(本試0・追試3・黒本8)",
    "question_ids": [
-    "IA_2018_本試_D5_Q2",
     "IA_2019_追試_D5_Q1",
     "IA_2019_追試_D5_Q2",
     "IA_2020_追試_D5_Q3",
+    "黒本2023_IA_第2回_D5_Q1",
+    "黒本2023_IA_第2回_D5_Q5",
     "黒本2024_IA_第3回_D5_Q2",
+    "黒本2025_IA_第2回_D3_Q4",
     "黒本2025_IA_第3回_D3_Q4",
     "黒本2025_IA_第3回_D3_Q5",
-    "黒本2025_IA_第4回_D3_Q4"
+    "黒本2025_IA_第4回_D3_Q4",
+    "黒本2026_IA_第1回_D3_Q6"
    ]
   }
  ],
@@ -1006,16 +1006,16 @@
   },
   "IA_2015_本試_D6_Q4": {
    "patterns": [
-    "IA.plane_geometry.P01",
     "IA.plane_geometry.P02"
    ],
    "skills": [
-    "IA.plane_geometry.S11"
+    "IA.plane_geometry.S11",
+    "IA.plane_geometry.S03"
    ]
   },
   "IA_2015_追試_D6_Q1": {
    "patterns": [
-    "IA.plane_geometry.P06"
+    "IA.plane_geometry.P05"
    ],
    "skills": [
     "IA.plane_geometry.S05"
@@ -1031,7 +1031,7 @@
   },
   "IA_2015_追試_D6_Q3": {
    "patterns": [
-    "IA.plane_geometry.P11"
+    "IA.plane_geometry.P05"
    ],
    "skills": [
     "IA.plane_geometry.S05"
@@ -1039,8 +1039,7 @@
   },
   "IA_2015_追試_D6_Q4": {
    "patterns": [
-    "IA.plane_geometry.P11",
-    "IA.plane_geometry.P23"
+    "IA.plane_geometry.P05"
    ],
    "skills": [
     "IA.plane_geometry.S05"
@@ -1130,7 +1129,7 @@
   },
   "IA_2016_追試_D5_Q3": {
    "patterns": [
-    "IA.plane_geometry.P23"
+    "IA.plane_geometry.P05"
    ],
    "skills": [
     "IA.plane_geometry.S05",
@@ -1166,12 +1165,12 @@
   },
   "IA_2017_追試_D5_Q1": {
    "patterns": [
-    "IA.plane_geometry.P02",
-    "IA.plane_geometry.P06"
+    "IA.plane_geometry.P22"
    ],
    "skills": [
     "IA.plane_geometry.S13",
-    "IA.plane_geometry.S11"
+    "IA.plane_geometry.S11",
+    "IA.plane_geometry.S14"
    ]
   },
   "IA_2017_追試_D5_Q2": {
@@ -1205,7 +1204,7 @@
   },
   "IA_2018_本試_D5_Q2": {
    "patterns": [
-    "IA.plane_geometry.P19"
+    "IA.plane_geometry.P02"
    ],
    "skills": [
     "IA.plane_geometry.S03",
@@ -1269,7 +1268,7 @@
   },
   "IA_2019_本試_D5_Q2": {
    "patterns": [
-    "IA.plane_geometry.P11",
+    "IA.plane_geometry.P03",
     "IA.plane_geometry.P05"
    ],
    "skills": [
@@ -1360,6 +1359,7 @@
   },
   "IA_2020_本試_D5_Q7": {
    "patterns": [
+    "IA.plane_geometry.P07",
     "IA.plane_geometry.P17"
    ],
    "skills": [
@@ -1404,8 +1404,8 @@
   },
   "IA_2021_本試_D5_Q1": {
    "patterns": [
-    "IA.plane_geometry.P10",
-    "IA.plane_geometry.P12"
+    "IA.plane_geometry.P06",
+    "IA.plane_geometry.P10"
    ],
    "skills": [
     "IA.plane_geometry.S06",
@@ -1415,7 +1415,7 @@
   "IA_2021_本試_D5_Q2": {
    "patterns": [
     "IA.plane_geometry.P12",
-    "IA.plane_geometry.P10"
+    "IA.plane_geometry.P20"
    ],
    "skills": [
     "IA.plane_geometry.S01",
@@ -1425,7 +1425,7 @@
   },
   "IA_2021_本試_D5_Q3": {
    "patterns": [
-    "IA.plane_geometry.P09",
+    "IA.plane_geometry.P07",
     "IA.plane_geometry.P01"
    ],
    "skills": [
@@ -1466,7 +1466,7 @@
   },
   "IA_2022_本試_D5_Q1": {
    "patterns": [
-    "IA.plane_geometry.P23",
+    "IA.plane_geometry.P02",
     "IA.plane_geometry.P08"
    ],
    "skills": [
@@ -1477,7 +1477,7 @@
   },
   "IA_2022_本試_D5_Q2": {
    "patterns": [
-    "IA.plane_geometry.P23"
+    "IA.plane_geometry.P02"
    ],
    "skills": [
     "IA.plane_geometry.S03",
@@ -1486,8 +1486,7 @@
   },
   "IA_2022_本試_D5_Q3": {
    "patterns": [
-    "IA.plane_geometry.P20",
-    "IA.plane_geometry.P01"
+    "IA.plane_geometry.P20"
    ],
    "skills": [
     "IA.plane_geometry.S01",
@@ -1505,12 +1504,14 @@
   },
   "IA_2022_本試_D5_Q5": {
    "patterns": [
-    "IA.plane_geometry.P23"
+    "IA.plane_geometry.P08",
+    "IA.plane_geometry.P02"
    ],
    "skills": [
     "IA.plane_geometry.S03",
     "IA.plane_geometry.S22",
-    "IA.plane_geometry.S24"
+    "IA.plane_geometry.S24",
+    "IA.plane_geometry.S12"
    ]
   },
   "IA_2022_追試_D5_Q1": {
@@ -1555,7 +1556,7 @@
   },
   "IA_2023_本試_D5_Q1": {
    "patterns": [
-    "IA.plane_geometry.P11"
+    "IA.plane_geometry.P07"
    ],
    "skills": [
     "IA.plane_geometry.S08",
@@ -1617,7 +1618,7 @@
   },
   "IA_2023_追試_D5_Q3": {
    "patterns": [
-    "IA.plane_geometry.P11"
+    "IA.plane_geometry.P05"
    ],
    "skills": [
     "IA.plane_geometry.S04",
@@ -1661,7 +1662,6 @@
   },
   "IA_2024_本試_D5_Q2": {
    "patterns": [
-    "IA.plane_geometry.P01",
     "IA.plane_geometry.P02"
    ],
    "skills": [
@@ -1704,11 +1704,12 @@
   },
   "IA_2024_追試_D5_Q1": {
    "patterns": [
-    "IA.plane_geometry.P23",
+    "IA.plane_geometry.P09",
     "IA.plane_geometry.P10"
    ],
    "skills": [
-    "IA.plane_geometry.S08"
+    "IA.plane_geometry.S08",
+    "IA.plane_geometry.S07"
    ]
   },
   "IA_2024_追試_D5_Q2": {
@@ -1730,7 +1731,6 @@
   },
   "IA_2024_追試_D5_Q4": {
    "patterns": [
-    "IA.plane_geometry.P21",
     "IA.plane_geometry.P10"
    ],
    "skills": [
@@ -1740,10 +1740,11 @@
   },
   "IA_2024_追試_D5_Q5": {
    "patterns": [
-    "IA.plane_geometry.P21"
+    "IA.plane_geometry.P09"
    ],
    "skills": [
-    "IA.plane_geometry.S08"
+    "IA.plane_geometry.S08",
+    "IA.plane_geometry.S07"
    ]
   },
   "IA_2025_本試_D3_Q1": {
@@ -1793,7 +1794,7 @@
   },
   "IA_2025_本試_D3_Q6": {
    "patterns": [
-    "IA.plane_geometry.P23"
+    "IA.plane_geometry.P13"
    ],
    "skills": [
     "IA.plane_geometry.S15",
@@ -1802,16 +1803,17 @@
   },
   "IA_2025_追試_D3_Q1": {
    "patterns": [
-    "IA.plane_geometry.P11"
+    "IA.plane_geometry.P05"
    ],
    "skills": [
     "IA.plane_geometry.S02",
-    "IA.plane_geometry.S08"
+    "IA.plane_geometry.S08",
+    "IA.plane_geometry.S05"
    ]
   },
   "IA_2025_追試_D3_Q2": {
    "patterns": [
-    "IA.plane_geometry.P06"
+    "IA.plane_geometry.P21"
    ],
    "skills": [
     "IA.plane_geometry.S06",
@@ -1820,10 +1822,11 @@
   },
   "IA_2025_追試_D3_Q3": {
    "patterns": [
-    "IA.plane_geometry.P10"
+    "IA.plane_geometry.P21"
    ],
    "skills": [
-    "IA.plane_geometry.S02"
+    "IA.plane_geometry.S02",
+    "IA.plane_geometry.S06"
    ]
   },
   "IA_2025_追試_D3_Q4": {
@@ -1897,7 +1900,7 @@
   },
   "IA_2026_本試_D3_Q3": {
    "patterns": [
-    "IA.plane_geometry.P21"
+    "IA.plane_geometry.P02"
    ],
    "skills": [
     "IA.plane_geometry.S03",
@@ -1906,6 +1909,7 @@
   },
   "IA_2026_本試_D3_Q4": {
    "patterns": [
+    "IA.plane_geometry.P13",
     "IA.plane_geometry.P08"
    ],
    "skills": [
@@ -1914,6 +1918,7 @@
   },
   "IA_2026_本試_D3_Q5": {
    "patterns": [
+    "IA.plane_geometry.P13",
     "IA.plane_geometry.P02"
    ],
    "skills": [
@@ -1949,7 +1954,8 @@
   },
   "IA_2026_追試_D3_Q4": {
    "patterns": [
-    "IA.plane_geometry.P23"
+    "IA.plane_geometry.P18",
+    "IA.plane_geometry.P08"
    ],
    "skills": [
     "IA.plane_geometry.S12",
@@ -1958,8 +1964,7 @@
   },
   "IA_2026_追試_D3_Q5": {
    "patterns": [
-    "IA.plane_geometry.P23",
-    "IA.plane_geometry.P10"
+    "IA.plane_geometry.P18"
    ],
    "skills": [
     "IA.plane_geometry.S08"
@@ -1967,7 +1972,7 @@
   },
   "黒本2023_IA_第1回_D1_2_Q2": {
    "patterns": [
-    "IA.plane_geometry.P21"
+    "IA.plane_geometry.P06"
    ],
    "skills": [
     "IA.plane_geometry.S06"
@@ -1984,7 +1989,7 @@
   },
   "黒本2023_IA_第1回_D5_Q2": {
    "patterns": [
-    "IA.plane_geometry.P23"
+    "IA.plane_geometry.P02"
    ],
    "skills": [
     "IA.plane_geometry.S03",
@@ -1993,7 +1998,7 @@
   },
   "黒本2023_IA_第2回_D5_Q1": {
    "patterns": [
-    "IA.plane_geometry.P23"
+    "IA.plane_geometry.P19"
    ],
    "skills": [
     "IA.plane_geometry.S20"
@@ -2001,12 +2006,12 @@
   },
   "黒本2023_IA_第2回_D5_Q2": {
    "patterns": [
-    "IA.plane_geometry.P08",
-    "IA.plane_geometry.P23"
+    "IA.plane_geometry.P08"
    ],
    "skills": [
     "IA.plane_geometry.S20",
-    "IA.plane_geometry.S03"
+    "IA.plane_geometry.S03",
+    "IA.plane_geometry.S12"
    ]
   },
   "黒本2023_IA_第2回_D5_Q3": {
@@ -2019,8 +2024,7 @@
   },
   "黒本2023_IA_第2回_D5_Q4": {
    "patterns": [
-    "IA.plane_geometry.P12",
-    "IA.plane_geometry.P01"
+    "IA.plane_geometry.P20"
    ],
    "skills": [
     "IA.plane_geometry.S01"
@@ -2028,7 +2032,7 @@
   },
   "黒本2023_IA_第2回_D5_Q5": {
    "patterns": [
-    "IA.plane_geometry.P10"
+    "IA.plane_geometry.P19"
    ],
    "skills": [
     "IA.plane_geometry.S01",
@@ -2129,6 +2133,7 @@
   },
   "黒本2023_IA_第4回_D5_Q4": {
    "patterns": [
+    "IA.plane_geometry.P20",
     "IA.plane_geometry.P04"
    ],
    "skills": [
@@ -2184,6 +2189,7 @@
   },
   "黒本2024_IA_第1回_D5_Q1": {
    "patterns": [
+    "IA.plane_geometry.P02",
     "IA.plane_geometry.P06"
    ],
    "skills": [
@@ -2226,7 +2232,8 @@
   },
   "黒本2024_IA_第2回_D5_Q2": {
    "patterns": [
-    "IA.plane_geometry.P04"
+    "IA.plane_geometry.P04",
+    "IA.plane_geometry.P06"
    ],
    "skills": [
     "IA.plane_geometry.S03",
@@ -2286,7 +2293,7 @@
   },
   "黒本2024_IA_第3回_D5_Q4": {
    "patterns": [
-    "IA.plane_geometry.P23"
+    "IA.plane_geometry.P18"
    ],
    "skills": [
     "IA.plane_geometry.S08",
@@ -2432,13 +2439,13 @@
   },
   "黒本2025_IA_第2回_D3_Q2": {
    "patterns": [
-    "IA.plane_geometry.P23",
     "IA.plane_geometry.P09"
    ],
    "skills": [
     "IA.plane_geometry.S09",
     "IA.plane_geometry.S10",
-    "IA.plane_geometry.S22"
+    "IA.plane_geometry.S22",
+    "IA.plane_geometry.S07"
    ]
   },
   "黒本2025_IA_第2回_D3_Q3": {
@@ -2452,12 +2459,13 @@
   },
   "黒本2025_IA_第2回_D3_Q4": {
    "patterns": [
-    "IA.plane_geometry.P04"
+    "IA.plane_geometry.P19"
    ],
    "skills": [
     "IA.plane_geometry.S01",
     "IA.plane_geometry.S09",
-    "IA.plane_geometry.S19"
+    "IA.plane_geometry.S19",
+    "IA.plane_geometry.S20"
    ]
   },
   "黒本2025_IA_第3回_D3_Q1": {
@@ -2586,11 +2594,13 @@
   },
   "黒本2026_IA_第1回_D3_Q6": {
    "patterns": [
+    "IA.plane_geometry.P19",
     "IA.plane_geometry.P04"
    ],
    "skills": [
     "IA.plane_geometry.S11",
-    "IA.plane_geometry.S17"
+    "IA.plane_geometry.S17",
+    "IA.plane_geometry.S20"
    ]
   },
   "黒本2026_IA_第2回_D3_Q1": {
@@ -2694,11 +2704,13 @@
   },
   "黒本2026_IA_第4回_D3_Q3": {
    "patterns": [
+    "IA.plane_geometry.P06",
     "IA.plane_geometry.P23"
    ],
    "skills": [
     "IA.plane_geometry.S09",
-    "IA.plane_geometry.S08"
+    "IA.plane_geometry.S08",
+    "IA.plane_geometry.S06"
    ]
   },
   "黒本2026_IA_第4回_D3_Q4": {
@@ -2711,7 +2723,7 @@
   },
   "黒本2026_IA_第4回_D3_Q5": {
    "patterns": [
-    "IA.plane_geometry.P23"
+    "IA.plane_geometry.P13"
    ],
    "skills": [
     "IA.plane_geometry.S15",
