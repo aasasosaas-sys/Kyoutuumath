@@ -1,0 +1,4682 @@
+{
+ "schema_version": 1,
+ "exam_id": "IA_2020_本試",
+ "source": {
+  "type": "past",
+  "year": 2020,
+  "subject": "IA",
+  "session": "本試",
+  "curriculum": "旧",
+  "duplicate_of": null,
+  "drive_file_ids": [],
+  "average_score": 51.88,
+  "average_score_note": "記憶による参考値(未照合)。大学入試センター試験 2020年度 数学Ⅰ・数学A 本試験の平均点。一次分析・12項目版には平均点の記載なし。第1問・第2問必答、第3〜5問から2問選択。第4問(整数の性質)は旧課程のみのため小問は answers のみ記録。drive_file_ids は未設定。"
+ },
+ "daimon": [
+  {
+   "id": "IA_2020_本試_D1_1",
+   "no": 1,
+   "sub": "〔1〕",
+   "title": "1次関数と2次不等式:直線の傾き・x切片の符号と分母の有理化",
+   "units": [
+    "IA.quadratic",
+    "IA.numbers_expr"
+   ],
+   "points": 10,
+   "recommended_time_sec": 240,
+   "structure": {
+    "dependencies": [
+     {
+      "from": "Q1",
+      "to": "Q2",
+      "kind": "値",
+      "note": "(a+2)(a−4)<0 ⇔ −2<a<4 を b>0 の条件に使う"
+     },
+     {
+      "from": "Q2",
+      "to": "Q3",
+      "kind": "発想",
+      "note": "a>0 の場合の符号判断を a≦0 に応用"
+     },
+     {
+      "from": "Q2",
+      "to": "Q4",
+      "kind": "式",
+      "note": "b=−a/(a²−2a−8) に a=√3 を代入"
+     }
+    ],
+    "independent": [
+     "Q1"
+    ],
+    "solvable_without_prev": [
+     "Q1",
+     "Q4"
+    ],
+    "recovery": [
+     {
+      "at": "Q2",
+      "how": "Q1が崩れても、a²−2a−8 を自力で因数分解して分母の符号を調べられる"
+     },
+     {
+      "at": "Q3",
+      "how": "Q2が崩れても、a≦0 の場合は分子 −a の符号と分母の符号を別々に調べられる"
+     }
+    ],
+    "high_value": [
+     "Q1",
+     "Q4"
+    ],
+    "low_efficiency": [],
+    "solve_order": [
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4"
+    ],
+    "chain_risk": "Q1 の因数分解が Q2・Q3 の分母判定の土台で、Q1 の不等号の向きを誤ると Q2・Q3 に連鎖する。Q4 は a=√3 を代入する計算で Q1〜Q3 から独立(式 b=−a/(a²−2a−8) さえ導ければ解ける)ので、Q2・Q3 で落ちても Q4 は取れる。"
+   },
+   "questions": [
+    {
+     "id": "IA_2020_本試_D1_1_Q1",
+     "marks": [
+      "ア",
+      "イ",
+      "ウ"
+     ],
+     "answers": {
+      "ア": "−",
+      "イ": "2",
+      "ウ": "4"
+     },
+     "points": 3,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2020年度 大学入試センター試験 本試験 数学Ⅰ・数学A(旧課程) 第1問〔1〕 アイ・ウ",
+      "unit": "IA.quadratic",
+      "related_units": [],
+      "prerequisites": [
+       "2次不等式 (a+2)(a−4)<0 の解",
+       "直線の傾き=x の係数"
+      ],
+      "formulas": [
+       "2次不等式 (x−α)(x−β)<0 ⇔ α<x<β"
+      ],
+      "theorems": [],
+      "difficulty": "A基本",
+      "standard_solution": "傾き a²−2a−8=(a+2)(a−4)<0 より −2<a<4(アイ=−2, ウ=4)。",
+      "efficient_solution": "因数分解は『積が −8 で和が −2』= +2 と −4 を暗算。解は2つの解の間。",
+      "alt_solutions": [],
+      "focus_points": [
+       "『傾きが負』",
+       "傾きが a の2次式",
+       "アイ・ウの欄が −2, 4 の形"
+      ],
+      "thought_process": "『傾きが負』→ x の係数 a²−2a−8<0 → 2次式の不等式 → 因数分解 (a+2)(a−4) → 『<0 は2解の間』→ −2<a<4。この因数分解形は (2) でそのまま使い続ける。",
+      "why_formula": "2次不等式は因数分解できるなら因数分解が最短。解の公式は不要(判別式 36=6² で整数解が出る)。",
+      "formula_triggers": [
+       "傾きの符号を聞く",
+       "a の2次式の傾き"
+      ],
+      "guidance_intent": "(1)で出した (a+2)(a−4) を、(2) の分母の符号判断に何度も使わせる布石。",
+      "use_previous": "なし(第1問の最初)。(a+2)(a−4) は Q2〜Q4 の分母になる。",
+      "skippable_calc": [
+       "解の公式は使わず因数分解のみ"
+      ],
+      "unnecessary_values": [
+       "傾きの具体値"
+      ],
+      "choice_methods": [
+       "なし(数値記入)"
+      ],
+      "time_tips": [
+       {
+        "tip": "暗算で因数分解",
+        "conditions": "定数項と1次の係数が整数の組で見える2次式",
+        "exceptions": "解が整数でない2次式",
+        "risk": "暗算が外れて符号を誤ると −2<a<4 が 2<a<−4 のような誤った不等式になる"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "アイ,ウ",
+        "wrong": "a<−2, 4<a",
+        "thinking": "不等号の向きを取り違え、2解の外側を答える(<0 は内側)"
+       },
+       {
+        "mark": "アイ",
+        "wrong": "2",
+        "thinking": "(a−2)(a+4) と因数分解して符号を逆にする"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "不等号と解の位置関係の理解不足",
+        "category": "基礎知識不足"
+       },
+       {
+        "cause": "因数分解の符号ミス",
+        "category": "計算能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "解の公式 (2±√36)/2 を使う"
+      ],
+      "skills_needed": [
+       "IA-QF-S2",
+       "IA-QF-S8"
+      ],
+      "recommended_time": {
+       "sec": 120,
+       "reason": "配点3点で因数分解1回。2分。"
+      },
+      "skip_criteria": "飛ばさない。第1問の冒頭の確実な得点源。",
+      "application": "『傾き(係数)の符号』を2次不等式に直す問題は、2次関数・直線の混合問題で頻出。",
+      "similar_patterns": [
+       "IA_2025_本試(2次不等式)"
+      ],
+      "diagnosis_method": "(A)『a²−2a−8 を因数分解せよ』と(B)『(a+2)(a−4)<0 を解け』を別々に出す。Aを誤る → 計算能力の不足、Bを誤る → 基礎知識不足(解の内外)。",
+      "mastery_check_ideas": [
+       "【初見】直線 y=(a²−3a−4)x+a の傾きが負となる a の範囲。答え: −1<a<4((a−4)(a+1)<0。sympy で検算済み)"
+      ]
+     },
+     "strategy_tags": [
+      "条件整理",
+      "公式選択"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表(analysis/IA_2020_本試.md)で一致。"
+     }
+    },
+    {
+     "id": "IA_2020_本試_D1_1_Q2",
+     "marks": [
+      "エ",
+      "オ"
+     ],
+     "answers": {
+      "エ": "0",
+      "オ": "4"
+     },
+     "points": 2,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2020年度 大学入試センター試験 本試験 数学Ⅰ・数学A(旧課程) 第1問〔1〕 エ・オ",
+      "unit": "IA.quadratic",
+      "related_units": [],
+      "prerequisites": [
+       "x 軸との交点(y=0)",
+       "分数の符号=分子と分母の符号の積"
+      ],
+      "formulas": [
+       "y=0 ⇒ b=−a/(a²−2a−8)"
+      ],
+      "theorems": [],
+      "difficulty": "A基本",
+      "standard_solution": "y=0 より (a²−2a−8)b+a=0 → b=−a/(a²−2a−8)。a>0 のとき −a<0 なので b>0 ⇔ 分母<0 ⇔ −2<a<4。a>0 と合わせて 0<a<4(エ=0, オ=4)。",
+      "efficient_solution": "分子 −a の符号が a>0 で決まるので、分母の符号だけ見る。分母<0 は Q1 の結果そのもの。",
+      "alt_solutions": [],
+      "focus_points": [
+       "『a>0 のとき』",
+       "b=−a/(分母)",
+       "b>0",
+       "Q1 の −2<a<4 を使う"
+      ],
+      "thought_process": "x軸との交点 → y=0 を代入 → b を a の式で表す → 分数 → 符号は(分子)÷(分母)の符号 → a>0 で分子が負と確定 → 『分母が負のとき b>0』→ Q1 の結果 −2<a<4 → a>0 との共通部分 0<a<4。",
+      "why_formula": "分数式の符号は、分子・分母の符号の組で判断する(式変形しない)。具体値 a=1 を代入して b=1/9>0 を確認すれば検算になる。",
+      "formula_triggers": [
+       "a>0 の場合",
+       "b>0 の条件",
+       "分母 a²−2a−8"
+      ],
+      "guidance_intent": "(1)の結果を使わせ、場合分け(a>0 と a≦0)の入口を作る。",
+      "use_previous": "Q1 の (a+2)(a−4)<0 ⇔ −2<a<4 をそのまま使う。",
+      "skippable_calc": [
+       "b の式を整理しない。符号だけで判断"
+      ],
+      "unnecessary_values": [
+       "b の具体値"
+      ],
+      "choice_methods": [
+       "なし(数値記入)"
+      ],
+      "time_tips": [
+       {
+        "tip": "符号だけで判断",
+        "conditions": "分子の符号が場合分けで決まっているとき",
+        "exceptions": "分子が a の2次式で符号が不定のとき",
+        "risk": "符号判断を省略して式変形すると、a=4 での分母0を見落とす"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "エ,オ",
+        "wrong": "−2, 0 など",
+        "thinking": "b=a/(a²−2a−8) と符号を落として分子が正としてしまう"
+       },
+       {
+        "mark": "エ,オ",
+        "wrong": "−2, 4",
+        "thinking": "a>0 の条件を共通部分に入れず Q1 の結果をそのまま答える"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "符号の見落とし",
+        "category": "計算能力の不足"
+       },
+       {
+        "cause": "場合分け条件(a>0)を考慮しない",
+        "category": "条件整理能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "b を a の具体値で何度も代入して調べる"
+      ],
+      "skills_needed": [
+       "IA-QF-S11",
+       "IA-NL-S8"
+      ],
+      "recommended_time": {
+       "sec": 120,
+       "reason": "配点2点。2分。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "『分数式の符号』は分子・分母の符号の積に分解する。a>0, a<0 の場合分けの標準。",
+      "similar_patterns": [
+       "IA_2025_本試(分数式の符号)"
+      ],
+      "diagnosis_method": "(A)『b=−a/(a²−2a−8) を導け』(立式)と(B)『a>0 のとき b>0 になる条件を分母の符号で述べよ』(符号判断)を別々に出す。Aを誤る → 立式能力の不足、Bを誤る → 場合分け能力の不足。",
+      "mastery_check_ideas": [
+       "【初見】y=(a²−3a−4)x+a、a>0 で x 切片 b>0 となる a の範囲。答え: 0<a<4(b=−a/((a−4)(a+1))、分母<0 ⇔ −1<a<4、a>0 と合わせる。a=2 で b=2/6>0 を数値確認)"
+      ]
+     },
+     "strategy_tags": [
+      "条件整理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表(analysis/IA_2020_本試.md)で一致。"
+     }
+    },
+    {
+     "id": "IA_2020_本試_D1_1_Q3",
+     "marks": [
+      "カ",
+      "キ"
+     ],
+     "answers": {
+      "カ": "−",
+      "キ": "2"
+     },
+     "points": 2,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2020年度 大学入試センター試験 本試験 数学Ⅰ・数学A(旧課程) 第1問〔1〕 カキ",
+      "unit": "IA.quadratic",
+      "related_units": [],
+      "prerequisites": [
+       "a≦0 の場合の b の符号",
+       "a=0 のとき b=0 で不適"
+      ],
+      "formulas": [
+       "a<0 ⇒ 分子 −a>0"
+      ],
+      "theorems": [],
+      "difficulty": "B標準",
+      "standard_solution": "a≦0 のとき、a=0 なら b=0 で b>0 を満たさない。a<0 なら分子 −a>0 なので b>0 ⇔ 分母>0 ⇔ a<−2 または a>4。a<0 と合わせて a<−2(カキ=−2)。",
+      "efficient_solution": "a<0 で分子が正 → 分母も正でよい。分母>0 の解は a<−2, 4<a だが a<0 なので a<−2 だけ残る。",
+      "alt_solutions": [],
+      "focus_points": [
+       "『a≦0』",
+       "a=0 のとき b=0",
+       "共通部分",
+       "解答欄が a<カキ"
+      ],
+      "thought_process": "a≦0 の場合 → a=0 を別に処理(b=0 で b>0 を満たさない)→ a<0 なら分子 −a>0 → b>0 ⇔ 分母>0 → a<−2 または a>4 → a<0 との共通部分 → a<−2。誤答は『a>4 も答えようとする』『a=0 を含める』。",
+      "why_formula": "場合分けの結果は、条件(a<0)との共通部分を数直線で確認するのが確実。",
+      "formula_triggers": [
+       "a≦0 の場合分け",
+       "解答欄が a<カキ の1つの不等式"
+      ],
+      "guidance_intent": "場合分けの2つ目。条件との共通部分に注意させる。",
+      "use_previous": "Q1 の因数分解と Q2 の符号の考え方を使う。",
+      "skippable_calc": [
+       "数直線を描く"
+      ],
+      "unnecessary_values": [
+       "a>4 の部分"
+      ],
+      "choice_methods": [
+       "なし(数値記入)"
+      ],
+      "time_tips": [
+       {
+        "tip": "数直線で共通部分",
+        "conditions": "区間が2つ以上出るとき",
+        "exceptions": "区間の端が条件の端と一致するとき(等号)",
+        "risk": "等号の扱いを誤る(a=−2 は分母0で不可)"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "カ,キ",
+        "wrong": "−2 の代わりに 4(a>4)",
+        "thinking": "分母>0 の解の片方(a>4)を答える(a≦0 の条件を忘れる)"
+       },
+       {
+        "mark": "カ,キ",
+        "wrong": "a≦−2",
+        "thinking": "a=−2 を含める(分母が0になる点の見落とし)"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "共通部分を取らない",
+        "category": "条件整理能力の不足"
+       },
+       {
+        "cause": "a=0 の扱い",
+        "category": "場合分け能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "a の具体値を何点か代入して b の符号を確かめて範囲を決める"
+      ],
+      "skills_needed": [
+       "IA-NL-S11",
+       "IA-QF-S8"
+      ],
+      "recommended_time": {
+       "sec": 120,
+       "reason": "配点2点。2分。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "場合分けの結果は条件との共通部分で絞る。端点(a=0, 分母=0)に注意。",
+      "similar_patterns": [
+       "IA_2025_本試(場合分け)"
+      ],
+      "diagnosis_method": "(A)『分母>0 の解を述べよ』(不等式)と(B)『その解と a<0 の共通部分』(条件整理)を別々に出す。Aを誤る → 基礎知識不足、Bを誤る → 条件整理能力の不足。",
+      "mastery_check_ideas": [
+       "【初見】y=(a²−3a−4)x+a、a≦0 で b>0。答え: a<−1(分母 (a−4)(a+1)>0 ⇔ a<−1 または a>4、a<0 と合わせる。a=−2 で b>0、a=−0.5 で b<0 を数値確認)"
+      ]
+     },
+     "strategy_tags": [
+      "条件整理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表(analysis/IA_2020_本試.md)で一致。"
+     }
+    },
+    {
+     "id": "IA_2020_本試_D1_1_Q4",
+     "marks": [
+      "ク",
+      "ケ",
+      "コ",
+      "サ",
+      "シ"
+     ],
+     "answers": {
+      "ク": "5",
+      "ケ": "3",
+      "コ": "6",
+      "サ": "1",
+      "シ": "3"
+     },
+     "points": 3,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2020年度 大学入試センター試験 本試験 数学Ⅰ・数学A(旧課程) 第1問〔1〕 ク〜シ",
+      "unit": "IA.quadratic",
+      "related_units": [],
+      "prerequisites": [
+       "分母の有理化",
+       "(p+q)(p−q)=p²−q²"
+      ],
+      "formulas": [
+       "b=−a/(a²−2a−8)",
+       "有理化"
+      ],
+      "theorems": [],
+      "difficulty": "A基本",
+      "standard_solution": "a=√3:分母 a²−2a−8=3−2√3−8=−(5+2√3)。b=√3/(5+2√3)=√3(5−2√3)/{(5+2√3)(5−2√3)}=(5√3−6)/13(ク√ケ−コ=5√3−6, サシ=13)。",
+      "efficient_solution": "√3·5=5√3、√3·2√3=6、(5+2√3)(5−2√3)=25−12=13。a≒1.73 を代入して b≈(8.66−6)/13≈0.2>0 で Q2 の結果と整合。",
+      "alt_solutions": [],
+      "focus_points": [
+       "a=√3",
+       "分母が 5+2√3 の形",
+       "有理化",
+       "検算:Q2 の範囲 0<a<4 で b>0"
+      ],
+      "thought_process": "b の値 → √3/(5+2√3) の形 → 分母に √ → 有理化(5−2√3 を掛ける)→ 分母 25−12=13、分子 5√3−6 → 欄の形 (ク√ケ−コ)/サシ に合う。検算は a=√3≒1.73 の近似で b≒0.2。",
+      "why_formula": "近似値で答えを出すのではなく、有理化で正確な形に直す。近似は検算に使う。",
+      "formula_triggers": [
+       "a=√3 を代入",
+       "分母が 5+2√3 の形"
+      ],
+      "guidance_intent": "有理化の計算力を確認する。Q2 の範囲(0<a<4)との整合で検算させる。",
+      "use_previous": "Q2 の b=−a/(a²−2a−8) の式。",
+      "skippable_calc": [
+       "分母の 3−8=−5 の符号に注意して先に −(5+2√3) にまとめる"
+      ],
+      "unnecessary_values": [
+       "b の近似値"
+      ],
+      "choice_methods": [
+       "なし(数値記入)"
+      ],
+      "time_tips": [
+       {
+        "tip": "近似値で検算",
+        "conditions": "正確な形が出た後",
+        "exceptions": "根号が多いとき近似の誤差が大きくなる",
+        "risk": "検算を省いて分母 25−12 を 25−6 と誤る"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ク〜シ",
+        "wrong": "(5√3+6)/13",
+        "thinking": "分母のマイナスの処理で符号を誤る"
+       },
+       {
+        "mark": "サ,シ",
+        "wrong": "19",
+        "thinking": "(5+2√3)(5−2√3)=25−6=19 と誤る(12 を 6 とする)"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "有理化の計算ミス",
+        "category": "計算能力の不足"
+       },
+       {
+        "cause": "符号処理",
+        "category": "計算能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "分母を 5+2√3 のまま近似して答えを小数で出す"
+      ],
+      "skills_needed": [
+       "IA-NL-S2",
+       "IA-NL-S8"
+      ],
+      "recommended_time": {
+       "sec": 120,
+       "reason": "配点3点。2分。"
+      },
+      "skip_criteria": "飛ばさない。落ち着いて有理化。",
+      "application": "分母の有理化は平方根を含む数の計算の基本。",
+      "similar_patterns": [
+       "IA_2024_本試(有理化)"
+      ],
+      "diagnosis_method": "(A)『分母 3−2√3−8 を整理せよ』と(B)『√3/(5+2√3) を有理化せよ』を別々に出す。Aを誤る → 計算能力の不足、Bを誤る → 基礎知識不足。",
+      "mastery_check_ideas": [
+       "【初見】a=√2 のときの b=−a/(a²−2a−8)。答え: (3√2−2)/14(sympy で検算済み)"
+      ]
+     },
+     "strategy_tags": [
+      "計算省略"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表(analysis/IA_2020_本試.md)で一致。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "IA_2020_本試_D1_2",
+   "no": 1,
+   "sub": "〔2〕",
+   "title": "集合と命題:4・6・24 の倍数と反例",
+   "units": [
+    "IA.sets_logic"
+   ],
+   "points": 8,
+   "recommended_time_sec": 240,
+   "structure": {
+    "dependencies": [
+     {
+      "from": "Q2",
+      "to": "Q3",
+      "kind": "値",
+      "note": "12 を要素として R に属すか判定"
+     },
+     {
+      "from": "Q2",
+      "to": "Q4",
+      "kind": "値",
+      "note": "12 を反例として使う"
+     }
+    ],
+    "independent": [
+     "Q1",
+     "Q2"
+    ],
+    "solvable_without_prev": [
+     "Q1",
+     "Q2"
+    ],
+    "recovery": [
+     {
+      "at": "Q4",
+      "how": "Q2が崩れても、4と6の公倍数から反例になる数を自力で探せる(24以外で12など)"
+     }
+    ],
+    "high_value": [
+     "Q2"
+    ],
+    "low_efficiency": [],
+    "solve_order": [
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4"
+    ],
+    "chain_risk": "Q2 の 12 が Q3 と Q4 の前提。Q2 を 24 と誤ると Q3(24∈R)と Q4(反例が見つからない)が連鎖して崩れる。Q1 は独立。"
+   },
+   "questions": [
+    {
+     "id": "IA_2020_本試_D1_2_Q1",
+     "marks": [
+      "ス"
+     ],
+     "answers": {
+      "ス": "2"
+     },
+     "points": 2,
+     "accuracy_rate": null,
+     "ocr_uncertain": true,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2020年度 大学入試センター試験 本試験 数学Ⅰ・数学A(旧課程) 第1問〔2〕 ス",
+      "unit": "IA.sets_logic",
+      "related_units": [],
+      "prerequisites": [
+       "集合の共通部分・補集合",
+       "倍数の判定"
+      ],
+      "formulas": [
+       "P∩Q̄∩R̄ = 『p かつ q でない かつ r でない』"
+      ],
+      "theorems": [],
+      "difficulty": "A基本",
+      "standard_solution": "32=4×8 → 4の倍数(P)。32 は6の倍数でない(Q̄)。32 は24の倍数でない(R̄)。よって 32∈P∩Q̄∩R̄(ス=②)。",
+      "efficient_solution": "32÷4=8, 32÷6 は割り切れない, 32÷24 は割り切れない と3回割って集合の記号に対応させる。",
+      "alt_solutions": [],
+      "focus_points": [
+       "32 の属する集合",
+       "P, Q, R と補集合",
+       "選択肢が P∩Q∩R などの組合せ"
+      ],
+      "thought_process": "『32∈どれ』→ p, q, r を1つずつ当てはめる → 4の倍数(真)、6の倍数(偽)、24の倍数(偽)→ p は P、q は偽なので Q̄、r は偽なので R̄ → P∩Q̄∩R̄。",
+      "why_formula": "具体的な数 32 を3条件に代入して真偽を並べるのが最短。ベン図を描く方法は遅い。",
+      "formula_triggers": [
+       "具体的な数が与えられた集合の問い"
+      ],
+      "guidance_intent": "具体値で集合の記号を確認させ、(2)(3) の準備をする。",
+      "use_previous": "なし(〔2〕の最初)。",
+      "skippable_calc": [
+       "割り算だけ"
+      ],
+      "unnecessary_values": [
+       "他の数の判定"
+      ],
+      "choice_methods": [
+       "選択肢は3条件の真偽の並びと対応(真偽が合わないものを消す)"
+      ],
+      "time_tips": [
+       {
+        "tip": "3条件の真偽を並べて選ぶ",
+        "conditions": "条件が3つ以内のとき",
+        "exceptions": "条件が多いとき",
+        "risk": "補集合と元の集合の取り違えで逆の選択肢を選ぶ"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ス",
+        "wrong": "⓪など(P∩Q∩R)",
+        "thinking": "32 を6の倍数と誤る/24の倍数と誤る"
+       },
+       {
+        "mark": "ス",
+        "wrong": "①など",
+        "thinking": "補集合 Q̄ と Q の取り違え"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "補集合の読み違い",
+        "category": "基礎知識不足"
+       },
+       {
+        "cause": "倍数判定の誤り",
+        "category": "計算能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "ベン図を描いて32を位置づける"
+      ],
+      "skills_needed": [
+       "IA-NL-S7",
+       "IA-NL-S6"
+      ],
+      "recommended_time": {
+       "sec": 60,
+       "reason": "配点2点。1分。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "具体値で集合・命題を確認する習慣は反例探しにも使う。",
+      "similar_patterns": [
+       "IA_2025_本試(集合)"
+      ],
+      "diagnosis_method": "(A)『32 は4, 6, 24 の倍数か』(真偽判定)と(B)『P∩Q̄∩R̄ の意味』(記号の理解)を別々に出す。Aを誤る → 計算能力の不足、Bを誤る → 基礎知識不足。",
+      "mastery_check_ideas": [
+       "【初見】p: 6の倍数、q: 9の倍数、r: 36の倍数。n=18 の属する集合。答え: P∩Q∩R̄(18 は6の倍数・9の倍数で、36の倍数でない)"
+      ]
+     },
+     "strategy_tags": [
+      "条件整理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表(analysis/IA_2020_本試.md)で一致。 選択肢の並びはOCRが崩れており公式解答から推定。"
+     }
+    },
+    {
+     "id": "IA_2020_本試_D1_2_Q2",
+     "marks": [
+      "セ",
+      "ソ"
+     ],
+     "answers": {
+      "セ": "1",
+      "ソ": "2"
+     },
+     "points": 2,
+     "accuracy_rate": null,
+     "ocr_uncertain": true,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2020年度 大学入試センター試験 本試験 数学Ⅰ・数学A(旧課程) 第1問〔2〕 セソ",
+      "unit": "IA.sets_logic",
+      "related_units": [],
+      "prerequisites": [
+       "最小公倍数 lcm(4,6)=12"
+      ],
+      "formulas": [
+       "P∩Q は 4 と 6 の公倍数 ⇒ 12 の倍数"
+      ],
+      "theorems": [],
+      "difficulty": "A基本",
+      "standard_solution": "4の倍数かつ6の倍数=12の倍数。最小の自然数は 12(セソ=12)。",
+      "efficient_solution": "4と6の最小公倍数 12。倍数を書き出して確認(4: 4,8,12 / 6: 6,12)。",
+      "alt_solutions": [],
+      "focus_points": [
+       "『最小の自然数』",
+       "P∩Q",
+       "4と6"
+      ],
+      "thought_process": "『P∩Q の最小』→ 4の倍数かつ6の倍数 → 公倍数 → 最小公倍数 12。誤答は 24(4×6)にすること。",
+      "why_formula": "最小公倍数は素因数分解(4=2², 6=2·3 → 2²·3=12)で。4×6=24 は共通因数を2重に数えた誤り。",
+      "formula_triggers": [
+       "最小の数",
+       "共通部分"
+      ],
+      "guidance_intent": "最小公倍数の確認が (3) の反例につながる。",
+      "use_previous": "Q1 の P, Q, R。",
+      "skippable_calc": [
+       "書き出しだけ"
+      ],
+      "unnecessary_values": [
+       "12 以外の公倍数"
+      ],
+      "choice_methods": [
+       "なし(数値記入)"
+      ],
+      "time_tips": [
+       {
+        "tip": "最小公倍数は素因数分解で",
+        "conditions": "2数が素数の積に分けられるとき",
+        "exceptions": "大きい数の場合は互除法",
+        "risk": "4×6 を使って 24 にしてしまう"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "セ,ソ",
+        "wrong": "24",
+        "thinking": "4と6の積を最小公倍数とする(基礎知識不足)"
+       },
+       {
+        "mark": "セ,ソ",
+        "wrong": "(欄外)",
+        "thinking": "最小公倍数でなく最大公約数 2 を答える"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "最小公倍数と積の混同",
+        "category": "基礎知識不足"
+       }
+      ],
+      "inefficient_correct": [
+       "1から順に数えて両方の倍数を探す"
+      ],
+      "skills_needed": [
+       "IA-NT-S1"
+      ],
+      "recommended_time": {
+       "sec": 60,
+       "reason": "配点2点。1分。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "最小公倍数は集合・命題・整数すべてで使う。",
+      "similar_patterns": [
+       "IA_2024_本試(最小公倍数)"
+      ],
+      "diagnosis_method": "(A)『4と6の最小公倍数』を出す。誤れば基礎知識不足。",
+      "mastery_check_ideas": [
+       "【初見】6の倍数かつ9の倍数の最小の自然数。答え: 18"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表(analysis/IA_2020_本試.md)で一致。 設問の再構成に OCR 不確実の箇所あり。"
+     }
+    },
+    {
+     "id": "IA_2020_本試_D1_2_Q3",
+     "marks": [
+      "タ"
+     ],
+     "answers": {
+      "タ": "4"
+     },
+     "points": 2,
+     "accuracy_rate": null,
+     "ocr_uncertain": true,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2020年度 大学入試センター試験 本試験 数学Ⅰ・数学A(旧課程) 第1問〔2〕 タ",
+      "unit": "IA.sets_logic",
+      "related_units": [],
+      "prerequisites": [
+       "∈, ∉, ⊂, ⊃ の区別",
+       "24 の倍数は 12 の倍数"
+      ],
+      "formulas": [
+       "要素∈集合 / 集合⊂集合"
+      ],
+      "theorems": [],
+      "difficulty": "A基本",
+      "standard_solution": "12 は24の倍数でない。12∉R(④)。要素と集合の関係なので ∈/∉ を使う。",
+      "efficient_solution": "12÷24 が割り切れないので 12∉R と即答。",
+      "alt_solutions": [],
+      "focus_points": [
+       "セソ(=12)と R",
+       "要素と集合の関係(⊂ではなく ∈)",
+       "選択肢が = ⊂ ⊃ ∈ ∉"
+      ],
+      "thought_process": "12 は『数(要素)』、R は『集合』 → 要素と集合の関係なので ∈ か ∉ → 12 は24の倍数でない → ∉。『⊂』は集合どうしの関係なので不適。",
+      "why_formula": "選択肢の記号の種類を先に確認するのが最短。",
+      "formula_triggers": [
+       "数と集合の関係",
+       "選択肢に ∈, ∉"
+      ],
+      "guidance_intent": "前問の12を使って、要素と集合の記号を使い分けさせる。",
+      "use_previous": "Q2 の 12 をそのまま使う。",
+      "skippable_calc": [
+       "24の倍数かどうかだけ判定"
+      ],
+      "unnecessary_values": [
+       "P∩Q の全要素"
+      ],
+      "choice_methods": [
+       "∈/∉ と ⊂/⊃ を分けて、要素・集合のどちらかで選択肢を半分に絞る"
+      ],
+      "time_tips": [
+       {
+        "tip": "記号の種類で絞る",
+        "conditions": "選択肢に ∈ と ⊂ が混ざっているとき",
+        "exceptions": "すべて集合の関係のとき",
+        "risk": "12 を集合と見て ⊂ を選ぶ"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "タ",
+        "wrong": "⓪(=)",
+        "thinking": "P∩Q と R を比べて等しいと誤る"
+       },
+       {
+        "mark": "タ",
+        "wrong": "①(⊂)",
+        "thinking": "要素と集合の区別がつかない"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "要素と集合の記号の区別がつかない",
+        "category": "基礎知識不足"
+       }
+      ],
+      "inefficient_correct": [
+       "P∩Q の要素を列挙"
+      ],
+      "skills_needed": [
+       "IA-NL-S6"
+      ],
+      "recommended_time": {
+       "sec": 60,
+       "reason": "配点2点。1分。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "要素∈集合、集合⊂集合の区別は命題・集合の基本。",
+      "similar_patterns": [
+       "IA_2025_本試(集合の記号)"
+      ],
+      "diagnosis_method": "(A)『12 は R の要素か』と(B)『P∩Q と R の包含関係』を別々に出す。Aを誤る → 基礎知識不足。",
+      "mastery_check_ideas": [
+       "【初見】6の倍数かつ9の倍数の最小数 18 は 36の倍数の集合 R に属するか。答え: 属さない(18∉R)"
+      ]
+     },
+     "strategy_tags": [
+      "選択肢活用"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表(analysis/IA_2020_本試.md)で一致。 選択肢の並びは OCR が崩れており推定。"
+     }
+    },
+    {
+     "id": "IA_2020_本試_D1_2_Q4",
+     "marks": [
+      "チ"
+     ],
+     "answers": {
+      "チ": "3"
+     },
+     "points": 2,
+     "accuracy_rate": null,
+     "ocr_uncertain": true,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2020年度 大学入試センター試験 本試験 数学Ⅰ・数学A(旧課程) 第1問〔2〕 チ",
+      "unit": "IA.sets_logic",
+      "related_units": [],
+      "prerequisites": [
+       "反例=仮定を満たし結論を満たさない例",
+       "命題 (p かつ q)⇒r"
+      ],
+      "formulas": [
+       "命題 p⇒q の反例:p を満たし q を満たさない要素"
+      ],
+      "theorems": [],
+      "difficulty": "B標準",
+      "standard_solution": "12 は p かつ q を満たすが r を満たさない。よって 12 は命題『(p かつ q)⇒r』の反例(チ=③)。",
+      "efficient_solution": "『仮定は真、結論は偽』となる命題を選択肢から探す。12 は p, q が真・r が偽。",
+      "alt_solutions": [],
+      "focus_points": [
+       "『反例』",
+       "12 は p かつ q だが r でない",
+       "選択肢が『⇒』の向きの違い"
+      ],
+      "thought_process": "反例 → 仮定が真で結論が偽 → 12 は『p かつ q』が真、r が偽 → 『(p かつ q)⇒r』の反例。向きを逆にした r⇒(p かつ q) は 12 が仮定(r)を満たさないので反例にならない。",
+      "why_formula": "反例の定義(仮定真・結論偽)を当てはめるのが唯一の方針。具体数で真偽を並べる。",
+      "formula_triggers": [
+       "『反例』",
+       "命題の向き"
+      ],
+      "guidance_intent": "前問の 12 を使って、反例の意味を確認させる。",
+      "use_previous": "Q2 の 12 と Q3 の 12∉R。",
+      "skippable_calc": [
+       "具体数の判定のみ"
+      ],
+      "unnecessary_values": [
+       "他の反例"
+      ],
+      "choice_methods": [
+       "『⇒』の向きを固定して仮定・結論を比べる"
+      ],
+      "time_tips": [
+       {
+        "tip": "仮定真・結論偽の確認",
+        "conditions": "命題の仮定と結論が明確なとき",
+        "exceptions": "複合命題のとき",
+        "risk": "仮定と結論を逆にすると反例にならない"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "チ",
+        "wrong": "⑤など(r⇒(p かつ q))",
+        "thinking": "仮定と結論の取り違え"
+       },
+       {
+        "mark": "チ",
+        "wrong": "①など",
+        "thinking": "p⇒r のような一部の条件だけの命題を選ぶ"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "反例の定義の理解不足",
+        "category": "公式の意味の理解不足"
+       },
+       {
+        "cause": "命題の向きを読み違える",
+        "category": "問題文の読解不足"
+       }
+      ],
+      "inefficient_correct": [
+       "全選択肢について全ての要素を検証する"
+      ],
+      "skills_needed": [
+       "IA-NL-S6",
+       "IA-NL-S7"
+      ],
+      "recommended_time": {
+       "sec": 90,
+       "reason": "配点2点。1.5分。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "反例探しは『仮定真・結論偽』の1つの型。",
+      "similar_patterns": [
+       "IA_2025_本試(反例)"
+      ],
+      "diagnosis_method": "(A)『反例の定義を述べよ』と(B)『12 が p, q, r を満たすか』を別々に出す。Aを誤る → 公式の意味の理解不足、Bを誤る → 計算能力の不足。",
+      "mastery_check_ideas": [
+       "【初見】命題『6の倍数かつ9の倍数 ならば 36の倍数』の反例。答え: 18"
+      ]
+     },
+     "strategy_tags": [
+      "条件整理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表(analysis/IA_2020_本試.md)で一致。 選択肢の並びは OCR が崩れており推定。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "IA_2020_本試_D1_3",
+   "no": 1,
+   "sub": "〔3〕",
+   "title": "2次関数:平行移動した放物線と線分の共有点、頂点・y切片",
+   "units": [
+    "IA.quadratic"
+   ],
+   "points": 12,
+   "recommended_time_sec": 540,
+   "structure": {
+    "dependencies": [
+     {
+      "from": "Q1",
+      "to": "Q2",
+      "kind": "式",
+      "note": "G の式 y=(x−c)(x−c−4) から f(3)=(c−3)(c+1)"
+     },
+     {
+      "from": "Q2",
+      "to": "Q3",
+      "kind": "値",
+      "note": "範囲 2≦c≦3 を解の吟味に使う"
+     },
+     {
+      "from": "Q3",
+      "to": "Q5",
+      "kind": "値",
+      "note": "c=1+√3 を y 切片 c(c+4) に代入"
+     },
+     {
+      "from": "Q1",
+      "to": "Q4",
+      "kind": "発想",
+      "note": "2解の間隔4から頂点の y=−4(Q3 と独立)"
+     }
+    ],
+    "independent": [
+     "Q1",
+     "Q4"
+    ],
+    "solvable_without_prev": [
+     "Q1",
+     "Q4"
+    ],
+    "recovery": [
+     {
+      "at": "Q2",
+      "how": "Q1が崩れても、G は (x−c)(x−c−4) と因数分解形で書けるので自力で立て直せる"
+     },
+     {
+      "at": "Q5",
+      "how": "Q3が崩れても、Q2 の範囲を使って c²−2c−2=0 を自力で立てれば c=1+√3 に到達できる"
+     }
+    ],
+    "high_value": [
+     "Q2",
+     "Q3"
+    ],
+    "low_efficiency": [],
+    "solve_order": [
+     "Q1",
+     "Q4",
+     "Q2",
+     "Q3",
+     "Q5"
+    ],
+    "chain_risk": "Q1→Q2→Q3→Q5 が直列で、Q1 の式の誤りが全てに連鎖する。Q4(ハヒ=−4)は c を使わず2解の間隔だけで出せるので独立。Q2 で『(3,3) と (3,−3)』の読み違いをすると Q3 の吟味(2≦c≦3 の範囲)も同時に崩れるが、これは連鎖ではなく Q2 自体の読解ミス。Q4 を最初に取れる点が得点戦略(c を求める前にハヒを確保)。"
+   },
+   "questions": [
+    {
+     "id": "IA_2020_本試_D1_3_Q1",
+     "marks": [
+      "ツ",
+      "テ"
+     ],
+     "answers": {
+      "ツ": "2",
+      "テ": "4"
+     },
+     "points": 2,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2020年度 大学入試センター試験 本試験 数学Ⅰ・数学A(旧課程) 第1問〔3〕 ツ・テ",
+      "unit": "IA.quadratic",
+      "related_units": [],
+      "prerequisites": [
+       "因数分解形 y=(x−α)(x−β)",
+       "展開"
+      ],
+      "formulas": [
+       "y=(x−c)(x−c−4)=x²−2(c+2)x+c(c+4)"
+      ],
+      "theorems": [],
+      "difficulty": "A基本",
+      "standard_solution": "G は x軸と (c,0), (c+4,0) で交わり x² の係数が1なので y=(x−c)(x−c−4)=x²−2(c+2)x+c(c+4)(ツ=2, テ=4)。",
+      "efficient_solution": "展開は −(2c+4)x と c(c+4) の2項だけ。頂点の x が c+2 になることで −2(c+2) を即確認。",
+      "alt_solutions": [],
+      "focus_points": [
+       "『2点 (c,0), (c+4,0) を通る』",
+       "x² の係数が1",
+       "解答欄が x²−2(c+ツ)x+c(c+テ)"
+      ],
+      "thought_process": "x軸上の2点を通る放物線 → 因数分解形 y=a(x−c)(x−c−4) → y=x² の平行移動なので a=1 → 展開すると x の係数 −(2c+4)=−2(c+2)、定数項 c(c+4)。",
+      "why_formula": "2点が x軸上にあるので『解から作る因数分解形』が最短。頂点の x=(c+c+4)/2=c+2 から −2(c+2) を確認できる。",
+      "formula_triggers": [
+       "x軸上の2点",
+       "平行移動(x² の係数1)"
+      ],
+      "guidance_intent": "式の形を欄に合わせて作らせる、次問以降の土台。",
+      "use_previous": "なし(〔3〕の最初)。",
+      "skippable_calc": [
+       "展開は2項のみ"
+      ],
+      "unnecessary_values": [
+       "頂点の y 座標(Q4 で使う)"
+      ],
+      "choice_methods": [
+       "なし(数値記入)"
+      ],
+      "time_tips": [
+       {
+        "tip": "頂点の x=c+2 から係数を確認",
+        "conditions": "2解が分かっているとき",
+        "exceptions": "2次の係数が1でないときは掛け算が必要",
+        "risk": "頂点の確認を省略して展開すると、c(c+4) と c²+4 を取り違える"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ツ,テ",
+        "wrong": "4, 2",
+        "thinking": "(x−c)(x−c−4) の展開で x の係数と定数項の c+4 の位置を取り違える"
+       },
+       {
+        "mark": "ツ",
+        "wrong": "1",
+        "thinking": "2(c+1) と書く(解の和を c+(c+4) の半分でなく c+1 と誤る)"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "展開の計算ミス",
+        "category": "計算能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "y=x²+bx+c と置いて2点の条件を連立する"
+      ],
+      "skills_needed": [
+       "IA-QF-S3",
+       "IA-QF-S1"
+      ],
+      "recommended_time": {
+       "sec": 120,
+       "reason": "配点2点。2分。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "『2解が分かる2次関数』は因数分解形で書く。",
+      "similar_patterns": [
+       "IA_2024_本試(2次関数)"
+      ],
+      "diagnosis_method": "(A)『(x−c)(x−c−4) を展開せよ』と(B)『頂点の x 座標を c で表せ』を別々に出す。Aを誤る → 計算能力の不足、Bを誤る → 基礎知識不足。",
+      "mastery_check_ideas": [
+       "【初見】y=x² を平行移動して (c,0), (c+6,0) を通る放物線の式。答え: y=x²−2(c+3)x+c(c+6)(c=0 で y=x²−6x、頂点 (3,−9) と検算済み)"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表(analysis/IA_2020_本試.md)で一致。"
+     }
+    },
+    {
+     "id": "IA_2020_本試_D1_3_Q2",
+     "marks": [
+      "ト",
+      "ナ",
+      "ニ",
+      "ヌ"
+     ],
+     "answers": {
+      "ト": "1",
+      "ナ": "0",
+      "ニ": "2",
+      "ヌ": "3"
+     },
+     "points": 4,
+     "accuracy_rate": null,
+     "ocr_uncertain": true,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2020年度 大学入試センター試験 本試験 数学Ⅰ・数学A(旧課程) 第1問〔3〕 ト〜ヌ",
+      "unit": "IA.quadratic",
+      "related_units": [],
+      "prerequisites": [
+       "線分と放物線の共有点 ⇔ x=3 での値の範囲",
+       "2次不等式の共通部分"
+      ],
+      "formulas": [
+       "f(3)=(3−c)(−1−c)=(c−3)(c+1)"
+      ],
+      "theorems": [],
+      "difficulty": "B標準",
+      "standard_solution": "線分 x=3, −3≦y≦0 と G が共有点をもつ ⇔ −3≦f(3)≦0。f(3)=(c−3)(c+1)。f(3)≦0 ⇔ −1≦c≦3。f(3)≧−3 ⇔ c²−2c≧0 ⇔ c≦0 または c≧2。共通部分:−1≦c≦0, 2≦c≦3(ト=1, ナ=0, ニ=2, ヌ=3)。",
+      "efficient_solution": "x=3 での値 f(3) は c の2次式。f(3)≦0 と ≧−3 の2条件を数直線で重ねる。",
+      "alt_solutions": [],
+      "focus_points": [
+       "『線分と共有点』",
+       "線分の両端 (3,0), (3,−3)",
+       "解答欄が −ト≦c≦ナ, ニ≦c≦ヌ"
+      ],
+      "thought_process": "線分と放物線の共有点 → 線分は縦(x=3)→ 放物線の x=3 での y の値が線分の y の範囲 [−3, 0] に入る条件 → f(3) を c で表す → −3≦f(3)≦0 の2次不等式2つ → 数直線で共通部分。解が2区間に分かれるのは f(3)≧−3 が『外側』の解だから。",
+      "why_formula": "縦の線分と曲線の共有点は、x=3 を代入した値の範囲の問題に帰着する。グラフを描いて動かすより、不等式のほうが確実。",
+      "formula_triggers": [
+       "縦の線分",
+       "x=3",
+       "f(3) の範囲"
+      ],
+      "guidance_intent": "共有点の条件を、1変数 c の2次不等式に翻訳させる。",
+      "use_previous": "Q1 の G の式 y=(x−c)(x−c−4)、そして『線分』の端点 (3,0), (3,−3)。",
+      "skippable_calc": [
+       "f(3)=(3−c)(−1−c) は因数分解形から代入して展開しない"
+      ],
+      "unnecessary_values": [
+       "線分上の個々の点"
+      ],
+      "choice_methods": [
+       "欄の形(2区間)から、f(3)≧−3 が外側の解だと推測できる"
+      ],
+      "time_tips": [
+       {
+        "tip": "因数分解形に代入",
+        "conditions": "f(3) を作るだけのとき",
+        "exceptions": "展開した形が必要なとき",
+        "risk": "展開済みの式に代入すると計算量が増えて符号ミスしやすい"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ト,ナ,ニ,ヌ",
+        "wrong": "0≦c≦2 など",
+        "thinking": "f(3)≧−3 の c²−2c≧0 の向きを誤り内側の解にする"
+       },
+       {
+        "mark": "ト,ナ",
+        "wrong": "0, 3 など",
+        "thinking": "線分を (3,0)〜(3,3) と読み f(3)≧0 側で解く"
+       },
+       {
+        "mark": "ト,ナ,ニ,ヌ",
+        "wrong": "−1≦c≦3 のみ",
+        "thinking": "f(3)≦0 だけで答える(f(3)≧−3 の条件の見落とし)"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "線分の範囲を読み違える",
+        "category": "問題文の読解不足"
+       },
+       {
+        "cause": "不等式の向きの誤り",
+        "category": "計算能力の不足"
+       },
+       {
+        "cause": "2条件の共通部分を取らない",
+        "category": "条件整理能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "グラフを c を動かしながら描いて共有点を調べる"
+      ],
+      "skills_needed": [
+       "IA-QF-S11",
+       "IA-QF-S8"
+      ],
+      "recommended_time": {
+       "sec": 300,
+       "reason": "配点4点。5分。"
+      },
+      "skip_criteria": "5分で出なければ、f(3)≦0 の解 −1≦c≦3 だけ確保してから次に進む(部分点にはならないが、残り時間で検算)。",
+      "application": "『線分・直線と放物線の共有点』は端点での値の範囲に帰着する、2次関数の頻出パターン。",
+      "similar_patterns": [
+       "IA_2025_本試(共有点)"
+      ],
+      "diagnosis_method": "(A)『f(3) を c の式で表せ』(代入)と(B)『−3≦f(3)≦0 を解け』(不等式)を別々に出す。Aを誤る → 立式能力の不足、Bを誤る → 計算能力の不足、線分の読み違い → 問題文の読解不足。",
+      "mastery_check_ideas": [
+       "【初見】y=x² を平行移動して (c,0), (c+4,0) を通る G。(2,0), (2,−3) を端点とする線分と共有点をもつ c の範囲。答え: −2≦c≦−1, 1≦c≦2(f(2)=c²−4 ∈[−3,0]。数値代入で検算済み)"
+      ]
+     },
+     "strategy_tags": [
+      "条件整理",
+      "公式選択"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表(analysis/IA_2020_本試.md)で一致。 線分の端点は OCR で (3,3) と読めたが、公式解答と整合する (3,−3) を採用した再構成。"
+     }
+    },
+    {
+     "id": "IA_2020_本試_D1_3_Q3",
+     "marks": [
+      "ネ",
+      "ノ"
+     ],
+     "answers": {
+      "ネ": "3",
+      "ノ": "3"
+     },
+     "points": 2,
+     "accuracy_rate": null,
+     "ocr_uncertain": true,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2020年度 大学入試センター試験 本試験 数学Ⅰ・数学A(旧課程) 第1問〔3〕 ネ・ノ",
+      "unit": "IA.quadratic",
+      "related_units": [],
+      "prerequisites": [
+       "2次方程式 c²−2c−2=0",
+       "解の吟味(範囲 2≦c≦3)",
+       "平行移動の量=頂点の座標"
+      ],
+      "formulas": [
+       "解の公式",
+       "頂点 (c+2, −4)"
+      ],
+      "theorems": [],
+      "difficulty": "B標準",
+      "standard_solution": "G が (3,−1) を通る → f(3)=(c−3)(c+1)=−1 → c²−2c−2=0 → c=1±√3。2≦c≦3 より c=1+√3。頂点の x 座標は c+2=3+√3 なので、y=x² を x 方向に 3+√3 平行移動(ネ+√ノ=3+√3)。",
+      "efficient_solution": "c²−2c−2=0 の解 1±√3 のうち、1+√3≒2.73 が [2,3] に入る(1−√3≒−0.73 は不適)。頂点の x は c+2。",
+      "alt_solutions": [],
+      "focus_points": [
+       "『2≦c≦3 のとき』",
+       "(3,−1) を通る",
+       "『平行移動した』の量",
+       "解答欄が ネ+√ノ"
+      ],
+      "thought_process": "『点 (3,−1) を通る』→ f(3)=−1 → c の2次方程式 → 解の公式 → 2解のうち範囲 2≦c≦3 に入る方 → c=1+√3 → 平行移動の量は頂点の x 座標 c+2 → 3+√3。誤答は 1−√3 を残すこと。",
+      "why_formula": "範囲があるときは、解の公式で解を出した後に近似値で範囲に入るかを判定する(√3≒1.73)。",
+      "formula_triggers": [
+       "範囲 2≦c≦3",
+       "(3,−1) を通る",
+       "平行移動 x 方向"
+      ],
+      "guidance_intent": "Q2 の範囲を条件として使い、2解から1つを選ばせる。",
+      "use_previous": "Q2 の範囲 2≦c≦3 と f(3)=(c−3)(c+1)。",
+      "skippable_calc": [
+       "頂点の x=c+2 を使い、展開しない"
+      ],
+      "unnecessary_values": [
+       "y 切片(Q5 で使う)"
+      ],
+      "choice_methods": [
+       "欄の形 ネ+√ノ から、c=1+√3 が 3+√3 になるのを確認"
+      ],
+      "time_tips": [
+       {
+        "tip": "近似値 √3≒1.73 で範囲判定",
+        "conditions": "根号の近似が整数に近すぎないとき",
+        "exceptions": "解が範囲の端に近い(例 2.01 vs 2)ときは不十分",
+        "risk": "近似を誤ると範囲外の解を選ぶ"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ネ,ノ",
+        "wrong": "3−√3 など",
+        "thinking": "c=1−√3 を残して頂点の x を 3−√3 とする(範囲の見落とし)"
+       },
+       {
+        "mark": "ネ,ノ",
+        "wrong": "1+√3",
+        "thinking": "平行移動の量を c とし、頂点の x 座標 c+2 でなく c を答える"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "解の吟味不足",
+        "category": "条件整理能力の不足"
+       },
+       {
+        "cause": "平行移動の量の取り違え",
+        "category": "公式の意味の理解不足"
+       }
+      ],
+      "inefficient_correct": [
+       "c の値を代入して頂点の座標を一から出す"
+      ],
+      "skills_needed": [
+       "IA-QF-S1",
+       "IA-QF-S3"
+      ],
+      "recommended_time": {
+       "sec": 180,
+       "reason": "配点2点。3分。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "『範囲がある2次方程式の解』は吟味が必須。",
+      "similar_patterns": [
+       "IA_2024_本試(平行移動)"
+      ],
+      "diagnosis_method": "(A)『c²−2c−2=0 を解け』(計算)と(B)『2≦c≦3 に入る解はどちらか』(吟味)を別々に出す。Aを誤る → 計算能力の不足、Bを誤る → 条件整理能力の不足。",
+      "mastery_check_ideas": [
+       "【初見】(c−3)(c+1)=−2 を満たす c を 2≦c≦3 の範囲で。答え: c=1+√2((c−1)²=2。1+√2≒2.41 ∈[2,3]。sympy で確認済み)"
+      ]
+     },
+     "strategy_tags": [
+      "条件整理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表(analysis/IA_2020_本試.md)で一致。 設問は Q2 の OCR 不確実の範囲設定に依存。"
+     }
+    },
+    {
+     "id": "IA_2020_本試_D1_3_Q4",
+     "marks": [
+      "ハ",
+      "ヒ"
+     ],
+     "answers": {
+      "ハ": "−",
+      "ヒ": "4"
+     },
+     "points": 2,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2020年度 大学入試センター試験 本試験 数学Ⅰ・数学A(旧課程) 第1問〔3〕 ハヒ",
+      "unit": "IA.quadratic",
+      "related_units": [],
+      "prerequisites": [
+       "頂点の y 座標=−(2解の間隔/2)²"
+      ],
+      "formulas": [
+       "y=(x−α)(x−β) の頂点の y=−((β−α)/2)²"
+      ],
+      "theorems": [],
+      "difficulty": "A基本",
+      "standard_solution": "2解の間隔が4なので、頂点の y 座標は −(4/2)²=−4。y=x² の頂点 (0,0) から y 方向に −4 平行移動(ハヒ=−4)。c の値によらない。",
+      "efficient_solution": "c を求める必要がない。2解の間隔4から −(4/2)²=−4 と即答。",
+      "alt_solutions": [],
+      "focus_points": [
+       "y 方向の平行移動量",
+       "形が y=x² と同じ(x² の係数1)",
+       "2解の間隔が一定の4"
+      ],
+      "thought_process": "y方向の平行移動量=頂点の y 座標 → 頂点は2解の中央 x=c+2 → y=(2)(−2)=−4(因数分解形に代入:(x−c)(x−c−4) に x=c+2 で 2·(−2)=−4)。c に依らず −4 と分かる。",
+      "why_formula": "c を使わず、2解の間隔だけで頂点の y が決まる。Q3 で c を求めた後に代入するより速く、c の誤りの影響を受けない。",
+      "formula_triggers": [
+       "『y 方向に』",
+       "2解の間隔が4で一定"
+      ],
+      "guidance_intent": "c を使わずに答えが出ることに気づかせる(平行移動しても形は不変)。",
+      "use_previous": "Q1 の因数分解形(2解の間隔 4)。",
+      "skippable_calc": [
+       "c の値を求めずに答える"
+      ],
+      "unnecessary_values": [
+       "c の値"
+      ],
+      "choice_methods": [
+       "なし(数値記入)"
+      ],
+      "time_tips": [
+       {
+        "tip": "2解の間隔で頂点の y を出す",
+        "conditions": "y=x² の平行移動(x² の係数1)で2解が分かっているとき",
+        "exceptions": "x² の係数が1でないとき(a(間隔/2)²)",
+        "risk": "係数 a を忘れて −(間隔/2)² とすると値がずれる"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ハ,ヒ",
+        "wrong": "+4(符号を落とす)",
+        "thinking": "頂点の y が下向きの移動(負)であることを落とす"
+       },
+       {
+        "mark": "ハ,ヒ",
+        "wrong": "−8 など",
+        "thinking": "間隔 4 をそのまま2乗して −16 や半分の 2 を使わない"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "符号の見落とし",
+        "category": "計算能力の不足"
+       },
+       {
+        "cause": "頂点と平行移動の対応が分からない",
+        "category": "公式の意味の理解不足"
+       }
+      ],
+      "inefficient_correct": [
+       "c=1+√3 を代入して頂点の y を一から計算"
+      ],
+      "skills_needed": [
+       "IA-QF-S3"
+      ],
+      "recommended_time": {
+       "sec": 60,
+       "reason": "配点2点。1分(c を求めなくても出せる)。"
+      },
+      "skip_criteria": "飛ばさない。c が出せなくてもここは取れる。",
+      "application": "y=x² の平行移動では形が変わらないので、頂点の y は2解の間隔だけで決まる。",
+      "similar_patterns": [
+       "IA_2024_本試(頂点)"
+      ],
+      "diagnosis_method": "(A)『y=(x−c)(x−c−4) の頂点の y 座標』(c を使って)と(B)『c によらないことを確認』(気づき)を別々に出す。Aを誤る → 計算能力の不足、Bに気づかない → 発想力不足。",
+      "mastery_check_ideas": [
+       "【初見】(c,0), (c+6,0) を通る放物線 y=x² の平行移動の y 方向の量。答え: −9"
+      ]
+     },
+     "strategy_tags": [
+      "計算省略"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表(analysis/IA_2020_本試.md)で一致。"
+     }
+    },
+    {
+     "id": "IA_2020_本試_D1_3_Q5",
+     "marks": [
+      "フ",
+      "ヘ",
+      "ホ"
+     ],
+     "answers": {
+      "フ": "8",
+      "ヘ": "6",
+      "ホ": "3"
+     },
+     "points": 2,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2020年度 大学入試センター試験 本試験 数学Ⅰ・数学A(旧課程) 第1問〔3〕 フ・ヘ・ホ",
+      "unit": "IA.quadratic",
+      "related_units": [],
+      "prerequisites": [
+       "y 切片は x=0 の値",
+       "c=1+√3 を c(c+4) に代入"
+      ],
+      "formulas": [
+       "y 切片=c(c+4)"
+      ],
+      "theorems": [],
+      "difficulty": "B標準",
+      "standard_solution": "G と y 軸の交点の y 座標は x=0 の値 c(c+4)。c=1+√3 を代入: (1+√3)(5+√3)=5+√3+5√3+3=8+6√3(フ+ヘ√ホ=8+6√3)。",
+      "efficient_solution": "(1+√3)(5+√3) を展開: 5, √3, 5√3, 3 の4項。√3·√3=3 を忘れない。",
+      "alt_solutions": [],
+      "focus_points": [
+       "『y 軸との交点』",
+       "c=1+√3",
+       "根号の積"
+      ],
+      "thought_process": "y軸との交点 → x=0 を代入 → c(c+4) → c は Q3 の 1+√3 → (1+√3)(5+√3) → 展開して 8+6√3。検算:1+√3≒2.73, 5+√3≒6.73 → 積≒18.4、8+6√3≒18.39 ✓。",
+      "why_formula": "近似値(2.73×6.73≒18.4)で検算できる。展開は4項。",
+      "formula_triggers": [
+       "y 軸との交点",
+       "c の値(1+√3)"
+      ],
+      "guidance_intent": "前問の c を使った最終計算。",
+      "use_previous": "Q3 の c=1+√3 と Q1 の y 切片 c(c+4)。",
+      "skippable_calc": [
+       "展開は4項のみ"
+      ],
+      "unnecessary_values": [
+       "頂点の座標"
+      ],
+      "choice_methods": [
+       "なし(数値記入)"
+      ],
+      "time_tips": [
+       {
+        "tip": "近似値 18.4 で検算",
+        "conditions": "結果が整数+根号の形のとき",
+        "exceptions": "答えが近似に近い別の数のとき",
+        "risk": "検算を省いて √3·√3 を 3 でなく √3 とする"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "フ,ヘ,ホ",
+        "wrong": "5+6√3 など",
+        "thinking": "√3·√3=3 を足し忘れて定数項を 5 とする"
+       },
+       {
+        "mark": "フ,ヘ,ホ",
+        "wrong": "4+... など",
+        "thinking": "c(c+4) を c²+4 と誤る"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "展開ミス",
+        "category": "計算能力の不足"
+       },
+       {
+        "cause": "前問の c の誤りの連鎖",
+        "category": "前問の利用不足"
+       }
+      ],
+      "inefficient_correct": [
+       "頂点形から x=0 を代入する"
+      ],
+      "skills_needed": [
+       "IA-NL-S1",
+       "IA-NL-S2"
+      ],
+      "recommended_time": {
+       "sec": 120,
+       "reason": "配点2点。2分。"
+      },
+      "skip_criteria": "ここまで来たら必ず取る。c が分かっていれば2分。",
+      "application": "2次関数の y 切片は x=0 の値。",
+      "similar_patterns": [
+       "IA_2024_本試(y切片)"
+      ],
+      "diagnosis_method": "(A)『y=x²−2(c+2)x+c(c+4) の y 切片』と(B)『(1+√3)(5+√3) の展開』を別々に出す。Aを誤る → 基礎知識不足、Bを誤る → 計算能力の不足。",
+      "mastery_check_ideas": [
+       "【初見】c=1+√2 のとき c(c+4)。答え: 7+6√2((1+√2)(5+√2)=5+√2+5√2+2。近似 2.41×6.41≒15.5 と検算済み)"
+      ]
+     },
+     "strategy_tags": [
+      "計算省略"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表(analysis/IA_2020_本試.md)で一致。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "IA_2020_本試_D2_1",
+   "no": 2,
+   "sub": "〔1〕",
+   "title": "図形と計量:角の二等分線と余弦定理・正弦定理(AD の2解の吟味と外接円)",
+   "units": [
+    "IA.geometry_metric",
+    "IA.plane_geometry"
+   ],
+   "points": 15,
+   "recommended_time_sec": 720,
+   "structure": {
+    "dependencies": [
+     {
+      "from": "Q1",
+      "to": "Q2",
+      "kind": "値",
+      "note": "BD=2 を正弦定理に使う"
+     },
+     {
+      "from": "Q1",
+      "to": "Q3",
+      "kind": "値",
+      "note": "BD=2 を AC/AD=BC/BD に使う"
+     },
+     {
+      "from": "Q3",
+      "to": "Q4",
+      "kind": "式",
+      "note": "AC=√2AD を余弦定理に代入して AD の2次方程式"
+     },
+     {
+      "from": "Q2",
+      "to": "Q4",
+      "kind": "発想",
+      "note": "∠ADC が鋭角であることで AD=2 を排除"
+     },
+     {
+      "from": "Q4",
+      "to": "Q5",
+      "kind": "値",
+      "note": "AD=1 から AB=3"
+     },
+     {
+      "from": "Q2",
+      "to": "Q5",
+      "kind": "値",
+      "note": "sin∠BCD=√7/4 から sin∠ACB を2倍角で作る"
+     }
+    ],
+    "independent": [
+     "Q1"
+    ],
+    "solvable_without_prev": [
+     "Q1"
+    ],
+    "recovery": [
+     {
+      "at": "Q3",
+      "how": "Q1が崩れても、BD は角の二等分線の定理と別の関係(AB:AC)が不明なので不可。Q1 を余弦定理で必ず確保する"
+     },
+     {
+      "at": "Q4",
+      "how": "Q3 の比 AC=√2AD が出せなくても、△ACD の余弦定理に AC=x と置いて AD を2文字で書き、別の条件が必要になるため、Q3 を確保してから Q4 に進む"
+     },
+     {
+      "at": "Q5",
+      "how": "Q4 が出せなくても、AD=1 か 2 を仮定して二等辺三角形になるかで検算し、1 を選べば Q5 に進める"
+     }
+    ],
+    "high_value": [
+     "Q4",
+     "Q5"
+    ],
+    "low_efficiency": [
+     "Q4"
+    ],
+    "solve_order": [
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q5",
+     "(余裕があれば)Q4"
+    ],
+    "chain_risk": "Q1(BD=2)が Q2・Q3 の全てに必要で、Q3(AC=√2AD)→Q4(AD の2次方程式と吟味)→Q5(AB=3)と連鎖する。Q4 の吟味で AD=2 を選ぶと Q5 の AB=4、R の値まで全て崩れる。一方 Q2(sin∠ADC)は Q4 の吟味にしか使われず Q5 とは独立に解ける。Q4 と Q5 は連鎖的失点が大きいので、Q4 の吟味を落とさないことが重要。"
+   },
+   "questions": [
+    {
+     "id": "IA_2020_本試_D2_1_Q1",
+     "marks": [
+      "ア"
+     ],
+     "answers": {
+      "ア": "2"
+     },
+     "points": 3,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2020年度 大学入試センター試験 本試験 数学Ⅰ・数学A(旧課程) 第2問〔1〕 ア",
+      "unit": "IA.geometry_metric",
+      "related_units": [],
+      "prerequisites": [
+       "余弦定理",
+       "三角形 BCD(BC=2√2, CD=√2, cos∠BCD=3/4)"
+      ],
+      "formulas": [
+       "BD²=BC²+CD²−2BC·CD·cos∠BCD"
+      ],
+      "theorems": [],
+      "difficulty": "B標準",
+      "standard_solution": "△BCD で余弦定理:BD²=(2√2)²+(√2)²−2·2√2·√2·(3/4)=8+2−6=4 → BD=2(ア=2)。",
+      "efficient_solution": "2√2·√2=4、2·4·(3/4)=6 と暗算。BD²=10−6=4。",
+      "alt_solutions": [],
+      "focus_points": [
+       "BC=2√2, CD=√2 と ∠BCD の cos",
+       "『BD=ア』",
+       "2辺と挟む角から対辺"
+      ],
+      "thought_process": "2辺とその間の角の cos が分かり、残りの辺 BD を求めたい → 余弦定理(2辺夾角→対辺)→ BC, CD, cos∠BCD が全部与えられているので代入のみ → BD²=4 → BD=2(正)。",
+      "why_formula": "3辺ではなく2辺夾角が既知で対辺を求めるので余弦定理が唯一。正弦定理は角と対辺の組が必要なので使えない。",
+      "formula_triggers": [
+       "2辺と挟む角の cos",
+       "対辺を求める"
+      ],
+      "guidance_intent": "二等分線の定理(Q3)に使う BD の値を得る。",
+      "use_previous": "なし(〔1〕の最初)。BD=2 は Q2 の正弦定理と Q3 の角の二等分線の定理で使う。",
+      "skippable_calc": [
+       "2√2·√2=4 の暗算"
+      ],
+      "unnecessary_values": [
+       "∠BCD の大きさ"
+      ],
+      "choice_methods": [
+       "なし(数値記入)"
+      ],
+      "time_tips": [
+       {
+        "tip": "暗算で代入",
+        "conditions": "値が小さい整数・簡単な根号",
+        "exceptions": "根号が複雑なとき",
+        "risk": "暗算ミスで 10−6 を 10−3 とするなど"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ア",
+        "wrong": "4",
+        "thinking": "BD²=4 のまま答えて平方根を取らない"
+       },
+       {
+        "mark": "ア",
+        "wrong": "√14 など",
+        "thinking": "2辺の積の項 2·BC·CD·cos を 2·... と係数を誤る"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "余弦定理の係数ミス",
+        "category": "計算能力の不足"
+       },
+       {
+        "cause": "平方根を取り忘れる",
+        "category": "計算能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "△BCD の高さを作って三平方で解く"
+      ],
+      "skills_needed": [
+       "IA-TR-S1"
+      ],
+      "recommended_time": {
+       "sec": 120,
+       "reason": "配点3点。2分。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "『2辺夾角→対辺』は余弦定理の基本。",
+      "similar_patterns": [
+       "IA_2024_本試(余弦定理)"
+      ],
+      "diagnosis_method": "(A)『余弦定理の式を書け』と(B)『数値を代入して BD を求めよ』を別々に出す。Aを誤る → 公式の暗記不足、Bを誤る → 計算能力の不足。",
+      "mastery_check_ideas": [
+       "【初見】△BCD で BC=3, CD=2, cos∠BCD=1/4 のとき BD。答え: BD²=9+4−3=10 → √10(2·3·2·(1/4)=3 で検算済み)"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表(analysis/IA_2020_本試.md)で一致。"
+     }
+    },
+    {
+     "id": "IA_2020_本試_D2_1_Q2",
+     "marks": [
+      "イ",
+      "ウ",
+      "エ"
+     ],
+     "answers": {
+      "イ": "1",
+      "ウ": "4",
+      "エ": "4"
+     },
+     "points": 3,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2020年度 大学入試センター試験 本試験 数学Ⅰ・数学A(旧課程) 第2問〔1〕 イウエ",
+      "unit": "IA.geometry_metric",
+      "related_units": [],
+      "prerequisites": [
+       "正弦定理",
+       "sin∠BCD=√(1−cos²)=√7/4",
+       "sin(180°−θ)=sinθ"
+      ],
+      "formulas": [
+       "BD/sin∠BCD=BC/sin∠BDC"
+      ],
+      "theorems": [],
+      "difficulty": "B標準",
+      "standard_solution": "sin∠BCD=√(1−9/16)=√7/4。正弦定理 BD/sin∠BCD=BC/sin∠BDC より sin∠BDC=BC·sin∠BCD/BD=2√2·(√7/4)/2=√14/4。∠ADC=180°−∠BDC なので sin∠ADC=sin∠BDC=√14/4(√イウ/エ=√14/4)。",
+      "efficient_solution": "sin∠BCD=√7/4 は暗算。2√2·√7=2√14 で分母 4·2=8、2√14/8=√14/4。",
+      "alt_solutions": [],
+      "focus_points": [
+       "sin∠ADC",
+       "BD=2(Q1)",
+       "辺と角の対応",
+       "∠ADC=180°−∠BDC"
+      ],
+      "thought_process": "sin を求める → 角と対辺の組が複数ある(BD と ∠BCD、BC と ∠BDC)→ 正弦定理 → ∠BCD の sin は cos から → ∠ADC は ∠BDC の補角 → sin は同じ。誤答は ∠ADC 自身の sin を cos から求めようとして符号処理を誤ること。",
+      "why_formula": "余弦定理で cos∠ADC を直接出す方法は AD が未知で使えない。正弦定理は2組の辺と角の対応だけで足りるので最短。",
+      "formula_triggers": [
+       "『sin∠ADC』",
+       "BD と ∠BCD、BC と ∠BDC の対応",
+       "補角"
+      ],
+      "guidance_intent": "正弦定理と補角の性質(sin(180°−θ)=sinθ)を組み合わせさせる。",
+      "use_previous": "Q1 の BD=2 を正弦定理に使う。",
+      "skippable_calc": [
+       "sin∠BCD の √7 は √(16−9)/4 と暗算"
+      ],
+      "unnecessary_values": [
+       "∠ADC の大きさ"
+      ],
+      "choice_methods": [
+       "なし(数値記入)"
+      ],
+      "time_tips": [
+       {
+        "tip": "正弦定理は比の式で一発",
+        "conditions": "2辺とその対角の組が2つあるとき",
+        "exceptions": "辺と角の対応を取り違えるとき",
+        "risk": "BC と ∠BDC、BD と ∠BCD の対応を逆にすると sin∠BDC=… が 2√2·2/… の別の値になる"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "イ,ウ,エ",
+        "wrong": "√14/8 など",
+        "thinking": "正弦定理で分母を 2·2=4 とせず 8 などと誤る"
+       },
+       {
+        "mark": "イ,ウ,エ",
+        "wrong": "√2/4 など",
+        "thinking": "sin∠BCD を 3/4 の補数と誤る"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "正弦定理の辺と角の対応の誤り",
+        "category": "公式の意味の理解不足"
+       },
+       {
+        "cause": "補角の sin の扱い",
+        "category": "基礎知識不足"
+       }
+      ],
+      "inefficient_correct": [
+       "余弦定理で cos∠BDC を出して sin に直す(長い)"
+      ],
+      "skills_needed": [
+       "IA-TR-S2",
+       "IA-TR-S6"
+      ],
+      "recommended_time": {
+       "sec": 180,
+       "reason": "配点3点。3分。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "sin の値を求める問題は、角と対辺の組を2つ探して正弦定理に当てはめる。",
+      "similar_patterns": [
+       "IA_2024_本試(正弦定理)"
+      ],
+      "diagnosis_method": "(A)『sin∠BCD を cos から求めよ』と(B)『正弦定理で sin∠BDC を求めよ』を別々に出す。Aを誤る → 計算能力の不足、Bを誤る → 公式の意味の理解不足。",
+      "mastery_check_ideas": [
+       "【初見】△BCD で BC=4, BD=2, cos∠BCD=√3/2 のとき sin∠BDC。答え: sin∠BCD=1/2、sin∠BDC=BC·sin/BD=4·(1/2)/2=1(∠BDC=90°。三角形が成立する数値で検算済み)"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表(analysis/IA_2020_本試.md)で一致。"
+     }
+    },
+    {
+     "id": "IA_2020_本試_D2_1_Q3",
+     "marks": [
+      "オ"
+     ],
+     "answers": {
+      "オ": "2"
+     },
+     "points": 3,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2020年度 大学入試センター試験 本試験 数学Ⅰ・数学A(旧課程) 第2問〔1〕 オ",
+      "unit": "IA.geometry_metric",
+      "related_units": [],
+      "prerequisites": [
+       "角の二等分線の定理(AB 上の分点 D について AC:BC=AD:BD)"
+      ],
+      "formulas": [
+       "角の二等分線の定理 AC:BC=AD:BD"
+      ],
+      "theorems": [],
+      "difficulty": "B標準",
+      "standard_solution": "CD が ∠ACB の二等分線なので AC:BC=AD:BD。よって AC/AD=BC/BD=2√2/2=√2(オ=2)。",
+      "efficient_solution": "2√2÷2=√2。根号の中は 2 だけ。",
+      "alt_solutions": [],
+      "focus_points": [
+       "『∠ACB の二等分線』",
+       "『AC/AD=√オ』",
+       "BD=2(Q1)",
+       "BC=2√2"
+      ],
+      "thought_process": "『∠ACB の二等分線』→ 角の二等分線の定理 → 辺の比 AC:BC=AD:BD → AC/AD=BC/BD → Q1 の BD=2 を代入 → √2。『AC/AD』を問うのが定理を使う合図。",
+      "why_formula": "AC と AD の比を直接問うので、定理から1行で出る。余弦定理などで AC, AD の長さを個別に求める必要はない。",
+      "formula_triggers": [
+       "二等分線",
+       "『AC/AD』の形",
+       "BD の値(前問)"
+      ],
+      "guidance_intent": "角の二等分線の定理を使い、次問の AD の2次方程式に必要な比 AC=√2AD を作る。",
+      "use_previous": "Q1 の BD=2 をそのまま使う。",
+      "skippable_calc": [
+       "AC, AD の長さを個別に求めない"
+      ],
+      "unnecessary_values": [
+       "AB の長さ"
+      ],
+      "choice_methods": [
+       "なし(数値記入)"
+      ],
+      "time_tips": [
+       {
+        "tip": "角の二等分線の定理で比だけ出す",
+        "conditions": "二等分線と辺の比を聞いているとき",
+        "exceptions": "長さを個別に聞かれるとき",
+        "risk": "比 AC:BC=AD:BD の対応を逆(AC:AD=BD:BC)にすると 1/√2 になる"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "オ",
+        "wrong": "1/2 など",
+        "thinking": "定理の対応を逆にして AC/AD=BD/BC=1/√2 とする"
+       },
+       {
+        "mark": "オ",
+        "wrong": "8",
+        "thinking": "BC/BD を 2√2/2=√2 でなく 2√2·2 とする"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "定理の辺の対応の誤り",
+        "category": "公式の暗記不足"
+       },
+       {
+        "cause": "前問の BD を使わない",
+        "category": "前問の利用不足"
+       }
+      ],
+      "inefficient_correct": [
+       "余弦定理で AC, AD を別々に求める"
+      ],
+      "skills_needed": [
+       "IA-GE-S5",
+       "IA-GE-S7"
+      ],
+      "recommended_time": {
+       "sec": 60,
+       "reason": "配点3点。1分。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "角の二等分線の定理は内角の二等分線(内分)・外角(外分)ともに使う。",
+      "similar_patterns": [
+       "IA_2024_追試(二等分線)"
+      ],
+      "diagnosis_method": "(A)『角の二等分線の定理を述べよ』と(B)『AC/AD を BC, BD で表せ』を別々に出す。Aを誤る → 公式の暗記不足、Bを誤る → 公式の意味の理解不足。",
+      "mastery_check_ideas": [
+       "【初見】AB=6, AC=4, BC=5 の △ABC で ∠A の二等分線が BC と交わる点を D とするとき BD。答え: BD=3(AB:AC=BD:DC=3:2)。AD²=AB·AC−BD·DC=24−6=18 まで検算済み"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表(analysis/IA_2020_本試.md)で一致。"
+     }
+    },
+    {
+     "id": "IA_2020_本試_D2_1_Q4",
+     "marks": [
+      "カ"
+     ],
+     "answers": {
+      "カ": "1"
+     },
+     "points": 3,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2020年度 大学入試センター試験 本試験 数学Ⅰ・数学A(旧課程) 第2問〔1〕 カ",
+      "unit": "IA.geometry_metric",
+      "related_units": [],
+      "prerequisites": [
+       "余弦定理で AD の2次方程式",
+       "2解の吟味(∠ADC の鋭角・鈍角)"
+      ],
+      "formulas": [
+       "AD²=AC²+CD²−2AC·CD·cos∠ACD",
+       "∠ACD=∠BCD"
+      ],
+      "theorems": [],
+      "difficulty": "B〜C",
+      "standard_solution": "△ACD で AC=√2AD, CD=√2, cos∠ACD=3/4:AD²=2AD²+2−2·√2AD·√2·(3/4) → AD²=2AD²+2−3AD → AD²−3AD+2=0 → AD=1, 2。∠BDC は鈍角(cos∠BDC=(4+2−8)/(2·2·√2)<0)なので ∠ADC は鋭角 → cos∠ADC>0。AD=2 だと AC=2√2 で △ACD の cos∠ADC=(4+2−8)/(2·2·√2)<0(鈍角)となり矛盾。よって AD=1(カ=1)。",
+      "efficient_solution": "解が2つ出たら、鋭角・鈍角の条件で選ぶ。AD=1 のとき AC=√2=CD の二等辺三角形で ∠A=∠ADC(鋭角)となり成立。",
+      "alt_solutions": [],
+      "focus_points": [
+       "『AC/AD=√2』を使う",
+       "∠ACD=∠BCD(二等分線)で cos=3/4",
+       "2次方程式 AD²−3AD+2=0",
+       "2解の吟味"
+      ],
+      "thought_process": "AD を求める → △ACD の辺・角が AC=√2AD, CD=√2, cos∠ACD=3/4 → 余弦定理で AD の2次方程式 → AD=1, 2 → 2解が出たら吟味(∠ADC は ∠BDC の補角で鋭角)→ AD=2 は cos∠ADC<0 で不適 → AD=1。『2次方程式が2解』は『三角形が2つ作れる』ことの合図。",
+      "why_formula": "AD を求めるには AC/AD の比(Q3)を余弦定理に入れるしかない。2解のうち正しい方は『∠ADC が鋭角』の条件で決まる。AD=2 を選ぶ誤答が最も多い。",
+      "formula_triggers": [
+       "AC/AD=√2",
+       "cos∠ACD=3/4",
+       "Q2 で sin∠ADC を求めたこと(鋭角・鈍角の情報)"
+      ],
+      "guidance_intent": "Q2 の sin∠ADC(補角)と Q3 の AC=√2AD を使い、2解の吟味を要求する、第2問〔1〕の山場。",
+      "use_previous": "Q3 の AC/AD=√2、Q1 の BD=2、問題文の CD=√2・cos∠BCD=3/4(=cos∠ACD)。",
+      "skippable_calc": [
+       "2次方程式は因数分解 (AD−1)(AD−2)=0"
+      ],
+      "unnecessary_values": [
+       "AB の長さ(Q5 で使う)"
+      ],
+      "choice_methods": [
+       "なし(数値記入)。欄が1桁なので 1, 2 のどちらか"
+      ],
+      "time_tips": [
+       {
+        "tip": "2解のうち AD=1 を採用",
+        "conditions": "△ACD が AC=CD の二等辺三角形となる設定",
+        "exceptions": "AD=2 でも三角形が成立する別設定",
+        "risk": "吟味を飛ばして2解のうち大きい方を選ぶと誤答。または問題の別条件(∠ADC の鈍角・鋭角)の確認を怠る"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "カ",
+        "wrong": "2",
+        "thinking": "2解のうち AD=2 を選ぶ(解の吟味不足)"
+       },
+       {
+        "mark": "カ",
+        "wrong": "3",
+        "thinking": "AD²−3AD+2=0 の解 1, 2 を足して 3 とする(和と解の混同)"
+       },
+       {
+        "mark": "カ",
+        "wrong": "√2",
+        "thinking": "AD=CD=√2 と誤る"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "解の吟味の怠り",
+        "category": "条件整理能力の不足"
+       },
+       {
+        "cause": "角の二等分線で ∠ACD=∠BCD を使わない",
+        "category": "前問の利用不足"
+       },
+       {
+        "cause": "余弦定理の立式ミス",
+        "category": "立式能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "AD=1, 2 を作図して長さを測って判断する"
+      ],
+      "skills_needed": [
+       "IA-TR-S9",
+       "IA-TR-S1"
+      ],
+      "recommended_time": {
+       "sec": 300,
+       "reason": "配点3点。5分(吟味まで含む)。"
+      },
+      "skip_criteria": "5分で2次方程式が立たなければ、AD=1 か 2 のどちらかを仮定して AC=√2AD から二等辺三角形になる AD=1 を選ぶ(検算して確定)。",
+      "application": "『2次方程式が2解』は図形では『条件を満たす三角形が2つ』を意味し、角の鋭角・鈍角の条件で選ぶ。",
+      "similar_patterns": [
+       "IA_2024_本試(2解の吟味)",
+       "IA_2023_本試(二等分線)"
+      ],
+      "diagnosis_method": "(A)『AD²−3AD+2=0 を解け』(計算)と(B)『2解のうち ∠ADC が鋭角になるのはどちらか』(吟味)を別々に出す。Aを誤る → 計算能力の不足、Bを誤る → 条件整理能力の不足。",
+      "mastery_check_ideas": [
+       "【初見】AC=2AD, CD=3, cos∠ACD=7/8 のとき AD の2解(2, 3/2)のうち、∠ADC が鋭角となるもの。答え: AD=3/2(cos∠ADC=(9−3AD²)/(6AD)>0 ⇔ AD²<3。数値代入で検算済み)"
+      ]
+     },
+     "strategy_tags": [
+      "条件整理",
+      "見切り"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表(analysis/IA_2020_本試.md)で一致。"
+     }
+    },
+    {
+     "id": "IA_2020_本試_D2_1_Q5",
+     "marks": [
+      "キ",
+      "ク",
+      "ケ"
+     ],
+     "answers": {
+      "キ": "4",
+      "ク": "7",
+      "ケ": "7"
+     },
+     "points": 3,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2020年度 大学入試センター試験 本試験 数学Ⅰ・数学A(旧課程) 第2問〔1〕 キクケ",
+      "unit": "IA.geometry_metric",
+      "related_units": [],
+      "prerequisites": [
+       "正弦定理 2R=AB/sin∠ACB",
+       "2倍角 sin2θ=2sinθcosθ",
+       "△ABC の外接円(△BCD の外接円ではない)"
+      ],
+      "formulas": [
+       "2R=c/sinC"
+      ],
+      "theorems": [],
+      "difficulty": "B標準",
+      "standard_solution": "AB=AD+BD=1+2=3。∠ACB=2∠BCD。sin∠BCD=√7/4, cos∠BCD=3/4 より sin∠ACB=2·(√7/4)(3/4)=3√7/8。2R=AB/sin∠ACB=3/(3√7/8)=8/√7 → R=4/√7=4√7/7(キ√ク/ケ=4√7/7)。",
+      "efficient_solution": "AD=1 なら AC=√2=CD の二等辺三角形で ∠A=∠ADC → sin A=√14/4。2R=BC/sin A=2√2/(√14/4)=8/√7 → R=4√7/7(検算に使える)。",
+      "alt_solutions": [],
+      "focus_points": [
+       "『△ABC の外接円』",
+       "AB=3",
+       "∠ACB=2∠BCD",
+       "解答欄が キ√ク/ケ"
+      ],
+      "thought_process": "外接円の半径 → 正弦定理 2R=辺/sin(対角) → 辺と対角の組を探す → AB(=1+2=3)と ∠ACB(=2∠BCD)→ sin∠ACB は2倍角 → R=AB/(2 sin∠ACB)=4√7/7。誤答は △BCD の外接円と取り違えること。",
+      "why_formula": "△ABC の外接円の半径は、BC と ∠A でも AB と ∠C でも出せる。AB と ∠C の組が、Q1・Q4 の結果(AB=3)と二等分線(2倍角)に直結する。",
+      "formula_triggers": [
+       "『△ABC の外接円』(△BCD ではない)",
+       "AB=3",
+       "∠ACB=2∠BCD"
+      ],
+      "guidance_intent": "前問までの AD=1, BD=2 から AB=3 を作り、二等分線(2倍角)と正弦定理を組み合わせさせる最終問。",
+      "use_previous": "Q1 の BD=2、Q4 の AD=1、Q2 の sin∠BCD=√7/4(cos=3/4)。",
+      "skippable_calc": [
+       "別解の二等辺三角形を使えば2倍角が不要"
+      ],
+      "unnecessary_values": [
+       "AC の長さ"
+      ],
+      "choice_methods": [
+       "なし(数値記入)"
+      ],
+      "time_tips": [
+       {
+        "tip": "二等辺三角形 AC=CD から ∠A=∠ADC を使う",
+        "conditions": "AD=1 が確定したあと",
+        "exceptions": "AD=2 だと二等辺にならない",
+        "risk": "AD の誤りが前問から残っていると使えない(AD=2 では不成立)"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "キ,ク,ケ",
+        "wrong": "8/√7(有理化し忘れ)",
+        "thinking": "有理化しない形で欄に入れようとする"
+       },
+       {
+        "mark": "キ,ク,ケ",
+        "wrong": "2√7/7 など",
+        "thinking": "2R を R と取り違えて半径を2倍にする"
+       },
+       {
+        "mark": "キ,ク,ケ",
+        "wrong": "△BCD の外接円の値",
+        "thinking": "△BCD の外接円(BD/sin∠BCD)を求める"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "対象の三角形の取り違え",
+        "category": "問題文の読解不足"
+       },
+       {
+        "cause": "2倍角を使えない",
+        "category": "公式の暗記不足"
+       },
+       {
+        "cause": "前問(AD)の誤りの連鎖",
+        "category": "前問の利用不足"
+       }
+      ],
+      "inefficient_correct": [
+       "余弦定理で AC=√2, cos A を出して sin A を計算"
+      ],
+      "skills_needed": [
+       "IA-TR-S2",
+       "IA-TR-S3"
+      ],
+      "recommended_time": {
+       "sec": 240,
+       "reason": "配点3点。4分。"
+      },
+      "skip_criteria": "時間がなければ AD=1 から AC=√2=CD の二等辺三角形で sin A=√14/4 を使う近道を使う。",
+      "application": "外接円の半径は正弦定理 2R=a/sinA。対角が二等分線で2倍になる設定の時は2倍角が必須。",
+      "similar_patterns": [
+       "IA_2024_本試(外接円)"
+      ],
+      "diagnosis_method": "(A)『sin∠ACB を2倍角で求めよ』(計算)と(B)『2R=AB/sin∠ACB』(公式の適用)を別々に出す。Aを誤る → 公式の暗記不足、Bを誤る → 公式選択能力の不足。",
+      "mastery_check_ideas": [
+       "【初見】cos∠BCD=4/5, ∠ACB=2∠BCD, AB=12 のとき △ABC の外接円の半径。答え: sin∠BCD=3/5、sin∠ACB=24/25、R=12/(2·24/25)=25/4(python で検算済み)"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択",
+      "図形的処理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表(analysis/IA_2020_本試.md)で一致。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "IA_2020_本試_D2_2",
+   "no": 2,
+   "sub": "〔2〕",
+   "title": "データの分析:四分位数の性質・箱ひげ図・ヒストグラム・散布図",
+   "units": [
+    "IA.data"
+   ],
+   "points": 15,
+   "recommended_time_sec": 540,
+   "structure": {
+    "dependencies": [],
+    "independent": [
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4"
+    ],
+    "solvable_without_prev": [
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4"
+    ],
+    "recovery": [
+     {
+      "at": "Q3",
+      "how": "図が読めなければ、累積度数の位置(5・6番目など)から選択肢を消去"
+     }
+    ],
+    "high_value": [
+     "Q1"
+    ],
+    "low_efficiency": [
+     "Q2",
+     "Q3",
+     "Q4"
+    ],
+    "solve_order": [
+     "Q1",
+     "(図が読めれば)Q2",
+     "Q3",
+     "Q4"
+    ],
+    "chain_risk": "Q1〜Q4 は独立した別々のデータの問題で、1つの誤りが他へ連鎖しない。ただし Q2〜Q4 は図(箱ひげ図・ヒストグラム・散布図)の読み取りで落とすと各3点を失い、図の精度が点数に直結する。Q1(6点)は『どのようなデータでも』の反例づくりが分かれ目で、時間をかける価値が最も高い。"
+   },
+   "questions": [
+    {
+     "id": "IA_2020_本試_D2_2_Q1",
+     "marks": [
+      "コ",
+      "サ"
+     ],
+     "answers": {
+      "コ": "3",
+      "サ": "5"
+     },
+     "points": 6,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2020年度 大学入試センター試験 本試験 数学Ⅰ・数学A(旧課程) 第2問〔2〕(1) コ・サ",
+      "unit": "IA.data",
+      "related_units": [],
+      "prerequisites": [
+       "奇数個データの四分位数の位置(n=99 → 25, 50, 75 番目)",
+       "『どのようなデータでも』は反例が1つあれば偽"
+      ],
+      "formulas": [
+       "Q1=x₂₅, Q2=x₅₀, Q3=x₇₅(n=99)"
+      ],
+      "theorems": [],
+      "difficulty": "B標準",
+      "standard_solution": "99個を小さい順に x₁≦…≦x₉₉ とすると Q1=x₂₅、中央値=x₅₀、Q3=x₇₅(いずれも実際の観測値)。③最大値を1個削除すると98個、下半分49個の中央値は x₂₅ のまま → Q1 不変(正)。⑤残るのは x₂₅〜x₇₅ で、最小 Q1、最大 Q3 → 範囲=Q3−Q1=四分位範囲(正)。②④は同じ値(タイ)があると崩れ、⓪①は外れ値で反例が作れる。順不同で ③, ⑤(コ=3, サ=5)。",
+      "efficient_solution": "全部が同じ値のデータ(99個とも5)を想定すると、②(中央値より小さい観測値は49個:実際は0個)と④(残り51個:実際は99個)が即偽。",
+      "alt_solutions": [],
+      "focus_points": [
+       "『どのようなデータでも成り立つ』",
+       "99個(奇数)",
+       "四分位数の定義",
+       "⓪〜⑤の6つの記述"
+      ],
+      "thought_process": "『どのようなデータでも』→ 反例を探す → 反例の作り方は『全部同じ値』『外れ値』『タイ』→ 各記述にこれを当てる → 全部同じ値で ②④ が偽 → 外れ値で ⓪① が偽 → 残る ③⑤ が真(位置 x₂₅, x₇₅ で確認)。",
+      "why_formula": "どのデータでも成り立つ=一般の証明に代わり、反例を作れば偽、作れなければ真と判断する。位置(x₂₅ など)を押さえておけば真の2つの根拠も1行で確認できる。",
+      "formula_triggers": [
+       "『どのようなデータでも』",
+       "タイ(同じ値)",
+       "外れ値"
+      ],
+      "guidance_intent": "四分位数が『実際の観測値』であること、位置で決まることを押さえさせる。",
+      "use_previous": "なし(〔2〕の最初)。",
+      "skippable_calc": [
+       "全記述を丁寧に証明せず、反例で消去する"
+      ],
+      "unnecessary_values": [
+       "平均値の具体値"
+      ],
+      "choice_methods": [
+       "②④は全部同じ値のデータで即偽、⓪①は外れ値で偽 → 残り③⑤"
+      ],
+      "time_tips": [
+       {
+        "tip": "反例で消去",
+        "conditions": "『どのデータでも』と明示されているとき",
+        "exceptions": "『このデータでは』と特定のデータが与えられているとき",
+        "risk": "具体データでは偽でも反例にならない"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "コ,サ",
+        "wrong": "②, ④",
+        "thinking": "普通のデータ(重複なし)で考えて②④を正とする(同値の見落とし)"
+       },
+       {
+        "mark": "コ,サ",
+        "wrong": "③, ②など",
+        "thinking": "③で『98個になると Q1 は24.5番目』と位置を誤る"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "反例の探し方を知らない",
+        "category": "発想力不足"
+       },
+       {
+        "cause": "四分位数の位置の理解不足",
+        "category": "基礎知識不足"
+       }
+      ],
+      "inefficient_correct": [
+       "99個の具体的なデータを作って全記述を検証する"
+      ],
+      "skills_needed": [
+       "IA-DA-S1",
+       "IA-DA-S4"
+      ],
+      "recommended_time": {
+       "sec": 240,
+       "reason": "配点6点で記述6つ。4分。"
+      },
+      "skip_criteria": "4分で全部判定できなければ、②④を『同値で偽』と消して残り4つのうち、③⑤を位置で確認して選ぶ。",
+      "application": "『どのようなデータでも』型は反例づくり(同値・外れ値・全部同じ)で消去する。",
+      "similar_patterns": [
+       "IA_2024_本試(データの性質)"
+      ],
+      "diagnosis_method": "(A)『99個のデータの Q1, Q2, Q3 は何番目の値か』(位置)と(B)『全部同じ値のデータで②④は成り立つか』(反例づくり)を別々に出す。Aを誤る → 基礎知識不足、Bを誤る → 発想力不足。",
+      "mastery_check_ideas": [
+       "【初見】51個のデータで Q1, Q2, Q3 は何番目の値か。答え: 13, 26, 39 番目(下半分25個の中央=13番目、上半分 27〜51 の中央=39番目)"
+      ]
+     },
+     "strategy_tags": [
+      "条件整理",
+      "見切り"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表(analysis/IA_2020_本試.md)で一致。 設問文は一次分析から再構成。選択肢の細部に OCR 不確実の箇所なし(解答は一致)。"
+     }
+    },
+    {
+     "id": "IA_2020_本試_D2_2_Q2",
+     "marks": [
+      "シ"
+     ],
+     "answers": {
+      "シ": "6"
+     },
+     "points": 3,
+     "accuracy_rate": null,
+     "ocr_uncertain": true,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2020年度 大学入試センター試験 本試験 数学Ⅰ・数学A(旧課程) 第2問〔2〕(2) シ",
+      "unit": "IA.data",
+      "related_units": [],
+      "prerequisites": [
+       "箱ひげ図の読み取り",
+       "四分位範囲=Q3−Q1"
+      ],
+      "formulas": [
+       "箱の長さ=四分位範囲"
+      ],
+      "theorems": [],
+      "difficulty": "A〜B",
+      "standard_solution": "図1(47都道府県の箱ひげ図)を読む。(I)四分位範囲≦1 は誤(1を超える県がある)、(II)並びが中央値順であるかは誤、(III)P1 の最大値と P47 の最小値の差が1.5以上は正 → 誤・誤・正=⑥(解答から逆算)。",
+      "efficient_solution": "全47個を見ず、(I)は箱が最も長いものだけ、(II)は中央値の並びが崩れている所を1つ探す。(III)は P1 の最大値と P47 の最小値の差だけ。",
+      "alt_solutions": [],
+      "focus_points": [
+       "図1",
+       "3つの記述(I)(II)(III)",
+       "P1 と P47"
+      ],
+      "thought_process": "『箱ひげ図の正誤』→ 各記述を図の特定の部分(箱の長さ、中央値の位置、ひげの端)に対応させる → 全体を見るのでなく、反例になる1つの県を探す → 誤・誤・正。",
+      "why_formula": "全体を見渡して判断するより、各記述が偽になる反例を1つ探すほうが速い。",
+      "formula_triggers": [
+       "(III) は2つの端の値の比較だけ",
+       "(I) は『すべての県で』"
+      ],
+      "guidance_intent": "箱ひげ図の4つの量(最小・Q1・中央値・Q3・最大)を使い分けさせる。",
+      "use_previous": "なし(Q1 の四分位数の理解は共通)。",
+      "skippable_calc": [
+       "47県を全部見ない"
+      ],
+      "unnecessary_values": [
+       "平均値"
+      ],
+      "choice_methods": [
+       "⑥が誤誤正を表す選択肢"
+      ],
+      "time_tips": [
+       {
+        "tip": "反例1つで偽を確定",
+        "conditions": "『すべて』『常に』の記述",
+        "exceptions": "『ある』の記述",
+        "risk": "偽の確定は1つで済むが、真の確定には全部の確認が必要"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "シ",
+        "wrong": "③(誤正正)",
+        "thinking": "(II)を『なんとなく並んでいる』と正と判断する"
+       },
+       {
+        "mark": "シ",
+        "wrong": "他",
+        "thinking": "(III)で箱どうし(中央値)の比較をしてしまう"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "図の読み取りの粗さ",
+        "category": "問題文の読解不足"
+       }
+      ],
+      "inefficient_correct": [
+       "全県の中央値・最大値を表にして計算"
+      ],
+      "skills_needed": [
+       "IA-DA-S15",
+       "IA-DA-S4"
+      ],
+      "recommended_time": {
+       "sec": 120,
+       "reason": "配点3点。2分。"
+      },
+      "skip_criteria": "図が読み取りにくければ飛ばして後回し(3点)。",
+      "application": "箱ひげ図の問題は、各記述が偽になる反例を探す。",
+      "similar_patterns": [
+       "IA_2024_本試(箱ひげ図)"
+      ],
+      "diagnosis_method": "(A)『箱の長さが表す量』(基礎知識)と(B)『P1 の最大値と P47 の最小値の差』(図の読み取り)を別々に出す。Aを誤る → 基礎知識不足、Bを誤る → 問題文の読解不足。",
+      "mastery_check_ideas": [
+       "【初見】箱ひげ図で最小3, Q1=5, 中央値=7, Q3=10, 最大=14 のとき、範囲と四分位範囲。答え: 範囲11, 四分位範囲5"
+      ]
+     },
+     "strategy_tags": [
+      "見切り"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表(analysis/IA_2020_本試.md)で一致。 図1が読めず、公式解答 ⑥ から逆算した説明。照合不能。"
+     }
+    },
+    {
+     "id": "IA_2020_本試_D2_2_Q3",
+     "marks": [
+      "ス"
+     ],
+     "answers": {
+      "ス": "4"
+     },
+     "points": 3,
+     "accuracy_rate": null,
+     "ocr_uncertain": true,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2020年度 大学入試センター試験 本試験 数学Ⅰ・数学A(旧課程) 第2問〔2〕(3) ス",
+      "unit": "IA.data",
+      "related_units": [],
+      "prerequisites": [
+       "ヒストグラムの累積度数から四分位数の階級を決める",
+       "偶数個データ(20個)の四分位数=下位・上位10個の中央値"
+      ],
+      "formulas": [
+       "n=20: Q1=(x₅+x₆)/2, Q2=(x₁₀+x₁₁)/2, Q3=(x₁₅+x₁₆)/2"
+      ],
+      "theorems": [],
+      "difficulty": "B標準",
+      "standard_solution": "20個のデータなので、最小値・Q1(5, 6番目の平均)・中央値(10, 11番目の平均)・Q3(15, 16番目の平均)・最大値が入る階級を累積度数で特定し、それと矛盾しない箱ひげ図を選ぶ。公式解答は④(図が読めず手順のみ)。",
+      "efficient_solution": "累積度数の表を先に作り、5・6番目、10・11番目、15・16番目がどの階級かを見る。",
+      "alt_solutions": [],
+      "focus_points": [
+       "20個",
+       "偶数個データの四分位数",
+       "階級の左を含み右を含まない"
+      ],
+      "thought_process": "ヒストグラム→箱ひげ図 → 度数から累積度数 → 5, 6番目が入る階級 → Q1 の範囲 → 中央値(10, 11番目)→ Q3(15, 16番目)→ 選択肢の箱の位置と比べる。Q1 を5番目、Q3 を15番目と1つだけ見る誤りに注意。",
+      "why_formula": "ヒストグラムから厳密な値は読めないので、階級単位で位置の矛盾を探して選択肢を消去する方法が現実的。",
+      "formula_triggers": [
+       "20個のデータ",
+       "階級"
+      ],
+      "guidance_intent": "度数分布→四分位数の対応を確認する。",
+      "use_previous": "なし。",
+      "skippable_calc": [
+       "具体値でなく階級の範囲で判断"
+      ],
+      "unnecessary_values": [
+       "平均値"
+      ],
+      "choice_methods": [
+       "選択肢の箱の位置が階級と矛盾するものを消去"
+      ],
+      "time_tips": [
+       {
+        "tip": "階級で消去",
+        "conditions": "箱の位置が階級を跨ぐとき",
+        "exceptions": "Q1 が階級の境界上のとき",
+        "risk": "境界上の値の扱いを誤る"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ス",
+        "wrong": "他の選択肢",
+        "thinking": "Q1 を5番目、Q3 を15番目と1つだけ見る(偶数個の誤り)"
+       },
+       {
+        "mark": "ス",
+        "wrong": "他",
+        "thinking": "階級の『左を含み右を含まない』を無視して境界の値の処理を誤る"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "偶数個データの四分位数の誤り",
+        "category": "基礎知識不足"
+       }
+      ],
+      "inefficient_correct": [
+       "元の20個のデータを推測して計算"
+      ],
+      "skills_needed": [
+       "IA-DA-S1",
+       "IA-DA-S15"
+      ],
+      "recommended_time": {
+       "sec": 180,
+       "reason": "配点3点。3分。"
+      },
+      "skip_criteria": "図が読めなければ飛ばす候補。",
+      "application": "度数分布から四分位数の階級を決める。",
+      "similar_patterns": [
+       "IA_2024_本試(ヒストグラム)"
+      ],
+      "diagnosis_method": "(A)『20個のデータの Q1 は何番目と何番目の平均か』(位置)と(B)『累積度数から5番目が入る階級』(読み取り)を別々に出す。Aを誤る → 基礎知識不足、Bを誤る → 問題文の読解不足。",
+      "mastery_check_ideas": [
+       "【初見】20個のデータで Q1, Q2, Q3 は何番目と何番目の平均か。答え: (5,6), (10,11), (15,16)"
+      ]
+     },
+     "strategy_tags": [
+      "見切り"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表(analysis/IA_2020_本試.md)で一致。 図2(ヒストグラム・箱ひげ図)が読めず、公式解答 ④ を前提に手順のみ記述。照合不能。"
+     }
+    },
+    {
+     "id": "IA_2020_本試_D2_2_Q4",
+     "marks": [
+      "セ"
+     ],
+     "answers": {
+      "セ": "3"
+     },
+     "points": 3,
+     "accuracy_rate": null,
+     "ocr_uncertain": true,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2020年度 大学入試センター試験 本試験 数学Ⅰ・数学A(旧課程) 第2問〔2〕(4) セ",
+      "unit": "IA.data",
+      "related_units": [],
+      "prerequisites": [
+       "散布図の補助線(傾き1の直線)",
+       "差のデータ=直線の間の点の数"
+      ],
+      "formulas": [
+       "y=x+k の直線上では y−x=k"
+      ],
+      "theorems": [],
+      "difficulty": "B標準",
+      "standard_solution": "補助線 y=x+5.5, +6.0, …, +7.5 の間に入っている点の個数が『女−男』の各階級の度数。黒丸は2個と数える。帯ごとの個数をヒストグラムと照合 → ③(図が読めず手順のみ)。",
+      "efficient_solution": "帯(直線と直線の間)ごとに点を数えてヒストグラムの度数と一致するものを選ぶ。",
+      "alt_solutions": [],
+      "focus_points": [
+       "『傾き1の直線』",
+       "差が一定の線",
+       "黒丸=2個"
+      ],
+      "thought_process": "散布図の2変数の差 → y−x=一定 は傾き1の直線 → 差の階級=直線の間の帯 → 帯の中の点の個数を数える → ヒストグラムの度数と照合。",
+      "why_formula": "個々の点の差を計算するより、補助線で帯分けして数えるほうが速く、数え漏れも少ない。",
+      "formula_triggers": [
+       "補助線",
+       "黒丸は2個"
+      ],
+      "guidance_intent": "散布図の補助線の意味(差の階級)を確認する。",
+      "use_previous": "なし。",
+      "skippable_calc": [
+       "個々の差の計算はしない"
+      ],
+      "unnecessary_values": [
+       "相関係数"
+      ],
+      "choice_methods": [
+       "度数が一致しないヒストグラムを消去"
+      ],
+      "time_tips": [
+       {
+        "tip": "帯で数える",
+        "conditions": "補助線が引かれているとき",
+        "exceptions": "補助線がないとき",
+        "risk": "線上の点を左右どちらに入れるか(階級の境界)の誤り"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "セ",
+        "wrong": "他",
+        "thinking": "黒丸(2個重なり)を1個と数える(条件の見落とし)"
+       },
+       {
+        "mark": "セ",
+        "wrong": "他",
+        "thinking": "直線上の点を左右どちらの階級に入れるか誤る"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "散布図の補助線の意味が分からない",
+        "category": "基礎知識不足"
+       },
+       {
+        "cause": "数え漏らし",
+        "category": "計算能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "全点の座標を読んで差を計算"
+      ],
+      "skills_needed": [
+       "IA-DA-S14"
+      ],
+      "recommended_time": {
+       "sec": 180,
+       "reason": "配点3点。3分。"
+      },
+      "skip_criteria": "図が読めなければ飛ばす(3点)。",
+      "application": "傾き1の補助線=差、原点を通る線=比。",
+      "similar_patterns": [
+       "IA_2024_本試(散布図)"
+      ],
+      "diagnosis_method": "(A)『y=x+6 の上の点では y−x の値はいくつか』(基礎)と(B)『帯の中の点の数』(数え上げ)を別々に出す。Aを誤る → 基礎知識不足、Bを誤る → 計算能力の不足。",
+      "mastery_check_ideas": [
+       "【初見】散布図で y=x+2 と y=x+4 の間にある点の個数が、差 y−x が 2〜4 の度数になる理由を答えよ。答え: 直線上では y−x が一定で、2直線の間の点は 2<y−x<4"
+      ]
+     },
+     "strategy_tags": [
+      "図形的処理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表(analysis/IA_2020_本試.md)で一致。 図3(散布図・ヒストグラム)が読めず、公式解答 ③ を前提に手順のみ記述。照合不能。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "IA_2020_本試_D3_1",
+   "no": 3,
+   "sub": "〔1〕",
+   "title": "場合の数と確率:確率の記述の正誤(余事象・条件付き確率)",
+   "units": [
+    "IA.probability"
+   ],
+   "points": 4,
+   "recommended_time_sec": 240,
+   "structure": {
+    "dependencies": [],
+    "independent": [
+     "Q1"
+    ],
+    "solvable_without_prev": [
+     "Q1"
+    ],
+    "recovery": [],
+    "high_value": [
+     "Q1"
+    ],
+    "low_efficiency": [],
+    "solve_order": [
+     "Q1"
+    ],
+    "chain_risk": "〔1〕は独立した1つの小問で連鎖はない。〔2〕とも独立。"
+   },
+   "questions": [
+    {
+     "id": "IA_2020_本試_D3_1_Q1",
+     "marks": [
+      "ア",
+      "イ"
+     ],
+     "answers": {
+      "ア": "0",
+      "イ": "2"
+     },
+     "points": 4,
+     "accuracy_rate": null,
+     "ocr_uncertain": true,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2020年度 大学入試センター試験 本試験 数学Ⅰ・数学A(旧課程) 第3問〔1〕 ア・イ",
+      "unit": "IA.probability",
+      "related_units": [],
+      "prerequisites": [
+       "余事象",
+       "組合せの確率",
+       "条件付き確率(ベイズ型)",
+       "相対度数と確率の区別"
+      ],
+      "formulas": [
+       "P(少なくとも1回)=1−P(全部外れ)",
+       "P(A|B)=P(A∩B)/P(B)"
+      ],
+      "theorems": [],
+      "difficulty": "B標準",
+      "standard_solution": "⓪ 1−(1/2)⁵=31/32≒0.969>0.95 → 正。② 全 C(5,2)=10 通り、同じ文字になるのは2通りで、異なる確率 8/10=4/5 → 正。①(5回中3回赤=確率3/5)は観測結果であり確率ではない → 誤。③は条件付き確率で 81/82≒0.988(p≦0.9 の推定は誤)。正しいのは ⓪, ②(順不同)。",
+      "efficient_solution": "⓪は 1−(1/2)⁵ を暗算(31/32)。②は余事象(同じ文字)で 1−2/10。",
+      "alt_solutions": [],
+      "focus_points": [
+       "『少なくとも』",
+       "『相対度数』",
+       "条件付き確率",
+       "選択肢が⓪〜③"
+      ],
+      "thought_process": "確率の記述の正誤 → ⓪『少なくとも』→ 余事象 → 1−(1/2)⁵ → 数値化。②『異なる』→ 全体 C(5,2)=10、同じが2 → 余事象 8/10。①『観測結果の割合=確率?』は偽の典型。③『条件付き確率』は分母に注意。",
+      "why_formula": "『少なくとも』は余事象が最短。①のような『観測された割合=真の確率』の誤りは、統計的な確率の定義(理論)と実験結果の違いで判断する。",
+      "formula_triggers": [
+       "『少なくとも』",
+       "『同じ文字』『異なる』",
+       "観測結果と確率の違い"
+      ],
+      "guidance_intent": "確率の基本概念を正誤で確認させる。",
+      "use_previous": "なし。",
+      "skippable_calc": [
+       "⓪は 31/32≒0.969 で判断"
+      ],
+      "unnecessary_values": [
+       "⓪の厳密な確率値"
+      ],
+      "choice_methods": [
+       "正誤が分かれる記述を先に判定して2つ選ぶ"
+      ],
+      "time_tips": [
+       {
+        "tip": "⓪を余事象で一発",
+        "conditions": "『少なくとも1回』",
+        "exceptions": "『ちょうど1回』のとき",
+        "risk": "余事象を誤って使うとちょうど1回と取り違える"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ア,イ",
+        "wrong": "⓪,①",
+        "thinking": "①(観測された割合=確率)を正とする(知識不足)"
+       },
+       {
+        "mark": "ア,イ",
+        "wrong": "②,③",
+        "thinking": "③で 0.9×0.9=0.81 を p とする(条件付き確率の分母を忘れる)"
+       },
+       {
+        "mark": "イ",
+        "wrong": "他",
+        "thinking": "②で同じカードを区別せず数えて全事象を誤る"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "確率の定義の理解不足",
+        "category": "公式の意味の理解不足"
+       },
+       {
+        "cause": "余事象を使えない",
+        "category": "公式選択能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "全事象を樹形図で書き出す"
+      ],
+      "skills_needed": [
+       "IA-PR-S1",
+       "IA-PR-S3"
+      ],
+      "recommended_time": {
+       "sec": 240,
+       "reason": "配点4点。4分。"
+      },
+      "skip_criteria": "4分で判定しきれなければ、確実に正と分かる⓪を取って残りの1つを推測する。",
+      "application": "確率の正誤問題は、『少なくとも=余事象』『観測割合≠確率』を軸に判断。",
+      "similar_patterns": [
+       "IA_2024_本試(確率の正誤)"
+      ],
+      "diagnosis_method": "(A)『5回投げて少なくとも1回表の確率』(余事象)と(B)『5回中3回赤だったとき、赤の確率は3/5と言えるか』(概念)を別々に出す。Aを誤る → 公式選択能力の不足、Bを誤る → 公式の意味の理解不足。",
+      "mastery_check_ideas": [
+       "【初見】コインを4回投げて少なくとも1回表が出る確率。答え: 15/16(1−1/16)"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択",
+      "見切り"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表(analysis/IA_2020_本試.md)で一致。 ③ の記述は OCR 不確実(『p≦0.9』の推定)。アイは ⓪, ② と公式解答に一致。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "IA_2020_本試_D3_2",
+   "no": 3,
+   "sub": "〔2〕",
+   "title": "場合の数と確率:持ち点が再び0で終了するコイン投げ(反復試行・条件付き確率)",
+   "units": [
+    "IA.probability",
+    "IA.counting"
+   ],
+   "points": 16,
+   "recommended_time_sec": 720,
+   "structure": {
+    "dependencies": [
+     {
+      "from": "Q1",
+      "to": "Q2",
+      "kind": "発想",
+      "note": "持ち点の推移(表+2・裏−1)の考え方"
+     },
+     {
+      "from": "Q2",
+      "to": "Q3",
+      "kind": "値",
+      "note": "3回後に0点になる条件"
+     },
+     {
+      "from": "Q3",
+      "to": "Q4",
+      "kind": "値",
+      "note": "3回後に0点になる3通りを5回の列から除く"
+     },
+     {
+      "from": "Q4",
+      "to": "Q5",
+      "kind": "値",
+      "note": "7通りを条件付き確率の分母に使う"
+     }
+    ],
+    "independent": [
+     "Q1"
+    ],
+    "solvable_without_prev": [
+     "Q1",
+     "Q2"
+    ],
+    "recovery": [
+     {
+      "at": "Q4",
+      "how": "Q3 が崩れても、5回で4点になる10通りから、最初の3回で0点になる列を自分で数え直せる"
+     },
+     {
+      "at": "Q5",
+      "how": "Q4 が崩れても、終了時4点の列を全部書き出せば分母が自力で出せる"
+     }
+    ],
+    "high_value": [
+     "Q3",
+     "Q4"
+    ],
+    "low_efficiency": [
+     "Q5"
+    ],
+    "solve_order": [
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4",
+     "(余裕があれば)Q5"
+    ],
+    "chain_risk": "Q1→Q2→Q3→Q4→Q5 の直列。Q3 の『3通り』を誤ると Q4 の7通りが崩れ、Q5 の分母・分子も連鎖する。連鎖とは別に、Q4 の『終了列の除外』を忘れる誤り(5/16)と Q5 の除外忘れ(6/7)は読解・条件整理の単独ミス。Q1・Q2 は独立で確実に取れる。"
+   },
+   "questions": [
+    {
+     "id": "IA_2020_本試_D3_2_Q1",
+     "marks": [
+      "ウ",
+      "エ",
+      "オ",
+      "カ"
+     ],
+     "answers": {
+      "ウ": "1",
+      "エ": "4",
+      "オ": "1",
+      "カ": "2"
+     },
+     "points": 4,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2020年度 大学入試センター試験 本試験 数学Ⅰ・数学A(旧課程) 第3問〔2〕(1) ウエ・オカ",
+      "unit": "IA.probability",
+      "related_units": [],
+      "prerequisites": [
+       "反復試行",
+       "持ち点の推移(表 +2, 裏 −1)"
+      ],
+      "formulas": [
+       "2回後の持ち点=(表の回数)×2−(裏の回数)"
+      ],
+      "theorems": [],
+      "difficulty": "A基本",
+      "standard_solution": "2回後に −2点:裏裏のみ → (1/2)²=1/4(ウ/エ=1/4)。1点:表裏または裏表 → 2·(1/4)=1/2(オ/カ=1/2)。",
+      "efficient_solution": "4通り(表表, 表裏, 裏表, 裏裏)の合計点 4, 1, 1, −2 を並べて数える。",
+      "alt_solutions": [],
+      "focus_points": [
+       "『2回後』",
+       "表 +2、裏 −1",
+       "持ち点が −2、1"
+      ],
+      "thought_process": "2回後の持ち点 → 4通りを全部書き出す → 各合計 → 表表:4、表裏・裏表:1、裏裏:−2 → 該当する通りの数/4。問題文の OCR で『加える』と読めた裏の1点が実は『引く』だったことに注意(−2点が起こるので)。",
+      "why_formula": "2回の場合は4通りしかないので、確率の公式でなく書き出しが確実。",
+      "formula_triggers": [
+       "2回後",
+       "持ち点の値"
+      ],
+      "guidance_intent": "最初の2回の確率を確認し、(2)(3)(4)の土台にする。",
+      "use_previous": "なし。",
+      "skippable_calc": [
+       "書き出しのみ"
+      ],
+      "unnecessary_values": [
+       "3回以降"
+      ],
+      "choice_methods": [
+       "なし(数値記入)"
+      ],
+      "time_tips": [
+       {
+        "tip": "4通りの書き出し",
+        "conditions": "回数が少ないとき",
+        "exceptions": "回数が増えると樹形図が大きくなる",
+        "risk": "3回以上では漏れが出る"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "オ,カ",
+        "wrong": "1, 4",
+        "thinking": "1点になるのを『表裏』だけとして 1/4 とする"
+       },
+       {
+        "mark": "ウ,エ",
+        "wrong": "1, 2",
+        "thinking": "裏裏を『−2』でなく『−1』と読む"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "書き出しの漏れ",
+        "category": "計算能力の不足"
+       },
+       {
+        "cause": "加点・減点の読み違い",
+        "category": "問題文の読解不足"
+       }
+      ],
+      "inefficient_correct": [
+       "反復試行の公式を使う"
+      ],
+      "skills_needed": [
+       "IA-PR-S2"
+      ],
+      "recommended_time": {
+       "sec": 90,
+       "reason": "配点4点。1.5分。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "2回までなら書き出しで全てを数える。",
+      "similar_patterns": [
+       "IA_2024_本試(確率)"
+      ],
+      "diagnosis_method": "(A)『表表, 表裏, 裏表, 裏裏 の合計点』(書き出し)と(B)『点が1点になる確率』(数え上げ)を別々に出す。Aを誤る → 問題文の読解不足、Bを誤る → 条件整理能力の不足。",
+      "mastery_check_ideas": [
+       "【初見】表 +3、裏 −1 で3回後に 5 点になる確率。答え: 3/8(表2回・裏1回 → C(3,2)/8)"
+      ]
+     },
+     "strategy_tags": [
+      "条件整理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表(analysis/IA_2020_本試.md)で一致。 『裏で1点を加える』は OCR で、公式解答と整合する『1点を引く』と再構成。"
+     }
+    },
+    {
+     "id": "IA_2020_本試_D3_2_Q2",
+     "marks": [
+      "キ"
+     ],
+     "answers": {
+      "キ": "3"
+     },
+     "points": 2,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2020年度 大学入試センター試験 本試験 数学Ⅰ・数学A(旧課程) 第3問〔2〕(2) キ",
+      "unit": "IA.probability",
+      "related_units": [],
+      "prerequisites": [
+       "持ち点が再び0になる条件 2h−t=0",
+       "h=表の回数, t=裏の回数"
+      ],
+      "formulas": [
+       "2h−t=0 ⇔ t=2h"
+      ],
+      "theorems": [],
+      "difficulty": "B標準",
+      "standard_solution": "表 h 回、裏 t 回で 2h−t=0 → t=2h。最短は h=1, t=2 の3回後(キ=3)。h=2, t=4 は6回必要で、5回以内では不可。",
+      "efficient_solution": "t=2h → 最小の h=1 で3回。5回までなので3回のみ(6回は範囲外)。",
+      "alt_solutions": [],
+      "focus_points": [
+       "『再び0点になる』",
+       "5回まで",
+       "表+2、裏−1"
+      ],
+      "thought_process": "『0に戻る』→ 表の回数 h、裏の回数 t とおく → 2h−t=0 → t=2h → 全体の回数 3h → h=1 なら3回、h=2 なら6回 → 5回までなので3回後のみ。",
+      "why_formula": "式 2h=t を立てて、回数 3h≦5 を調べるのが最速。書き出しでは3回後を見落としがち。",
+      "formula_triggers": [
+       "『再び0』",
+       "最大5回"
+      ],
+      "guidance_intent": "持ち点が0に戻る回数が3回に限られることを見抜かせる。",
+      "use_previous": "Q1 の持ち点の考え方。",
+      "skippable_calc": [
+       "h=1 のみ"
+      ],
+      "unnecessary_values": [
+       "6回以降"
+      ],
+      "choice_methods": [
+       "なし(数値記入)"
+      ],
+      "time_tips": [
+       {
+        "tip": "t=2h から回数を3の倍数と見抜く",
+        "conditions": "表+2、裏−1 のとき",
+        "exceptions": "配点が違うルールのとき",
+        "risk": "ルールを変えると回数の倍数が変わる"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "キ",
+        "wrong": "2",
+        "thinking": "2回後に0点になると誤る(表裏で 2−1=1 と気づかない)"
+       },
+       {
+        "mark": "キ",
+        "wrong": "6",
+        "thinking": "6回後も数える(5回までの制約の見落とし)"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "条件の見落とし",
+        "category": "問題文の読解不足"
+       }
+      ],
+      "inefficient_correct": [
+       "全ての列を書き出す"
+      ],
+      "skills_needed": [
+       "IA-PR-S11"
+      ],
+      "recommended_time": {
+       "sec": 90,
+       "reason": "配点2点。1.5分。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "『再び0点』は2h=t の式で回数を決める。",
+      "similar_patterns": [
+       "IA_2024_本試(推移)"
+      ],
+      "diagnosis_method": "(A)『2h−t=0 を立てよ』(立式)と(B)『5回以内で成立する h を求めよ』(範囲)を別々に出す。Aを誤る → 立式能力の不足、Bを誤る → 条件整理能力の不足。",
+      "mastery_check_ideas": [
+       "【初見】表+3、裏−1 のとき再び0になる最小の回数。答え: 4回(3h=t, h=1, t=3)"
+      ]
+     },
+     "strategy_tags": [
+      "条件整理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表(analysis/IA_2020_本試.md)で一致。"
+     }
+    },
+    {
+     "id": "IA_2020_本試_D3_2_Q3",
+     "marks": [
+      "ク",
+      "ケ"
+     ],
+     "answers": {
+      "ク": "3",
+      "ケ": "8"
+     },
+     "points": 3,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2020年度 大学入試センター試験 本試験 数学Ⅰ・数学A(旧課程) 第3問〔2〕(2) ク・ケ",
+      "unit": "IA.probability",
+      "related_units": [],
+      "prerequisites": [
+       "3回後に0点になる列",
+       "途中で0にならない確認"
+      ],
+      "formulas": [
+       "HTT, THT, TTH のうち初めて0になるもの"
+      ],
+      "theorems": [],
+      "difficulty": "B標準",
+      "standard_solution": "3回で再び0点になる列は、表1回・裏2回(HTT, THT, TTH)。途中(1, 2回後)で0点にならないか確認:HTT:2,1,0 / THT:−1,1,0 / TTH:−1,−2,0 → いずれも途中で0にならない。確率=3·(1/8)=3/8(ク/ケ=3/8)。",
+      "efficient_solution": "表1・裏2 の並べ方 3 通りを数え、途中確認は『1回後・2回後に0になれない』(表+2・裏−1 では1回後0はあり得ない)で済ませる。",
+      "alt_solutions": [],
+      "focus_points": [
+       "3回後に0点",
+       "途中で0にならない",
+       "確率=列数/8"
+      ],
+      "thought_process": "『3回後に再び0点』→ 2h=t で h=1, t=2 → 並べ方 C(3,1)=3 通り → 途中で0にならない確認(1回後は 2 か −1 で 0 でない、2回後は 1, −2, 4 で 0 でない)→ 3/8。",
+      "why_formula": "反復試行 C(3,1)(1/2)³=3/8 を使う。途中の確認は性質から1行で済む。",
+      "formula_triggers": [
+       "3回後",
+       "『初めて』0点"
+      ],
+      "guidance_intent": "(2) の回数(3回)を使って確率を出す。",
+      "use_previous": "Q2 の『3回後』。",
+      "skippable_calc": [
+       "途中確認は2行"
+      ],
+      "unnecessary_values": [
+       "4, 5回後"
+      ],
+      "choice_methods": [
+       "なし(数値記入)"
+      ],
+      "time_tips": [
+       {
+        "tip": "反復試行の公式 3·(1/2)³",
+        "conditions": "列の数が少ないとき",
+        "exceptions": "途中の条件が複雑なとき",
+        "risk": "途中確認を省くと、1回後に 0 になる列を数え間違える"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ク,ケ",
+        "wrong": "1, 8 など",
+        "thinking": "並べ方 3 通りを1通りとする"
+       },
+       {
+        "mark": "ク,ケ",
+        "wrong": "3, 4",
+        "thinking": "分母を 2² と誤る(3回なのに 2³ でなく)"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "並べ方の数え間違い",
+        "category": "計算能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "全列を書き出す"
+      ],
+      "skills_needed": [
+       "IA-PR-S2",
+       "IA-PR-S11"
+      ],
+      "recommended_time": {
+       "sec": 120,
+       "reason": "配点3点。2分。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "反復試行+途中条件の確認が頻出。",
+      "similar_patterns": [
+       "IA_2024_本試(確率)"
+      ],
+      "diagnosis_method": "(A)『表1回・裏2回の列の数』(場合の数)と(B)『途中で0点にならない確認』(条件)を別々に出す。Aを誤る → 計算能力の不足、Bを誤る → 条件整理能力の不足。",
+      "mastery_check_ideas": [
+       "【初見】表+3、裏−1 で3回までの再び0点になる確率。答え: 0(3回では 3h=t が成り立たない、4回目で h=1, t=3)"
+      ]
+     },
+     "strategy_tags": [
+      "条件整理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表(analysis/IA_2020_本試.md)で一致。"
+     }
+    },
+    {
+     "id": "IA_2020_本試_D3_2_Q4",
+     "marks": [
+      "コ",
+      "サ",
+      "シ"
+     ],
+     "answers": {
+      "コ": "7",
+      "サ": "3",
+      "シ": "2"
+     },
+     "points": 4,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2020年度 大学入試センター試験 本試験 数学Ⅰ・数学A(旧課程) 第3問〔2〕(3) コ・サシ",
+      "unit": "IA.probability",
+      "related_units": [],
+      "prerequisites": [
+       "5回で4点になる列",
+       "途中で0になる列の除外"
+      ],
+      "formulas": [
+       "2h−(5−h)=4 ⇒ h=3"
+      ],
+      "theorems": [],
+      "difficulty": "B〜C",
+      "standard_solution": "終了時(5回投げ切る)に4点:2h−(5−h)=4 → h=3。C(5,3)=10 通り。このうち最初の3回で0点になって終了する列(表1・裏2 の後に残り2回が表表で4点になる列 → HTT+HH 等の3通り)を除く → 7通り。確率 7/32(コ/サシ=7/32)。",
+      "efficient_solution": "5回の列はすべて確率 1/32 で等しいので、列の個数を数えて 32 で割る。除外は『最初の3回が表1裏2、残り2回が表表』の3通りと覚える。",
+      "alt_solutions": [],
+      "focus_points": [
+       "『終了時に4点』",
+       "5回投げ切った場合のみ",
+       "3回で0になる列を除く"
+      ],
+      "thought_process": "『終了時に4点』→ 4点で終わるのは5回投げ切った場合(0点終了なら0点)→ 表3・裏2 → 10通り → ただし途中で0点になる列は終了しているので除く → 最初の3回が 0点 になる列(Q3 の3通り)に 表表 が続く列 → 10−3=7。",
+      "why_formula": "確率を式で出すより『列の個数』で処理するほうが、除外する列の特定が確実。",
+      "formula_triggers": [
+       "『終了時』",
+       "途中で0点",
+       "列の個数"
+      ],
+      "guidance_intent": "Q3 の『3回後に0点になる列』を除外に使う。",
+      "use_previous": "Q3 の『3回後に0点になる3通り』を5回の列の中から除く。",
+      "skippable_calc": [
+       "列は 32 通りで等確率"
+      ],
+      "unnecessary_values": [
+       "途中の個別の確率"
+      ],
+      "choice_methods": [
+       "なし(数値記入)"
+      ],
+      "time_tips": [
+       {
+        "tip": "列の個数で処理",
+        "conditions": "全事象が等確率の列のとき",
+        "exceptions": "確率が不均等のとき",
+        "risk": "除外した列の数を誤ると分子がずれる"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "コ,サ,シ",
+        "wrong": "5, 1, 6 (5/16)",
+        "thinking": "0点終了の列を除かずに 10/32=5/16 とする(条件の見落とし)"
+       },
+       {
+        "mark": "コ,サ,シ",
+        "wrong": "6, 3, 2",
+        "thinking": "除外を2通りだけにして 8/32 とする"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "終了条件の見落とし",
+        "category": "問題文の読解不足"
+       },
+       {
+        "cause": "除外列の数え間違い",
+        "category": "条件整理能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "各列の途中の持ち点を全て計算する"
+      ],
+      "skills_needed": [
+       "IA-PR-S11",
+       "IA-PR-S12"
+      ],
+      "recommended_time": {
+       "sec": 240,
+       "reason": "配点4点。4分。"
+      },
+      "skip_criteria": "4分で除外列が特定できなければ、Q2, Q3 の取り方で確定した 3 通りを 10 から引いて 7 と推測する。",
+      "application": "『途中で終了するルール』は終了列を除いて数える。",
+      "similar_patterns": [
+       "IA_2024_本試(確率)",
+       "IA_2023_本試(終了ルール)"
+      ],
+      "diagnosis_method": "(A)『5回で4点になる列の数』(数え上げ)と(B)『そのうち途中で0点になる列』(除外)を別々に出す。Aを誤る → 計算能力の不足、Bを誤る → 条件整理能力の不足。",
+      "mastery_check_ideas": [
+       "【初見】最大4回、表+2・裏−1、途中で0点になれば終了。終了時の持ち点が 5 点である確率。答え: 1/4(表3裏1 の4通り、すべて途中で0にならない。python で全列挙して検算済み)"
+      ]
+     },
+     "strategy_tags": [
+      "条件整理",
+      "見切り"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表(analysis/IA_2020_本試.md)で一致。"
+     }
+    },
+    {
+     "id": "IA_2020_本試_D3_2_Q5",
+     "marks": [
+      "ス",
+      "セ"
+     ],
+     "answers": {
+      "ス": "4",
+      "セ": "7"
+     },
+     "points": 3,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2020年度 大学入試センター試験 本試験 数学Ⅰ・数学A(旧課程) 第3問〔2〕(4) ス・セ",
+      "unit": "IA.probability",
+      "related_units": [],
+      "prerequisites": [
+       "条件付き確率=列の個数比",
+       "2回後に1点になる列"
+      ],
+      "formulas": [
+       "P(A|B)=n(A∩B)/n(B)"
+      ],
+      "theorems": [],
+      "difficulty": "B〜C",
+      "standard_solution": "終了時4点の7通りのうち、最初の2回が表裏または裏表(2回後に1点)の列を数える。最初が表裏のとき、残り3回は表2・裏1の3通り(HHT, HTH, THH)だが、THH は3回目が裏で3回後に0点となり終了してしまうので除く → 2通り。裏表でも同様に2通り。合計4通り。条件付き確率 4/7(ス/セ=4/7)。",
+      "efficient_solution": "(3) の7通りを分母にして、最初の2回が『表裏』『裏表』の列を数えて分子とする。個数比で処理。",
+      "alt_solutions": [],
+      "focus_points": [
+       "『終了時4点のとき』",
+       "2回後に1点",
+       "(3) の7通りが分母"
+      ],
+      "thought_process": "条件付き確率 → 『終了時に4点』が条件 → 分母は Q4 の7通り → 分子は『2回後に1点』の列 → 7通りを2回後の状態で分類すると 1点 が4通り → 4/7。分子の除外を忘れて 6/7 と誤る。",
+      "why_formula": "条件付き確率は P(A∩B)/P(B) だが、全事象が等確率の列なので『個数の比』で十分。",
+      "formula_triggers": [
+       "『条件付き確率』",
+       "(3)の7通り"
+      ],
+      "guidance_intent": "(3)で数えた7通りを分母に使い、さらにその中での分類を求める。",
+      "use_previous": "Q4 の7通り(分母)。",
+      "skippable_calc": [
+       "全て列の個数"
+      ],
+      "unnecessary_values": [
+       "確率の計算"
+      ],
+      "choice_methods": [
+       "なし(数値記入)"
+      ],
+      "time_tips": [
+       {
+        "tip": "列の個数で処理",
+        "conditions": "全事象が等確率の列のとき",
+        "exceptions": "等確率でないとき",
+        "risk": "個数比にすると誤る"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ス,セ",
+        "wrong": "6, 7",
+        "thinking": "分子の除外を忘れて 6/7(条件の見落とし)"
+       },
+       {
+        "mark": "ス,セ",
+        "wrong": "1, 4",
+        "thinking": "分子を 7 通りでなく 32 通りの中の確率と取り違える"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "条件付き確率の分母の取り違え",
+        "category": "公式の意味の理解不足"
+       },
+       {
+        "cause": "除外の見落とし",
+        "category": "条件整理能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "全7列の途中の持ち点を並べて分類する"
+      ],
+      "skills_needed": [
+       "IA-PR-S3",
+       "IA-PR-S11"
+      ],
+      "recommended_time": {
+       "sec": 180,
+       "reason": "配点3点。3分。"
+      },
+      "skip_criteria": "時間がなければ 7通りのうち 4通り(半分以上)になりそうな確率を推測し、最後に回す。",
+      "application": "条件付き確率は『条件で絞った後の個数の比』。",
+      "similar_patterns": [
+       "IA_2024_本試(条件付き確率)"
+      ],
+      "diagnosis_method": "(A)『終了時に4点になる列は何通りか』(分母)と(B)『そのうち2回後に1点の列』(分子)を別々に出す。Aを誤る → 条件整理能力の不足、Bを誤る → 計算能力の不足。",
+      "mastery_check_ideas": [
+       "【初見】最大4回、表+2・裏−1、終了時に5点のとき、2回後に1点だった条件付き確率。答え: 1/2(4通りのうち表裏・裏表の2通り。python で検算済み)"
+      ]
+     },
+     "strategy_tags": [
+      "条件整理",
+      "見切り"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表(analysis/IA_2020_本試.md)で一致。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "IA_2020_本試_D4",
+   "no": 4,
+   "sub": null,
+   "title": "整数の性質:循環小数とn進法(旧課程のみ)",
+   "units": [
+    "IA.integers"
+   ],
+   "points": 20,
+   "recommended_time_sec": 720,
+   "questions": [
+    {
+     "id": "IA_2020_本試_D4_Q1",
+     "marks": [
+      "ア",
+      "イ",
+      "ウ",
+      "エ"
+     ],
+     "answers": {
+      "ア": "2",
+      "イ": "6",
+      "ウ": "1",
+      "エ": "1"
+     },
+     "points": 3,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": true,
+     "a": {},
+     "strategy_tags": [],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "旧課程のみの内容(整数の性質:循環小数・n進法)のため、ユーザー決定(2026-12-02)により30項目の分析は省略。解答は公式正解表と一致(解答照合表)。小問配点は一次分析の配点記載(アイウエ3 / オ〜ク3 / ケ2 / コサ2 / シス3 / セソ3 / タ4)から。2.363636…=26/11。"
+     }
+    },
+    {
+     "id": "IA_2020_本試_D4_Q2",
+     "marks": [
+      "オ",
+      "カ",
+      "キ",
+      "ク"
+     ],
+     "answers": {
+      "オ": "9",
+      "カ": "6",
+      "キ": "4",
+      "ク": "8"
+     },
+     "points": 3,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": true,
+     "a": {},
+     "strategy_tags": [],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "旧課程のみの内容(整数の性質:循環小数・n進法)のため、ユーザー決定(2026-12-02)により30項目の分析は省略。解答は公式正解表と一致(解答照合表)。小問配点は一次分析の配点記載(アイウエ3 / オ〜ク3 / ケ2 / コサ2 / シス3 / セソ3 / タ4)から。y=(96+7a+b)/48。"
+     }
+    },
+    {
+     "id": "IA_2020_本試_D4_Q3",
+     "marks": [
+      "ケ",
+      "コ",
+      "サ"
+     ],
+     "answers": {
+      "ケ": "9",
+      "コ": "1",
+      "サ": "1"
+     },
+     "points": 4,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": true,
+     "a": {},
+     "strategy_tags": [],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "旧課程のみの内容(整数の性質:循環小数・n進法)のため、ユーザー決定(2026-12-02)により30項目の分析は省略。解答は公式正解表と一致(解答照合表)。小問配点は一次分析の配点記載(アイウエ3 / オ〜ク3 / ケ2 / コサ2 / シス3 / セソ3 / タ4)から。ケ/4=9/4, コサ/4=11/4。"
+     }
+    },
+    {
+     "id": "IA_2020_本試_D4_Q4",
+     "marks": [
+      "シ",
+      "ス",
+      "セ",
+      "ソ"
+     ],
+     "answers": {
+      "シ": "3",
+      "ス": "6",
+      "セ": "5",
+      "ソ": "1"
+     },
+     "points": 6,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": true,
+     "a": {},
+     "strategy_tags": [],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "旧課程のみの内容(整数の性質:循環小数・n進法)のため、ユーザー決定(2026-12-02)により30項目の分析は省略。解答は公式正解表と一致(解答照合表)。小問配点は一次分析の配点記載(アイウエ3 / オ〜ク3 / ケ2 / コサ2 / シス3 / セソ3 / タ4)から。7a+b=36, a=5, b=1。"
+     }
+    },
+    {
+     "id": "IA_2020_本試_D4_Q5",
+     "marks": [
+      "タ"
+     ],
+     "answers": {
+      "タ": "6"
+     },
+     "points": 4,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": true,
+     "a": {},
+     "strategy_tags": [],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "旧課程のみの内容(整数の性質:循環小数・n進法)のため、ユーザー決定(2026-12-02)により30項目の分析は省略。解答は公式正解表と一致(解答照合表)。小問配点は一次分析の配点記載(アイウエ3 / オ〜ク3 / ケ2 / コサ2 / シス3 / セソ3 / タ4)から。条件を満たす y の個数は6個。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "IA_2020_本試_D5",
+   "no": 5,
+   "sub": null,
+   "title": "図形の性質:チェバ・メネラウス・面積比と方べきの定理・共円",
+   "units": [
+    "IA.plane_geometry"
+   ],
+   "points": 20,
+   "recommended_time_sec": 720,
+   "structure": {
+    "dependencies": [
+     {
+      "from": "Q1",
+      "to": "Q2",
+      "kind": "発想",
+      "note": "チェバ→メネラウスで比を連鎖"
+     },
+     {
+      "from": "Q1",
+      "to": "Q3",
+      "kind": "値",
+      "note": "AG=GB(GA/AB=1/2)を △BCG のメネラウスに使う"
+     },
+     {
+      "from": "Q2",
+      "to": "Q5",
+      "kind": "値",
+      "note": "AF/FD=8 から AF=8, AD=9"
+     },
+     {
+      "from": "Q1",
+      "to": "Q5",
+      "kind": "値",
+      "note": "AG=GB から AG·AB=AB²/2"
+     },
+     {
+      "from": "Q3",
+      "to": "Q4",
+      "kind": "値",
+      "note": "FC/GF=2/7 から GF/GC=7/9 を面積比に使う"
+     },
+     {
+      "from": "Q5",
+      "to": "Q7",
+      "kind": "値",
+      "note": "AG·AB=72 が AE·AC=72 と一致"
+     },
+     {
+      "from": "Q6",
+      "to": "Q7",
+      "kind": "値",
+      "note": "AE·AC=72"
+     }
+    ],
+    "independent": [
+     "Q1",
+     "Q6"
+    ],
+    "solvable_without_prev": [
+     "Q1",
+     "Q6"
+    ],
+    "recovery": [
+     {
+      "at": "Q4",
+      "how": "Q3 が崩れても、質量法(重み 1, 1, 7)で F を CG 上の 7:2 の点と出せる"
+     },
+     {
+      "at": "Q5",
+      "how": "Q2 が崩れても、AF/FD=8 を質量法で出し直せる"
+     },
+     {
+      "at": "Q7",
+      "how": "Q5 が崩れても、AE·AC=72 が AG·AB と一致するという発想から選択肢②を選べる"
+     }
+    ],
+    "high_value": [
+     "Q1",
+     "Q5"
+    ],
+    "low_efficiency": [
+     "Q4"
+    ],
+    "solve_order": [
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q5",
+     "Q6",
+     "Q7",
+     "Q4"
+    ],
+    "chain_risk": "Q1→Q2→Q3 の比の連鎖が Q4 と Q5 の両方の前提で、チェバの AG/GB=1 を誤ると Q3, Q4, Q5 が一斉に崩れる。Q6 は AE・AC の計算で独立、Q7 は Q5 と Q6 の一致を使うため、Q5 の誤り(72 でない)が Q7 に連鎖する。Q4(4点)は面積比の立式の難しさが単独で失点の原因になりやすい(得点効率が低い)ので、Q5〜Q7(10点)を先に解くのが得点戦略。"
+   },
+   "questions": [
+    {
+     "id": "IA_2020_本試_D5_Q1",
+     "marks": [
+      "ア"
+     ],
+     "answers": {
+      "ア": "1"
+     },
+     "points": 2,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2020年度 大学入試センター試験 本試験 数学Ⅰ・数学A(旧課程) 第5問 ア",
+      "unit": "IA.plane_geometry",
+      "related_units": [],
+      "prerequisites": [
+       "チェバの定理",
+       "辺 BC を 7:1、AC を 7:1 に内分(BD:DC=7:1, CE:EA=1:7)"
+      ],
+      "formulas": [
+       "チェバ (AG/GB)(BD/DC)(CE/EA)=1"
+      ],
+      "theorems": [],
+      "difficulty": "B標準",
+      "standard_solution": "AD, BE, CG が1点 F で交わるので、チェバの定理より (AG/GB)(BD/DC)(CE/EA)=1 → (AG/GB)·7·(1/7)=1 → AG/GB=1(ア=1)。",
+      "efficient_solution": "BD/DC=7、CE/EA=1/7 の積が1になるので AG/GB=1 と暗算。",
+      "alt_solutions": [],
+      "focus_points": [
+       "『AD と BE の交点 F、直線 CF と AB の交点 G』",
+       "3直線が1点で交わる",
+       "BD:DC=7:1, CE:EA=1:7"
+      ],
+      "thought_process": "3つの線分が1点 F を通る(AD, BE, CG)→ チェバの定理 → 比を一周掛ける(AG/GB·BD/DC·CE/EA)→ 与えられた比 7 と 1/7 → 1。『3直線が1点で交わる』が合図。誤答は比の向きを逆にして 49 など。",
+      "why_formula": "辺の比だけで AG/GB を出したいので、チェバが最短。メネラウスでは直線 CG が AB 上の G を通るだけの情報が足りない。",
+      "formula_triggers": [
+       "3直線が1点",
+       "辺の比が与えられている"
+      ],
+      "guidance_intent": "チェバで比を1周させて、AG/GB を出す。AG=GB になるのは Q5 の方べきの定理で重要。",
+      "use_previous": "なし(第5問の最初)。AG/GB=1 は Q5 の AB=2AG に使う。",
+      "skippable_calc": [
+       "比の掛け算だけ"
+      ],
+      "unnecessary_values": [
+       "F の位置"
+      ],
+      "choice_methods": [
+       "なし(数値記入)"
+      ],
+      "time_tips": [
+       {
+        "tip": "チェバを一周の比で",
+        "conditions": "3直線が1点で交わるとき",
+        "exceptions": "メネラウスの場合(1直線が3辺を切るとき)",
+        "risk": "向きを逆(CE/EA でなく EA/CE)にすると 49 になる"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ア",
+        "wrong": "1/49 または 49",
+        "thinking": "CE/EA=1/7 を EA/CE=7 と逆にして 7·7=49 を掛けてしまう(チェバの比の向きの誤り)"
+       },
+       {
+        "mark": "ア",
+        "wrong": "7",
+        "thinking": "BD/DC だけを使って 7 とする"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "チェバの比の向きの誤り",
+        "category": "公式の暗記不足"
+       }
+      ],
+      "inefficient_correct": [
+       "座標を置いて交点 F を求める"
+      ],
+      "skills_needed": [
+       "IA-GE-S3"
+      ],
+      "recommended_time": {
+       "sec": 60,
+       "reason": "配点2点。1分。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "チェバとメネラウスを使い分ける:3直線が1点=チェバ、1直線が3辺と交わる=メネラウス。",
+      "similar_patterns": [
+       "IA_2024_本試(チェバ)"
+      ],
+      "diagnosis_method": "(A)『チェバの定理の式を書け』と(B)『数値を代入せよ』を別々に出す。Aを誤る → 公式の暗記不足、Bを誤る → 計算能力の不足。",
+      "mastery_check_ideas": [
+       "【初見】△ABC で BD:DC=2:1、CE:EA=1:3。AD と BE が F で交わり、CF が AB と G で交わるとき AG/GB。答え: 3/2(座標で F, G を計算して検算済み)"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表(analysis/IA_2020_本試.md)で一致。 問題文は『BC を 7:1 に内分(BD:DC=7:1)』と公式解答から再構成。"
+     }
+    },
+    {
+     "id": "IA_2020_本試_D5_Q2",
+     "marks": [
+      "イ",
+      "ウ"
+     ],
+     "answers": {
+      "イ": "1",
+      "ウ": "8"
+     },
+     "points": 2,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2020年度 大学入試センター試験 本試験 数学Ⅰ・数学A(旧課程) 第5問 イ・ウ",
+      "unit": "IA.plane_geometry",
+      "related_units": [],
+      "prerequisites": [
+       "メネラウスの定理",
+       "△ADC と直線 BE"
+      ],
+      "formulas": [
+       "メネラウス (AF/FD)(DB/BC)(CE/EA)=1"
+      ],
+      "theorems": [],
+      "difficulty": "B標準",
+      "standard_solution": "△ADC と直線 BE にメネラウス:(AF/FD)(DB/BC)(CE/EA)=1 → (AF/FD)(7/8)(1/7)=1 → AF/FD=8 → FD/AF=1/8(イ/ウ=1/8)。",
+      "efficient_solution": "7/8×1/7=1/8 なので AF/FD=8。分子・分母の巡回順に注意。",
+      "alt_solutions": [],
+      "focus_points": [
+       "『FD/AF』",
+       "直線 BE が △ADC の3辺(の延長)と交わる",
+       "DB/BC=7/8"
+      ],
+      "thought_process": "AF と FD の比 → F が AD 上 → 直線 BE が △ADC を横切る(D→B→C→E→A→F→D の巡回)→ メネラウス → 一筆書きで比を並べる → AF/FD=8 → 欄は FD/AF なので逆数 1/8。欄の分数の向きに注意。",
+      "why_formula": "比 AF:FD を直接出す手段としてメネラウスが最短。質量法(重み)で重み 1, 1, 7 の重心から AF:FD=8:1 と出す方法もある。",
+      "formula_triggers": [
+       "AF/FD",
+       "BE が △ADC を切る",
+       "DB/BC=7/8"
+      ],
+      "guidance_intent": "メネラウスの巡回順(一筆書き)を使わせる。Q1 の結果と合わせて重みを考える手もある。",
+      "use_previous": "Q1 の考え(辺の比)に続けて同様の比を使う。",
+      "skippable_calc": [
+       "巡回で比を並べるだけ"
+      ],
+      "unnecessary_values": [
+       "BF の長さ"
+      ],
+      "choice_methods": [
+       "なし(数値記入)"
+      ],
+      "time_tips": [
+       {
+        "tip": "質量法(重み)",
+        "conditions": "比が簡単な整数のとき",
+        "exceptions": "比が複雑なとき",
+        "risk": "重みの割り振りを誤ると比が逆になる"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "イ,ウ",
+        "wrong": "7, 8 など",
+        "thinking": "DB/BC を DB/DC(=7)に取り違える"
+       },
+       {
+        "mark": "イ,ウ",
+        "wrong": "8, 1",
+        "thinking": "FD/AF でなく AF/FD を答える(逆数の取り違え)"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "メネラウスの巡回順の誤り",
+        "category": "公式の暗記不足"
+       },
+       {
+        "cause": "問われた比の向きの読み違い",
+        "category": "問題文の読解不足"
+       }
+      ],
+      "inefficient_correct": [
+       "座標で F の位置を計算"
+      ],
+      "skills_needed": [
+       "IA-GE-S2"
+      ],
+      "recommended_time": {
+       "sec": 120,
+       "reason": "配点2点。2分。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "メネラウスは『一筆書きで比を並べる』。",
+      "similar_patterns": [
+       "IA_2024_本試(メネラウス)"
+      ],
+      "diagnosis_method": "(A)『メネラウスの定理の式を書け』と(B)『AF/FD を求めよ』を別々に出す。Aを誤る → 公式の暗記不足、Bを誤る → 計算能力の不足。",
+      "mastery_check_ideas": [
+       "【初見】BD:DC=2:1、CE:EA=1:3 のとき AF/FD。答え: 9/2(座標で F=A+(9/11)AD を計算して検算済み)"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表(analysis/IA_2020_本試.md)で一致。"
+     }
+    },
+    {
+     "id": "IA_2020_本試_D5_Q3",
+     "marks": [
+      "エ",
+      "オ"
+     ],
+     "answers": {
+      "エ": "2",
+      "オ": "7"
+     },
+     "points": 2,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2020年度 大学入試センター試験 本試験 数学Ⅰ・数学A(旧課程) 第5問 エ・オ",
+      "unit": "IA.plane_geometry",
+      "related_units": [],
+      "prerequisites": [
+       "メネラウス(△BCG と直線 AD)"
+      ],
+      "formulas": [
+       "メネラウス (BD/DC)(CF/FG)(GA/AB)=1"
+      ],
+      "theorems": [],
+      "difficulty": "B標準",
+      "standard_solution": "△BCG と直線 AD にメネラウス:(BD/DC)(CF/FG)(GA/AB)=1 → 7·(CF/FG)·(1/2)=1(AG/AB=1/2 は Q1 の AG=GB から)→ CF/FG=2/7。欄は FC/GF なので 2/7(エ/オ=2/7)。",
+      "efficient_solution": "7×(1/2)=7/2 なので CF/FG=2/7。",
+      "alt_solutions": [],
+      "focus_points": [
+       "『FC/GF』",
+       "直線 AD が △BCG の3辺と交わる",
+       "GA/AB=1/2(Q1 の結果)"
+      ],
+      "thought_process": "FC と GF の比 → F が CG 上 → 直線 AD が △BCG を切る → メネラウス → BD/DC=7、GA/AB=1/2(Q1 より AG=GB)→ CF/FG=2/7。Q1 の AG/GB=1 が使えることに気づくのが要点。",
+      "why_formula": "Q1 で AG=GB と分かったので △BCG に対するメネラウスが最短。重みで考えると C に重み 7、A, B に重み 1, 1 で F が CG を 2:7 に分ける。",
+      "formula_triggers": [
+       "FC/GF",
+       "GA/AB=1/2"
+      ],
+      "guidance_intent": "前問の AG/GB=1 を使って3つめの比を出させる。",
+      "use_previous": "Q1 の AG/GB=1(AG=GB, GA/AB=1/2)。",
+      "skippable_calc": [
+       "重みの割り振りで暗算"
+      ],
+      "unnecessary_values": [
+       "GF の長さ"
+      ],
+      "choice_methods": [
+       "なし(数値記入)"
+      ],
+      "time_tips": [
+       {
+        "tip": "重み(質量)で暗算",
+        "conditions": "比が整数の組のとき",
+        "exceptions": "3重みの場合の複雑な点",
+        "risk": "重みを逆に割り当てると 7/2 になる"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "エ,オ",
+        "wrong": "7, 2",
+        "thinking": "FC/GF の向きを逆にして 7/2 とする"
+       },
+       {
+        "mark": "エ,オ",
+        "wrong": "1, 7 など",
+        "thinking": "GA/AB を 1 と誤る"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "前問の利用不足",
+        "category": "前問の利用不足"
+       },
+       {
+        "cause": "比の向きの読み違い",
+        "category": "問題文の読解不足"
+       }
+      ],
+      "inefficient_correct": [
+       "座標で F, G を計算"
+      ],
+      "skills_needed": [
+       "IA-GE-S2",
+       "IA-GE-S3"
+      ],
+      "recommended_time": {
+       "sec": 120,
+       "reason": "配点2点。2分。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "メネラウス・チェバで3つの比を連鎖させる。",
+      "similar_patterns": [
+       "IA_2024_本試(比の連鎖)"
+      ],
+      "diagnosis_method": "(A)『メネラウスの式を △BCG と直線 AD で書け』と(B)『CF/FG を求めよ』を別々に出す。Aを誤る → 公式の暗記不足、Bを誤る → 前問の利用不足。",
+      "mastery_check_ideas": [
+       "【初見】BD:DC=2:1, CE:EA=1:3 のとき CF/FG。答え: 5/6(AG/GB=3/2 より AG/AB=3/5、メネラウス 2·(CF/FG)·(3/5)=1。座標計算で検算済み)"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択",
+      "誘導利用"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表(analysis/IA_2020_本試.md)で一致。"
+     }
+    },
+    {
+     "id": "IA_2020_本試_D5_Q4",
+     "marks": [
+      "カ",
+      "キ",
+      "ク"
+     ],
+     "answers": {
+      "カ": "9",
+      "キ": "5",
+      "ク": "6"
+     },
+     "points": 4,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2020年度 大学入試センター試験 本試験 数学Ⅰ・数学A(旧課程) 第5問 カキク",
+      "unit": "IA.plane_geometry",
+      "related_units": [],
+      "prerequisites": [
+       "高さが共通な三角形の面積比=底辺の比",
+       "△BCG=△ABC の1/2",
+       "GF/GC=7/9"
+      ],
+      "formulas": [
+       "面積比=底辺比(高さ共通)"
+      ],
+      "theorems": [],
+      "difficulty": "B〜C",
+      "standard_solution": "△ABC=S とする。AG=GB より △BCG=S/2。△CDG=(CD/CB)△BCG=(1/8)(S/2)=S/16。△BFG=(GF/GC)△BGC=(7/9)(S/2)=7S/18。比=(1/16)/(7/18)=18/(16·7)=9/56(カ/キク=9/56)。",
+      "efficient_solution": "S=1 とおいて、S/16 と 7S/18 の比を出す。1/16÷7/18=18/112=9/56。",
+      "alt_solutions": [],
+      "focus_points": [
+       "『△CDG の面積/△BFG の面積』",
+       "CD/CB=1/8",
+       "GF/GC=7/9(Q3 の FC/GF=2/7 より)",
+       "△BCG の共通利用"
+      ],
+      "thought_process": "面積比 → 全体の △ABC=S を基準にする → △BCG は AG=GB より S/2 → △CDG は BC 上の点 D から → CD/CB=1/8 → △BFG は GC 上の点 F から → GF/GC=7/9(FC/GF=2/7 → GF:GC=7:9)→ 比を取る。『△BCG』を共通の足場にするのが発想の核。",
+      "why_formula": "座標で面積を計算するより、高さが共通の三角形に分けて比で処理するほうが速い。途中の S は消えるので、実際は S=1 で良い。",
+      "formula_triggers": [
+       "△CDG, △BFG",
+       "D は BC 上、F は CG 上",
+       "△BCG が共通の足場"
+      ],
+      "guidance_intent": "Q1〜Q3 で求めた比を使って面積比に落とし込む総合問題。",
+      "use_previous": "Q1 の AG=GB(△BCG=S/2)、Q3 の FC/GF=2/7(GF/GC=7/9)、問題文の BD:DC=7:1(CD/CB=1/8)。",
+      "skippable_calc": [
+       "S は求めず S=1 とする"
+      ],
+      "unnecessary_values": [
+       "具体的な辺の長さ"
+      ],
+      "choice_methods": [
+       "なし(数値記入)"
+      ],
+      "time_tips": [
+       {
+        "tip": "比だけで処理",
+        "conditions": "辺の長さが不要なとき",
+        "exceptions": "辺の長さが必要な問題のとき",
+        "risk": "GF/GC を 2/9 と誤ると 9/56 が 1/... になる"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "カ,キ,ク",
+        "wrong": "7, 5, 8 など",
+        "thinking": "GF/GC を 2/7 と取り違える(FC/GF の比をそのまま使う)"
+       },
+       {
+        "mark": "カ,キ,ク",
+        "wrong": "他",
+        "thinking": "△BCG を S/3 や S と誤る"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "面積比の立式の誤り",
+        "category": "立式能力の不足"
+       },
+       {
+        "cause": "前問の比の取り違え",
+        "category": "前問の利用不足"
+       }
+      ],
+      "inefficient_correct": [
+       "座標を置いて全ての点を計算"
+      ],
+      "skills_needed": [
+       "IA-GE-S15",
+       "IA-GE-S2"
+      ],
+      "recommended_time": {
+       "sec": 360,
+       "reason": "配点4点。6分(ケコ・サシ・スへの時間を考えると目安)。"
+      },
+      "skip_criteria": "6分で出なければ飛ばす。ケコ以降のほうが解きやすい。",
+      "application": "面積比は『高さ共通なら底辺比』。三角形を足場の1つに集めて比を取る。",
+      "similar_patterns": [
+       "IA_2024_本試(面積比)"
+      ],
+      "diagnosis_method": "(A)『△BCG は △ABC の何倍か』(面積比)と(B)『GF/GC を FC/GF から求めよ』(比の変換)を別々に出す。Aを誤る → 条件整理能力の不足、Bを誤る → 計算能力の不足。",
+      "mastery_check_ideas": [
+       "【初見】△ABC=S、D は BC を 1:3 に内分、AG:GB=1:1 のとき △CDG。答え: S·(3/4)(1/2)=3S/8(CD/CB=3/4。数値で検算済み)"
+      ]
+     },
+     "strategy_tags": [
+      "図形的処理",
+      "条件整理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表(analysis/IA_2020_本試.md)で一致。"
+     }
+    },
+    {
+     "id": "IA_2020_本試_D5_Q5",
+     "marks": [
+      "ケ",
+      "コ"
+     ],
+     "answers": {
+      "ケ": "1",
+      "コ": "2"
+     },
+     "points": 4,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2020年度 大学入試センター試験 本試験 数学Ⅰ・数学A(旧課程) 第5問 ケコ",
+      "unit": "IA.plane_geometry",
+      "related_units": [],
+      "prerequisites": [
+       "方べきの定理",
+       "B, D, F, G が同一円周上"
+      ],
+      "formulas": [
+       "方べきの定理 AG·AB=AF·AD"
+      ],
+      "theorems": [],
+      "difficulty": "B標準",
+      "standard_solution": "B, D, F, G が共円なので、A からの方べき:AG·AB=AF·AD。FD=1 のとき AF/FD=8 より AF=8、AD=9 → AG·AB=72。AG=AB/2(AG=GB)より AB²/2=72 → AB²=144 → AB=12(ケコ=12)。",
+      "efficient_solution": "AG·AB=AF·AD=8·9=72、AG=AB/2 なので AB²=144 → AB=12(12²=144 は暗算)。",
+      "alt_solutions": [],
+      "focus_points": [
+       "『4点 B, D, F, G が同一円周上』",
+       "FD=1",
+       "AF/FD=8(Q2)",
+       "AG=GB(Q1)",
+       "正解 AB=12"
+      ],
+      "thought_process": "『4点が同一円周上』→ 円に関する長さの関係 → 外の点 A から2本の直線(AB と AD)が円と交わる → 方べきの定理 AG·AB=AF·AD → FD=1 と AF/FD=8 から AF=8, AD=9 → 右辺 72 → AG=AB/2 で左辺 AB²/2 → AB=12。",
+      "why_formula": "共円から使える道具は方べき・円周角。長さを求めるので方べきが唯一。FD=1 と比から AF=8, AD=9 が出る。",
+      "formula_triggers": [
+       "同一円周上",
+       "A から2本の直線",
+       "FD=1"
+      ],
+      "guidance_intent": "共円条件から方べきに持ち込み、AB を求めさせる。72 の値が後半に再登場するのが仕掛け。",
+      "use_previous": "Q2 の AF/FD=8、Q1 の AG=GB。",
+      "skippable_calc": [
+       "AB²=144 は 12² と暗算"
+      ],
+      "unnecessary_values": [
+       "円の半径"
+      ],
+      "choice_methods": [
+       "なし(数値記入)"
+      ],
+      "time_tips": [
+       {
+        "tip": "AG=AB/2 を使う",
+        "conditions": "AG=GB が分かっているとき",
+        "exceptions": "AG≠GB のとき",
+        "risk": "AG·AB を AG·GB と誤ると AB の値が別になる"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ケ,コ",
+        "wrong": "6, 0 など",
+        "thinking": "AG·GB=AF·FD と書く(方べきの適用ミス)"
+       },
+       {
+        "mark": "ケ,コ",
+        "wrong": "8, 5 など",
+        "thinking": "AD を 8 とする(AF と AD の取り違え)"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "方べきの定理の適用ミス",
+        "category": "公式選択能力の不足"
+       },
+       {
+        "cause": "AF と AD の取り違え",
+        "category": "条件整理能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "円の方程式を座標で立てる"
+      ],
+      "skills_needed": [
+       "IA-GE-S1",
+       "IA-GE-S6"
+      ],
+      "recommended_time": {
+       "sec": 150,
+       "reason": "配点4点。2.5分。"
+      },
+      "skip_criteria": "飛ばさない。Q4 が難しければ、Q5 以降を先に解く手もある(Q1〜Q3 の結果は必要)。",
+      "application": "方べきは『外の点から2本の割線』で AP·AQ=AR·AS。",
+      "similar_patterns": [
+       "IA_2024_本試(方べき)"
+      ],
+      "diagnosis_method": "(A)『方べきの定理の式を書け』と(B)『AF=8, AD=9, AG=AB/2 から AB』を別々に出す。Aを誤る → 公式の暗記不足、Bを誤る → 計算能力の不足。",
+      "mastery_check_ideas": [
+       "【初見】AF=6, AD=8、AG:GB=1:2 で B, D, F, G が共円のとき AB。答え: AB=12(AG·AB=48、AG=AB/3 → AB²=144)"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択",
+      "誘導利用"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表(analysis/IA_2020_本試.md)で一致。"
+     }
+    },
+    {
+     "id": "IA_2020_本試_D5_Q6",
+     "marks": [
+      "サ",
+      "シ"
+     ],
+     "answers": {
+      "サ": "7",
+      "シ": "2"
+     },
+     "points": 2,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2020年度 大学入試センター試験 本試験 数学Ⅰ・数学A(旧課程) 第5問 サシ",
+      "unit": "IA.plane_geometry",
+      "related_units": [],
+      "prerequisites": [
+       "AC=(8/7)AE"
+      ],
+      "formulas": [
+       "AE·AC=(8/7)·AE²"
+      ],
+      "theorems": [],
+      "difficulty": "A基本",
+      "standard_solution": "AE=3√7。E は AC を 7:1 に内分する点なので AE:EC=7:1(AE=(7/8)AC)。AC=(8/7)AE=24√7/7。AE·AC=(8/7)AE²=(8/7)·63=72(サシ=72)。",
+      "efficient_solution": "AE²=63、63×8/7=72。7 で約分できる設計。",
+      "alt_solutions": [],
+      "focus_points": [
+       "AE=3√7",
+       "AE·AC",
+       "E の内分比 7:1"
+      ],
+      "thought_process": "AE·AC の値 → AE は与えられ AC は比から → AE=(7/8)AC を AC=(8/7)AE に直す → AE·AC=(8/7)·AE²=(8/7)·63=72。Q5 の 72 と一致することが次の方べきの逆の合図。",
+      "why_formula": "AC を求めてから掛けるより、AE·AC=(8/7)AE² の形で AE² を先に計算するほうが√の処理が少ない。",
+      "formula_triggers": [
+       "AE=3√7",
+       "AE·AC",
+       "内分比"
+      ],
+      "guidance_intent": "72 という値が Q5 の AG·AB=72 と一致することに気づかせる(方べきの逆)。",
+      "use_previous": "問題文の AE=3√7、内分比 CE:EA。",
+      "skippable_calc": [
+       "AC の長さを求めない"
+      ],
+      "unnecessary_values": [
+       "AC の具体値"
+      ],
+      "choice_methods": [
+       "なし(数値記入)"
+      ],
+      "time_tips": [
+       {
+        "tip": "AE² を先に計算",
+        "conditions": "積が AE·AC=k·AE² の形のとき",
+        "exceptions": "比が分からないとき",
+        "risk": "k を誤ると 72 にならない"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "サ,シ",
+        "wrong": "63",
+        "thinking": "AE·AC=AE²=63 とする(AC=(8/7)AE を使わない)"
+       },
+       {
+        "mark": "サ,シ",
+        "wrong": "54",
+        "thinking": "AC=(8/7)AE を (7/8)AE と取り違える"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "内分比の向きの誤り",
+        "category": "条件整理能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "AC を √ のまま求めて掛ける"
+      ],
+      "skills_needed": [
+       "IA-GE-S15"
+      ],
+      "recommended_time": {
+       "sec": 60,
+       "reason": "配点2点。1分。"
+      },
+      "skip_criteria": "飛ばさない。2点で簡単。",
+      "application": "辺の積と内分比は AE·AC=k·AE² の形で処理。",
+      "similar_patterns": [
+       "IA_2024_本試(内分比と長さ)"
+      ],
+      "diagnosis_method": "(A)『AC を AE で表せ』(比)と(B)『AE·AC を求めよ』(計算)を別々に出す。Aを誤る → 条件整理能力の不足、Bを誤る → 計算能力の不足。",
+      "mastery_check_ideas": [
+       "【初見】AE=2√6、AC=(5/4)AE のとき AE·AC。答え: (5/4)·24=30"
+      ]
+     },
+     "strategy_tags": [
+      "計算省略"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表(analysis/IA_2020_本試.md)で一致。"
+     }
+    },
+    {
+     "id": "IA_2020_本試_D5_Q7",
+     "marks": [
+      "ス"
+     ],
+     "answers": {
+      "ス": "2"
+     },
+     "points": 4,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2020年度 大学入試センター試験 本試験 数学Ⅰ・数学A(旧課程) 第5問 ス",
+      "unit": "IA.plane_geometry",
+      "related_units": [],
+      "prerequisites": [
+       "方べきの定理の逆",
+       "円に内接する四角形の外角=内対角"
+      ],
+      "formulas": [
+       "方べきの逆:AG·AB=AE·AC ⇒ G, B, C, E は共円"
+      ],
+      "theorems": [],
+      "difficulty": "B標準",
+      "standard_solution": "AE·AC=72=AG·AB なので、方べきの定理の逆により4点 G, B, C, E は同一円周上。四角形 GBCE が円に内接するので、外角 ∠AEG=内対角 ∠ABC(ス=②)。",
+      "efficient_solution": "72=72 に気づけば即決。選択肢のうち『∠ABC』を選ぶだけ。",
+      "alt_solutions": [],
+      "focus_points": [
+       "AE·AC=AG·AB=72",
+       "『同一円周上』",
+       "外角=内対角"
+      ],
+      "thought_process": "角の大きさの関係を問う → ∠AEG と等しい角 → Q5 と Q6 で 72 が2回出た → 方べきの逆(AE·AC=AG·AB)→ G, B, C, E が共円 → 円に内接する四角形 GBCE の外角 ∠AEG は内対角 ∠ABC に等しい。誤答は ∠ADB(①)=B, D, F, G の円で成り立つ角を選ぶこと(どの円の話か読み違い)。",
+      "why_formula": "角を直接計算せず、共円→円周角・内接四角形の性質で等しい角を探す。AE·AC=AG·AB の一致が唯一の足場。",
+      "formula_triggers": [
+       "72 が2回登場",
+       "『同一円周上』",
+       "四角形 GBCE"
+      ],
+      "guidance_intent": "Q5, Q6 で得た2つの72から方べきの逆を使わせ、共円と角の等しさに結ぶ総合問題。",
+      "use_previous": "Q5 の AG·AB=72、Q6 の AE·AC=72。",
+      "skippable_calc": [
+       "角を計算しない"
+      ],
+      "unnecessary_values": [
+       "円の中心・半径"
+      ],
+      "choice_methods": [
+       "外角=内対角で ∠ABC(②)が唯一対応する"
+      ],
+      "time_tips": [
+       {
+        "tip": "方べきの逆",
+        "conditions": "AG·AB=AE·AC が成り立つとき",
+        "exceptions": "2つの積が等しくないとき",
+        "risk": "積が近い値で『等しい』と誤認する"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ス",
+        "wrong": "①(∠ADB)",
+        "thinking": "B, D, F, G の円の角を選ぶ(どの円の話か読み違い)"
+       },
+       {
+        "mark": "ス",
+        "wrong": "③(∠BAD)",
+        "thinking": "共円でない角を選ぶ"
+       },
+       {
+        "mark": "ス",
+        "wrong": "⓪(∠BGE)",
+        "thinking": "外角でなく内角を選ぶ"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "方べきの逆に気づかない",
+        "category": "発想力不足"
+       },
+       {
+        "cause": "どの円かの混同",
+        "category": "問題文の読解不足"
+       }
+      ],
+      "inefficient_correct": [
+       "∠AEG を座標・三角比で計算"
+      ],
+      "skills_needed": [
+       "IA-GE-S6"
+      ],
+      "recommended_time": {
+       "sec": 150,
+       "reason": "配点4点。2.5分。"
+      },
+      "skip_criteria": "72 が一致することに気づけば1分。気づけなければ ②(∠ABC)以外の選択肢の円の関係が使えないことから消去。",
+      "application": "『積が等しい=共円』は方べきの逆。前問の数値が一致したら疑う。",
+      "similar_patterns": [
+       "IA_2024_本試(方べきの逆)"
+      ],
+      "diagnosis_method": "(A)『AE·AC=AG·AB のとき4点 G, B, C, E は共円か』(逆の判定)と(B)『共円のとき ∠AEG と等しい角は』(円周角)を別々に出す。Aを誤る → 公式の意味の理解不足、Bを誤る → 図形的思考力の不足。",
+      "mastery_check_ideas": [
+       "【初見】AE·AC=40, AG·AB=40 のとき、4点 G, B, C, E が共円であることから ∠AEG と等しい角。答え: ∠ABC(外角=内対角)"
+      ]
+     },
+     "strategy_tags": [
+      "誘導利用",
+      "図形的処理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表(analysis/IA_2020_本試.md)で一致。 選択肢の対応(ス=②:∠ABC)は公式解答から。"
+     }
+    }
+   ]
+  }
+ ]
+}
