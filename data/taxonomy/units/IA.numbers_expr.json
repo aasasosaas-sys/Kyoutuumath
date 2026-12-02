@@ -1,0 +1,1556 @@
+{
+ "unit": "IA.numbers_expr",
+ "name": "数と式",
+ "skills": [
+  {
+   "id": "IA.numbers_expr.S01",
+   "name": "因数分解(たすき掛け・文字の整理)",
+   "description": "たすき掛けや、複数の文字を含む式を最低次の文字について整理する方法で因数分解する。文字係数の2次式は和と積から組を探す。",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [],
+   "cross_skills": [
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "NEW:複数の文字を含む式を最低次(指定)の文字について整理して因数分解する",
+    "NEW:たすき掛けで2次式を因数分解する",
+    "NEW:文字係数の2次式を和と積で因数分解する"
+   ],
+   "diagnostic_idea": "x²+(a+1)x+a や 2x²+5x+2 のような式を因数分解させる(文字は1つだけ)。"
+  },
+  {
+   "id": "IA.numbers_expr.S02",
+   "name": "分母の有理化(共役・分子の有理化)",
+   "description": "分母が√を含む分数を、共役な式を掛けて有理化する。(√a−√b)(√a+√b)=a−b の形を見抜き、1/(√n−k) のような式を整える。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "IA-NL-M6",
+    "NEW:共役との積が1になる有理化の組を見抜く",
+    "NEW:共役な相方の積=1を使った有理化と x²−1 の処理"
+   ],
+   "diagnostic_idea": "1/(√7−2) と 3/(2√3+√5) を有理化して簡単にさせる(整数部分は聞かない)。"
+  },
+  {
+   "id": "IA.numbers_expr.S03",
+   "name": "平方数で挟んで整数部分・小数部分を出す",
+   "description": "n²<a<(n+1)² から √a の整数部分 n を求め、小数部分を √a−n と書く。有理化してから挟む。[x]≧m を x≧m に直す条件の処理も含む。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [
+    "IA.numbers_expr.S02"
+   ],
+   "cross_skills": [
+    "X.estimation"
+   ],
+   "aliases": [
+    "IA-NL-S2",
+    "NEW:整数部分の条件 [x]≧m を x≧m に直す"
+   ],
+   "diagnostic_idea": "√21 と 3/(√7−2) の整数部分と小数部分を答えさせる。"
+  },
+  {
+   "id": "IA.numbers_expr.S04",
+   "name": "対称式を和と積だけで計算する",
+   "description": "x+k/x や α+β・αβ から x²+k²/x²、3乗、4乗、(a−b)(b−c)(c−a) などを、x 自体を求めずに計算する。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [
+    "X.reuse_previous",
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "IA-NL-S1"
+   ],
+   "diagnostic_idea": "x+1/x=3 のとき x²+1/x² と x³+1/x³ の値を求めさせる(x の値は求めさせない)。"
+  },
+  {
+   "id": "IA.numbers_expr.S05",
+   "name": "解と係数の関係・解の式を使った式の値",
+   "description": "2次方程式の解 α, β について、解の公式を使わず α²=pα+q のように次数を下げ、和と積から式の値を出す。平方完成で解を a の式で表す。",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [
+    "IA.numbers_expr.S04"
+   ],
+   "cross_skills": [
+    "X.reuse_previous"
+   ],
+   "aliases": [
+    "NEW:5/α を解と係数の関係(−2β)で有理化なしに出す",
+    "NEW:平方完成で2次方程式の解を a の式で表す"
+   ],
+   "diagnostic_idea": "x²−4x+1=0 の解 α について α²+1/α² と α³ を求めさせる。"
+  },
+  {
+   "id": "IA.numbers_expr.S06",
+   "name": "共役な相方を使って累乗の整数部分を出す",
+   "description": "α=a+√b と β=a−√b の和 α^n+β^n が整数になること、0<β<1 であることから α^n の整数部分を決める。",
+   "kind": "発想",
+   "importance": "C",
+   "depends_on": [
+    "IA.numbers_expr.S05",
+    "IA.numbers_expr.S03"
+   ],
+   "cross_skills": [
+    "X.back_solve"
+   ],
+   "aliases": [
+    "IA-NL-S12"
+   ],
+   "diagnostic_idea": "(2+√3)⁴ の整数部分を、共役 (2−√3)⁴ を使って求めさせる。"
+  },
+  {
+   "id": "IA.numbers_expr.S07",
+   "name": "符号を先に判定してから割る・不等号の向きを決める",
+   "description": "無理数係数や文字係数の数で両辺を割る・逆数をとるとき、その数の正負を先に調べて不等号の向きを決める。",
+   "kind": "知識",
+   "importance": "B",
+   "depends_on": [],
+   "cross_skills": [
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "IA-NL-S8",
+    "IA-NL-M5",
+    "IA-NL-M8",
+    "NEW:分母を払って1次不等式を解く(分母がそろうときは分子だけ比べる)"
+   ],
+   "diagnostic_idea": "(√5−2)x>1 と (2−√5)x>1 を解かせ、向きが変わる理由を問う。"
+  },
+  {
+   "id": "IA.numbers_expr.S08",
+   "name": "絶対値・√(□²) を場合分けで外す",
+   "description": "√(□²)=|□| と絶対値を、中身の符号で場合分けして外す。場合分けで得た解は範囲で吟味する。|px+q|=c の2解の対称性も使う。",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [],
+   "cross_skills": [
+    "X.case_split",
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "IA-NL-S3",
+    "IA-NL-M1",
+    "IA-NL-M7",
+    "NEW:|px+q|=c の2解の和を対称性で求める"
+   ],
+   "diagnostic_idea": "|x−2|=3x−1 と √((x−1)²) を含む方程式を、場合分けで解かせる。"
+  },
+  {
+   "id": "IA.numbers_expr.S09",
+   "name": "絶対値不等式を区間にして整数の個数を数える",
+   "description": "|x−a|<b を a−b<x<a+b に直し、区間に含まれる整数の個数や、区間の幅を求める。",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [
+    "IA.numbers_expr.S08"
+   ],
+   "cross_skills": [
+    "X.graph_thinking"
+   ],
+   "aliases": [
+    "IA-NL-S4"
+   ],
+   "diagnostic_idea": "|2x−3|≦5 を満たす整数 x の個数を数えさせる。"
+  },
+  {
+   "id": "IA.numbers_expr.S10",
+   "name": "1次不等式の解の存在・整数解の個数の条件",
+   "description": "文字係数や無理数係数の1次不等式で、解が存在する条件、整数解がちょうど k 個になる条件を、端点の等号に注意して作る。",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [
+    "IA.numbers_expr.S07",
+    "IA.numbers_expr.S09"
+   ],
+   "cross_skills": [
+    "X.check_conditions",
+    "X.case_split"
+   ],
+   "aliases": [
+    "NEW:日本語の大小比較(短い・長い・以上・未満)を不等号に直す"
+   ],
+   "diagnostic_idea": "x>a かつ x≦5 を満たす整数がちょうど3個のとき a の範囲を求めさせる。"
+  },
+  {
+   "id": "IA.numbers_expr.S11",
+   "name": "置き換えた t の範囲と解の個数の管理",
+   "description": "式の一部を t とおいたとき t の取りうる範囲(t≧0 など)を押さえ、t の解と x の解の個数の対応(重解・負の解)を調べる。",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [
+    "IA.numbers_expr.S08"
+   ],
+   "cross_skills": [
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "IA-NL-S10",
+    "IA-NL-M10"
+   ],
+   "diagnostic_idea": "t=|x| とおいた t の2次方程式が異なる2つの正の解をもつ条件から、元の方程式の解の個数を数えさせる。"
+  },
+  {
+   "id": "IA.numbers_expr.S12",
+   "name": "符号条件から式の符号を決める",
+   "description": "xy>0、x+y<0 などの条件から、x−1/x や x+y などの正負を決め、± の片方を選ぶ。",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [],
+   "cross_skills": [
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "IA-NL-S11",
+    "IA-NL-M11"
+   ],
+   "diagnostic_idea": "x²+y²=a, xy=−b のように与えて、x−y の符号を決めさせる。"
+  },
+  {
+   "id": "IA.numbers_expr.S13",
+   "name": "近似値は範囲の両端で計算し精度を上げる",
+   "description": "√a の近似値を範囲で挟んで評価し、桁が決まるまで精度を上げる。大小比較には2乗して評価し、最後に √ を戻す。",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [
+    "IA.numbers_expr.S03"
+   ],
+   "cross_skills": [
+    "X.estimation"
+   ],
+   "aliases": [
+    "IA-NL-S13",
+    "IA-NL-M12",
+    "IA-NL-M13"
+   ],
+   "diagnostic_idea": "√13 の小数第1位を、3.6²と3.7²の比較で決めさせる。"
+  },
+  {
+   "id": "IA.numbers_expr.S14",
+   "name": "循環小数・分数の筆算の余りを扱う",
+   "description": "分数を小数に直す筆算の余りの列から循環節を見つける。鳩の巣原理で周期性を説明する。",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [],
+   "cross_skills": [
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "IA-NL-S9",
+    "NEW:鳩の巣原理で周期性を示す"
+   ],
+   "diagnostic_idea": "1/7 の筆算で余りの列を書かせ、小数第50位の数字を答えさせる。"
+  },
+  {
+   "id": "IA.numbers_expr.S15",
+   "name": "二重根号・完全平方で根号を外す",
+   "description": "√(a±2√b) を (√p±√q)² の形にして外す。差が完全平方になる等式で2次の条件を1次の条件に落とす。",
+   "kind": "発想",
+   "importance": "C",
+   "depends_on": [
+    "IA.numbers_expr.S02"
+   ],
+   "cross_skills": [
+    "X.reuse_previous"
+   ],
+   "aliases": [
+    "NEW:差が完全平方になる等式で2次条件を1次条件に落とす"
+   ],
+   "diagnostic_idea": "√(7+4√3) と √(5−2√6) を二重根号を外して簡単にさせる。"
+  },
+  {
+   "id": "IA.numbers_expr.S16",
+   "name": "和が一定のペアで共通部分を置き換える",
+   "description": "(x+1)(x+4) と (x+2)(x+3) のように和が等しい2数を組にして、共通部分を t とおいて計算を楽にする。",
+   "kind": "発想",
+   "importance": "C",
+   "depends_on": [
+    "IA.numbers_expr.S01"
+   ],
+   "cross_skills": [
+    "X.calc_speed"
+   ],
+   "aliases": [
+    "NEW:和が一定の2数をペアにして共通部分で置き換える"
+   ],
+   "diagnostic_idea": "(x+1)(x+2)(x+3)(x+4) を、組を作って t とおく方針で展開させる。"
+  },
+  {
+   "id": "IA.numbers_expr.S17",
+   "name": "道のり・速さ・時間の文章題を不等式に立式する",
+   "description": "経路ごとに時間や費用の式を立て、条件を1次不等式にする。単位・定義域(0≦x≦…)に注意する。",
+   "kind": "読解",
+   "importance": "C",
+   "depends_on": [
+    "IA.numbers_expr.S10"
+   ],
+   "cross_skills": [
+    "X.modeling",
+    "X.reading_dialogue"
+   ],
+   "aliases": [
+    "NEW:道のり・速さ・時間の文章題で経路ごとに時間の式を立てる"
+   ],
+   "diagnostic_idea": "一般道 x km と高速道路 (30−x) km の所要時間の式を立てさせ、条件の不等式を作らせる。"
+  },
+  {
+   "id": "IA.numbers_expr.S18",
+   "name": "判別式と整数パラメータの数え上げ",
+   "description": "判別式 D が平方数になる整数パラメータを、候補を書き出して数える。係数が0の場合や重解の扱いにも注意する。",
+   "kind": "発想",
+   "importance": "C",
+   "depends_on": [
+    "IA.numbers_expr.S01"
+   ],
+   "cross_skills": [
+    "X.check_conditions",
+    "X.case_split"
+   ],
+   "aliases": [
+    "NEW:判別式が平方数になる整数パラメータを書き出して数える",
+    "IA-QF-S6"
+   ],
+   "diagnostic_idea": "x²−4x+c=0 が有理数解をもつ整数 c(1≦c≦4)を、D を計算して求めさせる。"
+  },
+  {
+   "id": "IA.numbers_expr.S19",
+   "name": "有理数・無理数の判定・係数比較と背理法",
+   "description": "a+b√2=0(a,b有理数)⇒a=b=0 を使って係数を比べる。移項→2乗で根号を1種類にして背理法で無理数を示す。",
+   "kind": "知識",
+   "importance": "C",
+   "depends_on": [
+    "IA.numbers_expr.S02"
+   ],
+   "cross_skills": [
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "NEW:背理法で無理数を排除する(移項→2乗で根号を1種類にして有理数=無理数の矛盾を作る)"
+   ],
+   "diagnostic_idea": "(a+√2)(3−√2) が有理数になる有理数 a を係数比較で求めさせる。"
+  },
+  {
+   "id": "IA.numbers_expr.S20",
+   "name": "誘導(具体例→一般化・前問の結果・選択肢の形)に乗る",
+   "description": "小さい数での計算から一般の式へ進む誘導を読み、前問の値を再利用する。解答欄の形や選択肢から答えの形を逆算する。",
+   "kind": "読解",
+   "importance": "B",
+   "depends_on": [],
+   "cross_skills": [
+    "X.reuse_previous",
+    "X.reading_dialogue",
+    "X.choice_elimination"
+   ],
+   "aliases": [
+    "IA-X5",
+    "IA-X2",
+    "IA-X1"
+   ],
+   "diagnostic_idea": "前問で a=2 の値を求めさせ、その値を使って a=3 の値を出させる(解法の指定つき)。"
+  },
+  {
+   "id": "IA.numbers_expr.S21",
+   "name": "必要条件・十分条件を区間の包含と反例で判定する",
+   "description": "条件を区間にして包含関係を調べ、成り立たなければ0・負の数・端点で反例を作る。",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [
+    "IA.numbers_expr.S09"
+   ],
+   "cross_skills": [
+    "X.graph_thinking",
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "IA-NL-S5",
+    "IA-NL-S6"
+   ],
+   "diagnostic_idea": "p: x²<4 と q: x<2 の必要・十分を、数直線と反例で判定させる。"
+  }
+ ],
+ "patterns": [
+  {
+   "id": "IA.numbers_expr.P01",
+   "name": "無理数の整数部分・小数部分と有理化",
+   "description": "有理化・平方数で挟む・共役を使うなどで √を含む数の整数部分・小数部分を出し、後続の計算に使う型。",
+   "typical_flow": "①有理化 ②平方数で挟んで整数部分 ③小数部分=元の数−整数部分 ④小数部分を使った式の計算・大小比較",
+   "key_skills": [
+    "IA.numbers_expr.S02",
+    "IA.numbers_expr.S03",
+    "IA.numbers_expr.S06"
+   ],
+   "frequency_note": "小問の計算ごとの誘導が多い。 [集計] 本試4問・追試7問・黒本15問(うち新課程2025年以降 15問)。",
+   "question_ids": [
+    "IA_2016_追試_D1_2_Q1",
+    "IA_2016_追試_D1_2_Q2",
+    "IA_2017_追試_D1_1_Q1",
+    "IA_2017_追試_D1_1_Q2",
+    "IA_2024_本試_D1_1_Q1",
+    "IA_2024_本試_D1_1_Q2",
+    "IA_2024_本試_D1_1_Q3",
+    "IA_2024_本試_D1_1_Q4",
+    "IA_2026_追試_D1_1_Q1",
+    "IA_2026_追試_D1_1_Q2",
+    "IA_2026_追試_D1_1_Q3",
+    "黒本2024_IA_第5回_D1_1_Q1",
+    "黒本2024_IA_第5回_D1_1_Q2",
+    "黒本2024_IA_第5回_D1_1_Q3",
+    "黒本2025_IA_第1回_D1_1_Q1",
+    "黒本2025_IA_第1回_D1_1_Q2",
+    "黒本2025_IA_第1回_D1_1_Q3",
+    "黒本2025_IA_第2回_D1_1_Q1",
+    "黒本2025_IA_第2回_D1_1_Q2",
+    "黒本2026_IA_第1回_D1_1_Q1",
+    "黒本2026_IA_第1回_D1_1_Q2",
+    "黒本2026_IA_第1回_D1_1_Q3",
+    "黒本2026_IA_第1回_D1_1_Q4",
+    "黒本2026_IA_第2回_D1_1_Q1",
+    "黒本2026_IA_第2回_D1_1_Q2",
+    "黒本2026_IA_第2回_D1_1_Q3"
+   ]
+  },
+  {
+   "id": "IA.numbers_expr.P02",
+   "name": "対称式・x+k/x型の式の値",
+   "description": "x+k/x や x²+y² などから、和と積だけで他の式の値を出す型。",
+   "typical_flow": "①和と積を確認 ②2乗・3乗・4乗の公式で式の値 ③符号の決定",
+   "key_skills": [
+    "IA.numbers_expr.S04",
+    "IA.numbers_expr.S12"
+   ],
+   "frequency_note": "新課程でも毎年のように数と式の冒頭に出る。 [集計] 本試4問・追試0問・黒本12問(うち新課程2025年以降 9問)。",
+   "question_ids": [
+    "IA_2017_本試_D1_1_Q1",
+    "IA_2017_本試_D1_1_Q2",
+    "IA_2022_本試_D1_1_Q1",
+    "IA_2022_本試_D1_1_Q2",
+    "黒本2024_IA_第5回_D1_1_Q1",
+    "黒本2024_IA_第5回_D1_1_Q2",
+    "黒本2024_IA_第5回_D1_1_Q3",
+    "黒本2025_IA_第2回_D1_1_Q1",
+    "黒本2025_IA_第2回_D1_1_Q2",
+    "黒本2025_IA_第4回_D1_1_Q1",
+    "黒本2025_IA_第4回_D1_1_Q2",
+    "黒本2025_IA_第4回_D1_1_Q3",
+    "黒本2025_IA_第4回_D1_1_Q4",
+    "黒本2026_IA_第2回_D1_1_Q1",
+    "黒本2026_IA_第2回_D1_1_Q2",
+    "黒本2026_IA_第2回_D1_1_Q3"
+   ]
+  },
+  {
+   "id": "IA.numbers_expr.P03",
+   "name": "2次方程式の解を使った式の値・次数下げ",
+   "description": "2次方程式の解 α, β について、次数下げや解と係数の関係で式の値・大小・整数部分を出す型。",
+   "typical_flow": "①α²=…で次数下げ ②和と積 ③共役を使って整数部分",
+   "key_skills": [
+    "IA.numbers_expr.S05",
+    "IA.numbers_expr.S06"
+   ],
+   "frequency_note": "整数部分の問いと組み合わさることが多い。 [集計] 本試0問・追試2問・黒本12問(うち新課程2025年以降 4問)。",
+   "question_ids": [
+    "IA_2024_追試_D1_1_Q1",
+    "IA_2024_追試_D1_1_Q2",
+    "黒本2024_IA_第1回_D1_1_Q1",
+    "黒本2024_IA_第1回_D1_1_Q2",
+    "黒本2024_IA_第3回_D1_1_Q1",
+    "黒本2024_IA_第3回_D1_1_Q2",
+    "黒本2024_IA_第3回_D1_1_Q3",
+    "黒本2024_IA_第5回_D1_1_Q1",
+    "黒本2024_IA_第5回_D1_1_Q2",
+    "黒本2024_IA_第5回_D1_1_Q3",
+    "黒本2026_IA_第1回_D1_1_Q1",
+    "黒本2026_IA_第1回_D1_1_Q2",
+    "黒本2026_IA_第1回_D1_1_Q3",
+    "黒本2026_IA_第1回_D1_1_Q4"
+   ]
+  },
+  {
+   "id": "IA.numbers_expr.P04",
+   "name": "絶対値を含む方程式・不等式",
+   "description": "絶対値や √(□²) を場合分けで外し、解の個数・整数解の個数・解の和を調べる型。",
+   "typical_flow": "①場合分け ②各場合の解の吟味 ③グラフ・数直線で個数",
+   "key_skills": [
+    "IA.numbers_expr.S08",
+    "IA.numbers_expr.S09",
+    "IA.numbers_expr.S11"
+   ],
+   "frequency_note": "新課程の1次不等式と絶対値の融合が出る。 [集計] 本試5問・追試6問・黒本12問(うち新課程2025年以降 3問)。",
+   "question_ids": [
+    "IA_2017_追試_D1_1_Q1",
+    "IA_2017_追試_D1_1_Q2",
+    "IA_2019_本試_D1_1_Q1",
+    "IA_2019_本試_D1_1_Q2",
+    "IA_2021_追試_D1_1_Q1",
+    "IA_2021_追試_D1_1_Q2",
+    "IA_2022_追試_D1_1_Q1",
+    "IA_2022_追試_D1_1_Q2",
+    "IA_2023_本試_D1_1_Q1",
+    "IA_2023_本試_D1_1_Q2",
+    "IA_2023_本試_D1_1_Q3",
+    "黒本2023_IA_第3回_D1_1_Q1",
+    "黒本2023_IA_第4回_D1_1_Q1",
+    "黒本2023_IA_第4回_D1_1_Q2",
+    "黒本2024_IA_第2回_D1_1_Q1",
+    "黒本2024_IA_第2回_D1_1_Q2",
+    "黒本2024_IA_第2回_D1_1_Q3",
+    "黒本2024_IA_第3回_D1_1_Q1",
+    "黒本2024_IA_第3回_D1_1_Q2",
+    "黒本2024_IA_第3回_D1_1_Q3",
+    "黒本2026_IA_第4回_D1_1_Q1",
+    "黒本2026_IA_第4回_D1_1_Q2",
+    "黒本2026_IA_第4回_D1_1_Q3"
+   ]
+  },
+  {
+   "id": "IA.numbers_expr.P05",
+   "name": "1次不等式の解の存在・整数解の個数",
+   "description": "無理数係数や文字係数の1次不等式で、解の幅・整数解の個数・存在条件を問う型。",
+   "typical_flow": "①符号判定して解く ②区間に入る整数 ③a の範囲",
+   "key_skills": [
+    "IA.numbers_expr.S07",
+    "IA.numbers_expr.S10"
+   ],
+   "frequency_note": "整数解の個数が基本設問。 [集計] 本試0問・追試7問・黒本9問(うち新課程2025年以降 4問)。",
+   "question_ids": [
+    "IA_2023_追試_D1_1_Q1",
+    "IA_2023_追試_D1_1_Q2",
+    "IA_2023_追試_D1_1_Q3",
+    "IA_2023_追試_D1_1_Q4",
+    "IA_2024_追試_D1_2_Q1",
+    "IA_2024_追試_D1_2_Q2",
+    "IA_2024_追試_D1_2_Q3",
+    "黒本2023_IA_第5回_D1_1_Q1",
+    "黒本2023_IA_第5回_D1_1_Q2",
+    "黒本2024_IA_第2回_D1_1_Q1",
+    "黒本2024_IA_第2回_D1_1_Q2",
+    "黒本2024_IA_第2回_D1_1_Q3",
+    "黒本2026_IA_第1回_D1_1_Q1",
+    "黒本2026_IA_第1回_D1_1_Q2",
+    "黒本2026_IA_第1回_D1_1_Q3",
+    "黒本2026_IA_第1回_D1_1_Q4"
+   ]
+  },
+  {
+   "id": "IA.numbers_expr.P06",
+   "name": "循環小数・近似値の計算",
+   "description": "筆算の余りの列から循環を見つけたり、√ の近似値を範囲で挟んで桁を決める型。",
+   "typical_flow": "①筆算の余り ②周期 ③近似の精度を上げる",
+   "key_skills": [
+    "IA.numbers_expr.S13",
+    "IA.numbers_expr.S14"
+   ],
+   "frequency_note": "本試の数と式で時々出る。 [集計] 本試0問・追試4問・黒本3問(うち新課程2025年以降 7問)。",
+   "question_ids": [
+    "IA_2025_追試_D1_1_Q1",
+    "IA_2025_追試_D1_1_Q2",
+    "IA_2025_追試_D1_1_Q3",
+    "IA_2025_追試_D1_1_Q4",
+    "黒本2025_IA_第1回_D1_1_Q1",
+    "黒本2025_IA_第1回_D1_1_Q2",
+    "黒本2025_IA_第1回_D1_1_Q3"
+   ]
+  },
+  {
+   "id": "IA.numbers_expr.P07",
+   "name": "二重根号・完全平方と置き換えの計算",
+   "description": "二重根号の処理、和が一定のペアの置き換え、完全平方による簡略化など計算技巧を使う型。",
+   "typical_flow": "①完全平方に気づく ②置き換え ③有理化",
+   "key_skills": [
+    "IA.numbers_expr.S15",
+    "IA.numbers_expr.S16",
+    "IA.numbers_expr.S01"
+   ],
+   "frequency_note": "計算技巧型。 [集計] 本試2問・追試7問・黒本0問(うち新課程2025年以降 0問)。",
+   "question_ids": [
+    "IA_2018_本試_D1_1_Q1",
+    "IA_2018_本試_D1_1_Q2",
+    "IA_2018_追試_D1_1_Q1",
+    "IA_2018_追試_D1_1_Q2",
+    "IA_2019_追試_D1_1_Q1",
+    "IA_2020_追試_D1_1_Q1",
+    "IA_2020_追試_D1_1_Q2",
+    "IA_2024_追試_D1_1_Q1",
+    "IA_2024_追試_D1_1_Q2"
+   ]
+  },
+  {
+   "id": "IA.numbers_expr.P08",
+   "name": "文字を含む式の因数分解と実数解・条件",
+   "description": "文字係数の式を因数分解して、解の個数・有理数解・必要十分条件を調べる型。",
+   "typical_flow": "①最低次の文字で整理 ②因数分解 ③条件の翻訳",
+   "key_skills": [
+    "IA.numbers_expr.S01",
+    "IA.numbers_expr.S18"
+   ],
+   "frequency_note": "因数分解が出発点。 [集計] 本試6問・追試0問・黒本3問(うち新課程2025年以降 6問)。",
+   "question_ids": [
+    "IA_2021_本試_D1_1_Q1",
+    "IA_2021_本試_D1_1_Q2",
+    "IA_2021_本試_D1_1_Q3",
+    "IA_2025_本試_D1_1_Q1",
+    "IA_2025_本試_D1_1_Q2",
+    "IA_2025_本試_D1_1_Q3",
+    "黒本2025_IA_第3回_D1_1_Q1",
+    "黒本2025_IA_第3回_D1_1_Q2",
+    "黒本2025_IA_第3回_D1_1_Q3"
+   ]
+  },
+  {
+   "id": "IA.numbers_expr.P09",
+   "name": "道のり・速さ・時間の文章題(1次不等式)",
+   "description": "文章から1次不等式を立てて条件を満たす範囲を求める型。",
+   "typical_flow": "①変数設定 ②経路ごとの式 ③不等式",
+   "key_skills": [
+    "IA.numbers_expr.S17",
+    "IA.numbers_expr.S10"
+   ],
+   "frequency_note": "新課程の現実場面の流れ。 [集計] 本試0問・追試3問・黒本0問(うち新課程2025年以降 0問)。",
+   "question_ids": [
+    "IA_2024_追試_D1_2_Q1",
+    "IA_2024_追試_D1_2_Q2",
+    "IA_2024_追試_D1_2_Q3"
+   ]
+  },
+  {
+   "id": "IA.numbers_expr.P10",
+   "name": "数と式と論理の融合(必要十分・背理法)",
+   "description": "数と式の計算の結果を使い、必要条件・十分条件・背理法を問う型。",
+   "typical_flow": "①条件を式で表す ②区間・集合に直す ③必要十分",
+   "key_skills": [
+    "IA.numbers_expr.S21",
+    "IA.numbers_expr.S19"
+   ],
+   "frequency_note": "集合と命題の単元と重なる。 [集計] 本試3問・追試0問・黒本6問(うち新課程2025年以降 6問)。",
+   "question_ids": [
+    "IA_2025_本試_D1_1_Q1",
+    "IA_2025_本試_D1_1_Q2",
+    "IA_2025_本試_D1_1_Q3",
+    "黒本2023_IA_第2回_D1_1_Q1",
+    "黒本2023_IA_第2回_D1_1_Q2",
+    "黒本2023_IA_第3回_D1_1_Q1",
+    "黒本2025_IA_第3回_D1_1_Q1",
+    "黒本2025_IA_第3回_D1_1_Q2",
+    "黒本2025_IA_第3回_D1_1_Q3"
+   ]
+  }
+ ],
+ "question_map": {
+  "IA_2016_追試_D1_2_Q1": {
+   "patterns": [
+    "IA.numbers_expr.P01"
+   ],
+   "skills": [
+    "IA.numbers_expr.S03",
+    "IA.numbers_expr.S07",
+    "IA.numbers_expr.S02"
+   ]
+  },
+  "IA_2016_追試_D1_2_Q2": {
+   "patterns": [
+    "IA.numbers_expr.P01"
+   ],
+   "skills": [
+    "IA.numbers_expr.S03",
+    "IA.numbers_expr.S07",
+    "IA.numbers_expr.S20",
+    "IA.numbers_expr.S02"
+   ]
+  },
+  "IA_2017_本試_D1_1_Q1": {
+   "patterns": [
+    "IA.numbers_expr.P02"
+   ],
+   "skills": [
+    "IA.numbers_expr.S04",
+    "IA.numbers_expr.S12"
+   ]
+  },
+  "IA_2017_本試_D1_1_Q2": {
+   "patterns": [
+    "IA.numbers_expr.P02"
+   ],
+   "skills": [
+    "IA.numbers_expr.S04",
+    "IA.numbers_expr.S12"
+   ]
+  },
+  "IA_2017_追試_D1_1_Q1": {
+   "patterns": [
+    "IA.numbers_expr.P01",
+    "IA.numbers_expr.P04"
+   ],
+   "skills": [
+    "IA.numbers_expr.S03",
+    "IA.numbers_expr.S02",
+    "IA.numbers_expr.S08"
+   ]
+  },
+  "IA_2017_追試_D1_1_Q2": {
+   "patterns": [
+    "IA.numbers_expr.P01",
+    "IA.numbers_expr.P04"
+   ],
+   "skills": [
+    "IA.numbers_expr.S09",
+    "IA.numbers_expr.S03",
+    "IA.numbers_expr.S02",
+    "IA.numbers_expr.S08"
+   ]
+  },
+  "IA_2018_本試_D1_1_Q1": {
+   "patterns": [
+    "IA.numbers_expr.P07"
+   ],
+   "skills": [
+    "IA.numbers_expr.S04",
+    "IA.numbers_expr.S16"
+   ]
+  },
+  "IA_2018_本試_D1_1_Q2": {
+   "patterns": [
+    "IA.numbers_expr.P07"
+   ],
+   "skills": [
+    "IA.numbers_expr.S04",
+    "IA.numbers_expr.S03"
+   ]
+  },
+  "IA_2018_追試_D1_1_Q1": {
+   "patterns": [
+    "IA.numbers_expr.P07"
+   ],
+   "skills": [
+    "IA.numbers_expr.S13",
+    "IA.numbers_expr.S02"
+   ]
+  },
+  "IA_2018_追試_D1_1_Q2": {
+   "patterns": [
+    "IA.numbers_expr.P07"
+   ],
+   "skills": [
+    "IA.numbers_expr.S13",
+    "IA.numbers_expr.S07",
+    "IA.numbers_expr.S02"
+   ]
+  },
+  "IA_2019_本試_D1_1_Q1": {
+   "patterns": [
+    "IA.numbers_expr.P04"
+   ],
+   "skills": [
+    "IA.numbers_expr.S08",
+    "IA.numbers_expr.S09"
+   ]
+  },
+  "IA_2019_本試_D1_1_Q2": {
+   "patterns": [
+    "IA.numbers_expr.P04"
+   ],
+   "skills": [
+    "IA.numbers_expr.S08",
+    "IA.numbers_expr.S09"
+   ]
+  },
+  "IA_2019_追試_D1_1_Q1": {
+   "patterns": [
+    "IA.numbers_expr.P07"
+   ],
+   "skills": [
+    "IA.numbers_expr.S04",
+    "IA.numbers_expr.S02"
+   ]
+  },
+  "IA_2020_追試_D1_1_Q1": {
+   "patterns": [
+    "IA.numbers_expr.P07"
+   ],
+   "skills": [
+    "IA.numbers_expr.S04",
+    "IA.numbers_expr.S03"
+   ]
+  },
+  "IA_2020_追試_D1_1_Q2": {
+   "patterns": [
+    "IA.numbers_expr.P07"
+   ],
+   "skills": [
+    "IA.numbers_expr.S04",
+    "IA.numbers_expr.S03"
+   ]
+  },
+  "IA_2021_本試_D1_1_Q1": {
+   "patterns": [
+    "IA.numbers_expr.P08"
+   ],
+   "skills": [
+    "IA.numbers_expr.S04",
+    "IA.numbers_expr.S01",
+    "IA.numbers_expr.S02"
+   ]
+  },
+  "IA_2021_本試_D1_1_Q2": {
+   "patterns": [
+    "IA.numbers_expr.P08"
+   ],
+   "skills": [
+    "IA.numbers_expr.S03",
+    "IA.numbers_expr.S04",
+    "IA.numbers_expr.S05",
+    "IA.numbers_expr.S02"
+   ]
+  },
+  "IA_2021_本試_D1_1_Q3": {
+   "patterns": [
+    "IA.numbers_expr.P08"
+   ],
+   "skills": [
+    "IA.numbers_expr.S04",
+    "IA.numbers_expr.S18",
+    "IA.numbers_expr.S02"
+   ]
+  },
+  "IA_2021_追試_D1_1_Q1": {
+   "patterns": [
+    "IA.numbers_expr.P04"
+   ],
+   "skills": [
+    "IA.numbers_expr.S09",
+    "IA.numbers_expr.S08"
+   ]
+  },
+  "IA_2021_追試_D1_1_Q2": {
+   "patterns": [
+    "IA.numbers_expr.P04"
+   ],
+   "skills": [
+    "IA.numbers_expr.S09",
+    "IA.numbers_expr.S07",
+    "IA.numbers_expr.S13",
+    "IA.numbers_expr.S08"
+   ]
+  },
+  "IA_2022_本試_D1_1_Q1": {
+   "patterns": [
+    "IA.numbers_expr.P02"
+   ],
+   "skills": [
+    "IA.numbers_expr.S04",
+    "IA.numbers_expr.S12"
+   ]
+  },
+  "IA_2022_本試_D1_1_Q2": {
+   "patterns": [
+    "IA.numbers_expr.P02"
+   ],
+   "skills": [
+    "IA.numbers_expr.S04",
+    "IA.numbers_expr.S20"
+   ]
+  },
+  "IA_2022_追試_D1_1_Q1": {
+   "patterns": [
+    "IA.numbers_expr.P04"
+   ],
+   "skills": [
+    "IA.numbers_expr.S08",
+    "IA.numbers_expr.S07",
+    "IA.numbers_expr.S18"
+   ]
+  },
+  "IA_2022_追試_D1_1_Q2": {
+   "patterns": [
+    "IA.numbers_expr.P04"
+   ],
+   "skills": [
+    "IA.numbers_expr.S08",
+    "IA.numbers_expr.S21"
+   ]
+  },
+  "IA_2023_本試_D1_1_Q1": {
+   "patterns": [
+    "IA.numbers_expr.P04"
+   ],
+   "skills": [
+    "IA.numbers_expr.S09",
+    "IA.numbers_expr.S08"
+   ]
+  },
+  "IA_2023_本試_D1_1_Q2": {
+   "patterns": [
+    "IA.numbers_expr.P04"
+   ],
+   "skills": [
+    "IA.numbers_expr.S09",
+    "IA.numbers_expr.S07",
+    "IA.numbers_expr.S08"
+   ]
+  },
+  "IA_2023_本試_D1_1_Q3": {
+   "patterns": [
+    "IA.numbers_expr.P04"
+   ],
+   "skills": [
+    "IA.numbers_expr.S04",
+    "IA.numbers_expr.S20",
+    "IA.numbers_expr.S08"
+   ]
+  },
+  "IA_2023_追試_D1_1_Q1": {
+   "patterns": [
+    "IA.numbers_expr.P05"
+   ],
+   "skills": [
+    "IA.numbers_expr.S09",
+    "IA.numbers_expr.S07"
+   ]
+  },
+  "IA_2023_追試_D1_1_Q2": {
+   "patterns": [
+    "IA.numbers_expr.P05"
+   ],
+   "skills": [
+    "IA.numbers_expr.S07",
+    "IA.numbers_expr.S02"
+   ]
+  },
+  "IA_2023_追試_D1_1_Q3": {
+   "patterns": [
+    "IA.numbers_expr.P05"
+   ],
+   "skills": [
+    "IA.numbers_expr.S07",
+    "IA.numbers_expr.S09"
+   ]
+  },
+  "IA_2023_追試_D1_1_Q4": {
+   "patterns": [
+    "IA.numbers_expr.P05"
+   ],
+   "skills": [
+    "IA.numbers_expr.S07",
+    "IA.numbers_expr.S10"
+   ]
+  },
+  "IA_2024_本試_D1_1_Q1": {
+   "patterns": [
+    "IA.numbers_expr.P01"
+   ],
+   "skills": [
+    "IA.numbers_expr.S03",
+    "IA.numbers_expr.S02"
+   ]
+  },
+  "IA_2024_本試_D1_1_Q2": {
+   "patterns": [
+    "IA.numbers_expr.P01"
+   ],
+   "skills": [
+    "IA.numbers_expr.S04",
+    "IA.numbers_expr.S02",
+    "IA.numbers_expr.S03"
+   ]
+  },
+  "IA_2024_本試_D1_1_Q3": {
+   "patterns": [
+    "IA.numbers_expr.P01"
+   ],
+   "skills": [
+    "IA.numbers_expr.S13",
+    "IA.numbers_expr.S02",
+    "IA.numbers_expr.S03"
+   ]
+  },
+  "IA_2024_本試_D1_1_Q4": {
+   "patterns": [
+    "IA.numbers_expr.P01"
+   ],
+   "skills": [
+    "IA.numbers_expr.S13",
+    "IA.numbers_expr.S07",
+    "IA.numbers_expr.S02",
+    "IA.numbers_expr.S03"
+   ]
+  },
+  "IA_2024_追試_D1_1_Q1": {
+   "patterns": [
+    "IA.numbers_expr.P03",
+    "IA.numbers_expr.P07"
+   ],
+   "skills": [
+    "IA.numbers_expr.S15",
+    "IA.numbers_expr.S20",
+    "IA.numbers_expr.S02"
+   ]
+  },
+  "IA_2024_追試_D1_1_Q2": {
+   "patterns": [
+    "IA.numbers_expr.P03",
+    "IA.numbers_expr.P07"
+   ],
+   "skills": [
+    "IA.numbers_expr.S02",
+    "IA.numbers_expr.S06"
+   ]
+  },
+  "IA_2024_追試_D1_2_Q1": {
+   "patterns": [
+    "IA.numbers_expr.P05",
+    "IA.numbers_expr.P09"
+   ],
+   "skills": [
+    "IA.numbers_expr.S17",
+    "IA.numbers_expr.S20"
+   ]
+  },
+  "IA_2024_追試_D1_2_Q2": {
+   "patterns": [
+    "IA.numbers_expr.P05",
+    "IA.numbers_expr.P09"
+   ],
+   "skills": [
+    "IA.numbers_expr.S10",
+    "IA.numbers_expr.S07"
+   ]
+  },
+  "IA_2024_追試_D1_2_Q3": {
+   "patterns": [
+    "IA.numbers_expr.P05",
+    "IA.numbers_expr.P09"
+   ],
+   "skills": [
+    "IA.numbers_expr.S07",
+    "IA.numbers_expr.S10"
+   ]
+  },
+  "IA_2025_本試_D1_1_Q1": {
+   "patterns": [
+    "IA.numbers_expr.P08",
+    "IA.numbers_expr.P10"
+   ],
+   "skills": [
+    "IA.numbers_expr.S01",
+    "IA.numbers_expr.S20",
+    "IA.numbers_expr.S21"
+   ]
+  },
+  "IA_2025_本試_D1_1_Q2": {
+   "patterns": [
+    "IA.numbers_expr.P08",
+    "IA.numbers_expr.P10"
+   ],
+   "skills": [
+    "IA.numbers_expr.S01",
+    "IA.numbers_expr.S20",
+    "IA.numbers_expr.S21"
+   ]
+  },
+  "IA_2025_本試_D1_1_Q3": {
+   "patterns": [
+    "IA.numbers_expr.P08",
+    "IA.numbers_expr.P10"
+   ],
+   "skills": [
+    "IA.numbers_expr.S03",
+    "IA.numbers_expr.S02",
+    "IA.numbers_expr.S21",
+    "IA.numbers_expr.S01"
+   ]
+  },
+  "IA_2025_追試_D1_1_Q1": {
+   "patterns": [
+    "IA.numbers_expr.P06"
+   ],
+   "skills": [
+    "IA.numbers_expr.S14",
+    "IA.numbers_expr.S13"
+   ]
+  },
+  "IA_2025_追試_D1_1_Q2": {
+   "patterns": [
+    "IA.numbers_expr.P06"
+   ],
+   "skills": [
+    "IA.numbers_expr.S14",
+    "IA.numbers_expr.S13"
+   ]
+  },
+  "IA_2025_追試_D1_1_Q3": {
+   "patterns": [
+    "IA.numbers_expr.P06"
+   ],
+   "skills": [
+    "IA.numbers_expr.S14",
+    "IA.numbers_expr.S20"
+   ]
+  },
+  "IA_2025_追試_D1_1_Q4": {
+   "patterns": [
+    "IA.numbers_expr.P06"
+   ],
+   "skills": [
+    "IA.numbers_expr.S14",
+    "IA.numbers_expr.S20"
+   ]
+  },
+  "IA_2026_追試_D1_1_Q1": {
+   "patterns": [
+    "IA.numbers_expr.P01"
+   ],
+   "skills": [
+    "IA.numbers_expr.S03",
+    "IA.numbers_expr.S02"
+   ]
+  },
+  "IA_2026_追試_D1_1_Q2": {
+   "patterns": [
+    "IA.numbers_expr.P01"
+   ],
+   "skills": [
+    "IA.numbers_expr.S03",
+    "IA.numbers_expr.S20",
+    "IA.numbers_expr.S02"
+   ]
+  },
+  "IA_2026_追試_D1_1_Q3": {
+   "patterns": [
+    "IA.numbers_expr.P01"
+   ],
+   "skills": [
+    "IA.numbers_expr.S03",
+    "IA.numbers_expr.S07",
+    "IA.numbers_expr.S09",
+    "IA.numbers_expr.S02"
+   ]
+  },
+  "黒本2023_IA_第2回_D1_1_Q1": {
+   "patterns": [
+    "IA.numbers_expr.P10"
+   ],
+   "skills": [
+    "IA.numbers_expr.S19",
+    "IA.numbers_expr.S21"
+   ]
+  },
+  "黒本2023_IA_第2回_D1_1_Q2": {
+   "patterns": [
+    "IA.numbers_expr.P10"
+   ],
+   "skills": [
+    "IA.numbers_expr.S03",
+    "IA.numbers_expr.S21"
+   ]
+  },
+  "黒本2023_IA_第3回_D1_1_Q1": {
+   "patterns": [
+    "IA.numbers_expr.P04",
+    "IA.numbers_expr.P10"
+   ],
+   "skills": [
+    "IA.numbers_expr.S21",
+    "IA.numbers_expr.S09",
+    "IA.numbers_expr.S08"
+   ]
+  },
+  "黒本2023_IA_第4回_D1_1_Q1": {
+   "patterns": [
+    "IA.numbers_expr.P04"
+   ],
+   "skills": [
+    "IA.numbers_expr.S08",
+    "IA.numbers_expr.S07"
+   ]
+  },
+  "黒本2023_IA_第4回_D1_1_Q2": {
+   "patterns": [
+    "IA.numbers_expr.P04"
+   ],
+   "skills": [
+    "IA.numbers_expr.S03",
+    "IA.numbers_expr.S08"
+   ]
+  },
+  "黒本2023_IA_第5回_D1_1_Q1": {
+   "patterns": [
+    "IA.numbers_expr.P05"
+   ],
+   "skills": [
+    "IA.numbers_expr.S07",
+    "IA.numbers_expr.S03",
+    "IA.numbers_expr.S02"
+   ]
+  },
+  "黒本2023_IA_第5回_D1_1_Q2": {
+   "patterns": [
+    "IA.numbers_expr.P05"
+   ],
+   "skills": [
+    "IA.numbers_expr.S09",
+    "IA.numbers_expr.S07",
+    "IA.numbers_expr.S02"
+   ]
+  },
+  "黒本2024_IA_第1回_D1_1_Q1": {
+   "patterns": [
+    "IA.numbers_expr.P03"
+   ],
+   "skills": [
+    "IA.numbers_expr.S03",
+    "IA.numbers_expr.S05"
+   ]
+  },
+  "黒本2024_IA_第1回_D1_1_Q2": {
+   "patterns": [
+    "IA.numbers_expr.P03"
+   ],
+   "skills": [
+    "IA.numbers_expr.S04",
+    "IA.numbers_expr.S20",
+    "IA.numbers_expr.S05"
+   ]
+  },
+  "黒本2024_IA_第2回_D1_1_Q1": {
+   "patterns": [
+    "IA.numbers_expr.P04",
+    "IA.numbers_expr.P05"
+   ],
+   "skills": [
+    "IA.numbers_expr.S08",
+    "IA.numbers_expr.S09"
+   ]
+  },
+  "黒本2024_IA_第2回_D1_1_Q2": {
+   "patterns": [
+    "IA.numbers_expr.P04",
+    "IA.numbers_expr.P05"
+   ],
+   "skills": [
+    "IA.numbers_expr.S09",
+    "IA.numbers_expr.S07",
+    "IA.numbers_expr.S20",
+    "IA.numbers_expr.S08"
+   ]
+  },
+  "黒本2024_IA_第2回_D1_1_Q3": {
+   "patterns": [
+    "IA.numbers_expr.P04",
+    "IA.numbers_expr.P05"
+   ],
+   "skills": [
+    "IA.numbers_expr.S09",
+    "IA.numbers_expr.S03",
+    "IA.numbers_expr.S13",
+    "IA.numbers_expr.S08"
+   ]
+  },
+  "黒本2024_IA_第3回_D1_1_Q1": {
+   "patterns": [
+    "IA.numbers_expr.P03",
+    "IA.numbers_expr.P04"
+   ],
+   "skills": [
+    "IA.numbers_expr.S03",
+    "IA.numbers_expr.S13",
+    "IA.numbers_expr.S08",
+    "IA.numbers_expr.S05"
+   ]
+  },
+  "黒本2024_IA_第3回_D1_1_Q2": {
+   "patterns": [
+    "IA.numbers_expr.P03",
+    "IA.numbers_expr.P04"
+   ],
+   "skills": [
+    "IA.numbers_expr.S13",
+    "IA.numbers_expr.S03",
+    "IA.numbers_expr.S08",
+    "IA.numbers_expr.S05"
+   ]
+  },
+  "黒本2024_IA_第3回_D1_1_Q3": {
+   "patterns": [
+    "IA.numbers_expr.P03",
+    "IA.numbers_expr.P04"
+   ],
+   "skills": [
+    "IA.numbers_expr.S08",
+    "IA.numbers_expr.S04",
+    "IA.numbers_expr.S05"
+   ]
+  },
+  "黒本2024_IA_第5回_D1_1_Q1": {
+   "patterns": [
+    "IA.numbers_expr.P01",
+    "IA.numbers_expr.P02",
+    "IA.numbers_expr.P03"
+   ],
+   "skills": [
+    "IA.numbers_expr.S04",
+    "IA.numbers_expr.S06",
+    "IA.numbers_expr.S03",
+    "IA.numbers_expr.S05"
+   ]
+  },
+  "黒本2024_IA_第5回_D1_1_Q2": {
+   "patterns": [
+    "IA.numbers_expr.P01",
+    "IA.numbers_expr.P02",
+    "IA.numbers_expr.P03"
+   ],
+   "skills": [
+    "IA.numbers_expr.S03",
+    "IA.numbers_expr.S06",
+    "IA.numbers_expr.S05",
+    "IA.numbers_expr.S04"
+   ]
+  },
+  "黒本2024_IA_第5回_D1_1_Q3": {
+   "patterns": [
+    "IA.numbers_expr.P01",
+    "IA.numbers_expr.P02",
+    "IA.numbers_expr.P03"
+   ],
+   "skills": [
+    "IA.numbers_expr.S06",
+    "IA.numbers_expr.S13",
+    "IA.numbers_expr.S03",
+    "IA.numbers_expr.S05",
+    "IA.numbers_expr.S04"
+   ]
+  },
+  "黒本2025_IA_第1回_D1_1_Q1": {
+   "patterns": [
+    "IA.numbers_expr.P01",
+    "IA.numbers_expr.P06"
+   ],
+   "skills": [
+    "IA.numbers_expr.S03",
+    "IA.numbers_expr.S02"
+   ]
+  },
+  "黒本2025_IA_第1回_D1_1_Q2": {
+   "patterns": [
+    "IA.numbers_expr.P01",
+    "IA.numbers_expr.P06"
+   ],
+   "skills": [
+    "IA.numbers_expr.S14",
+    "IA.numbers_expr.S03"
+   ]
+  },
+  "黒本2025_IA_第1回_D1_1_Q3": {
+   "patterns": [
+    "IA.numbers_expr.P01",
+    "IA.numbers_expr.P06"
+   ],
+   "skills": [
+    "IA.numbers_expr.S13",
+    "IA.numbers_expr.S02"
+   ]
+  },
+  "黒本2025_IA_第2回_D1_1_Q1": {
+   "patterns": [
+    "IA.numbers_expr.P01",
+    "IA.numbers_expr.P02"
+   ],
+   "skills": [
+    "IA.numbers_expr.S04",
+    "IA.numbers_expr.S12",
+    "IA.numbers_expr.S03"
+   ]
+  },
+  "黒本2025_IA_第2回_D1_1_Q2": {
+   "patterns": [
+    "IA.numbers_expr.P01",
+    "IA.numbers_expr.P02"
+   ],
+   "skills": [
+    "IA.numbers_expr.S03",
+    "IA.numbers_expr.S13",
+    "IA.numbers_expr.S04"
+   ]
+  },
+  "黒本2025_IA_第3回_D1_1_Q1": {
+   "patterns": [
+    "IA.numbers_expr.P08",
+    "IA.numbers_expr.P10"
+   ],
+   "skills": [
+    "IA.numbers_expr.S11",
+    "IA.numbers_expr.S21",
+    "IA.numbers_expr.S01"
+   ]
+  },
+  "黒本2025_IA_第3回_D1_1_Q2": {
+   "patterns": [
+    "IA.numbers_expr.P08",
+    "IA.numbers_expr.P10"
+   ],
+   "skills": [
+    "IA.numbers_expr.S11",
+    "IA.numbers_expr.S21",
+    "IA.numbers_expr.S01"
+   ]
+  },
+  "黒本2025_IA_第3回_D1_1_Q3": {
+   "patterns": [
+    "IA.numbers_expr.P08",
+    "IA.numbers_expr.P10"
+   ],
+   "skills": [
+    "IA.numbers_expr.S11",
+    "IA.numbers_expr.S21",
+    "IA.numbers_expr.S01"
+   ]
+  },
+  "黒本2025_IA_第4回_D1_1_Q1": {
+   "patterns": [
+    "IA.numbers_expr.P02"
+   ],
+   "skills": [
+    "IA.numbers_expr.S04",
+    "IA.numbers_expr.S12"
+   ]
+  },
+  "黒本2025_IA_第4回_D1_1_Q2": {
+   "patterns": [
+    "IA.numbers_expr.P02"
+   ],
+   "skills": [
+    "IA.numbers_expr.S12",
+    "IA.numbers_expr.S04"
+   ]
+  },
+  "黒本2025_IA_第4回_D1_1_Q3": {
+   "patterns": [
+    "IA.numbers_expr.P02"
+   ],
+   "skills": [
+    "IA.numbers_expr.S04",
+    "IA.numbers_expr.S12"
+   ]
+  },
+  "黒本2025_IA_第4回_D1_1_Q4": {
+   "patterns": [
+    "IA.numbers_expr.P02"
+   ],
+   "skills": [
+    "IA.numbers_expr.S04",
+    "IA.numbers_expr.S12"
+   ]
+  },
+  "黒本2026_IA_第1回_D1_1_Q1": {
+   "patterns": [
+    "IA.numbers_expr.P01",
+    "IA.numbers_expr.P03",
+    "IA.numbers_expr.P05"
+   ],
+   "skills": [
+    "IA.numbers_expr.S07",
+    "IA.numbers_expr.S03",
+    "IA.numbers_expr.S05"
+   ]
+  },
+  "黒本2026_IA_第1回_D1_1_Q2": {
+   "patterns": [
+    "IA.numbers_expr.P01",
+    "IA.numbers_expr.P03",
+    "IA.numbers_expr.P05"
+   ],
+   "skills": [
+    "IA.numbers_expr.S03",
+    "IA.numbers_expr.S05"
+   ]
+  },
+  "黒本2026_IA_第1回_D1_1_Q3": {
+   "patterns": [
+    "IA.numbers_expr.P01",
+    "IA.numbers_expr.P03",
+    "IA.numbers_expr.P05"
+   ],
+   "skills": [
+    "IA.numbers_expr.S07",
+    "IA.numbers_expr.S03",
+    "IA.numbers_expr.S05"
+   ]
+  },
+  "黒本2026_IA_第1回_D1_1_Q4": {
+   "patterns": [
+    "IA.numbers_expr.P01",
+    "IA.numbers_expr.P03",
+    "IA.numbers_expr.P05"
+   ],
+   "skills": [
+    "IA.numbers_expr.S03",
+    "IA.numbers_expr.S09",
+    "IA.numbers_expr.S05"
+   ]
+  },
+  "黒本2026_IA_第2回_D1_1_Q1": {
+   "patterns": [
+    "IA.numbers_expr.P01",
+    "IA.numbers_expr.P02"
+   ],
+   "skills": [
+    "IA.numbers_expr.S04",
+    "IA.numbers_expr.S03"
+   ]
+  },
+  "黒本2026_IA_第2回_D1_1_Q2": {
+   "patterns": [
+    "IA.numbers_expr.P01",
+    "IA.numbers_expr.P02"
+   ],
+   "skills": [
+    "IA.numbers_expr.S12",
+    "IA.numbers_expr.S03"
+   ]
+  },
+  "黒本2026_IA_第2回_D1_1_Q3": {
+   "patterns": [
+    "IA.numbers_expr.P01",
+    "IA.numbers_expr.P02"
+   ],
+   "skills": [
+    "IA.numbers_expr.S03",
+    "IA.numbers_expr.S13"
+   ]
+  },
+  "黒本2026_IA_第4回_D1_1_Q1": {
+   "patterns": [
+    "IA.numbers_expr.P04"
+   ],
+   "skills": [
+    "IA.numbers_expr.S11",
+    "IA.numbers_expr.S08",
+    "IA.numbers_expr.S01"
+   ]
+  },
+  "黒本2026_IA_第4回_D1_1_Q2": {
+   "patterns": [
+    "IA.numbers_expr.P04"
+   ],
+   "skills": [
+    "IA.numbers_expr.S11",
+    "IA.numbers_expr.S08"
+   ]
+  },
+  "黒本2026_IA_第4回_D1_1_Q3": {
+   "patterns": [
+    "IA.numbers_expr.P04"
+   ],
+   "skills": [
+    "IA.numbers_expr.S11",
+    "IA.numbers_expr.S08"
+   ]
+  }
+ }
+}

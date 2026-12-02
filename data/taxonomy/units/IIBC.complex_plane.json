@@ -1,0 +1,725 @@
+{
+ "unit": "IIBC.complex_plane",
+ "name": "複素数平面",
+ "skills": [
+  {
+   "id": "IIBC.complex_plane.S01",
+   "name": "複素数の差・絶対値を距離として読む",
+   "description": "|α−β| は2点間の距離、β−α は A→B のベクトル。共通因数(3+6i=3(1+2i))をくくると絶対値が速く出る。(出題:新課程1問(本試0・追試0・黒本1)/全1問)",
+   "kind": "知識",
+   "importance": "C",
+   "depends_on": [],
+   "cross_skills": [
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "NEW:複素数の差と絶対値(共通因数をくくる)"
+   ],
+   "diagnostic_idea": "α=1+i, β=4+7i のとき |β−α| だけを求めさせる(共通因数のくくり方を測る)。"
+  },
+  {
+   "id": "IIBC.complex_plane.S02",
+   "name": "1/z・商の実数化(共役を掛ける)",
+   "description": "1/z=z̄/|z|²。商は分母の共役を掛けて実部・虚部に分ける。極形式なら絶対値は 1/r、偏角は −θ。(出題:新課程3問(本試1・追試0・黒本2)/全3問)",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.complex_plane.S01"
+   ],
+   "cross_skills": [
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "cplx-s3",
+    "cplx-m1",
+    "eq-s5"
+   ],
+   "diagnostic_idea": "z=1+2i のとき 1/z を a+bi で答えさせる(共役の掛け忘れを切り分ける)。"
+  },
+  {
+   "id": "IIBC.complex_plane.S03",
+   "name": "商 (γ−α)/(β−α) の絶対値・偏角から三角形の形を読む",
+   "description": "絶対値=辺の比 AC/AB、偏角=∠BAC。1 なら二等辺、偏角 π/3 かつ 1 なら正三角形、偏角 π/2 なら直角。(出題:新課程5問(本試2・追試0・黒本3)/全5問)",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.complex_plane.S01",
+    "IIBC.complex_plane.S02"
+   ],
+   "cross_skills": [
+    "X.reuse_previous",
+    "X.graph_thinking"
+   ],
+   "aliases": [
+    "cplx-s1"
+   ],
+   "diagnostic_idea": "(γ−α)/(β−α)=1+√3 i が与えられ、AC/AB と ∠BAC を答えさせる(計算は済ませた形で読み取りだけを測る)。"
+  },
+  {
+   "id": "IIBC.complex_plane.S04",
+   "name": "極形式とド・モアブルで累乗・積を計算する",
+   "description": "a+bi を r(cosθ+i sinθ) に直し、積は絶対値の積・偏角の和、n乗は r^n と nθ。(出題:新課程5問(本試1・追試0・黒本4)/全5問)",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [],
+   "cross_skills": [
+    "X.calc_speed"
+   ],
+   "aliases": [
+    "cplx-s4"
+   ],
+   "diagnostic_idea": "(1+i)^8 を極形式にしてから求めさせる。展開との速さの差で測る。"
+  },
+  {
+   "id": "IIBC.complex_plane.S05",
+   "name": "点のまわりの回転(中心を引いて回して戻す)",
+   "description": "中心 c を原点に移し、e^{iθ} を掛けて c を足す。原点まわりは e^{iθ}z だけ。(出題:新課程8問(本試2・追試2・黒本4)/全8問)",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.complex_plane.S04"
+   ],
+   "cross_skills": [
+    "X.graph_thinking"
+   ],
+   "aliases": [
+    "cplx-s5"
+   ],
+   "diagnostic_idea": "3+i を 1+i のまわりに π/2 回転した点だけを求めさせる。"
+  },
+  {
+   "id": "IIBC.complex_plane.S06",
+   "name": "回転の向き・変数置換と図形の移動を区別する",
+   "description": "w=e^{iθ}z は z が動いて w。z=e^{iθ}w と取り違えない。全点を同じ角だけ回す(角不変)と z→−z(図形が移る)を区別する。(出題:新課程4問(本試2・追試1・黒本1)/全4問)",
+   "kind": "読解",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.complex_plane.S05"
+   ],
+   "cross_skills": [
+    "X.check_conditions",
+    "X.symmetry"
+   ],
+   "aliases": [
+    "cplx-m5",
+    "cplx-m6"
+   ],
+   "diagnostic_idea": "「z を π/6 回転した点を w とする。w=? z=?」の2択で向きの取り違えだけを測る。"
+  },
+  {
+   "id": "IIBC.complex_plane.S07",
+   "name": "zz̄・z+z̄ の式を平方完成して円にする",
+   "description": "zz̄−a z−ā z̄+k=0 は |z−a|²=|a|²−k。実軸対称・虚軸対称の式は中心が実軸・虚軸上。(出題:新課程3問(本試1・追試0・黒本2)/全3問)",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.complex_plane.S01"
+   ],
+   "cross_skills": [
+    "X.graph_thinking"
+   ],
+   "aliases": [
+    "cplx-s2"
+   ],
+   "diagnostic_idea": "zz̄−2(z+z̄)=0 の表す図形を答えさせる(中心と半径の読み違いを測る)。"
+  },
+  {
+   "id": "IIBC.complex_plane.S08",
+   "name": "実数・純虚数・垂直の条件を共役で表す",
+   "description": "w が実数 ⇔ w=w̄、純虚数 ⇔ w+w̄=0(w≠0)。実数係数方程式の虚数解は共役で偏角が −θ。αβ=|α|²。(出題:新課程4問(本試1・追試0・黒本3)/全4問)",
+   "kind": "知識",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.complex_plane.S01"
+   ],
+   "cross_skills": [
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "cplx-s14",
+    "eq-s4"
+   ],
+   "diagnostic_idea": "「(z−1)/(z+1) が純虚数」を z, z̄ の式で書かせる。"
+  },
+  {
+   "id": "IIBC.complex_plane.S09",
+   "name": "軌跡から除外点を落とさない",
+   "description": "分母が 0 になる点、w=0 になる点などは円・直線の一部が除外される。条件 z≠α を最後に確認する。(出題:新課程2問(本試2・追試0・黒本0)/全2問)",
+   "kind": "読解",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.complex_plane.S07",
+    "IIBC.complex_plane.S08"
+   ],
+   "cross_skills": [
+    "X.check_conditions",
+    "X.choice_elimination"
+   ],
+   "aliases": [],
+   "diagnostic_idea": "円の軌跡を求めた後、除外点を1つ答えさせる(円全体の選択肢を消す練習)。"
+  },
+  {
+   "id": "IIBC.complex_plane.S10",
+   "name": "w=z+a/z の像を |z|=r で媒介変数表示し楕円・線分に直す",
+   "description": "z=r(cosθ+i sinθ) なら w=(r+a/r)cosθ+i(r−a/r)sinθ。r=√a なら虚部 0 で実軸上の線分、それ以外は楕円。(出題:新課程6問(本試3・追試0・黒本3)/全6問)",
+   "kind": "発想",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.complex_plane.S02",
+    "IIBC.complex_plane.S04"
+   ],
+   "cross_skills": [
+    "X.reuse_previous",
+    "X.graph_thinking"
+   ],
+   "aliases": [
+    "cplx-s8"
+   ],
+   "diagnostic_idea": "|z|=2 のとき w=z+1/z の実部・虚部を cosθ, sinθ で書かせ、楕円の方程式まで進めさせる。"
+  },
+  {
+   "id": "IIBC.complex_plane.S11",
+   "name": "偏角の周期から個数を数える",
+   "description": "(1+i)^n の偏角は nπ/4 で 8 回で一周。条件(虚部>0 など)に合う剰余類を決め、範囲内の個数を数える。端数に注意。(出題:新課程3問(本試0・追試0・黒本3)/全3問)",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.complex_plane.S04"
+   ],
+   "cross_skills": [
+    "X.check_conditions",
+    "X.estimation"
+   ],
+   "aliases": [
+    "cplx-s10",
+    "NEW:偏角の幅を含めて『範囲全体が上半平面に入るか』を8方向の図で数える"
+   ],
+   "diagnostic_idea": "n=1〜100 のうち (1+i)^n が実数になる n の個数を求めさせる。"
+  },
+  {
+   "id": "IIBC.complex_plane.S12",
+   "name": "円上の点の絶対値・偏角の範囲を接線で決める",
+   "description": "中心 α、半径 r の円上で |z| は |α|±r。偏角は原点からの接線で決まり sinφ=r/|α|、範囲は arg α±φ。(出題:新課程5問(本試0・追試0・黒本5)/全5問)",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.complex_plane.S03",
+    "IIBC.complex_plane.S07"
+   ],
+   "cross_skills": [
+    "X.graph_thinking"
+   ],
+   "aliases": [
+    "cplx-s13",
+    "geo-s2",
+    "NEW:中心 α・半径 r の円の偏角の範囲は sinφ=r/|α| で ±φ"
+   ],
+   "diagnostic_idea": "|z−(2+2i)|=√2 の arg z の範囲だけを答えさせる(|z| は与える)。"
+  },
+  {
+   "id": "IIBC.complex_plane.S13",
+   "name": "2円が共有点をもつ条件(中心間距離と半径の和・差)",
+   "description": "中心間距離 d と半径 r₁, r₂ について |r₁−r₂|≦d≦r₁+r₂。両方の不等式を立てる。(出題:新課程1問(本試0・追試0・黒本1)/全1問)",
+   "kind": "知識",
+   "importance": "C",
+   "depends_on": [
+    "IIBC.complex_plane.S07"
+   ],
+   "cross_skills": [
+    "X.check_conditions",
+    "X.graph_thinking"
+   ],
+   "aliases": [
+    "geo-s8"
+   ],
+   "diagnostic_idea": "2円の半径と中心を与え、共有点をもつ半径 t の範囲を求めさせる。"
+  },
+  {
+   "id": "IIBC.complex_plane.S14",
+   "name": "座標から三角形の面積を求める",
+   "description": "(1/2)|x₁y₂−x₂y₁| か (1/2)ab sinC。複素数では辺ベクトルの外積として扱う。(出題:新課程1問(本試0・追試0・黒本1)/全1問)",
+   "kind": "手順",
+   "importance": "C",
+   "depends_on": [
+    "IIBC.complex_plane.S01"
+   ],
+   "cross_skills": [
+    "X.calc_speed"
+   ],
+   "aliases": [
+    "vec-s8",
+    "NEW:座標の面積公式 (1/2)|x₁y₂−x₂y₁|"
+   ],
+   "diagnostic_idea": "A, B, C が複素数で与えられたとき、座標に直して面積だけを求めさせる。"
+  },
+  {
+   "id": "IIBC.complex_plane.S15",
+   "name": "相加相乗平均で積が定数の和の範囲を出す",
+   "description": "z^2+1/z^2 のように積が 1 の2項の和は 2 以上(正のとき)。等号条件が範囲内かを確認する。(出題:新課程1問(本試1・追試0・黒本0)/全1問)",
+   "kind": "手順",
+   "importance": "C",
+   "depends_on": [
+    "IIBC.complex_plane.S10"
+   ],
+   "cross_skills": [
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "eq-s6"
+   ],
+   "diagnostic_idea": "r>0 のとき r+1/r の最小値と等号条件を答えさせる。"
+  },
+  {
+   "id": "IIBC.complex_plane.S16",
+   "name": "選択肢の消去・大問最後のマークの見切り",
+   "description": "具体的な点(z=1 など)を代入して選択肢を消す。最後の配点の重い小問は前半を取り切ってから戻る。(出題:新課程2問(本試0・追試1・黒本1)/全2問)",
+   "kind": "速度",
+   "importance": "B",
+   "depends_on": [],
+   "cross_skills": [
+    "X.choice_elimination",
+    "X.skip_judgment"
+   ],
+   "aliases": [
+    "x-elimination",
+    "x-lastmark"
+   ],
+   "diagnostic_idea": "軌跡の図の選択肢から、代表点1つを代入して消去させる(時間を測る)。"
+  }
+ ],
+ "patterns": [
+  {
+   "id": "IIBC.complex_plane.P01",
+   "name": "商 (γ−α)/(β−α) の絶対値・偏角と三角形",
+   "description": "3点 A, B, C の位置関係を商の絶対値・偏角で調べ、角・辺の比・形・面積を求める。",
+   "typical_flow": "差を作る → 商を実数化 → 極形式 → 絶対値=辺の比、偏角=角 → 形の判定・面積",
+   "key_skills": [
+    "IIBC.complex_plane.S01",
+    "IIBC.complex_plane.S02",
+    "IIBC.complex_plane.S03",
+    "IIBC.complex_plane.S14"
+   ],
+   "question_ids": [
+    "IIBC_2025_本試_D7_Q1",
+    "IIBC_2025_本試_D7_Q2",
+    "黒本2026_IIBC_第1回_D7_2_Q1",
+    "黒本2026_IIBC_第2回_D7_1_Q1",
+    "黒本2026_IIBC_第2回_D7_1_Q2",
+    "黒本2026_IIBC_第2回_D7_1_Q3"
+   ],
+   "frequency_note": "6問(うち新課程6問)。2025本試・黒本2026第2回で大問の中心。"
+  },
+  {
+   "id": "IIBC.complex_plane.P02",
+   "name": "垂直・実数条件を共役で表して円・軌跡を求める",
+   "description": "垂直(商が純虚数)などの条件を w+w̄=0 と書き、zz̄ を掛けて平方完成して円にする。除外点まで答える。",
+   "typical_flow": "角の条件 → 純虚数/実数 → 共役の式 → 分母を払う → 平方完成 → 円 → 除外点",
+   "key_skills": [
+    "IIBC.complex_plane.S07",
+    "IIBC.complex_plane.S08",
+    "IIBC.complex_plane.S09"
+   ],
+   "question_ids": [
+    "IIBC_2025_本試_D7_Q3",
+    "IIBC_2025_本試_D7_Q4",
+    "IIBC_2025_本試_D7_Q6",
+    "黒本2025_IIBC_第1回_D7_Q1",
+    "黒本2026_IIBC_第3回_D7_1_Q1"
+   ],
+   "frequency_note": "5問(うち新課程5問)。2025本試の中心。黒本でも円の式変形が出る。"
+  },
+  {
+   "id": "IIBC.complex_plane.P03",
+   "name": "w=z+a/z の像(線分・楕円)",
+   "description": "|z|=r の円上の点 z に対し w=z+a/z が描く図形を、媒介変数表示で線分・楕円に直す。",
+   "typical_flow": "1/z を計算 → 極形式で実部・虚部 → cosθ, sinθ の係数 → 楕円/線分 → w² などへ拡張",
+   "key_skills": [
+    "IIBC.complex_plane.S02",
+    "IIBC.complex_plane.S10",
+    "IIBC.complex_plane.S15",
+    "IIBC.complex_plane.S04"
+   ],
+   "question_ids": [
+    "IIBC_2026_本試_D7_Q1",
+    "IIBC_2026_本試_D7_Q2",
+    "IIBC_2026_本試_D7_Q3",
+    "IIBC_2026_本試_D7_Q5",
+    "黒本2025_IIBC_第2回_D7_Q1",
+    "黒本2025_IIBC_第2回_D7_Q2"
+   ],
+   "frequency_note": "6問(うち新課程6問)。2026本試・黒本2025第2回で連続して出題。新課程の頻出型。"
+  },
+  {
+   "id": "IIBC.complex_plane.P04",
+   "name": "回転と図形の移動(曲線・焦点)",
+   "description": "複素数平面上で図形を原点や点のまわりに回転させたとき、式・焦点・頂点がどう変わるかを問う。",
+   "typical_flow": "回転の式 w=e^{iθ}z → 逆に z を w で表す → 元の式へ代入 → 回転後の式・焦点・最遠点",
+   "key_skills": [
+    "IIBC.complex_plane.S05",
+    "IIBC.complex_plane.S06"
+   ],
+   "question_ids": [
+    "IIBC_2025_本試_D7_Q5",
+    "IIBC_2025_本試_D7_Q6",
+    "IIBC_2025_追試_D7_Q2",
+    "IIBC_2025_追試_D7_Q3",
+    "黒本2025_IIBC_第3回_D7_Q1",
+    "黒本2025_IIBC_第3回_D7_Q3"
+   ],
+   "frequency_note": "6問(うち新課程6問)。2025追試・黒本2025第3回。向きの取り違えで連鎖して失点しやすい。"
+  },
+  {
+   "id": "IIBC.complex_plane.P05",
+   "name": "ド・モアブルと偏角の周期",
+   "description": "(1+i)^n など累乗の偏角から実数・純虚数・虚部の正負になる n を数える。",
+   "typical_flow": "極形式 → n乗 → 偏角 nθ → 条件を満たす剰余類 → 個数",
+   "key_skills": [
+    "IIBC.complex_plane.S04",
+    "IIBC.complex_plane.S11"
+   ],
+   "question_ids": [
+    "IIBC_2026_本試_D7_Q2",
+    "黒本2025_IIBC_第1回_D7_Q2",
+    "黒本2025_IIBC_第1回_D7_Q3",
+    "黒本2026_IIBC_第1回_D7_2_Q2",
+    "黒本2026_IIBC_第4回_D7_2_Q2"
+   ],
+   "frequency_note": "5問(うち新課程5問)。黒本2025第1回・2026第1回。"
+  },
+  {
+   "id": "IIBC.complex_plane.P06",
+   "name": "円上の点の絶対値・偏角の範囲",
+   "description": "円 |z−α|=r 上の点 z の |z| の範囲と arg z の範囲を求める。",
+   "typical_flow": "中心までの距離 |α| → |z| は |α|±r → 原点からの接線 → sinφ=r/|α| → 偏角の範囲",
+   "key_skills": [
+    "IIBC.complex_plane.S07",
+    "IIBC.complex_plane.S12"
+   ],
+   "question_ids": [
+    "黒本2025_IIBC_第1回_D7_Q1",
+    "黒本2025_IIBC_第1回_D7_Q3",
+    "黒本2025_IIBC_第3回_D7_Q3",
+    "黒本2026_IIBC_第1回_D7_2_Q3"
+   ],
+   "frequency_note": "4問(うち新課程4問)。黒本2025第1回・2026第1回で出題。"
+  },
+  {
+   "id": "IIBC.complex_plane.P07",
+   "name": "実数係数の2次方程式の共役解と n乗",
+   "description": "虚数解は共役の組。α^n=ᾱ^n などの条件を偏角で数式化し、解と係数の関係とつなぐ。",
+   "typical_flow": "共役 → 偏角 −θ → α^n が実数 → 2nθ=2kπ → θの個数 → 解と係数の関係(和・積)",
+   "key_skills": [
+    "IIBC.complex_plane.S08",
+    "IIBC.complex_plane.S04",
+    "IIBC.complex_plane.S11"
+   ],
+   "question_ids": [
+    "黒本2026_IIBC_第4回_D7_2_Q1",
+    "黒本2026_IIBC_第4回_D7_2_Q2",
+    "黒本2026_IIBC_第4回_D7_2_Q3"
+   ],
+   "frequency_note": "3問(うち新課程3問)。黒本2026第4回。"
+  },
+  {
+   "id": "IIBC.complex_plane.P08",
+   "name": "2円の共有点・位置関係",
+   "description": "zz̄ 型の式で表される2円が共有点をもつ条件を、中心間距離と半径で求める。",
+   "typical_flow": "平方完成で中心・半径 → 中心間距離 → 和・差の不等式 → 範囲",
+   "key_skills": [
+    "IIBC.complex_plane.S07",
+    "IIBC.complex_plane.S13"
+   ],
+   "question_ids": [
+    "黒本2026_IIBC_第3回_D7_1_Q1",
+    "黒本2026_IIBC_第3回_D7_1_Q2"
+   ],
+   "frequency_note": "2問(うち新課程2問)。黒本2026第3回。"
+  },
+  {
+   "id": "IIBC.complex_plane.P09",
+   "name": "(未出・重要)正三角形・直角となる条件を複素数で表す",
+   "description": "3点が正三角形、直角二等辺三角形をなす条件を (γ−α)/(β−α)=e^{±iπ/3} などで表し、頂点を求める。新課程では本試で P01 の形で一部出ており、頂点を求める型に発展しやすい。",
+   "typical_flow": "商を回転の因子とおく → 未知の頂点を方程式で解く → 図で確認",
+   "key_skills": [
+    "IIBC.complex_plane.S03",
+    "IIBC.complex_plane.S05"
+   ],
+   "question_ids": [],
+   "frequency_note": "新課程ではまだ頂点を求める形は未出。P01・P04 の延長として準備。"
+  }
+ ],
+ "question_map": {
+  "IIBC_2025_本試_D7_Q1": {
+   "patterns": [
+    "IIBC.complex_plane.P01"
+   ],
+   "skills": [
+    "IIBC.complex_plane.S03"
+   ]
+  },
+  "IIBC_2025_本試_D7_Q2": {
+   "patterns": [
+    "IIBC.complex_plane.P01"
+   ],
+   "skills": [
+    "IIBC.complex_plane.S03"
+   ]
+  },
+  "IIBC_2025_本試_D7_Q3": {
+   "patterns": [
+    "IIBC.complex_plane.P02"
+   ],
+   "skills": [
+    "IIBC.complex_plane.S08"
+   ]
+  },
+  "IIBC_2025_本試_D7_Q4": {
+   "patterns": [
+    "IIBC.complex_plane.P02"
+   ],
+   "skills": [
+    "IIBC.complex_plane.S07",
+    "IIBC.complex_plane.S09"
+   ]
+  },
+  "IIBC_2025_本試_D7_Q5": {
+   "patterns": [
+    "IIBC.complex_plane.P04"
+   ],
+   "skills": [
+    "IIBC.complex_plane.S05",
+    "IIBC.complex_plane.S06"
+   ]
+  },
+  "IIBC_2025_本試_D7_Q6": {
+   "patterns": [
+    "IIBC.complex_plane.P04",
+    "IIBC.complex_plane.P02"
+   ],
+   "skills": [
+    "IIBC.complex_plane.S05",
+    "IIBC.complex_plane.S09",
+    "IIBC.complex_plane.S06"
+   ]
+  },
+  "IIBC_2025_追試_D7_Q2": {
+   "patterns": [
+    "IIBC.complex_plane.P04"
+   ],
+   "skills": [
+    "IIBC.complex_plane.S05",
+    "IIBC.complex_plane.S06"
+   ]
+  },
+  "IIBC_2025_追試_D7_Q3": {
+   "patterns": [
+    "IIBC.complex_plane.P04"
+   ],
+   "skills": [
+    "IIBC.complex_plane.S05",
+    "IIBC.complex_plane.S16"
+   ]
+  },
+  "IIBC_2026_本試_D7_Q1": {
+   "patterns": [
+    "IIBC.complex_plane.P03"
+   ],
+   "skills": [
+    "IIBC.complex_plane.S02"
+   ]
+  },
+  "IIBC_2026_本試_D7_Q2": {
+   "patterns": [
+    "IIBC.complex_plane.P03",
+    "IIBC.complex_plane.P05"
+   ],
+   "skills": [
+    "IIBC.complex_plane.S10",
+    "IIBC.complex_plane.S04"
+   ]
+  },
+  "IIBC_2026_本試_D7_Q3": {
+   "patterns": [
+    "IIBC.complex_plane.P03"
+   ],
+   "skills": [
+    "IIBC.complex_plane.S10"
+   ]
+  },
+  "IIBC_2026_本試_D7_Q5": {
+   "patterns": [
+    "IIBC.complex_plane.P03"
+   ],
+   "skills": [
+    "IIBC.complex_plane.S10",
+    "IIBC.complex_plane.S15"
+   ]
+  },
+  "黒本2025_IIBC_第1回_D7_Q1": {
+   "patterns": [
+    "IIBC.complex_plane.P02",
+    "IIBC.complex_plane.P06"
+   ],
+   "skills": [
+    "IIBC.complex_plane.S07",
+    "IIBC.complex_plane.S12"
+   ]
+  },
+  "黒本2025_IIBC_第1回_D7_Q2": {
+   "patterns": [
+    "IIBC.complex_plane.P05"
+   ],
+   "skills": [
+    "IIBC.complex_plane.S04",
+    "IIBC.complex_plane.S05",
+    "IIBC.complex_plane.S03"
+   ]
+  },
+  "黒本2025_IIBC_第1回_D7_Q3": {
+   "patterns": [
+    "IIBC.complex_plane.P05",
+    "IIBC.complex_plane.P06"
+   ],
+   "skills": [
+    "IIBC.complex_plane.S11",
+    "IIBC.complex_plane.S04",
+    "IIBC.complex_plane.S12"
+   ]
+  },
+  "黒本2025_IIBC_第2回_D7_Q1": {
+   "patterns": [
+    "IIBC.complex_plane.P03"
+   ],
+   "skills": [
+    "IIBC.complex_plane.S02",
+    "IIBC.complex_plane.S10"
+   ]
+  },
+  "黒本2025_IIBC_第2回_D7_Q2": {
+   "patterns": [
+    "IIBC.complex_plane.P03"
+   ],
+   "skills": [
+    "IIBC.complex_plane.S02",
+    "IIBC.complex_plane.S04",
+    "IIBC.complex_plane.S10"
+   ]
+  },
+  "黒本2025_IIBC_第3回_D7_Q1": {
+   "patterns": [
+    "IIBC.complex_plane.P04"
+   ],
+   "skills": [
+    "IIBC.complex_plane.S05",
+    "IIBC.complex_plane.S06"
+   ]
+  },
+  "黒本2025_IIBC_第3回_D7_Q3": {
+   "patterns": [
+    "IIBC.complex_plane.P04",
+    "IIBC.complex_plane.P06"
+   ],
+   "skills": [
+    "IIBC.complex_plane.S05",
+    "IIBC.complex_plane.S10",
+    "IIBC.complex_plane.S12"
+   ]
+  },
+  "黒本2026_IIBC_第1回_D7_2_Q1": {
+   "patterns": [
+    "IIBC.complex_plane.P01"
+   ],
+   "skills": [
+    "IIBC.complex_plane.S03"
+   ]
+  },
+  "黒本2026_IIBC_第1回_D7_2_Q2": {
+   "patterns": [
+    "IIBC.complex_plane.P05"
+   ],
+   "skills": [
+    "IIBC.complex_plane.S04",
+    "IIBC.complex_plane.S11"
+   ]
+  },
+  "黒本2026_IIBC_第1回_D7_2_Q3": {
+   "patterns": [
+    "IIBC.complex_plane.P06"
+   ],
+   "skills": [
+    "IIBC.complex_plane.S12"
+   ]
+  },
+  "黒本2026_IIBC_第2回_D7_1_Q1": {
+   "patterns": [
+    "IIBC.complex_plane.P01"
+   ],
+   "skills": [
+    "IIBC.complex_plane.S01"
+   ]
+  },
+  "黒本2026_IIBC_第2回_D7_1_Q2": {
+   "patterns": [
+    "IIBC.complex_plane.P01"
+   ],
+   "skills": [
+    "IIBC.complex_plane.S03",
+    "IIBC.complex_plane.S05"
+   ]
+  },
+  "黒本2026_IIBC_第2回_D7_1_Q3": {
+   "patterns": [
+    "IIBC.complex_plane.P01"
+   ],
+   "skills": [
+    "IIBC.complex_plane.S14"
+   ]
+  },
+  "黒本2026_IIBC_第3回_D7_1_Q1": {
+   "patterns": [
+    "IIBC.complex_plane.P08",
+    "IIBC.complex_plane.P02"
+   ],
+   "skills": [
+    "IIBC.complex_plane.S07"
+   ]
+  },
+  "黒本2026_IIBC_第3回_D7_1_Q2": {
+   "patterns": [
+    "IIBC.complex_plane.P08"
+   ],
+   "skills": [
+    "IIBC.complex_plane.S13",
+    "IIBC.complex_plane.S12"
+   ]
+  },
+  "黒本2026_IIBC_第4回_D7_2_Q1": {
+   "patterns": [
+    "IIBC.complex_plane.P07"
+   ],
+   "skills": [
+    "IIBC.complex_plane.S08"
+   ]
+  },
+  "黒本2026_IIBC_第4回_D7_2_Q2": {
+   "patterns": [
+    "IIBC.complex_plane.P07",
+    "IIBC.complex_plane.P05"
+   ],
+   "skills": [
+    "IIBC.complex_plane.S08",
+    "IIBC.complex_plane.S11"
+   ]
+  },
+  "黒本2026_IIBC_第4回_D7_2_Q3": {
+   "patterns": [
+    "IIBC.complex_plane.P07"
+   ],
+   "skills": [
+    "IIBC.complex_plane.S08",
+    "IIBC.complex_plane.S16",
+    "X.reuse_previous"
+   ]
+  }
+ }
+}

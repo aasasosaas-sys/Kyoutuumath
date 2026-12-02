@@ -1,0 +1,1690 @@
+{
+ "unit": "IIBC.trig",
+ "name": "三角関数",
+ "skills": [
+  {
+   "id": "IIBC.trig.S01",
+   "name": "合成で最大・最小を求める",
+   "description": "a sinθ+b cosθ=√(a²+b²) sin(θ+α) に直し、sin の値域から最大・最小を読む。係数が負・範囲つきの場合も含む。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "trig-s1",
+    "trig-m6",
+    "trig-m7",
+    "IIBC-X(場合分け)",
+    "NEW:係数の組 (a, b) を点として描き、合成の振幅と位相角を図で読む"
+   ],
+   "diagnostic_idea": "f(θ)=√3 sinθ+cosθ の最大値を答えさせる(範囲なし)。係数が負の例(−sinθ+√3cosθ 等)も別問で。"
+  },
+  {
+   "id": "IIBC.trig.S02",
+   "name": "合成の角αの決定と見積り",
+   "description": "tanα=b/a から α の象限・大きさを決める。tan の値から α を有名角で挟む、符号から象限を確定する。",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.trig.S01"
+   ],
+   "cross_skills": [
+    "X.estimation"
+   ],
+   "aliases": [
+    "trig-s11",
+    "NEW:補助角αの範囲(0<α<π/2)から sinα の符号を確定して2次方程式の解を選ぶ",
+    "trig-m13",
+    "trig-m2"
+   ],
+   "diagnostic_idea": "3sinθ+4cosθ=5sin(θ+α) の α について tanα の値と π/4 との大小だけを問う。"
+  },
+  {
+   "id": "IIBC.trig.S03",
+   "name": "加法定理の展開と有名角からの導出",
+   "description": "sin/cos(α±β) を展開して cosθ,sinθ の式にする。15°・75°・θ+2π/3 など有名角の和差で値を導く。",
+   "kind": "知識",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "NEW:加法定理で cos(θ+2π/3) などを展開する",
+    "x-elimination",
+    "NEW:特別角から15°・75°の三角比を加法定理で導出する"
+   ],
+   "diagnostic_idea": "cos(θ+π/3) を cosθ, sinθ で表させ、θ=π/4 を代入した値を答えさせる。"
+  },
+  {
+   "id": "IIBC.trig.S04",
+   "name": "2倍角と次数下げ(同次2次式)",
+   "description": "sin²,sinθcosθ,cos² の2次式を sin2θ,cos2θ の1次式に直す。係数の和から暗算する。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.trig.S03"
+   ],
+   "cross_skills": [
+    "X.calc_speed"
+   ],
+   "aliases": [
+    "trig-s2",
+    "trig-m3",
+    "NEW:同次2次式の係数公式 (a+c)/2, b/2, (c−a)/2",
+    "NEW:3cos²x+sin²x=2+cos2x のように係数の和から次数下げを暗算"
+   ],
+   "diagnostic_idea": "3sin²θ+4sinθcosθ−cos²θ を sin2θ,cos2θ で表させる(最大値は聞かない)。"
+  },
+  {
+   "id": "IIBC.trig.S05",
+   "name": "3倍角と3次方程式",
+   "description": "cos3θ=4cos³θ−3cosθ を 3θ=2θ+θ から導き、係数が合う3次方程式の解を cos の値として読む。",
+   "kind": "発想",
+   "importance": "C",
+   "depends_on": [
+    "IIBC.trig.S04"
+   ],
+   "cross_skills": [
+    "X.reuse_previous"
+   ],
+   "aliases": [
+    "trig-s10",
+    "NEW:3倍角は3θ=2θ+θ で加法定理と2倍角を連続して使う",
+    "x-oldnew"
+   ],
+   "diagnostic_idea": "8x³−6x−1=0 と cos3θ の公式を見比べ、x=cosθ と置いたとき cos3θ の値を答えさせる。"
+  },
+  {
+   "id": "IIBC.trig.S06",
+   "name": "tan の2倍角・tan の評価",
+   "description": "tan2θ=2tanθ/(1−tan²θ) の使い方と、tan の値を比で下から抑える評価。",
+   "kind": "知識",
+   "importance": "C",
+   "depends_on": [
+    "IIBC.trig.S04"
+   ],
+   "cross_skills": [
+    "X.estimation"
+   ],
+   "aliases": [
+    "trig-s6",
+    "NEW:tan の評価(比と 2倍角で下から抑える)"
+   ],
+   "diagnostic_idea": "tan2x を tanx で表させ、tanx=1/2 のときの値を計算させる。"
+  },
+  {
+   "id": "IIBC.trig.S07",
+   "name": "tanθ を軸に分数式を1次式にする",
+   "description": "分母が cosθ の式を tanθ の1次式に直し、値域・特殊ケース(係数0)を調べる。",
+   "kind": "手順",
+   "importance": "C",
+   "depends_on": [
+    "IIBC.trig.S03"
+   ],
+   "cross_skills": [
+    "X.case_split"
+   ],
+   "aliases": [
+    "NEW:tan から cos・sin を符号込みで求める(1+tan²θ=1/cos²θ)",
+    "x-elimination",
+    "NEW:分母 cosθ の分数式を tanθ の1次式に直して値域を調べる",
+    "NEW:係数が0になる特殊ケースを別扱いする"
+   ],
+   "diagnostic_idea": "sin(θ+π/3)/cosθ を tanθ の式で表させる。"
+  },
+  {
+   "id": "IIBC.trig.S08",
+   "name": "置き換えた角・変数の範囲を作り直す",
+   "description": "θ→2θ+π/6 や t=sinθ+cosθ に置いたとき、元の範囲から新しい変数の範囲を作る。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "trig-s4",
+    "trig-m1",
+    "trig-m12",
+    "x-generalize",
+    "x-dialog",
+    "trig-m10"
+   ],
+   "diagnostic_idea": "0≦θ≦π/2 で X=2θ−π/6 の範囲を答えさせる。"
+  },
+  {
+   "id": "IIBC.trig.S09",
+   "name": "sinα=sinβ を2通りに分ける",
+   "description": "sinα=sinβ ⇔ α=β+2nπ または α+β=π+2nπ。範囲に合わせて n を決める(和が3πの見落とし注意)。",
+   "kind": "知識",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.trig.S08"
+   ],
+   "cross_skills": [
+    "X.symmetry",
+    "X.case_split"
+   ],
+   "aliases": [
+    "trig-s3",
+    "x-dialog",
+    "trig-m5"
+   ],
+   "diagnostic_idea": "sin(θ+π/6)=sin2θ を 0≦θ≦π で解かせる(解は2つ)。"
+  },
+  {
+   "id": "IIBC.trig.S10",
+   "name": "cosA=cosB を A=±B+2nπ で解く",
+   "description": "cos が等しい ⇔ 同じ角か符号反対。両方の場合を範囲内で数え上げる。",
+   "kind": "知識",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.trig.S08"
+   ],
+   "cross_skills": [
+    "X.symmetry",
+    "X.case_split"
+   ],
+   "aliases": [
+    "trig-s9",
+    "x-dialog",
+    "x-elimination",
+    "x-lastmark",
+    "trig-m9"
+   ],
+   "diagnostic_idea": "cos(2θ−π/3)=cosθ を 0≦θ≦π で解かせる。"
+  },
+  {
+   "id": "IIBC.trig.S11",
+   "name": "和積・積和公式で sin の和を1つにする",
+   "description": "加法定理2式の和・差から sinA±sinB を積に直し、平均角と差の半分を読む。",
+   "kind": "知識",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.trig.S03"
+   ],
+   "cross_skills": [],
+   "aliases": [
+    "trig-s5",
+    "x-dialog"
+   ],
+   "diagnostic_idea": "sin(x+π/6)+sin(x−π/6) を和積公式で1つの式にさせる。"
+  },
+  {
+   "id": "IIBC.trig.S12",
+   "name": "sinx±cosx=t の置き換え",
+   "description": "t=sinx+cosx(または cosx−sinx) とおき t²=1±sin2x から2次関数に帰着。t の範囲は合成で。",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.trig.S01",
+    "IIBC.trig.S08"
+   ],
+   "cross_skills": [
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "trig-s8"
+   ],
+   "diagnostic_idea": "sinxcosx を t=sinx+cosx で表させ、t の範囲を問う。"
+  },
+  {
+   "id": "IIBC.trig.S13",
+   "name": "解の個数を単位円・グラフで数える",
+   "description": "置き換えた変数1つにつき解がいくつ対応するか、端点・重解に注意して共有点を数える。",
+   "kind": "発想",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.trig.S08"
+   ],
+   "cross_skills": [
+    "X.graph_thinking",
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "trig-s7",
+    "NEW:方程式の解の個数を2つのグラフの共有点で数え、(2)の代数解と照合する",
+    "NEW:sinx=kの2解の和を対称軸×2で出す",
+    "x-lastmark",
+    "NEW:置き換えた t の値1つにつき x の解の個数を単位円で数える",
+    "trig-m8"
+   ],
+   "diagnostic_idea": "sinθ=1/3 (0≦θ<2π) の解の個数と、t=sinθ の2次方程式が解 t1,t2 をもつとき θ の個数を答えさせる。"
+  },
+  {
+   "id": "IIBC.trig.S14",
+   "name": "三角不等式を単位円・領域で解く",
+   "description": "積の形 AB≧0 を2通りに分け、単位円と領域を重ねて θ の範囲を読む。差→積で符号を調べる。",
+   "kind": "発想",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.trig.S09"
+   ],
+   "cross_skills": [
+    "X.graph_thinking",
+    "X.case_split"
+   ],
+   "aliases": [
+    "IIBC.trig 単位円での符号判定",
+    "trig-s13",
+    "NEW:差を積に直し、積の符号を因子ごとに単位円で読んで三角不等式を解く",
+    "trig-m4",
+    "x-elimination"
+   ],
+   "diagnostic_idea": "(2sinθ−1)(2cosθ−1)≧0 を 0≦θ<2π で解かせる。"
+  },
+  {
+   "id": "IIBC.trig.S15",
+   "name": "値から角を不等式で挟む",
+   "description": "有名角でない値(sinθ=2/5 など)の角を、2倍角や有名角の小数値で挟んで範囲を決める。",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.trig.S16"
+   ],
+   "cross_skills": [
+    "X.estimation"
+   ],
+   "aliases": [
+    "trig-s12",
+    "x-elimination",
+    "NEW:有名角の三角比の小数値(0.866, 0.707, 0.5)で角を挟む",
+    "x-lastmark"
+   ],
+   "diagnostic_idea": "sinθ=2/5 のとき θ が π/6 より大きいか小さいかを理由つきで答えさせる。"
+  },
+  {
+   "id": "IIBC.trig.S16",
+   "name": "有名角の値を単位円で即答",
+   "description": "sin・cos・tan の有名角の値と、単位円上での符号・角(例 sinx=−1/2)を即座に答える。",
+   "kind": "知識",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [
+    "X.calc_speed"
+   ],
+   "aliases": [
+    "NEW:特別な角の代入で検算値を作っておく",
+    "NEW:誘導冒頭の代入値を後続の式の検算に残す",
+    "NEW:特別角(30°・45°・60°)の三角比の値を単位円で即答する",
+    "NEW:単位円で sinx=±1/2, ±√3/2 などの角を即答する"
+   ],
+   "diagnostic_idea": "sinθ=−1/2 (0≦θ<2π) の θ を2つ答えさせる。"
+  },
+  {
+   "id": "IIBC.trig.S17",
+   "name": "cos kx・sin x のグラフ、周期と値域",
+   "description": "y=A cos kx+B の周期 2π/|k|・最大最小・グラフの選択。",
+   "kind": "知識",
+   "importance": "B",
+   "depends_on": [],
+   "cross_skills": [
+    "X.graph_thinking"
+   ],
+   "aliases": [
+    "NEW:cos kx の周期2π/|k| からグラフを選ぶ",
+    "NEW:y=Acos kx+B の値域と周期 2π/|k|",
+    "trig-m11"
+   ],
+   "diagnostic_idea": "y=5cos2x−3 の周期と最大・最小値を答えさせる。"
+  },
+  {
+   "id": "IIBC.trig.S18",
+   "name": "三角関数を1文字の2次式にして最大・最小",
+   "description": "cos2θ=2cos²θ−1 などで cosθ だけの2次式にし、軸と範囲から最大・最小を決める。",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.trig.S08",
+    "IIBC.trig.S04"
+   ],
+   "cross_skills": [
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "IA-QF-S4",
+    "NEW:軸が範囲内なら頂点の値だけで最大(端点を計算しない)",
+    "NEW:最小値は端点どうしの sin の小さい方で決める(単位円の弧)"
+   ],
+   "diagnostic_idea": "y=cos2θ+2cosθ を c=cosθ の2次関数に直し、0≦θ≦π での最小値を答えさせる。"
+  },
+  {
+   "id": "IIBC.trig.S19",
+   "name": "単位円上・円周上の点を偏角で表す",
+   "description": "P(cosθ,sinθ)、r倍・偏角2θ の点、軸に平行 ⇒ 座標一致、座標の和=重心の3倍、直線y=x対称=偏角π/2−α。",
+   "kind": "読解",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.trig.S16"
+   ],
+   "cross_skills": [
+    "X.modeling",
+    "X.graph_thinking"
+   ],
+   "aliases": [
+    "geo-s6",
+    "NEW:単位円上の点の座標の和を重心(の3倍)と見る",
+    "NEW:直線 y=x に関する対称移動を角 π/2−α に翻訳する",
+    "NEW:単位円上の点を偏角で読む(P=(cosθ,sinθ), Q は偏角 2θ)",
+    "NEW:『軸に平行』を『座標一致』に言い換えて2倍角の2次方程式に直す",
+    "x-dialog",
+    "NEW:点の座標が r(cos φ, sin φ) にそろうと円周上、角の範囲を付け替えて端点を求める",
+    "NEW:円周上の点を半径つきで (r cosθ, r sinθ) と表し、軸に平行な直線との交点は既知の座標を代入して求める"
+   ],
+   "diagnostic_idea": "原点中心半径2の円上で偏角 θ の点 P と、偏角 2θ の点 Q の座標を書かせる。"
+  },
+  {
+   "id": "IIBC.trig.S20",
+   "name": "円周上の2点間の距離・三角形の面積",
+   "description": "余弦定理型 |PQ|²=r²+s²−2rs cos(なす角)、原点から3分割した面積、扇形+直角三角形、軸に平行な2辺の面積。",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.trig.S19"
+   ],
+   "cross_skills": [
+    "X.graph_thinking"
+   ],
+   "aliases": [
+    "vec-s2",
+    "NEW:円周上の2点間の距離は2乗して|P|²+|Q|²−2|P||Q|cos(なす角)で出す",
+    "NEW:単位円上の三角形の面積は原点から3分割して中心角の sin の和にする",
+    "geo-s9",
+    "NEW:円弧と x軸・垂直線で囲まれた面積を扇形+直角三角形に分けて求める",
+    "cplx-s13",
+    "NEW:座標軸に平行な2辺をもつ直角三角形の面積を座標の差で表す"
+   ],
+   "diagnostic_idea": "単位円上の2点 P(偏角θ), Q(偏角2θ) の距離の2乗を cos で表させる。"
+  },
+  {
+   "id": "IIBC.trig.S21",
+   "name": "sinθ,cosθ の和・積と解と係数",
+   "description": "sinθ+cosθ=a, sin²θ+cos²θ=1 から積を出す、解と係数の関係で2次方程式を作る、2乗和で角を消去する。",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.trig.S04"
+   ],
+   "cross_skills": [],
+   "aliases": [
+    "eq-s7",
+    "eq-s8",
+    "eq-s4",
+    "NEW:移項して2乗和をとり角を1つ消去する",
+    "IA-NL-S5"
+   ],
+   "diagnostic_idea": "sinθ+cosθ=1/2 のとき sinθcosθ を求めさせる。"
+  },
+  {
+   "id": "IIBC.trig.S22",
+   "name": "弧度法と扇形(弧の長さ・面積)",
+   "description": "1ラジアンの定義、l=rθ、S=rl/2。",
+   "kind": "知識",
+   "importance": "C",
+   "depends_on": [],
+   "cross_skills": [],
+   "aliases": [],
+   "diagnostic_idea": "半径3、中心角2/3 ラジアンの扇形の弧の長さと面積を答えさせる。"
+  }
+ ],
+ "patterns": [
+  {
+   "id": "IIBC.trig.P01",
+   "name": "合成による最大・最小(範囲つき)",
+   "description": "sinθとcosθの1次式を合成し、範囲から作り直した角で最大・最小を求める。係数が負・定数pで場合分けなど。",
+   "typical_flow": "係数(a,b)→振幅 r と α→θ+α の範囲を作る→sin の最大・最小→(必要なら)最大の整数・解の個数",
+   "key_skills": [
+    "IIBC.trig.S01",
+    "IIBC.trig.S02",
+    "IIBC.trig.S08"
+   ],
+   "frequency_note": "毎回のように出る基本型。2026本・2025黒本・黒本2023第2回など、新課程でも最頻出。",
+   "question_ids": [
+    "IIBC_2026_本試_D2_Q2",
+    "IIBC_2026_本試_D2_Q4",
+    "IIB_2017_追試_D1_1_Q3",
+    "IIB_2017_追試_D1_1_Q4",
+    "IIB_2019_本試_D1_1_Q3",
+    "IIB_2020_追試_D1_2_Q1",
+    "IIB_2021_本試_D1_1_Q1",
+    "IIB_2021_本試_D1_1_Q2",
+    "黒本2023_IIB_第2回_D1_1_Q2",
+    "黒本2024_IIB_第2回_D1_1_Q2",
+    "黒本2024_IIB_第4回_D1_1_Q2",
+    "黒本2025_IIBC_第1回_D1_Q2",
+    "黒本2025_IIBC_第3回_D1_Q2",
+    "黒本2025_IIBC_第3回_D1_Q3",
+    "黒本2025_IIBC_第4回_D1_Q3",
+    "黒本2026_IIBC_第4回_D1_Q4"
+   ]
+  },
+  {
+   "id": "IIBC.trig.P02",
+   "name": "同次2次式の次数下げ→合成",
+   "description": "sin²・sinθcosθ・cos² の式を2倍角で sin2θ,cos2θ の1次式にし、合成する。",
+   "typical_flow": "2次同次式と気づく→2倍角で次数下げ→合成→範囲つき最大・最小",
+   "key_skills": [
+    "IIBC.trig.S04",
+    "IIBC.trig.S01",
+    "IIBC.trig.S08"
+   ],
+   "frequency_note": "旧課程から新課程の黒本まで定番。黒本2023第2回・2025第3回・第4回・2026第4回。",
+   "question_ids": [
+    "IIB_2016_本試_D1_2_Q1",
+    "IIB_2017_追試_D1_1_Q2",
+    "IIB_2017_追試_D1_1_Q3",
+    "IIB_2019_本試_D1_1_Q2",
+    "IIB_2019_本試_D1_1_Q3",
+    "黒本2023_IIB_第2回_D1_1_Q1",
+    "黒本2025_IIBC_第3回_D1_Q1",
+    "黒本2025_IIBC_第4回_D1_Q2",
+    "黒本2025_IIBC_第4回_D1_Q3",
+    "黒本2026_IIBC_第4回_D1_Q3",
+    "黒本2026_IIBC_第4回_D1_Q4"
+   ]
+  },
+  {
+   "id": "IIBC.trig.P03",
+   "name": "sinα=sinβ・cosα=cosβ 型の方程式",
+   "description": "等しい角か、対称な角(和がπ・差が2nπ)の2通りに分けて解く。単位円の対称で誘導されることが多い。",
+   "typical_flow": "単位円で同じ高さ/同じx座標の点を考える→角が等しい場合→対称な場合(和が π、3π など)→範囲内の解を数える",
+   "key_skills": [
+    "IIBC.trig.S09",
+    "IIBC.trig.S10",
+    "IIBC.trig.S08"
+   ],
+   "frequency_note": "2025本試D1(新課程の第1問)で全面出題。黒本2023第4,5回、2025第4回にも。",
+   "question_ids": [
+    "IIBC_2025_本試_D1_Q1",
+    "IIBC_2025_本試_D1_Q2",
+    "IIBC_2025_本試_D1_Q3",
+    "IIBC_2025_本試_D1_Q4",
+    "IIBC_2025_本試_D1_Q5",
+    "IIB_2015_本試_D1_1_Q2",
+    "IIB_2015_本試_D1_1_Q3",
+    "IIB_2021_追試_D1_2_Q3",
+    "黒本2023_IIB_第3回_D1_1_Q2",
+    "黒本2023_IIB_第4回_D1_2_Q1",
+    "黒本2023_IIB_第4回_D1_2_Q2",
+    "黒本2023_IIB_第5回_D1_2_Q4",
+    "黒本2024_IIB_第5回_D1_1_Q2",
+    "黒本2025_IIBC_第4回_D1_Q4"
+   ]
+  },
+  {
+   "id": "IIBC.trig.P04",
+   "name": "和積公式と sin の和の最大値",
+   "description": "加法定理2式の和から和積公式を導き、sinA+sinB を1つの sin の定数倍にして最大値を求める。",
+   "typical_flow": "加法定理2本を足す→和積公式→具体例→係数が負のとき sin の最小で最大",
+   "key_skills": [
+    "IIBC.trig.S11",
+    "IIBC.trig.S01"
+   ],
+   "frequency_note": "2026本試D2で出題(新課程の新傾向)。旧課程では2023本試で差→積として。",
+   "question_ids": [
+    "IIBC_2026_本試_D2_Q1",
+    "IIBC_2026_本試_D2_Q2",
+    "IIBC_2026_本試_D2_Q3",
+    "IIBC_2026_本試_D2_Q4",
+    "IIB_2023_本試_D1_1_Q2"
+   ]
+  },
+  {
+   "id": "IIBC.trig.P05",
+   "name": "sinx±cosx=t の置き換え",
+   "description": "t=sinx+cosx(または cosx−sinx) とおいて sin2x を t で表し、2次関数に帰着する。t の範囲は合成から。",
+   "typical_flow": "t²=1±sin2x→f を t の2次式→t の範囲→2次関数の最大・最小・解の個数",
+   "key_skills": [
+    "IIBC.trig.S12",
+    "IIBC.trig.S18",
+    "IIBC.trig.S08"
+   ],
+   "frequency_note": "黒本2023第1回で出題。新課程の本試では未出だが、置き換えの範囲の考え方は頻出。",
+   "question_ids": [
+    "黒本2023_IIB_第1回_D1_1_Q1",
+    "黒本2023_IIB_第1回_D1_1_Q2",
+    "黒本2023_IIB_第1回_D1_1_Q3"
+   ]
+  },
+  {
+   "id": "IIBC.trig.P06",
+   "name": "三角方程式の解の個数・解の総和",
+   "description": "グラフと水平線の交点、置き換えた変数ごとの対応数で解の個数を決める。2解の和は対称軸の2倍。",
+   "typical_flow": "式を1つの関数に→置換した変数の範囲→1変数の値につき解がいくつか→個数・総和",
+   "key_skills": [
+    "IIBC.trig.S13",
+    "IIBC.trig.S17",
+    "IIBC.trig.S08"
+   ],
+   "frequency_note": "2025〜2026の黒本で毎回のように出題。端点・重解の数え落としが失点源。",
+   "question_ids": [
+    "IIBC_2025_本試_D1_Q4",
+    "IIBC_2025_本試_D1_Q5",
+    "IIB_2016_本試_D1_2_Q1",
+    "IIB_2016_本試_D1_2_Q2",
+    "IIB_2018_追試_D1_1_Q2",
+    "IIB_2020_追試_D1_2_Q1",
+    "IIB_2020_追試_D1_2_Q2",
+    "黒本2023_IIB_第1回_D1_1_Q3",
+    "黒本2023_IIB_第3回_D1_1_Q2",
+    "黒本2024_IIB_第5回_D1_1_Q1",
+    "黒本2024_IIB_第5回_D1_1_Q2",
+    "黒本2025_IIBC_第3回_D1_Q4",
+    "黒本2026_IIBC_第2回_D1_Q1",
+    "黒本2026_IIBC_第2回_D1_Q2",
+    "黒本2026_IIBC_第2回_D1_Q3"
+   ]
+  },
+  {
+   "id": "IIBC.trig.P07",
+   "name": "三角不等式(積の符号・領域)",
+   "description": "積の形に因数分解し、同符号2通りを単位円と領域で解く。差→積で符号を調べる型も。",
+   "typical_flow": "2倍角・差→積で因数分解→因子の符号を単位円で読む→重ねて θ の範囲",
+   "key_skills": [
+    "IIBC.trig.S14",
+    "IIBC.trig.S04",
+    "IIBC.trig.S16"
+   ],
+   "frequency_note": "2023本試(旧)・黒本2026第1回で出題。新課程では領域と単位円を重ねる読解が出やすい。",
+   "question_ids": [
+    "IIB_2020_本試_D1_1_Q1",
+    "IIB_2023_本試_D1_1_Q1",
+    "IIB_2023_本試_D1_1_Q2",
+    "IIB_2023_本試_D1_1_Q3",
+    "黒本2024_IIB_第2回_D1_1_Q1",
+    "黒本2026_IIBC_第1回_D2_Q1",
+    "黒本2026_IIBC_第1回_D2_Q2",
+    "黒本2026_IIBC_第1回_D2_Q3",
+    "黒本2026_IIBC_第1回_D2_Q4"
+   ]
+  },
+  {
+   "id": "IIBC.trig.P08",
+   "name": "3倍角公式と3次方程式",
+   "description": "3θ=2θ+θ で cos3θ の公式を導き、係数が合う3次方程式の解を cos の値として読む。",
+   "typical_flow": "2θ+θ で加法定理→cos3θ=4cos³θ−3cosθ→x=cosθ とおく→解を cos の値で表す",
+   "key_skills": [
+    "IIBC.trig.S05",
+    "IIBC.trig.S03",
+    "IIBC.trig.S04"
+   ],
+   "frequency_note": "黒本2024第1回。公式の導出を問う形で新課程でも出うる。",
+   "question_ids": [
+    "黒本2024_IIB_第1回_D1_2_Q1",
+    "黒本2024_IIB_第1回_D1_2_Q2"
+   ]
+  },
+  {
+   "id": "IIBC.trig.P09",
+   "name": "tan の2倍角と分母 cosθ の式",
+   "description": "tan2θ の公式、tanθ の1次式化、tan の評価・値域。",
+   "typical_flow": "tan=sin/cos から分母分子を cos² で割る→tan の式→値域・評価",
+   "key_skills": [
+    "IIBC.trig.S06",
+    "IIBC.trig.S07"
+   ],
+   "frequency_note": "2022追・2024追のみ。新課程では未出だが tan を使う小問への備え。",
+   "question_ids": [
+    "IIB_2022_追試_D1_2_Q1",
+    "IIB_2022_追試_D1_2_Q2",
+    "IIB_2022_追試_D1_2_Q3",
+    "IIB_2024_追試_D1_3_Q1",
+    "IIB_2024_追試_D1_3_Q2"
+   ]
+  },
+  {
+   "id": "IIBC.trig.P10",
+   "name": "単位円・円周上の点と距離・面積",
+   "description": "P(cosθ,sinθ)、偏角2θ、半径r倍の点を使い、距離・面積・平行条件・軌跡を三角関数で表す。",
+   "typical_flow": "点の座標を偏角で書く→距離2乗(余弦定理型)や面積を cosθ,sinθ で表す→合成や2次関数で最大・最小",
+   "key_skills": [
+    "IIBC.trig.S19",
+    "IIBC.trig.S20",
+    "IIBC.trig.S01"
+   ],
+   "frequency_note": "毎年のように出る。2025黒本第1回、2026黒本第4回、2023黒本第3,5回など、新課程で配点が大きい。",
+   "question_ids": [
+    "IIBC_2025_本試_D1_Q2",
+    "IIBC_2025_本試_D1_Q3",
+    "IIB_2015_本試_D1_1_Q1",
+    "IIB_2015_本試_D1_1_Q2",
+    "IIB_2015_本試_D1_1_Q3",
+    "IIB_2018_追試_D1_1_Q1",
+    "IIB_2018_追試_D1_1_Q2",
+    "IIB_2018_追試_D1_1_Q3",
+    "IIB_2021_追試_D1_2_Q1",
+    "IIB_2021_追試_D1_2_Q2",
+    "IIB_2021_追試_D1_2_Q3",
+    "黒本2023_IIB_第3回_D1_1_Q1",
+    "黒本2023_IIB_第3回_D1_1_Q2",
+    "黒本2023_IIB_第3回_D1_1_Q3",
+    "黒本2023_IIB_第5回_D1_2_Q1",
+    "黒本2023_IIB_第5回_D1_2_Q2",
+    "黒本2023_IIB_第5回_D1_2_Q3",
+    "黒本2023_IIB_第5回_D1_2_Q4",
+    "黒本2024_IIB_第4回_D1_1_Q2",
+    "黒本2025_IIBC_第1回_D1_Q1",
+    "黒本2025_IIBC_第1回_D1_Q2",
+    "黒本2025_IIBC_第1回_D1_Q3",
+    "黒本2026_IIBC_第4回_D1_Q1",
+    "黒本2026_IIBC_第4回_D1_Q2",
+    "黒本2026_IIBC_第4回_D1_Q3",
+    "黒本2026_IIBC_第4回_D1_Q4"
+   ]
+  },
+  {
+   "id": "IIBC.trig.P11",
+   "name": "sinθ,cosθ の和・積と2次方程式",
+   "description": "2乗和で積を出し、解と係数の関係で2次方程式を作る・cos²α,cos²β の和と積から値を決める。",
+   "typical_flow": "和と積→2次方程式→解→符号の吟味",
+   "key_skills": [
+    "IIBC.trig.S21",
+    "IIBC.trig.S04"
+   ],
+   "frequency_note": "2017本試・2020本試・黒本2023第4回。数Ⅱ式と証明との複合。",
+   "question_ids": [
+    "IIB_2017_本試_D1_1_Q1",
+    "IIB_2017_本試_D1_1_Q2",
+    "IIB_2017_本試_D1_1_Q3",
+    "IIB_2020_本試_D1_1_Q2",
+    "黒本2023_IIB_第4回_D1_2_Q1"
+   ]
+  },
+  {
+   "id": "IIBC.trig.P12",
+   "name": "角のずれを加法定理で揃える方程式・不等式",
+   "description": "sin(θ+π/5) と cos(θ+π/30) のように角が違う式を、有名角の差を利用して揃える。弧度法の導入小問も含む。",
+   "typical_flow": "角の差が有名角と気づく→加法定理/余角で揃える→置換した角の範囲→解",
+   "key_skills": [
+    "IIBC.trig.S03",
+    "IIBC.trig.S08",
+    "IIBC.trig.S22"
+   ],
+   "frequency_note": "2017追・2018本・2020本。新課程では出ていないが基本。",
+   "question_ids": [
+    "IIB_2017_追試_D1_1_Q1",
+    "IIB_2018_本試_D1_1_Q1",
+    "IIB_2018_本試_D1_1_Q2",
+    "IIB_2020_本試_D1_1_Q1",
+    "IIB_2020_追試_D1_2_Q1"
+   ]
+  },
+  {
+   "id": "IIBC.trig.P13",
+   "name": "値の求まらない角の評価・見積り",
+   "description": "sinθ=2/5 のような角を、2倍角・有名角の値で π/8<θ<π/6 のように挟む。tanαの大きさで合成角を見積もる。",
+   "typical_flow": "値を2乗/2倍角で別の値に→有名角の小数値と比較→θの範囲→n倍して判定",
+   "key_skills": [
+    "IIBC.trig.S15",
+    "IIBC.trig.S02",
+    "IIBC.trig.S16"
+   ],
+   "frequency_note": "黒本2026第2回・2024第2回で出題。新課程の「評価」型として重要。",
+   "question_ids": [
+    "IIB_2016_本試_D1_2_Q2",
+    "IIB_2024_追試_D1_3_Q2",
+    "黒本2024_IIB_第2回_D1_1_Q2",
+    "黒本2026_IIBC_第2回_D1_Q4",
+    "黒本2026_IIBC_第2回_D1_Q5"
+   ]
+  },
+  {
+   "id": "IIBC.trig.P14",
+   "name": "cosθ・t の2次関数への帰着",
+   "description": "cos2θ・sin2θ・t の置き換えで1変数の2次式にし、範囲つきで最大・最小を求める。",
+   "typical_flow": "倍角で1種類の変数に→範囲→軸と範囲の位置→最大・最小",
+   "key_skills": [
+    "IIBC.trig.S18",
+    "IIBC.trig.S08",
+    "IIBC.trig.S04"
+   ],
+   "frequency_note": "単独で出るより他型の後半として頻出(黒本2023第1回、2024第2回、2026第1回)。",
+   "question_ids": [
+    "IIB_2017_追試_D1_1_Q3",
+    "IIB_2018_追試_D1_1_Q3",
+    "黒本2023_IIB_第1回_D1_1_Q2",
+    "黒本2024_IIB_第2回_D1_1_Q1",
+    "黒本2026_IIBC_第1回_D2_Q1",
+    "黒本2026_IIBC_第2回_D1_Q2"
+   ]
+  },
+  {
+   "id": "IIBC.trig.P15",
+   "name": "導入の値計算・有名角と代入検算",
+   "description": "f(0),f(π/3) などの値を求める、有名角の値を単位円で即答する、導入の結果を後で検算に使う。",
+   "typical_flow": "代入→有名角→結果を残して後の式の検算",
+   "key_skills": [
+    "IIBC.trig.S16",
+    "IIBC.trig.S03"
+   ],
+   "frequency_note": "ほぼ全大問の冒頭小問(2〜3点)。確実に取る。",
+   "question_ids": [
+    "IIBC_2025_本試_D1_Q1",
+    "IIB_2019_本試_D1_1_Q1",
+    "IIB_2021_追試_D1_2_Q1",
+    "IIB_2021_追試_D1_2_Q2",
+    "IIB_2022_追試_D1_2_Q1",
+    "黒本2023_IIB_第1回_D1_1_Q1",
+    "黒本2023_IIB_第3回_D1_1_Q1",
+    "黒本2023_IIB_第5回_D1_2_Q1",
+    "黒本2023_IIB_第5回_D1_2_Q2",
+    "黒本2025_IIBC_第1回_D1_Q1",
+    "黒本2025_IIBC_第4回_D1_Q1",
+    "黒本2026_IIBC_第2回_D1_Q3"
+   ]
+  },
+  {
+   "id": "IIBC.trig.P16",
+   "name": "定数 a を含む三角方程式・不等式の条件(解の個数・すべての θ)",
+   "description": "a を含む式を t=sinθ などで2次方程式にし、解の配置・定数分離でパラメータの範囲を決める。",
+   "typical_flow": "置換→t の範囲→2次方程式の解の配置または a=f(t) の定数分離→グラフ",
+   "key_skills": [
+    "IIBC.trig.S13",
+    "IIBC.trig.S08",
+    "IIBC.trig.S18"
+   ],
+   "frequency_note": "新課程でまだ明確には出ていないが、置換+解の個数(P06)の発展として共通テストで出うる重要型(根拠:2025黒本第3回で k による解の個数が出題)。",
+   "question_ids": []
+  }
+ ],
+ "question_map": {
+  "IIBC_2025_本試_D1_Q1": {
+   "patterns": [
+    "IIBC.trig.P03",
+    "IIBC.trig.P15"
+   ],
+   "skills": [
+    "IIBC.trig.S09",
+    "IIBC.trig.S08"
+   ]
+  },
+  "IIBC_2025_本試_D1_Q2": {
+   "patterns": [
+    "IIBC.trig.P03",
+    "IIBC.trig.P10"
+   ],
+   "skills": [
+    "IIBC.trig.S09",
+    "IIBC.trig.S19",
+    "X.reading_dialogue"
+   ]
+  },
+  "IIBC_2025_本試_D1_Q3": {
+   "patterns": [
+    "IIBC.trig.P03",
+    "IIBC.trig.P10"
+   ],
+   "skills": [
+    "IIBC.trig.S09",
+    "IIBC.trig.S08",
+    "IIBC.trig.S19"
+   ]
+  },
+  "IIBC_2025_本試_D1_Q4": {
+   "patterns": [
+    "IIBC.trig.P03",
+    "IIBC.trig.P06"
+   ],
+   "skills": [
+    "IIBC.trig.S09",
+    "IIBC.trig.S08",
+    "IIBC.trig.S13"
+   ]
+  },
+  "IIBC_2025_本試_D1_Q5": {
+   "patterns": [
+    "IIBC.trig.P03",
+    "IIBC.trig.P06"
+   ],
+   "skills": [
+    "IIBC.trig.S10",
+    "IIBC.trig.S08"
+   ]
+  },
+  "IIBC_2026_本試_D2_Q1": {
+   "patterns": [
+    "IIBC.trig.P04"
+   ],
+   "skills": [
+    "IIBC.trig.S11"
+   ]
+  },
+  "IIBC_2026_本試_D2_Q2": {
+   "patterns": [
+    "IIBC.trig.P01",
+    "IIBC.trig.P04"
+   ],
+   "skills": [
+    "IIBC.trig.S11",
+    "IIBC.trig.S01"
+   ]
+  },
+  "IIBC_2026_本試_D2_Q3": {
+   "patterns": [
+    "IIBC.trig.P04"
+   ],
+   "skills": [
+    "IIBC.trig.S11",
+    "X.reading_dialogue"
+   ]
+  },
+  "IIBC_2026_本試_D2_Q4": {
+   "patterns": [
+    "IIBC.trig.P01",
+    "IIBC.trig.P04"
+   ],
+   "skills": [
+    "IIBC.trig.S01",
+    "IIBC.trig.S08"
+   ]
+  },
+  "IIB_2015_本試_D1_1_Q1": {
+   "patterns": [
+    "IIBC.trig.P10"
+   ],
+   "skills": [
+    "IIBC.trig.S08",
+    "IIBC.trig.S01",
+    "IIBC.trig.S20"
+   ]
+  },
+  "IIB_2015_本試_D1_1_Q2": {
+   "patterns": [
+    "IIBC.trig.P03",
+    "IIBC.trig.P10"
+   ],
+   "skills": [
+    "IIBC.trig.S08",
+    "IIBC.trig.S19",
+    "IIBC.trig.S10",
+    "IIBC.trig.S03"
+   ]
+  },
+  "IIB_2015_本試_D1_1_Q3": {
+   "patterns": [
+    "IIBC.trig.P03",
+    "IIBC.trig.P10"
+   ],
+   "skills": [
+    "IIBC.trig.S08",
+    "IIBC.trig.S10"
+   ]
+  },
+  "IIB_2016_本試_D1_2_Q1": {
+   "patterns": [
+    "IIBC.trig.P02",
+    "IIBC.trig.P06"
+   ],
+   "skills": [
+    "IIBC.trig.S13",
+    "IIBC.trig.S04"
+   ]
+  },
+  "IIB_2016_本試_D1_2_Q2": {
+   "patterns": [
+    "IIBC.trig.P06",
+    "IIBC.trig.P13"
+   ],
+   "skills": [
+    "IIBC.trig.S15",
+    "IIBC.trig.S08"
+   ]
+  },
+  "IIB_2017_本試_D1_1_Q1": {
+   "patterns": [
+    "IIBC.trig.P11"
+   ],
+   "skills": [
+    "IIBC.trig.S04",
+    "IIBC.trig.S21"
+   ]
+  },
+  "IIB_2017_本試_D1_1_Q2": {
+   "patterns": [
+    "IIBC.trig.P11"
+   ],
+   "skills": [
+    "IIBC.trig.S21"
+   ]
+  },
+  "IIB_2017_本試_D1_1_Q3": {
+   "patterns": [
+    "IIBC.trig.P11"
+   ],
+   "skills": [
+    "IIBC.trig.S10",
+    "IIBC.trig.S14"
+   ]
+  },
+  "IIB_2017_追試_D1_1_Q1": {
+   "patterns": [
+    "IIBC.trig.P12"
+   ],
+   "skills": [
+    "IIBC.trig.S08"
+   ]
+  },
+  "IIB_2017_追試_D1_1_Q2": {
+   "patterns": [
+    "IIBC.trig.P02"
+   ],
+   "skills": [
+    "IIBC.trig.S04",
+    "IIBC.trig.S08",
+    "IIBC.trig.S03"
+   ]
+  },
+  "IIB_2017_追試_D1_1_Q3": {
+   "patterns": [
+    "IIBC.trig.P01",
+    "IIBC.trig.P02",
+    "IIBC.trig.P14"
+   ],
+   "skills": [
+    "IIBC.trig.S04",
+    "IIBC.trig.S02"
+   ]
+  },
+  "IIB_2017_追試_D1_1_Q4": {
+   "patterns": [
+    "IIBC.trig.P01"
+   ],
+   "skills": [
+    "IIBC.trig.S08",
+    "IIBC.trig.S01"
+   ]
+  },
+  "IIB_2018_本試_D1_1_Q1": {
+   "patterns": [
+    "IIBC.trig.P12"
+   ],
+   "skills": [
+    "IIBC.trig.S01",
+    "IIBC.trig.S22"
+   ]
+  },
+  "IIB_2018_本試_D1_1_Q2": {
+   "patterns": [
+    "IIBC.trig.P12"
+   ],
+   "skills": [
+    "IIBC.trig.S01",
+    "IIBC.trig.S08",
+    "IIBC.trig.S02",
+    "IIBC.trig.S03"
+   ]
+  },
+  "IIB_2018_追試_D1_1_Q1": {
+   "patterns": [
+    "IIBC.trig.P10"
+   ],
+   "skills": [
+    "IIBC.trig.S08",
+    "IIBC.trig.S01",
+    "IIBC.trig.S20"
+   ]
+  },
+  "IIB_2018_追試_D1_1_Q2": {
+   "patterns": [
+    "IIBC.trig.P06",
+    "IIBC.trig.P10"
+   ],
+   "skills": [
+    "IIBC.trig.S08",
+    "IIBC.trig.S13"
+   ]
+  },
+  "IIB_2018_追試_D1_1_Q3": {
+   "patterns": [
+    "IIBC.trig.P10",
+    "IIBC.trig.P14"
+   ],
+   "skills": [
+    "IIBC.trig.S08",
+    "IIBC.trig.S18",
+    "IIBC.trig.S13"
+   ]
+  },
+  "IIB_2019_本試_D1_1_Q1": {
+   "patterns": [
+    "IIBC.trig.P15"
+   ],
+   "skills": [
+    "IIBC.trig.S16",
+    "IIBC.trig.S04"
+   ]
+  },
+  "IIB_2019_本試_D1_1_Q2": {
+   "patterns": [
+    "IIBC.trig.P02"
+   ],
+   "skills": [
+    "IIBC.trig.S04"
+   ]
+  },
+  "IIB_2019_本試_D1_1_Q3": {
+   "patterns": [
+    "IIBC.trig.P01",
+    "IIBC.trig.P02"
+   ],
+   "skills": [
+    "IIBC.trig.S01",
+    "IIBC.trig.S08"
+   ]
+  },
+  "IIB_2020_本試_D1_1_Q1": {
+   "patterns": [
+    "IIBC.trig.P07",
+    "IIBC.trig.P12"
+   ],
+   "skills": [
+    "IIBC.trig.S01",
+    "IIBC.trig.S08",
+    "IIBC.trig.S03"
+   ]
+  },
+  "IIB_2020_本試_D1_1_Q2": {
+   "patterns": [
+    "IIBC.trig.P11"
+   ],
+   "skills": [
+    "IIBC.trig.S21",
+    "IIBC.trig.S15"
+   ]
+  },
+  "IIB_2020_追試_D1_2_Q1": {
+   "patterns": [
+    "IIBC.trig.P01",
+    "IIBC.trig.P06",
+    "IIBC.trig.P12"
+   ],
+   "skills": [
+    "IIBC.trig.S01",
+    "IIBC.trig.S02",
+    "IIBC.trig.S03"
+   ]
+  },
+  "IIB_2020_追試_D1_2_Q2": {
+   "patterns": [
+    "IIBC.trig.P06"
+   ],
+   "skills": [
+    "IIBC.trig.S13",
+    "IIBC.trig.S08"
+   ]
+  },
+  "IIB_2021_本試_D1_1_Q1": {
+   "patterns": [
+    "IIBC.trig.P01"
+   ],
+   "skills": [
+    "IIBC.trig.S01",
+    "IIBC.trig.S08",
+    "IIBC.trig.S02"
+   ]
+  },
+  "IIB_2021_本試_D1_1_Q2": {
+   "patterns": [
+    "IIBC.trig.P01"
+   ],
+   "skills": [
+    "IIBC.trig.S01",
+    "IIBC.trig.S08",
+    "IIBC.trig.S02",
+    "X.case_split"
+   ]
+  },
+  "IIB_2021_追試_D1_2_Q1": {
+   "patterns": [
+    "IIBC.trig.P10",
+    "IIBC.trig.P15"
+   ],
+   "skills": [
+    "IIBC.trig.S03",
+    "IIBC.trig.S19",
+    "X.choice_elimination"
+   ]
+  },
+  "IIB_2021_追試_D1_2_Q2": {
+   "patterns": [
+    "IIBC.trig.P10",
+    "IIBC.trig.P15"
+   ],
+   "skills": [
+    "IIBC.trig.S01",
+    "IIBC.trig.S08",
+    "IIBC.trig.S19"
+   ]
+  },
+  "IIB_2021_追試_D1_2_Q3": {
+   "patterns": [
+    "IIBC.trig.P03",
+    "IIBC.trig.P10"
+   ],
+   "skills": [
+    "IIBC.trig.S21",
+    "IIBC.trig.S10"
+   ]
+  },
+  "IIB_2022_追試_D1_2_Q1": {
+   "patterns": [
+    "IIBC.trig.P09",
+    "IIBC.trig.P15"
+   ],
+   "skills": [
+    "IIBC.trig.S07",
+    "X.choice_elimination"
+   ]
+  },
+  "IIB_2022_追試_D1_2_Q2": {
+   "patterns": [
+    "IIBC.trig.P09"
+   ],
+   "skills": [
+    "IIBC.trig.S07",
+    "IIBC.trig.S08",
+    "IIBC.trig.S03"
+   ]
+  },
+  "IIB_2022_追試_D1_2_Q3": {
+   "patterns": [
+    "IIBC.trig.P09"
+   ],
+   "skills": [
+    "IIBC.trig.S07"
+   ]
+  },
+  "IIB_2023_本試_D1_1_Q1": {
+   "patterns": [
+    "IIBC.trig.P07"
+   ],
+   "skills": [
+    "IIBC.trig.S14",
+    "IIBC.trig.S08",
+    "IIBC.trig.S04"
+   ]
+  },
+  "IIB_2023_本試_D1_1_Q2": {
+   "patterns": [
+    "IIBC.trig.P04",
+    "IIBC.trig.P07"
+   ],
+   "skills": [
+    "IIBC.trig.S11",
+    "IIBC.trig.S08",
+    "IIBC.trig.S15"
+   ]
+  },
+  "IIB_2023_本試_D1_1_Q3": {
+   "patterns": [
+    "IIBC.trig.P07"
+   ],
+   "skills": [
+    "IIBC.trig.S08",
+    "IIBC.trig.S14",
+    "X.reuse_previous"
+   ]
+  },
+  "IIB_2024_追試_D1_3_Q1": {
+   "patterns": [
+    "IIBC.trig.P09"
+   ],
+   "skills": [
+    "IIBC.trig.S06"
+   ]
+  },
+  "IIB_2024_追試_D1_3_Q2": {
+   "patterns": [
+    "IIBC.trig.P09",
+    "IIBC.trig.P13"
+   ],
+   "skills": [
+    "IIBC.trig.S06"
+   ]
+  },
+  "黒本2023_IIB_第1回_D1_1_Q1": {
+   "patterns": [
+    "IIBC.trig.P05",
+    "IIBC.trig.P15"
+   ],
+   "skills": [
+    "IIBC.trig.S16"
+   ]
+  },
+  "黒本2023_IIB_第1回_D1_1_Q2": {
+   "patterns": [
+    "IIBC.trig.P05",
+    "IIBC.trig.P14"
+   ],
+   "skills": [
+    "IIBC.trig.S12",
+    "IIBC.trig.S08",
+    "IIBC.trig.S18"
+   ]
+  },
+  "黒本2023_IIB_第1回_D1_1_Q3": {
+   "patterns": [
+    "IIBC.trig.P05",
+    "IIBC.trig.P06"
+   ],
+   "skills": [
+    "IIBC.trig.S08",
+    "IIBC.trig.S13",
+    "IIBC.trig.S02",
+    "IIBC.trig.S12"
+   ]
+  },
+  "黒本2023_IIB_第2回_D1_1_Q1": {
+   "patterns": [
+    "IIBC.trig.P02"
+   ],
+   "skills": [
+    "IIBC.trig.S04",
+    "IIBC.trig.S01"
+   ]
+  },
+  "黒本2023_IIB_第2回_D1_1_Q2": {
+   "patterns": [
+    "IIBC.trig.P01"
+   ],
+   "skills": [
+    "IIBC.trig.S01",
+    "IIBC.trig.S08",
+    "IIBC.trig.S18"
+   ]
+  },
+  "黒本2023_IIB_第3回_D1_1_Q1": {
+   "patterns": [
+    "IIBC.trig.P10",
+    "IIBC.trig.P15"
+   ],
+   "skills": [
+    "IIBC.trig.S01",
+    "IIBC.trig.S19"
+   ]
+  },
+  "黒本2023_IIB_第3回_D1_1_Q2": {
+   "patterns": [
+    "IIBC.trig.P03",
+    "IIBC.trig.P06",
+    "IIBC.trig.P10"
+   ],
+   "skills": [
+    "IIBC.trig.S09",
+    "IIBC.trig.S13",
+    "IIBC.trig.S08",
+    "IIBC.trig.S19"
+   ]
+  },
+  "黒本2023_IIB_第3回_D1_1_Q3": {
+   "patterns": [
+    "IIBC.trig.P10"
+   ],
+   "skills": [
+    "IIBC.trig.S01",
+    "IIBC.trig.S08",
+    "IIBC.trig.S02",
+    "IIBC.trig.S20"
+   ]
+  },
+  "黒本2023_IIB_第4回_D1_2_Q1": {
+   "patterns": [
+    "IIBC.trig.P03",
+    "IIBC.trig.P11"
+   ],
+   "skills": [
+    "IIBC.trig.S10",
+    "IIBC.trig.S13",
+    "IIBC.trig.S21",
+    "X.reading_dialogue"
+   ]
+  },
+  "黒本2023_IIB_第4回_D1_2_Q2": {
+   "patterns": [
+    "IIBC.trig.P03"
+   ],
+   "skills": [
+    "IIBC.trig.S15",
+    "IIBC.trig.S10",
+    "IIBC.trig.S08",
+    "X.choice_elimination"
+   ]
+  },
+  "黒本2023_IIB_第5回_D1_2_Q1": {
+   "patterns": [
+    "IIBC.trig.P10",
+    "IIBC.trig.P15"
+   ],
+   "skills": [
+    "IIBC.trig.S08"
+   ]
+  },
+  "黒本2023_IIB_第5回_D1_2_Q2": {
+   "patterns": [
+    "IIBC.trig.P10",
+    "IIBC.trig.P15"
+   ],
+   "skills": [
+    "IIBC.trig.S19",
+    "X.reading_dialogue"
+   ]
+  },
+  "黒本2023_IIB_第5回_D1_2_Q3": {
+   "patterns": [
+    "IIBC.trig.P10"
+   ],
+   "skills": [
+    "IIBC.trig.S08",
+    "X.reading_dialogue"
+   ]
+  },
+  "黒本2023_IIB_第5回_D1_2_Q4": {
+   "patterns": [
+    "IIBC.trig.P03",
+    "IIBC.trig.P10"
+   ],
+   "skills": [
+    "IIBC.trig.S10",
+    "IIBC.trig.S09",
+    "IIBC.trig.S04"
+   ]
+  },
+  "黒本2024_IIB_第1回_D1_2_Q1": {
+   "patterns": [
+    "IIBC.trig.P08"
+   ],
+   "skills": [
+    "IIBC.trig.S05",
+    "IIBC.trig.S04",
+    "IIBC.trig.S03"
+   ]
+  },
+  "黒本2024_IIB_第1回_D1_2_Q2": {
+   "patterns": [
+    "IIBC.trig.P08"
+   ],
+   "skills": [
+    "IIBC.trig.S05",
+    "IIBC.trig.S08"
+   ]
+  },
+  "黒本2024_IIB_第2回_D1_1_Q1": {
+   "patterns": [
+    "IIBC.trig.P07",
+    "IIBC.trig.P14"
+   ],
+   "skills": [
+    "IIBC.trig.S08",
+    "IIBC.trig.S14",
+    "IIBC.trig.S18"
+   ]
+  },
+  "黒本2024_IIB_第2回_D1_1_Q2": {
+   "patterns": [
+    "IIBC.trig.P01",
+    "IIBC.trig.P13"
+   ],
+   "skills": [
+    "IIBC.trig.S01",
+    "IIBC.trig.S02"
+   ]
+  },
+  "黒本2024_IIB_第4回_D1_1_Q2": {
+   "patterns": [
+    "IIBC.trig.P01",
+    "IIBC.trig.P10"
+   ],
+   "skills": [
+    "IIBC.trig.S01",
+    "IIBC.trig.S02",
+    "IIBC.trig.S20"
+   ]
+  },
+  "黒本2024_IIB_第5回_D1_1_Q1": {
+   "patterns": [
+    "IIBC.trig.P06"
+   ],
+   "skills": [
+    "IIBC.trig.S17",
+    "IIBC.trig.S13"
+   ]
+  },
+  "黒本2024_IIB_第5回_D1_1_Q2": {
+   "patterns": [
+    "IIBC.trig.P03",
+    "IIBC.trig.P06"
+   ],
+   "skills": [
+    "IIBC.trig.S09",
+    "IIBC.trig.S08",
+    "IIBC.trig.S13",
+    "IIBC.trig.S18"
+   ]
+  },
+  "黒本2025_IIBC_第1回_D1_Q1": {
+   "patterns": [
+    "IIBC.trig.P10",
+    "IIBC.trig.P15"
+   ],
+   "skills": [
+    "IIBC.trig.S08",
+    "IIBC.trig.S16",
+    "IIBC.trig.S03"
+   ]
+  },
+  "黒本2025_IIBC_第1回_D1_Q2": {
+   "patterns": [
+    "IIBC.trig.P01",
+    "IIBC.trig.P10"
+   ],
+   "skills": [
+    "IIBC.trig.S01",
+    "IIBC.trig.S02"
+   ]
+  },
+  "黒本2025_IIBC_第1回_D1_Q3": {
+   "patterns": [
+    "IIBC.trig.P10"
+   ],
+   "skills": [
+    "IIBC.trig.S08",
+    "IIBC.trig.S19",
+    "IIBC.trig.S20"
+   ]
+  },
+  "黒本2025_IIBC_第3回_D1_Q1": {
+   "patterns": [
+    "IIBC.trig.P02"
+   ],
+   "skills": [
+    "IIBC.trig.S04"
+   ]
+  },
+  "黒本2025_IIBC_第3回_D1_Q2": {
+   "patterns": [
+    "IIBC.trig.P01"
+   ],
+   "skills": [
+    "IIBC.trig.S01",
+    "IIBC.trig.S02"
+   ]
+  },
+  "黒本2025_IIBC_第3回_D1_Q3": {
+   "patterns": [
+    "IIBC.trig.P01"
+   ],
+   "skills": [
+    "IIBC.trig.S08",
+    "IIBC.trig.S01"
+   ]
+  },
+  "黒本2025_IIBC_第3回_D1_Q4": {
+   "patterns": [
+    "IIBC.trig.P06"
+   ],
+   "skills": [
+    "IIBC.trig.S13",
+    "IIBC.trig.S08",
+    "X.skip_judgment"
+   ]
+  },
+  "黒本2025_IIBC_第4回_D1_Q1": {
+   "patterns": [
+    "IIBC.trig.P15"
+   ],
+   "skills": [
+    "IIBC.trig.S10",
+    "IIBC.trig.S03",
+    "X.choice_elimination"
+   ]
+  },
+  "黒本2025_IIBC_第4回_D1_Q2": {
+   "patterns": [
+    "IIBC.trig.P02"
+   ],
+   "skills": [
+    "IIBC.trig.S04"
+   ]
+  },
+  "黒本2025_IIBC_第4回_D1_Q3": {
+   "patterns": [
+    "IIBC.trig.P01",
+    "IIBC.trig.P02"
+   ],
+   "skills": [
+    "IIBC.trig.S01",
+    "IIBC.trig.S10"
+   ]
+  },
+  "黒本2025_IIBC_第4回_D1_Q4": {
+   "patterns": [
+    "IIBC.trig.P03"
+   ],
+   "skills": [
+    "IIBC.trig.S10",
+    "IIBC.trig.S08",
+    "IIBC.trig.S09",
+    "X.skip_judgment"
+   ]
+  },
+  "黒本2026_IIBC_第1回_D2_Q1": {
+   "patterns": [
+    "IIBC.trig.P07",
+    "IIBC.trig.P14"
+   ],
+   "skills": [
+    "IIBC.trig.S04",
+    "IIBC.trig.S18"
+   ]
+  },
+  "黒本2026_IIBC_第1回_D2_Q2": {
+   "patterns": [
+    "IIBC.trig.P07"
+   ],
+   "skills": [
+    "IIBC.trig.S14"
+   ]
+  },
+  "黒本2026_IIBC_第1回_D2_Q3": {
+   "patterns": [
+    "IIBC.trig.P07"
+   ],
+   "skills": [
+    "IIBC.trig.S14"
+   ]
+  },
+  "黒本2026_IIBC_第1回_D2_Q4": {
+   "patterns": [
+    "IIBC.trig.P07"
+   ],
+   "skills": [
+    "IIBC.trig.S14",
+    "X.choice_elimination"
+   ]
+  },
+  "黒本2026_IIBC_第2回_D1_Q1": {
+   "patterns": [
+    "IIBC.trig.P06"
+   ],
+   "skills": [
+    "IIBC.trig.S17",
+    "IIBC.trig.S08"
+   ]
+  },
+  "黒本2026_IIBC_第2回_D1_Q2": {
+   "patterns": [
+    "IIBC.trig.P06",
+    "IIBC.trig.P14"
+   ],
+   "skills": [
+    "IIBC.trig.S13",
+    "IIBC.trig.S08"
+   ]
+  },
+  "黒本2026_IIBC_第2回_D1_Q3": {
+   "patterns": [
+    "IIBC.trig.P06",
+    "IIBC.trig.P15"
+   ],
+   "skills": [
+    "IIBC.trig.S16"
+   ]
+  },
+  "黒本2026_IIBC_第2回_D1_Q4": {
+   "patterns": [
+    "IIBC.trig.P13"
+   ],
+   "skills": [
+    "IIBC.trig.S15"
+   ]
+  },
+  "黒本2026_IIBC_第2回_D1_Q5": {
+   "patterns": [
+    "IIBC.trig.P13"
+   ],
+   "skills": [
+    "IIBC.trig.S15",
+    "X.skip_judgment"
+   ]
+  },
+  "黒本2026_IIBC_第4回_D1_Q1": {
+   "patterns": [
+    "IIBC.trig.P10"
+   ],
+   "skills": [
+    "IIBC.trig.S19"
+   ]
+  },
+  "黒本2026_IIBC_第4回_D1_Q2": {
+   "patterns": [
+    "IIBC.trig.P10"
+   ],
+   "skills": [
+    "IIBC.trig.S20"
+   ]
+  },
+  "黒本2026_IIBC_第4回_D1_Q3": {
+   "patterns": [
+    "IIBC.trig.P02",
+    "IIBC.trig.P10"
+   ],
+   "skills": [
+    "IIBC.trig.S04"
+   ]
+  },
+  "黒本2026_IIBC_第4回_D1_Q4": {
+   "patterns": [
+    "IIBC.trig.P01",
+    "IIBC.trig.P02",
+    "IIBC.trig.P10"
+   ],
+   "skills": [
+    "IIBC.trig.S01",
+    "IIBC.trig.S08"
+   ]
+  }
+ }
+}

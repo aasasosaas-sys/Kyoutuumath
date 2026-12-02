@@ -1,0 +1,699 @@
+{
+ "unit": "IA.counting",
+ "name": "場合の数(数A)",
+ "skills": [
+  {
+   "id": "IA.counting.S01",
+   "name": "積の法則・和の法則で順に数える",
+   "description": "「A のあと B」は掛け算、「A または B」は足し算。条件が付く部分から先に数え、残りを順に掛ける。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [
+    "X.calc_accuracy"
+   ],
+   "aliases": [],
+   "diagnostic_idea": "「3 種類のシャツと 4 種類のズボンから 1 組選ぶ。ただし赤シャツは黒ズボンと合わせない」のように、積と和を 1 回ずつ使う短い問題。"
+  },
+  {
+   "id": "IA.counting.S02",
+   "name": "余事象で数える(全体から引く)",
+   "description": "「少なくとも」「でない」を直接数えると場合が多いとき、全体から反対側の場合を引く。",
+   "kind": "発想",
+   "importance": "A",
+   "depends_on": [
+    "IA.counting.S01"
+   ],
+   "cross_skills": [
+    "X.back_solve"
+   ],
+   "aliases": [
+    "IA-PR-S1"
+   ],
+   "diagnostic_idea": "「3 色から 5 枚を塗り隣り合う色は違う。赤が 0〜3 枚の場合のうち、赤が 2 枚の数を全体から引いて求めよ」のように、他の場合が既知の状況で引き算を使わせる。"
+  },
+  {
+   "id": "IA.counting.S03",
+   "name": "隣り合う・隣り合わない条件で並べる",
+   "description": "隣り合うものは 1 つの塊にして並べ中の順を掛ける。隣り合わないものは、他を先に並べて隙間に入れる、または位置を間引いて選ぶ。",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [
+    "IA.counting.S01"
+   ],
+   "cross_skills": [
+    "X.case_split"
+   ],
+   "aliases": [
+    "IA-PR-S6",
+    "NEW:隣り合わない位置は間引いて数える"
+   ],
+   "diagnostic_idea": "「5 つの席から 3 人が隣り合わないように座る位置は何通りか」。位置だけを数えさせ、並べ方の倍数を分けて問う。"
+  },
+  {
+   "id": "IA.counting.S04",
+   "name": "区別のあるなしを決めて並べ方を数える(同じものを含む順列)",
+   "description": "同じもの(同色の球、同じ数字のカード)は n!/(p!q!) で割る。区別して数えるなら全体も区別して数え、混ぜない。確率の分母と分子で区別の仕方をそろえる。",
+   "kind": "知識",
+   "importance": "B",
+   "depends_on": [
+    "IA.counting.S01"
+   ],
+   "cross_skills": [
+    "X.check_conditions"
+   ],
+   "aliases": [],
+   "diagnostic_idea": "「赤 2・白 3 の球を 1 列に並べる色の並びは何通りか。球を全部区別すると何通りか」を並べて答えさせる。"
+  },
+  {
+   "id": "IA.counting.S05",
+   "name": "完全順列(攪乱順列)の個数を使う",
+   "description": "n 人全員が自分以外を受け取る並べ方 W(n) は 1(n=1 は 0)、1、2、9、44 と覚え、「ちょうど k 人が一致」は nCk×W(n−k) で数える。",
+   "kind": "知識",
+   "importance": "B",
+   "depends_on": [
+    "IA.counting.S01",
+    "IA.counting.S02"
+   ],
+   "cross_skills": [
+    "X.reuse_previous"
+   ],
+   "aliases": [
+    "IA-PR-S5"
+   ],
+   "diagnostic_idea": "「4 人が 1 つずつプレゼントを交換し、全員が他人のものを受け取る並べ方は何通りか」。W(2),W(3) から W(4) を組ませる。"
+  },
+  {
+   "id": "IA.counting.S06",
+   "name": "塗り分け:すでに塗った隣接部分を数えて選択肢を決める",
+   "description": "塗る順番を決め、各部分について「すでに塗った隣接部分で使われている色の数」を引いて選べる色数を出し、積の法則で掛ける。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [
+    "IA.counting.S01"
+   ],
+   "cross_skills": [
+    "X.graph_thinking"
+   ],
+   "aliases": [
+    "IA-PR-S8",
+    "NEW:隣接条件付き塗り分けは左から『前と違う 2 通り』で数える"
+   ],
+   "diagnostic_idea": "「一列に並んだ 4 つの区画を 4 色で塗る。隣り合う区画は異なる色にする塗り方は何通りか」。1 つ目は 4、あとは 3 ずつを確認させる。"
+  },
+  {
+   "id": "IA.counting.S07",
+   "name": "輪(環状)の塗り分けは 1 本切って一列に直し、両端が同色の場合を引く",
+   "description": "輪の塗り分けを直接数えず、1 か所の接続を外して一列(パス)として数え、そこから外した 2 点が同色になるものを引く。同色の 2 点は 1 点に合体すると小さな図形の塗り分けに帰着する。",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [
+    "IA.counting.S06",
+    "IA.counting.S02"
+   ],
+   "cross_skills": [
+    "X.reuse_previous",
+    "X.back_solve"
+   ],
+   "aliases": [],
+   "diagnostic_idea": "「正方形の 4 つの区画を輪にして 3 色で塗る。隣り合う区画が異なる塗り方を、一列にした場合の数から導け」。"
+  },
+  {
+   "id": "IA.counting.S08",
+   "name": "色の使用枚数・同色の位置で場合分けして数える",
+   "description": "ある色を何枚使うか(0 枚・1 枚・3 枚など)で分け、同色が入る位置を先に決める。残りの区画は、隣接条件から「まとまり×2 通り」のように数える。",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [
+    "IA.counting.S06",
+    "IA.counting.S03"
+   ],
+   "cross_skills": [
+    "X.case_split"
+   ],
+   "aliases": [
+    "NEW:色の枚数で場合分けして『まとまり×2』で数える"
+   ],
+   "diagnostic_idea": "「5 枚の列を赤・緑・青で隣が異なるように塗る。赤をちょうど 1 枚使う塗り方は何通りか」。"
+  },
+  {
+   "id": "IA.counting.S09",
+   "name": "最短経路を「同じものを含む順列」で数える",
+   "description": "東 a 歩・北 b 歩の並びの数は (a+b)!/(a!b!)。交点ごとに「そこへ来る経路数」を書き込んでいく足し算法でも数えられる。",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [
+    "IA.counting.S04"
+   ],
+   "cross_skills": [
+    "X.graph_thinking"
+   ],
+   "aliases": [],
+   "diagnostic_idea": "「(0,0) から (3,2) まで右・上だけで進む経路は何通りか」を 2 通りの方法(順列と書き込み)で求めさせる。"
+  },
+  {
+   "id": "IA.counting.S10",
+   "name": "条件付き経路(経由点・境界・対角線)を除外や対称性で数える",
+   "description": "経由点は前半×後半の積。境界を越える並びは、制約のある方向の並びだけ取り出して除く。対角線をまたがない経路は足し算法と上下対称性で数える。",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [
+    "IA.counting.S09"
+   ],
+   "cross_skills": [
+    "X.symmetry",
+    "X.case_split"
+   ],
+   "aliases": [
+    "NEW:境界のある経路は制約のある方向の並びだけ取り出して除外する",
+    "NEW:対角線をまたがない経路を足し算法と対称性で数える"
+   ],
+   "diagnostic_idea": "「(0,0) から (3,3) まで、対角線 y=x の下側(y≦x)だけを通る右・上の経路は何通りか」。"
+  },
+  {
+   "id": "IA.counting.S11",
+   "name": "曲がる回数などの規則をブロック化して数える",
+   "description": "経路や並びの「曲がる回数」「連続する個数」を、同じ向きのまとまり(ブロック)の個数に置き換え、まとまりの分け方で数える。重複の混入を確認する。",
+   "kind": "発想",
+   "importance": "C",
+   "depends_on": [
+    "IA.counting.S09"
+   ],
+   "cross_skills": [
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "IA-PR-S13"
+   ],
+   "diagnostic_idea": "「→ 3 回・↑ 3 回の列で、→↑ の並びがちょうど 2 回できる列は何通りか」。"
+  },
+  {
+   "id": "IA.counting.S12",
+   "name": "小さい場合から規則を見つけ、前問の結果を再利用する",
+   "description": "n=2,3 など小さい場合を数え、その結果を部品にして一般の場合へ進む。限定条件が外れたのに前問の値を流用していないか確認する。",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [
+    "IA.counting.S01"
+   ],
+   "cross_skills": [
+    "X.reuse_previous"
+   ],
+   "aliases": [
+    "IA-PR-S14",
+    "IA-PR-M13",
+    "IA-X5"
+   ],
+   "diagnostic_idea": "「n=2,3 の塗り分けの数が与えられたとき、n=4 を導け」。前問の値を使うか、条件が変わっていないかを見る。"
+  },
+  {
+   "id": "IA.counting.S13",
+   "name": "順序・対称性の倍数を掛け忘れない",
+   "description": "区別のある 2 個を選ぶ順序、左右の入れ替えなどの倍数を確認する。数え終わったあと、小さい例で検算する。",
+   "kind": "速度",
+   "importance": "B",
+   "depends_on": [
+    "IA.counting.S01"
+   ],
+   "cross_skills": [
+    "X.symmetry",
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "IA-PR-M7"
+   ],
+   "diagnostic_idea": "「A,B,C の 3 人から 2 人を並べて座らせる」と「2 人を選ぶ」を比べさせる。"
+  },
+  {
+   "id": "IA.counting.S14",
+   "name": "条件付き確率の分母を「条件を満たす場合の数」にする",
+   "description": "数え上げで条件付き確率を出すとき、分母は全体ではなく条件の場合の数、分子は条件と事象が両方成り立つ場合の数にする。",
+   "kind": "知識",
+   "importance": "B",
+   "depends_on": [
+    "IA.counting.S01"
+   ],
+   "cross_skills": [
+    "X.reuse_previous"
+   ],
+   "aliases": [
+    "IA-PR-S3",
+    "IA-PR-M2"
+   ],
+   "diagnostic_idea": "「塗り分けの総数 840 のうち、ちょうど 1 組が同色なのは 360 通り。そのうち側面同士が同色になるものは?」と分母・分子を言い換えさせる。"
+  },
+  {
+   "id": "IA.counting.S15",
+   "name": "会話文・誘導の指示を方針として読む",
+   "description": "「着目すると」「合体すると」などの誘導が使う数え方・帰着の指定になっていると読む。",
+   "kind": "読解",
+   "importance": "C",
+   "depends_on": [],
+   "cross_skills": [
+    "X.reading_dialogue"
+   ],
+   "aliases": [
+    "IA-X1"
+   ],
+   "diagnostic_idea": "誘導文付きの塗り分け問題の文だけを読ませ、どの数え方を使うべきかを選ばせる。"
+  }
+ ],
+ "patterns": [
+  {
+   "id": "IA.counting.P01",
+   "name": "隣が異なる一列の塗り分け(色の枚数別に数える)",
+   "description": "5 枚の正方形を 3 色で隣り合う色が異なるように塗り、全体→2 色だけ→特定色の枚数別と進む。",
+   "typical_flow": "全体 3·2⁴ → 左右対称 → 2 色だけ(交互)→ 赤 3 枚(間引き)→ 赤 1 枚 → 全体−他=赤 2 枚",
+   "key_skills": [
+    "IA.counting.S06",
+    "IA.counting.S08",
+    "IA.counting.S03",
+    "IA.counting.S02"
+   ],
+   "frequency_note": "本試4問・追試0問・黒本0問(うち新課程2025〜0問) (2015 本試。旧センター形式で、新課程の本試 2025・2026 には出ていないが、塗り分けの数え方は P02・P03 と同じ。)",
+   "question_ids": [
+    "IA_2015_本試_D4_Q1",
+    "IA_2015_本試_D4_Q2",
+    "IA_2015_本試_D4_Q3",
+    "IA_2015_本試_D4_Q4"
+   ]
+  },
+  {
+   "id": "IA.counting.P02",
+   "name": "図の彩色(球・区画の塗り分け)を積の法則で数える",
+   "description": "ひもでつながった球を順に塗り、すでに塗った隣接球の数だけ選択肢を減らす。",
+   "typical_flow": "塗る順を決める → 各球で隣接済み数を数える → 積 → 色の使用回数条件で場合分け",
+   "key_skills": [
+    "IA.counting.S06",
+    "IA.counting.S08",
+    "IA.counting.S01"
+   ],
+   "frequency_note": "本試6問・追試0問・黒本1問(うち新課程2025〜0問) (2023 本試は旧課程。新課程では確率の大問の前半で場合の数を使う形が想定される。)",
+   "question_ids": [
+    "IA_2015_本試_D4_Q1",
+    "IA_2015_本試_D4_Q3",
+    "IA_2023_本試_D3_Q1",
+    "IA_2023_本試_D3_Q2",
+    "IA_2023_本試_D3_Q3",
+    "IA_2023_本試_D3_Q4",
+    "黒本2024_IA_第3回_D3_Q1"
+   ]
+  },
+  {
+   "id": "IA.counting.P03",
+   "name": "輪を 1 本切って一列に直す塗り分け",
+   "description": "輪の塗り分けを、一列の塗り分けから「両端が同色」を引いて出す。両端同色は 2 点を 1 点に合体した図形の塗り分けに帰着する。",
+   "typical_flow": "ひもを 1 本外す → 一列を数える → 外した両端が同色の数を合体で求める → 引く",
+   "key_skills": [
+    "IA.counting.S07",
+    "IA.counting.S06",
+    "IA.counting.S12"
+   ],
+   "frequency_note": "本試2問・追試0問・黒本3問(うち新課程2025〜0問) (2023 本試・黒本 2024 第 3 回で連続出題。輪の塗り分けは新課程でも出る可能性が高く重要。)",
+   "question_ids": [
+    "IA_2023_本試_D3_Q5",
+    "IA_2023_本試_D3_Q6",
+    "黒本2024_IA_第3回_D3_Q2",
+    "黒本2024_IA_第3回_D3_Q3",
+    "黒本2024_IA_第3回_D3_Q4"
+   ]
+  },
+  {
+   "id": "IA.counting.P04",
+   "name": "並べ方の条件(隣り合う・隣り合わない・同じものを含む)",
+   "description": "カードや球を 1 列に並べ、特定のものが隣り合う/隣り合わない並びを数える。",
+   "typical_flow": "塊にする or 他を先に並べて隙間 → 内部の順を掛ける → 区別の有無をそろえて分母と比べる",
+   "key_skills": [
+    "IA.counting.S03",
+    "IA.counting.S04",
+    "IA.counting.S13"
+   ],
+   "frequency_note": "本試1問・追試1問・黒本2問(うち新課程2025〜0問)",
+   "question_ids": [
+    "IA_2015_本試_D4_Q2",
+    "IA_2018_追試_D3_Q1",
+    "黒本2023_IA_第3回_D3_Q1",
+    "黒本2023_IA_第3回_D3_Q2"
+   ]
+  },
+  {
+   "id": "IA.counting.P05",
+   "name": "完全順列(プレゼント交換)",
+   "description": "全員が他人のものを受け取る並びを W(n) で数え、ちょうど k 人一致を余事象で出す。",
+   "typical_flow": "W(2),W(3) を書き出し → ちょうど k 人一致=nCk×W(n−k) → 全体から引いて W(4),W(5)",
+   "key_skills": [
+    "IA.counting.S05",
+    "IA.counting.S02",
+    "IA.counting.S12"
+   ],
+   "frequency_note": "本試3問・追試0問・黒本0問(うち新課程2025〜0問)",
+   "question_ids": [
+    "IA_2022_本試_D3_Q1",
+    "IA_2022_本試_D3_Q3",
+    "IA_2022_本試_D3_Q4"
+   ]
+  },
+  {
+   "id": "IA.counting.P06",
+   "name": "さいころの目の組を数える(整数解・条件)",
+   "description": "方程式の解が整数になる条件を、目が約数・倍数かどうかに落として数える。",
+   "typical_flow": "条件を整数条件に言い換える → b ごとの倍数の個数 → 組を場合分けして数える",
+   "key_skills": [
+    "IA.counting.S12",
+    "IA.counting.S02"
+   ],
+   "frequency_note": "本試0問・追試0問・黒本1問(うち新課程2025〜0問)",
+   "question_ids": [
+    "黒本2024_IA_第4回_D3_Q2"
+   ]
+  },
+  {
+   "id": "IA.counting.P07",
+   "name": "格子の最短経路(基本・経由点)",
+   "description": "右・上だけの最短経路の数を順列で数え、経由点は前半×後半で積にする。",
+   "typical_flow": "総数=(a+b)!/(a!b!) → 経由点で前半×後半 → 余事象・書き込みで検算",
+   "key_skills": [
+    "IA.counting.S09",
+    "IA.counting.S12"
+   ],
+   "frequency_note": "本試0問・追試0問・黒本2問(うち新課程2025〜2問) (新課程の黒本 2025 第 4 回・2026 第 4 回で確率の前提として出題。)",
+   "question_ids": [
+    "黒本2025_IA_第4回_D4_Q1",
+    "黒本2026_IA_第4回_D4_Q1"
+   ]
+  },
+  {
+   "id": "IA.counting.P08",
+   "name": "境界・対角線がある経路の数え上げ",
+   "description": "北端を越える、対角線をまたぐなど制約のある経路を、除外や対称性で数える。",
+   "typical_flow": "制約のある方向だけ取り出し除外 / 足し算法で書き込み → 上下対称で 2 倍",
+   "key_skills": [
+    "IA.counting.S10",
+    "IA.counting.S09"
+   ],
+   "frequency_note": "本試0問・追試0問・黒本2問(うち新課程2025〜2問) (新課程の黒本 2025 第 4 回・2026 第 4 回。難度 B〜C。)",
+   "question_ids": [
+    "黒本2025_IA_第4回_D4_Q1",
+    "黒本2026_IA_第4回_D4_Q1"
+   ]
+  },
+  {
+   "id": "IA.counting.P09",
+   "name": "曲がる回数・ブロックを数える",
+   "description": "経路の曲がる回数や連の個数を、同じ向きのブロックの分け方で数える。",
+   "typical_flow": "文字列に置き換え → ブロック化 → 重複(余った文字がくっつく場合)を除く",
+   "key_skills": [
+    "IA.counting.S11"
+   ],
+   "frequency_note": "本試0問・追試0問・黒本1問(うち新課程2025〜1問)",
+   "question_ids": [
+    "黒本2026_IA_第4回_D4_Q2"
+   ]
+  },
+  {
+   "id": "IA.counting.P10",
+   "name": "条件付き確率を場合の数で処理する",
+   "description": "全体を数え上げた場合の数から、条件の場合の数を分母にして条件付き確率を求める。",
+   "typical_flow": "全体の場合の数 → 条件を満たす数 → 条件かつ事象を満たす数 → 比",
+   "key_skills": [
+    "IA.counting.S14",
+    "IA.counting.S08"
+   ],
+   "frequency_note": "本試0問・追試0問・黒本1問(うち新課程2025〜0問)",
+   "question_ids": [
+    "黒本2024_IA_第3回_D3_Q4"
+   ]
+  },
+  {
+   "id": "IA.counting.P11",
+   "name": "余事象・小さい場合から一般化する誘導",
+   "description": "数えにくい場合は全体−他の場合で出し、前問で求めた値を使って次の場合を導く。",
+   "typical_flow": "n=小さい場合を数える → 余事象で全体から引く → 前問の値を部品にして一般化",
+   "key_skills": [
+    "IA.counting.S02",
+    "IA.counting.S12"
+   ],
+   "frequency_note": "本試3問・追試0問・黒本0問(うち新課程2025〜0問)",
+   "question_ids": [
+    "IA_2015_本試_D4_Q4",
+    "IA_2022_本試_D3_Q3",
+    "IA_2022_本試_D3_Q4"
+   ]
+  }
+ ],
+ "question_map": {
+  "IA_2015_本試_D4_Q1": {
+   "patterns": [
+    "IA.counting.P01",
+    "IA.counting.P02"
+   ],
+   "skills": [
+    "IA.counting.S06",
+    "IA.counting.S01"
+   ]
+  },
+  "IA_2015_本試_D4_Q2": {
+   "patterns": [
+    "IA.counting.P01",
+    "IA.counting.P04"
+   ],
+   "skills": [
+    "IA.counting.S03",
+    "IA.counting.S06"
+   ]
+  },
+  "IA_2015_本試_D4_Q3": {
+   "patterns": [
+    "IA.counting.P01",
+    "IA.counting.P02"
+   ],
+   "skills": [
+    "IA.counting.S08",
+    "IA.counting.S06"
+   ]
+  },
+  "IA_2015_本試_D4_Q4": {
+   "patterns": [
+    "IA.counting.P01",
+    "IA.counting.P11"
+   ],
+   "skills": [
+    "IA.counting.S02",
+    "IA.counting.S08",
+    "X.reuse_previous"
+   ]
+  },
+  "IA_2018_追試_D3_Q1": {
+   "patterns": [
+    "IA.counting.P04"
+   ],
+   "skills": [
+    "IA.counting.S04",
+    "IA.counting.S03",
+    "IA.counting.S02",
+    "X.case_split"
+   ]
+  },
+  "IA_2022_本試_D3_Q1": {
+   "patterns": [
+    "IA.counting.P05"
+   ],
+   "skills": [
+    "IA.counting.S05",
+    "X.reading_dialogue"
+   ]
+  },
+  "IA_2022_本試_D3_Q3": {
+   "patterns": [
+    "IA.counting.P05",
+    "IA.counting.P11"
+   ],
+   "skills": [
+    "IA.counting.S05",
+    "IA.counting.S02",
+    "IA.counting.S12",
+    "X.reuse_previous"
+   ]
+  },
+  "IA_2022_本試_D3_Q4": {
+   "patterns": [
+    "IA.counting.P05",
+    "IA.counting.P11"
+   ],
+   "skills": [
+    "IA.counting.S05",
+    "IA.counting.S12",
+    "IA.counting.S02",
+    "X.reuse_previous"
+   ]
+  },
+  "IA_2023_本試_D3_Q1": {
+   "patterns": [
+    "IA.counting.P02"
+   ],
+   "skills": [
+    "IA.counting.S06",
+    "IA.counting.S01"
+   ]
+  },
+  "IA_2023_本試_D3_Q2": {
+   "patterns": [
+    "IA.counting.P02"
+   ],
+   "skills": [
+    "IA.counting.S06",
+    "IA.counting.S01"
+   ]
+  },
+  "IA_2023_本試_D3_Q3": {
+   "patterns": [
+    "IA.counting.P02"
+   ],
+   "skills": [
+    "IA.counting.S08",
+    "IA.counting.S06",
+    "X.graph_thinking"
+   ]
+  },
+  "IA_2023_本試_D3_Q4": {
+   "patterns": [
+    "IA.counting.P02"
+   ],
+   "skills": [
+    "IA.counting.S08",
+    "IA.counting.S06",
+    "IA.counting.S03",
+    "X.case_split"
+   ]
+  },
+  "IA_2023_本試_D3_Q5": {
+   "patterns": [
+    "IA.counting.P03"
+   ],
+   "skills": [
+    "IA.counting.S07",
+    "IA.counting.S12",
+    "IA.counting.S06",
+    "X.reuse_previous"
+   ]
+  },
+  "IA_2023_本試_D3_Q6": {
+   "patterns": [
+    "IA.counting.P03"
+   ],
+   "skills": [
+    "IA.counting.S07",
+    "IA.counting.S12",
+    "IA.counting.S06",
+    "X.reuse_previous"
+   ]
+  },
+  "黒本2023_IA_第3回_D3_Q1": {
+   "patterns": [
+    "IA.counting.P04"
+   ],
+   "skills": [
+    "IA.counting.S03",
+    "IA.counting.S04",
+    "IA.counting.S01"
+   ]
+  },
+  "黒本2023_IA_第3回_D3_Q2": {
+   "patterns": [
+    "IA.counting.P04"
+   ],
+   "skills": [
+    "IA.counting.S03",
+    "IA.counting.S04",
+    "IA.counting.S13",
+    "X.reuse_previous"
+   ]
+  },
+  "黒本2024_IA_第3回_D3_Q1": {
+   "patterns": [
+    "IA.counting.P02"
+   ],
+   "skills": [
+    "IA.counting.S06",
+    "IA.counting.S13"
+   ]
+  },
+  "黒本2024_IA_第3回_D3_Q2": {
+   "patterns": [
+    "IA.counting.P03"
+   ],
+   "skills": [
+    "IA.counting.S07",
+    "IA.counting.S12",
+    "IA.counting.S06",
+    "X.reuse_previous"
+   ]
+  },
+  "黒本2024_IA_第3回_D3_Q3": {
+   "patterns": [
+    "IA.counting.P03"
+   ],
+   "skills": [
+    "IA.counting.S07",
+    "IA.counting.S12",
+    "X.reuse_previous"
+   ]
+  },
+  "黒本2024_IA_第3回_D3_Q4": {
+   "patterns": [
+    "IA.counting.P10",
+    "IA.counting.P03"
+   ],
+   "skills": [
+    "IA.counting.S14",
+    "IA.counting.S06",
+    "IA.counting.S07",
+    "X.case_split",
+    "X.reuse_previous"
+   ]
+  },
+  "黒本2024_IA_第4回_D3_Q2": {
+   "patterns": [
+    "IA.counting.P06"
+   ],
+   "skills": [
+    "IA.counting.S12",
+    "IA.counting.S02",
+    "X.case_split"
+   ]
+  },
+  "黒本2025_IA_第4回_D4_Q1": {
+   "patterns": [
+    "IA.counting.P08",
+    "IA.counting.P07"
+   ],
+   "skills": [
+    "IA.counting.S10",
+    "IA.counting.S09",
+    "IA.counting.S15",
+    "X.case_split"
+   ]
+  },
+  "黒本2026_IA_第4回_D4_Q1": {
+   "patterns": [
+    "IA.counting.P08",
+    "IA.counting.P07"
+   ],
+   "skills": [
+    "IA.counting.S10",
+    "IA.counting.S09",
+    "IA.counting.S12",
+    "X.symmetry"
+   ]
+  },
+  "黒本2026_IA_第4回_D4_Q2": {
+   "patterns": [
+    "IA.counting.P09"
+   ],
+   "skills": [
+    "IA.counting.S11",
+    "X.case_split"
+   ]
+  }
+ }
+}

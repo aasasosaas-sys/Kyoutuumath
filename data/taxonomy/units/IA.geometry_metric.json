@@ -1,0 +1,2502 @@
+{
+ "unit": "IA.geometry_metric",
+ "name": "図形と計量",
+ "skills": [
+  {
+   "id": "IA.geometry_metric.S01",
+   "name": "余弦定理で辺・cos を出し鋭角・鈍角を判定する",
+   "description": "2辺とその間の角から第3辺、3辺から cos を求める。cos の符号で鋭角・直角・鈍角を判定し、点が線分上か延長上かも決まる。鈍角の cos が負になる符号に注意。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "IA-TR-S1",
+    "IA-TR-M2",
+    "IA-TR-M6"
+   ],
+   "diagnostic_idea": "3辺 7,5,3 の三角形で最大角の cos を求めさせ、符号から鈍角と判定させる(正弦定理は使わせない)。"
+  },
+  {
+   "id": "IA.geometry_metric.S02",
+   "name": "正弦定理を 2R の形で使う",
+   "description": "a/sinA=b/sinB=2R。R を求めるときは最後に 2 で割る。直径が欲しいときは 2R のまま使う。辺と対角の対応を取り違えない。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "IA-TR-S2",
+    "IA-TR-M1",
+    "IA-TR-M3",
+    "NEW:辺と対角の対応から辺の大小を決める"
+   ],
+   "diagnostic_idea": "BC=7, ∠A=120° のときの外接円の半径 R を、途中式の 2R を明示して求めさせる。"
+  },
+  {
+   "id": "IA.geometry_metric.S03",
+   "name": "cos → sin → 面積を一気に出す",
+   "description": "sinθ=√(1−cos²θ)(0°<θ<180°で sin>0)で sin を出し、S=½bc sinA で面積を求める。面積を2通りに表して未知の三角比・長さを出す使い方も含む。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [
+    "IA.geometry_metric.S01"
+   ],
+   "cross_skills": [
+    "X.reuse_previous"
+   ],
+   "aliases": [
+    "IA-TR-S3",
+    "NEW:面積を2通りに表して三角比を求める"
+   ],
+   "diagnostic_idea": "AB=3, AC=4, cos∠BAC=−1/3 の面積だけを求めさせる。"
+  },
+  {
+   "id": "IA.geometry_metric.S04",
+   "name": "内接円の半径は r=S/s(ヘロンの公式)",
+   "description": "3辺から面積(ヘロンまたは cos→sin)を出し、半周 s で割って内接円の半径とする。r=S/(周の長さ) の誤りに注意。",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [
+    "IA.geometry_metric.S03"
+   ],
+   "cross_skills": [
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "IA-TR-S4"
+   ],
+   "diagnostic_idea": "3辺 5,6,7 の内接円の半径を、s と S を別々に求めさせて出させる。"
+  },
+  {
+   "id": "IA.geometry_metric.S05",
+   "name": "外接円の半径・面積の最大最小を「弦≦直径・高さ最大」で処理する",
+   "description": "底辺固定なら高さ最大(中心の反対側の弦の垂直二等分線上)で面積最大。弦=2R sin(円周角)、弦≦直径、動点なら 90° を通過するか確認。定線分を見込む角の最大は円が直線に接する点。二等辺三角形の R=等辺²/(2×高さ)も含む。",
+   "kind": "発想",
+   "importance": "A",
+   "depends_on": [
+    "IA.geometry_metric.S02",
+    "IA.geometry_metric.S03"
+   ],
+   "cross_skills": [
+    "X.graph_thinking",
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "IA-TR-S5",
+    "IA-TR-M5",
+    "IA-TR-M7",
+    "NEW:動点の円周角の変化から外接円の半径の範囲を求める",
+    "NEW:定線分を見込む角が最大の点は『円が直線に接する点』",
+    "NEW:角の最大を tan=(一定)/(長さ) と書いて長さの最小に置き換える",
+    "NEW:二等辺三角形の外接円の半径は R=等辺²/(2×高さ)",
+    "NEW:弦の長さ=2r·sin(円周角・接弦角)で表す",
+    "NEW:外接円の大小は『sin が同じなら対辺の大小』に置き換える",
+    "NEW:正弦定理を2つの関係式と連立して角を消去する"
+   ],
+   "diagnostic_idea": "半径5の円に内接し AB=8 の三角形の面積の最大値を、高さの最大から求めさせる。"
+  },
+  {
+   "id": "IA.geometry_metric.S06",
+   "name": "sin の値から角が θ と 180°−θ の2通りになることを扱う",
+   "description": "正弦定理で sinA が決まっても A は鋭角と鈍角の2通りありうる。条件(大小・鋭角)で選ぶ。180°を超える角は 360°−θ に読み替える。",
+   "kind": "知識",
+   "importance": "B",
+   "depends_on": [
+    "IA.geometry_metric.S02"
+   ],
+   "cross_skills": [
+    "X.case_split",
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "IA-TR-S6",
+    "IA-TR-M4",
+    "NEW:180° を超える角を 360°−θ の内角に読み替える"
+   ],
+   "diagnostic_idea": "BC=6, R=2√3 のとき ∠A の可能性をすべて答えさせる。"
+  },
+  {
+   "id": "IA.geometry_metric.S07",
+   "name": "三角形がちょうど2つ存在する条件を2次方程式の異なる2正解に言い換える",
+   "description": "2辺と挟まない角から余弦定理で残りの辺 x の2次方程式を作り、判別式>0・和>0・積>0 を調べる。積>0 を落とさない。角が変数なら cos の不等式。",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [
+    "IA.geometry_metric.S01"
+   ],
+   "cross_skills": [
+    "X.case_split",
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "IA-TR-S9",
+    "IA-TR-M11"
+   ],
+   "diagnostic_idea": "AB=4, AC=t, ∠B=60° で2つ存在する t の範囲を、積>0 まで含めて求めさせる。"
+  },
+  {
+   "id": "IA.geometry_metric.S08",
+   "name": "勾配(%)を tan に直し三角比の表で角の範囲を読む",
+   "description": "「水平100mで7m上がる」は tan=0.07。表の列から、どの2つの角の間かを判定する。縮尺・単位・支点の高さの読み違いに注意。",
+   "kind": "読解",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [
+    "X.modeling",
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "IA-TR-S7",
+    "IA-TR-M8"
+   ],
+   "diagnostic_idea": "勾配10%の坂の傾斜角が何度と何度の間かを表から読ませる。"
+  },
+  {
+   "id": "IA.geometry_metric.S09",
+   "name": "影・方位・斜面などの実用題を断面図にして正弦定理で長さを出す",
+   "description": "方位は「北から何度」にそろえ、鉛直断面の図に描き直す。三角形の内角を出してから正弦定理を使い、表の値は選択肢の刻みに合わせて概算する。",
+   "kind": "読解",
+   "importance": "A",
+   "depends_on": [
+    "IA.geometry_metric.S02",
+    "IA.geometry_metric.S08"
+   ],
+   "cross_skills": [
+    "X.modeling",
+    "X.graph_thinking",
+    "X.reading_dialogue",
+    "X.estimation"
+   ],
+   "aliases": [
+    "IA-TR-S11",
+    "IA-TR-M9"
+   ],
+   "diagnostic_idea": "文章だけで与えた影・仰角の場面から三角形の内角を3つ書き出させるところまでを問う。"
+  },
+  {
+   "id": "IA.geometry_metric.S10",
+   "name": "θ+90° の三角比を単位円の90°回転で求める",
+   "description": "単位円上の点(cosθ, sinθ)を90°回すと(−sinθ, cosθ)。sin(θ+90°)=cosθ、cos(θ+90°)=−sinθ。180°−θ との混同に注意。",
+   "kind": "知識",
+   "importance": "C",
+   "depends_on": [],
+   "cross_skills": [
+    "X.graph_thinking"
+   ],
+   "aliases": [
+    "IA-TR-S12",
+    "IA-TR-M12"
+   ],
+   "diagnostic_idea": "sin(θ+90°), cos(θ+90°) を単位円の図から選ばせる。"
+  },
+  {
+   "id": "IA.geometry_metric.S11",
+   "name": "円に内接する四角形で対角の cos を反転し、トレミーや面積比に使う",
+   "description": "∠B+∠D=180° なので cos∠D=−cos∠B、sin∠D=sin∠B。同じ sin を持つ三角形の面積比は2辺の積の比。対角線はトレミーの定理でも出せる。",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [
+    "IA.geometry_metric.S01",
+    "IA.geometry_metric.S03"
+   ],
+   "cross_skills": [
+    "X.reuse_previous",
+    "X.symmetry"
+   ],
+   "aliases": [
+    "IA-TR-S10",
+    "IA-TR-M10",
+    "NEW:内接四角形の対角線はトレミーの定理で求める"
+   ],
+   "diagnostic_idea": "内接四角形で cos∠ABC=−1/4 のとき cos∠ADC を答えさせ、余弦定理で CD を求めさせる。"
+  },
+  {
+   "id": "IA.geometry_metric.S12",
+   "name": "中線定理・重心で中線の長さと面積を出す",
+   "description": "AB²+AC²=2(AM²+BM²) で中線の長さを一発で出す。重心は中線を2:1に内分し、重心と頂点で三角形を3等分した面積は全体の1/3。",
+   "kind": "手順",
+   "importance": "C",
+   "depends_on": [
+    "IA.geometry_metric.S01"
+   ],
+   "cross_skills": [
+    "X.reuse_previous"
+   ],
+   "aliases": [
+    "IA-TR-S8",
+    "NEW:中線の長さの式を文字巡回で作る",
+    "NEW:重心と面積の1/3を使う"
+   ],
+   "diagnostic_idea": "AB=5, AC=7, BC=8 の中線 AM を中線定理で求めさせる。"
+  },
+  {
+   "id": "IA.geometry_metric.S13",
+   "name": "2点から等距離を垂直二等分線で扱い、外心・内心の位置を区別する",
+   "description": "最寄りの点が切り替わる位置は垂直二等分線上。直角三角形の外心は斜辺の中点。外心と内心の取り違え、第3の点の見落としに注意。AP=AN/cosA のように cos で距離を出す手も含む。",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [
+    "IA.geometry_metric.S01"
+   ],
+   "cross_skills": [
+    "X.graph_thinking",
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "IA-TR-S13",
+    "IA-TR-M13",
+    "NEW:垂直二等分線と直線の交点までの距離を cos で出す(AP=AN/cosA)"
+   ],
+   "diagnostic_idea": "3点 A,B,C から最寄りの点が切り替わる境界を図示させる。"
+  },
+  {
+   "id": "IA.geometry_metric.S14",
+   "name": "角の二等分線の定理と角の二等分線上の比を使う",
+   "description": "BD:DC=AB:AC。内心では AI:ID=(AB+AC):BC。外角の二等分線は外分。AD の長さが2通り出る吟味も含む。",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [
+    "IA.geometry_metric.S01"
+   ],
+   "cross_skills": [
+    "X.case_split"
+   ],
+   "aliases": [
+    "IA-GE-S5",
+    "IA-GE-S7"
+   ],
+   "diagnostic_idea": "AB=8, AC=6, BC=7 で BD と AI:ID を求めさせる。"
+  },
+  {
+   "id": "IA.geometry_metric.S15",
+   "name": "直径・接線から円周角90°や直角三角形を作る",
+   "description": "直径に対する円周角は90°。接線は半径に垂直。直角を作って三平方・相似に持ち込み、相似で直角を別の三角形に移して長さを出す。",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [],
+   "cross_skills": [
+    "X.graph_thinking"
+   ],
+   "aliases": [
+    "IA-GE-S11",
+    "NEW:直径が出てきたら円周角 90° で直角三角形を作る",
+    "NEW:接線⊥半径から直角三角形を作る",
+    "NEW:相似で直角を別の三角形に移して長さを出す"
+   ],
+   "diagnostic_idea": "円の直径 AB と円周上の点 C を与え、∠ACB を理由つきで答えさせる。"
+  },
+  {
+   "id": "IA.geometry_metric.S16",
+   "name": "面積比を「高さ共通なら底辺の比・2辺の比の積」で求める",
+   "description": "高さ共通なら面積比=底辺の比。角を共有するなら挟む2辺の比の積。平行線による等積変形、同じ直線上の線分比から sin の比を出す使い方も含む。頂点まわりの角の和から補角を作る処理もここ。",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [],
+   "cross_skills": [
+    "X.reuse_previous"
+   ],
+   "aliases": [
+    "IA-GE-S15",
+    "NEW:同じ直線上の線分比と面積比で sin の比を出す",
+    "NEW:頂点のまわりの角の和から補角 180°−A を作る"
+   ],
+   "diagnostic_idea": "△ABD と △ADC の面積比を BD:DC から答えさせる。"
+  },
+  {
+   "id": "IA.geometry_metric.S17",
+   "name": "接線の長さ・方べきの定理を計量問題に使う",
+   "description": "接線の長さ=s−対辺。外の点から2本の線で PA·PB=PC·PD、接線なら PT²=PA·PB。",
+   "kind": "手順",
+   "importance": "C",
+   "depends_on": [],
+   "cross_skills": [
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "IA-GE-S4",
+    "IA-GE-S1",
+    "IA-GE-S13"
+   ],
+   "diagnostic_idea": "AB=7, BC=8, CA=9 で内接円の接点までの AD を求めさせる。"
+  },
+  {
+   "id": "IA.geometry_metric.S18",
+   "name": "空間図形を断面・体積公式で処理する",
+   "description": "錐体の体積=⅓×底面積×高さ。三角柱を斜めに切った体積は 底面積×(3辺の高さの平均)。球面と平面の交わりは円。",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [
+    "IA.geometry_metric.S03"
+   ],
+   "cross_skills": [
+    "X.graph_thinking"
+   ],
+   "aliases": [
+    "IA-GE-S8",
+    "IA-GE-S14"
+   ],
+   "diagnostic_idea": "底面積48・高さ6の三角錐の体積を求めさせる。"
+  },
+  {
+   "id": "IA.geometry_metric.S19",
+   "name": "対称点・回転で折れ線を1本の線分にして最短を求める",
+   "description": "直線上の動点で CQ+QP の最小は、対称点 E をとり E,Q,P が一直線のとき。円の弧の中点も対称性で処理する。",
+   "kind": "発想",
+   "importance": "C",
+   "depends_on": [],
+   "cross_skills": [
+    "X.symmetry",
+    "X.graph_thinking"
+   ],
+   "aliases": [
+    "IA-GE-S10"
+   ],
+   "diagnostic_idea": "A(0,1), B(4,3) と x 軸上の点 Q で AQ+QB の最小値を求めさせる。"
+  },
+  {
+   "id": "IA.geometry_metric.S20",
+   "name": "長さ・面積を文字で表して2次関数の最大最小にする",
+   "description": "S² を文字の2次関数にして平方完成する、AD と 弦≦直径 から定義域を決めるなど、他単元(数と式・2次関数)の計算を図形に持ち込む。",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [
+    "IA.geometry_metric.S03"
+   ],
+   "cross_skills": [
+    "X.modeling",
+    "X.check_conditions",
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "IA-QF-S1",
+    "IA-QF-S5",
+    "IA-QF-S9",
+    "IA-QF-M3",
+    "IA-NL-S2",
+    "IA-NL-S6",
+    "IA-NL-S10",
+    "IA-NL-S13"
+   ],
+   "diagnostic_idea": "三角形の2辺の長さを文字 x で表し、S² を x の2次関数として頂点を求めさせる。"
+  },
+  {
+   "id": "IA.geometry_metric.S21",
+   "name": "会話文・誘導に乗り、前問の結果を使い回す",
+   "description": "会話文の「〜に着目すると」は使う式の指定。具体例(特定の数値)を一般化の検算に使い、前問の答えを部品として再利用する。",
+   "kind": "読解",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [
+    "X.reading_dialogue",
+    "X.reuse_previous"
+   ],
+   "aliases": [
+    "IA-X1",
+    "IA-X5"
+   ],
+   "diagnostic_idea": "会話文の空所に入る方針を選ばせ、前問の値を使って次の値を求めさせる。"
+  },
+  {
+   "id": "IA.geometry_metric.S22",
+   "name": "選択肢の消去・判断系の設問を数えて確かめる",
+   "description": "「つねに〜」「〜こともある」を、具体値の代入や境目の確認で判定する。ありえない値を先に消す。",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [],
+   "cross_skills": [
+    "X.choice_elimination",
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "IA-X2",
+    "IA-X7"
+   ],
+   "diagnostic_idea": "三角形の成立条件を使い、選択肢のうち成立しない数値を消去させる。"
+  },
+  {
+   "id": "IA.geometry_metric.S23",
+   "name": "見切りと時間配分(大問後半の動点・最大最小)",
+   "description": "前半の確実な小問を優先し、後半の難問に時間をかけすぎない。1マークで3分以上止まったら次へ。",
+   "kind": "速度",
+   "importance": "C",
+   "depends_on": [],
+   "cross_skills": [
+    "X.skip_judgment",
+    "X.calc_speed"
+   ],
+   "aliases": [
+    "IA-X3"
+   ],
+   "diagnostic_idea": "制限時間付きで大問を通して解かせ、どの小問で止まったかを記録する。"
+  }
+ ],
+ "patterns": [
+  {
+   "id": "IA.geometry_metric.P01",
+   "name": "2辺と間の角・3辺から余弦定理で辺と cos を求める",
+   "description": "2辺とその間の角から第3辺、3辺から cos を求める。鋭角・鈍角の判定を含む最も基本の計算。",
+   "typical_flow": "余弦定理→辺または cos→符号で角の種類。",
+   "key_skills": [
+    "IA.geometry_metric.S01"
+   ],
+   "frequency_note": "全59問(本試15・追試16・黒本28)",
+   "question_ids": [
+    "IA_2015_追試_D2_2_Q2",
+    "IA_2016_本試_D2_1_Q2",
+    "IA_2016_追試_D2_1_Q1",
+    "IA_2018_本試_D2_1_Q1",
+    "IA_2018_本試_D2_1_Q3",
+    "IA_2019_本試_D2_1_Q1",
+    "IA_2019_本試_D2_1_Q2",
+    "IA_2019_本試_D2_1_Q3",
+    "IA_2019_追試_D2_1_Q1",
+    "IA_2020_本試_D2_1_Q1",
+    "IA_2020_本試_D2_1_Q4",
+    "IA_2020_追試_D2_1_Q1",
+    "IA_2020_追試_D2_1_Q2",
+    "IA_2021_本試_D1_2_Q2",
+    "IA_2021_本試_D1_2_Q4",
+    "IA_2022_追試_D1_2_Q2",
+    "IA_2022_追試_D1_3_Q1",
+    "IA_2022_追試_D1_3_Q3",
+    "IA_2023_本試_D1_2_Q1",
+    "IA_2023_追試_D1_2_Q1",
+    "IA_2023_追試_D1_2_Q5",
+    "IA_2023_追試_D1_2_Q7",
+    "IA_2024_本試_D1_2_Q2",
+    "IA_2024_本試_D1_2_Q3",
+    "IA_2024_本試_D1_2_Q5",
+    "IA_2025_本試_D1_2_Q6",
+    "IA_2025_追試_D1_2_Q1",
+    "IA_2025_追試_D1_2_Q2",
+    "IA_2025_追試_D1_2_Q5",
+    "IA_2026_追試_D1_2_Q2",
+    "IA_2026_追試_D1_2_Q4",
+    "黒本2023_IA_第1回_D1_2_Q1",
+    "黒本2023_IA_第3回_D1_2_Q1",
+    "黒本2023_IA_第3回_D1_2_Q3",
+    "黒本2023_IA_第4回_D1_2_Q4",
+    "黒本2023_IA_第5回_D2_1_Q1",
+    "黒本2023_IA_第5回_D2_1_Q2",
+    "黒本2024_IA_第1回_D1_2_Q2",
+    "黒本2024_IA_第2回_D1_2_Q1",
+    "黒本2024_IA_第2回_D1_2_Q2",
+    "黒本2024_IA_第2回_D1_3_Q4",
+    "黒本2024_IA_第3回_D1_3_Q2",
+    "黒本2024_IA_第4回_D1_3_Q1",
+    "黒本2024_IA_第4回_D1_3_Q2",
+    "黒本2024_IA_第5回_D1_2_Q1",
+    "黒本2024_IA_第5回_D1_2_Q3",
+    "黒本2025_IA_第1回_D1_2_Q1",
+    "黒本2025_IA_第1回_D1_2_Q2",
+    "黒本2025_IA_第3回_D1_2_Q4",
+    "黒本2025_IA_第4回_D1_2_Q1",
+    "黒本2025_IA_第4回_D1_2_Q3",
+    "黒本2026_IA_第1回_D1_2_Q1",
+    "黒本2026_IA_第1回_D1_2_Q3",
+    "黒本2026_IA_第1回_D1_2_Q4",
+    "黒本2026_IA_第2回_D1_2_Q1",
+    "黒本2026_IA_第2回_D1_2_Q3",
+    "黒本2026_IA_第3回_D1_2_Q1",
+    "黒本2026_IA_第3回_D1_2_Q3",
+    "黒本2026_IA_第3回_D1_2_Q4"
+   ]
+  },
+  {
+   "id": "IA.geometry_metric.P18",
+   "name": "正弦定理で外接円の半径・辺と角の対応を求める",
+   "description": "1辺と対角から 2R、2角と1辺から他の辺。",
+   "typical_flow": "a/sinA=2R で R または辺を出す。",
+   "key_skills": [
+    "IA.geometry_metric.S02",
+    "IA.geometry_metric.S06"
+   ],
+   "frequency_note": "全38問(本試15・追試15・黒本8)",
+   "question_ids": [
+    "IA_2015_本試_D2_2_Q1",
+    "IA_2015_本試_D2_2_Q2",
+    "IA_2015_追試_D2_2_Q1",
+    "IA_2015_追試_D2_2_Q3",
+    "IA_2016_本試_D2_1_Q1",
+    "IA_2016_追試_D2_1_Q2",
+    "IA_2017_本試_D2_1_Q1",
+    "IA_2017_追試_D2_1_Q1",
+    "IA_2017_追試_D2_1_Q2",
+    "IA_2018_本試_D2_1_Q2",
+    "IA_2018_追試_D2_1_Q1",
+    "IA_2018_追試_D2_1_Q3",
+    "IA_2019_追試_D2_1_Q1",
+    "IA_2020_本試_D2_1_Q5",
+    "IA_2020_追試_D2_1_Q3",
+    "IA_2021_本試_D1_2_Q4",
+    "IA_2021_追試_D1_2_Q1",
+    "IA_2021_追試_D1_2_Q2",
+    "IA_2022_本試_D1_3_Q1",
+    "IA_2022_本試_D1_3_Q2",
+    "IA_2023_本試_D1_2_Q1",
+    "IA_2023_本試_D1_2_Q5",
+    "IA_2023_追試_D1_2_Q4",
+    "IA_2024_追試_D1_3_Q1",
+    "IA_2025_本試_D1_2_Q2",
+    "IA_2025_本試_D1_2_Q3",
+    "IA_2025_本試_D1_2_Q5",
+    "IA_2026_本試_D1_2_Q4",
+    "IA_2026_追試_D1_2_Q3",
+    "IA_2026_追試_D1_2_Q4",
+    "黒本2023_IA_第1回_D1_2_Q3",
+    "黒本2023_IA_第2回_D1_2_Q4",
+    "黒本2023_IA_第3回_D1_2_Q2",
+    "黒本2023_IA_第3回_D1_2_Q4",
+    "黒本2024_IA_第4回_D1_3_Q2",
+    "黒本2025_IA_第4回_D1_2_Q4",
+    "黒本2026_IA_第1回_D1_2_Q2",
+    "黒本2026_IA_第1回_D1_2_Q4"
+   ]
+  },
+  {
+   "id": "IA.geometry_metric.P19",
+   "name": "三角形の面積公式(cos→sin→S=½bc sinA)",
+   "description": "余弦定理で cos→sin→面積、面積から高さ・比を出す。",
+   "typical_flow": "cos→sin→S→高さ/内接円/比。",
+   "key_skills": [
+    "IA.geometry_metric.S03",
+    "IA.geometry_metric.S04"
+   ],
+   "frequency_note": "全74問(本試23・追試21・黒本30)",
+   "question_ids": [
+    "IA_2015_本試_D2_2_Q2",
+    "IA_2015_追試_D2_2_Q2",
+    "IA_2016_本試_D2_1_Q4",
+    "IA_2016_追試_D2_1_Q2",
+    "IA_2016_追試_D2_1_Q3",
+    "IA_2017_本試_D2_1_Q2",
+    "IA_2017_追試_D2_1_Q1",
+    "IA_2017_追試_D2_1_Q2",
+    "IA_2018_本試_D2_1_Q1",
+    "IA_2018_本試_D2_1_Q2",
+    "IA_2018_追試_D2_1_Q2",
+    "IA_2019_本試_D2_1_Q2",
+    "IA_2019_本試_D2_1_Q4",
+    "IA_2020_本試_D2_1_Q2",
+    "IA_2021_本試_D1_2_Q1",
+    "IA_2021_本試_D1_2_Q3",
+    "IA_2021_追試_D1_2_Q4",
+    "IA_2022_追試_D1_2_Q1",
+    "IA_2022_追試_D1_3_Q2",
+    "IA_2023_本試_D1_2_Q2",
+    "IA_2023_本試_D1_2_Q3",
+    "IA_2023_本試_D1_2_Q5",
+    "IA_2023_追試_D1_2_Q2",
+    "IA_2023_追試_D1_2_Q3",
+    "IA_2023_追試_D1_2_Q4",
+    "IA_2023_追試_D1_2_Q5",
+    "IA_2023_追試_D1_2_Q6",
+    "IA_2024_本試_D1_2_Q5",
+    "IA_2024_追試_D1_3_Q1",
+    "IA_2024_追試_D1_3_Q2",
+    "IA_2024_追試_D1_3_Q4",
+    "IA_2025_本試_D1_2_Q1",
+    "IA_2025_本試_D1_2_Q2",
+    "IA_2025_本試_D1_2_Q3",
+    "IA_2025_本試_D1_2_Q4",
+    "IA_2025_本試_D1_2_Q6",
+    "IA_2025_追試_D1_2_Q6",
+    "IA_2026_本試_D1_2_Q1",
+    "IA_2026_本試_D1_2_Q2",
+    "IA_2026_本試_D1_2_Q3",
+    "IA_2026_本試_D1_2_Q4",
+    "IA_2026_追試_D1_2_Q1",
+    "IA_2026_追試_D1_2_Q2",
+    "IA_2026_追試_D1_2_Q3",
+    "黒本2023_IA_第1回_D1_2_Q1",
+    "黒本2023_IA_第1回_D1_2_Q3",
+    "黒本2023_IA_第2回_D1_2_Q3",
+    "黒本2023_IA_第3回_D1_2_Q4",
+    "黒本2023_IA_第5回_D2_1_Q1",
+    "黒本2023_IA_第5回_D2_1_Q2",
+    "黒本2023_IA_第5回_D2_1_Q3",
+    "黒本2024_IA_第1回_D1_2_Q1",
+    "黒本2024_IA_第2回_D1_2_Q3",
+    "黒本2024_IA_第2回_D1_3_Q2",
+    "黒本2024_IA_第3回_D1_2_Q2",
+    "黒本2024_IA_第3回_D1_3_Q1",
+    "黒本2024_IA_第3回_D1_3_Q2",
+    "黒本2024_IA_第3回_D1_3_Q3",
+    "黒本2024_IA_第4回_D1_2_Q2",
+    "黒本2024_IA_第4回_D1_3_Q3",
+    "黒本2024_IA_第4回_D1_3_Q4",
+    "黒本2024_IA_第5回_D1_2_Q2",
+    "黒本2024_IA_第5回_D1_2_Q3",
+    "黒本2024_IA_第5回_D1_2_Q4",
+    "黒本2025_IA_第1回_D1_2_Q1",
+    "黒本2025_IA_第2回_D1_2_Q1",
+    "黒本2025_IA_第3回_D1_2_Q1",
+    "黒本2025_IA_第3回_D1_2_Q2",
+    "黒本2025_IA_第3回_D1_2_Q3",
+    "黒本2025_IA_第4回_D1_2_Q2",
+    "黒本2025_IA_第4回_D1_2_Q4",
+    "黒本2026_IA_第4回_D1_2_Q1",
+    "黒本2026_IA_第4回_D1_2_Q2",
+    "黒本2026_IA_第4回_D1_2_Q3"
+   ]
+  },
+  {
+   "id": "IA.geometry_metric.P20",
+   "name": "角の大小・辺の大小・命題の真偽判定",
+   "description": "大きい辺の対角が大きい、鈍角三角形になる条件、選択肢の真偽を数値で確かめる。",
+   "typical_flow": "辺の大小→角の大小→余弦定理で確認。",
+   "key_skills": [
+    "IA.geometry_metric.S02",
+    "IA.geometry_metric.S22"
+   ],
+   "frequency_note": "全3問(本試0・追試1・黒本2)",
+   "question_ids": [
+    "IA_2021_追試_D1_2_Q3",
+    "黒本2023_IA_第4回_D1_2_Q4",
+    "黒本2025_IA_第1回_D1_2_Q3"
+   ]
+  },
+  {
+   "id": "IA.geometry_metric.P02",
+   "name": "三角形の面積・内接円と最大最小(S² の2次関数化)",
+   "description": "面積や S² を文字で表して最大・最小、内接円の半径を求める型。",
+   "typical_flow": "辺を文字で置く→S²を平方完成→最大値→内接円 r=S/s。",
+   "key_skills": [
+    "IA.geometry_metric.S03",
+    "IA.geometry_metric.S04",
+    "IA.geometry_metric.S20"
+   ],
+   "frequency_note": "全1問(本試0・追試0・黒本1)",
+   "question_ids": [
+    "黒本2024_IA_第4回_D1_3_Q3"
+   ]
+  },
+  {
+   "id": "IA.geometry_metric.P03",
+   "name": "外接円の半径の最大・最小・範囲(動点・定線分)",
+   "description": "弦固定で円周角が変わる、定線分を見込む角、弦≦直径などから R の範囲を出す型。",
+   "typical_flow": "R=弦/(2 sin円周角) → sin の範囲 → R の範囲。90°通過に注意。",
+   "key_skills": [
+    "IA.geometry_metric.S02",
+    "IA.geometry_metric.S05",
+    "IA.geometry_metric.S06"
+   ],
+   "frequency_note": "全9問(本試4・追試3・黒本2)",
+   "question_ids": [
+    "IA_2016_本試_D2_1_Q3",
+    "IA_2016_本試_D2_1_Q4",
+    "IA_2021_追試_D1_2_Q2",
+    "IA_2022_追試_D1_2_Q3",
+    "IA_2023_本試_D1_2_Q2",
+    "IA_2023_本試_D1_2_Q4",
+    "IA_2023_追試_D1_2_Q6",
+    "黒本2024_IA_第1回_D1_2_Q3",
+    "黒本2026_IA_第1回_D1_2_Q3"
+   ]
+  },
+  {
+   "id": "IA.geometry_metric.P04",
+   "name": "三角形の決定条件・2通りの三角形",
+   "description": "2辺と挟まない角、sin から角が2通り、三角形が2つ存在する条件を調べる型。",
+   "typical_flow": "余弦定理で2次方程式→異なる2正解の条件→範囲/真偽判定。",
+   "key_skills": [
+    "IA.geometry_metric.S06",
+    "IA.geometry_metric.S07",
+    "IA.geometry_metric.S01"
+   ],
+   "frequency_note": "全3問(本試0・追試1・黒本2)",
+   "question_ids": [
+    "IA_2024_追試_D1_3_Q3",
+    "黒本2026_IA_第3回_D1_2_Q1",
+    "黒本2026_IA_第3回_D1_2_Q2"
+   ]
+  },
+  {
+   "id": "IA.geometry_metric.P05",
+   "name": "三角比の表を使う測量・勾配・影・仰角",
+   "description": "勾配(%)・仰角・影の長さを三角比の表から読む実用型。毎年ほぼ出題。",
+   "typical_flow": "文章を図に→tan で立式→表の値を読む→概算して選択肢。",
+   "key_skills": [
+    "IA.geometry_metric.S08",
+    "IA.geometry_metric.S09"
+   ],
+   "frequency_note": "全16問(本試5・追試4・黒本7)",
+   "question_ids": [
+    "IA_2022_本試_D1_2_Q1",
+    "IA_2022_本試_D1_2_Q2",
+    "IA_2024_本試_D1_2_Q1",
+    "IA_2024_本試_D1_2_Q2",
+    "IA_2024_本試_D1_2_Q4",
+    "IA_2025_追試_D1_2_Q1",
+    "IA_2025_追試_D1_2_Q4",
+    "IA_2025_追試_D1_2_Q5",
+    "IA_2025_追試_D1_2_Q6",
+    "黒本2023_IA_第3回_D1_2_Q3",
+    "黒本2023_IA_第3回_D1_2_Q5",
+    "黒本2024_IA_第3回_D1_2_Q1",
+    "黒本2024_IA_第3回_D1_2_Q2",
+    "黒本2024_IA_第4回_D1_2_Q3",
+    "黒本2025_IA_第3回_D1_2_Q2",
+    "黒本2026_IA_第4回_D1_2_Q3"
+   ]
+  },
+  {
+   "id": "IA.geometry_metric.P06",
+   "name": "方位・位置を使う測量(正弦定理で長さ)",
+   "description": "方位角から三角形の角を出し、正弦定理で距離や高さを求める型。",
+   "typical_flow": "方位を北基準でそろえる→内角→正弦定理→表で角を読む。",
+   "key_skills": [
+    "IA.geometry_metric.S09",
+    "IA.geometry_metric.S02"
+   ],
+   "frequency_note": "全4問(本試0・追試0・黒本4)",
+   "question_ids": [
+    "黒本2023_IA_第2回_D1_2_Q1",
+    "黒本2023_IA_第2回_D1_2_Q2",
+    "黒本2024_IA_第2回_D1_3_Q1",
+    "黒本2024_IA_第2回_D1_3_Q3"
+   ]
+  },
+  {
+   "id": "IA.geometry_metric.P07",
+   "name": "傾き・断面・回転など立体場面の実用題",
+   "description": "容器を傾ける断面、広場の傾き、回転時間などを平面の三角比に直す型。",
+   "typical_flow": "断面図に描き直す→角度を三角比で表す→数値を表から読む。",
+   "key_skills": [
+    "IA.geometry_metric.S09",
+    "IA.geometry_metric.S08",
+    "IA.geometry_metric.S01"
+   ],
+   "frequency_note": "全1問(本試0・追試0・黒本1)",
+   "question_ids": [
+    "黒本2024_IA_第4回_D1_2_Q3"
+   ]
+  },
+  {
+   "id": "IA.geometry_metric.P08",
+   "name": "円に内接する四角形・台形の面積・対角線(トレミー)",
+   "description": "内接四角形の対角の cos 反転、面積比、トレミー、台形の平行辺の判定。",
+   "typical_flow": "対角の和180°→cos反転→余弦定理で対角線→面積比。",
+   "key_skills": [
+    "IA.geometry_metric.S11",
+    "IA.geometry_metric.S01",
+    "IA.geometry_metric.S16"
+   ],
+   "frequency_note": "全1問(本試0・追試0・黒本1)",
+   "question_ids": [
+    "黒本2024_IA_第4回_D1_2_Q1"
+   ]
+  },
+  {
+   "id": "IA.geometry_metric.P09",
+   "name": "角の二等分線・内心・外心を使う三角形",
+   "description": "二等分線の比、内心・外心の位置、△POI の面積など。",
+   "typical_flow": "二等分線の定理で比→余弦定理→外接円/内接円。",
+   "key_skills": [
+    "IA.geometry_metric.S14",
+    "IA.geometry_metric.S13",
+    "IA.geometry_metric.S04"
+   ],
+   "frequency_note": "全1問(本試1・追試0・黒本0)",
+   "question_ids": [
+    "IA_2020_本試_D2_1_Q3"
+   ]
+  },
+  {
+   "id": "IA.geometry_metric.P10",
+   "name": "中線・重心と面積",
+   "description": "中線の長さを中線定理で出す、重心と面積の1/3。",
+   "typical_flow": "中線定理→長さ→面積。",
+   "key_skills": [
+    "IA.geometry_metric.S12",
+    "IA.geometry_metric.S03"
+   ],
+   "frequency_note": "全1問(本試0・追試1・黒本0)",
+   "question_ids": [
+    "IA_2025_追試_D1_2_Q3"
+   ]
+  },
+  {
+   "id": "IA.geometry_metric.P11",
+   "name": "空間図形の体積(三角柱の切断・円と空間)",
+   "description": "斜めに切った三角柱、錐体の体積、体積の最大。",
+   "typical_flow": "断面を平面図形に→底面積と高さ→体積(最大は2次関数)。",
+   "key_skills": [
+    "IA.geometry_metric.S18",
+    "IA.geometry_metric.S03",
+    "IA.geometry_metric.S20"
+   ],
+   "frequency_note": "全4問(本試0・追試0・黒本4)",
+   "question_ids": [
+    "黒本2023_IA_第4回_D1_2_Q1",
+    "黒本2023_IA_第4回_D1_2_Q2",
+    "黒本2023_IA_第4回_D1_2_Q3",
+    "黒本2024_IA_第4回_D1_2_Q2"
+   ]
+  },
+  {
+   "id": "IA.geometry_metric.P12",
+   "name": "対称点・回転・θ+90° の三角比",
+   "description": "弧の中点・対称点による最短経路、sin(θ+90°) など。",
+   "typical_flow": "対称点で折れ線→線分、または単位円を90°回す。",
+   "key_skills": [
+    "IA.geometry_metric.S19",
+    "IA.geometry_metric.S10"
+   ],
+   "frequency_note": "全1問(本試0・追試0・黒本1)",
+   "question_ids": [
+    "黒本2024_IA_第5回_D1_2_Q1"
+   ]
+  },
+  {
+   "id": "IA.geometry_metric.P13",
+   "name": "垂直二等分線と等距離(最寄り駅アプリ)",
+   "description": "2点から等距離、最寄りの境界、cos で距離を出す。",
+   "typical_flow": "垂直二等分線を引く→境界の交点→余弦定理/AP=AN/cosA。",
+   "key_skills": [
+    "IA.geometry_metric.S13",
+    "IA.geometry_metric.S01"
+   ],
+   "frequency_note": "全2問(本試0・追試0・黒本2)",
+   "question_ids": [
+    "黒本2026_IA_第2回_D1_2_Q2",
+    "黒本2026_IA_第2回_D1_2_Q3"
+   ]
+  },
+  {
+   "id": "IA.geometry_metric.P14",
+   "name": "接線・2円・円周角と面積比",
+   "description": "直線に接する2円、接線で作る三角形、円周角と面積比。",
+   "typical_flow": "接線⊥半径→直角三角形→正弦定理で外接円。",
+   "key_skills": [
+    "IA.geometry_metric.S15",
+    "IA.geometry_metric.S17",
+    "IA.geometry_metric.S02"
+   ],
+   "frequency_note": "新課程では未出題(重要型として収録)",
+   "question_ids": []
+  },
+  {
+   "id": "IA.geometry_metric.P15",
+   "name": "正多角形の中心角と tan・三角比の表で長さ",
+   "description": "正五角形(五稜郭)の中心角から tan で長さ、星形の面積と周。",
+   "typical_flow": "中心角→三角形に分割→tan と表→面積。",
+   "key_skills": [
+    "IA.geometry_metric.S08",
+    "IA.geometry_metric.S03"
+   ],
+   "frequency_note": "全1問(本試0・追試0・黒本1)",
+   "question_ids": [
+    "黒本2025_IA_第3回_D1_2_Q3"
+   ]
+  },
+  {
+   "id": "IA.geometry_metric.P16",
+   "name": "三角形の外側に図形を作る(正方形など)",
+   "description": "三角形の各辺に正方形を描いた図形の面積・外接円の大小。",
+   "typical_flow": "辺の長さと挟む角(補角)→面積→外接円の比較。",
+   "key_skills": [
+    "IA.geometry_metric.S03",
+    "IA.geometry_metric.S02",
+    "IA.geometry_metric.S01"
+   ],
+   "frequency_note": "全1問(本試0・追試0・黒本1)",
+   "question_ids": [
+    "黒本2026_IA_第1回_D1_2_Q5"
+   ]
+  },
+  {
+   "id": "IA.geometry_metric.P17",
+   "name": "図形の性質との融合(方べき・メネラウス・内接円)",
+   "description": "計量の大問に方べきの定理・メネラウス・内接円の接線の長さが入る型。",
+   "typical_flow": "計量で辺を出す→図形の性質の定理で比・長さ。",
+   "key_skills": [
+    "IA.geometry_metric.S17",
+    "IA.geometry_metric.S15",
+    "IA.geometry_metric.S16"
+   ],
+   "frequency_note": "全2問(本試1・追試0・黒本1)",
+   "question_ids": [
+    "IA_2017_本試_D5_Q3",
+    "黒本2025_IA_第2回_D1_2_Q3"
+   ]
+  }
+ ],
+ "question_map": {
+  "IA_2015_本試_D2_2_Q1": {
+   "patterns": [
+    "IA.geometry_metric.P18"
+   ],
+   "skills": [
+    "IA.geometry_metric.S01",
+    "IA.geometry_metric.S02"
+   ]
+  },
+  "IA_2015_本試_D2_2_Q2": {
+   "patterns": [
+    "IA.geometry_metric.P18",
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S02",
+    "IA.geometry_metric.S05"
+   ]
+  },
+  "IA_2015_追試_D2_2_Q1": {
+   "patterns": [
+    "IA.geometry_metric.P18"
+   ],
+   "skills": [
+    "IA.geometry_metric.S02",
+    "IA.geometry_metric.S03",
+    "IA.geometry_metric.S01"
+   ]
+  },
+  "IA_2015_追試_D2_2_Q2": {
+   "patterns": [
+    "IA.geometry_metric.P01",
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S01",
+    "IA.geometry_metric.S03",
+    "IA.geometry_metric.S07"
+   ]
+  },
+  "IA_2015_追試_D2_2_Q3": {
+   "patterns": [
+    "IA.geometry_metric.P18"
+   ],
+   "skills": [
+    "IA.geometry_metric.S02",
+    "IA.geometry_metric.S15"
+   ]
+  },
+  "IA_2016_本試_D2_1_Q1": {
+   "patterns": [
+    "IA.geometry_metric.P18"
+   ],
+   "skills": [
+    "IA.geometry_metric.S02"
+   ]
+  },
+  "IA_2016_本試_D2_1_Q2": {
+   "patterns": [
+    "IA.geometry_metric.P01"
+   ],
+   "skills": [
+    "IA.geometry_metric.S11",
+    "IA.geometry_metric.S02"
+   ]
+  },
+  "IA_2016_本試_D2_1_Q3": {
+   "patterns": [
+    "IA.geometry_metric.P03"
+   ],
+   "skills": [
+    "IA.geometry_metric.S05"
+   ]
+  },
+  "IA_2016_本試_D2_1_Q4": {
+   "patterns": [
+    "IA.geometry_metric.P19",
+    "IA.geometry_metric.P03"
+   ],
+   "skills": [
+    "IA.geometry_metric.S05",
+    "IA.geometry_metric.S15"
+   ]
+  },
+  "IA_2016_追試_D2_1_Q1": {
+   "patterns": [
+    "IA.geometry_metric.P01"
+   ],
+   "skills": [
+    "IA.geometry_metric.S01",
+    "IA.geometry_metric.S03"
+   ]
+  },
+  "IA_2016_追試_D2_1_Q2": {
+   "patterns": [
+    "IA.geometry_metric.P18",
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S02",
+    "IA.geometry_metric.S15"
+   ]
+  },
+  "IA_2016_追試_D2_1_Q3": {
+   "patterns": [
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S16",
+    "IA.geometry_metric.S21"
+   ]
+  },
+  "IA_2017_本試_D2_1_Q1": {
+   "patterns": [
+    "IA.geometry_metric.P18"
+   ],
+   "skills": [
+    "IA.geometry_metric.S01",
+    "IA.geometry_metric.S02",
+    "IA.geometry_metric.S03"
+   ]
+  },
+  "IA_2017_本試_D2_1_Q2": {
+   "patterns": [
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S03",
+    "IA.geometry_metric.S20"
+   ]
+  },
+  "IA_2017_本試_D5_Q3": {
+   "patterns": [
+    "IA.geometry_metric.P17"
+   ],
+   "skills": [
+    "IA.geometry_metric.S01"
+   ]
+  },
+  "IA_2017_追試_D2_1_Q1": {
+   "patterns": [
+    "IA.geometry_metric.P18",
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S02",
+    "IA.geometry_metric.S15"
+   ]
+  },
+  "IA_2017_追試_D2_1_Q2": {
+   "patterns": [
+    "IA.geometry_metric.P18",
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S02",
+    "IA.geometry_metric.S01",
+    "IA.geometry_metric.S03",
+    "IA.geometry_metric.S16"
+   ]
+  },
+  "IA_2018_本試_D2_1_Q1": {
+   "patterns": [
+    "IA.geometry_metric.P19",
+    "IA.geometry_metric.P01"
+   ],
+   "skills": [
+    "IA.geometry_metric.S01",
+    "IA.geometry_metric.S03"
+   ]
+  },
+  "IA_2018_本試_D2_1_Q2": {
+   "patterns": [
+    "IA.geometry_metric.P18",
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S01",
+    "IA.geometry_metric.S06",
+    "IA.geometry_metric.S05"
+   ]
+  },
+  "IA_2018_本試_D2_1_Q3": {
+   "patterns": [
+    "IA.geometry_metric.P01"
+   ],
+   "skills": [
+    "IA.geometry_metric.S01",
+    "IA.geometry_metric.S11"
+   ]
+  },
+  "IA_2018_追試_D2_1_Q1": {
+   "patterns": [
+    "IA.geometry_metric.P18"
+   ],
+   "skills": [
+    "IA.geometry_metric.S01",
+    "IA.geometry_metric.S02"
+   ]
+  },
+  "IA_2018_追試_D2_1_Q2": {
+   "patterns": [
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S02",
+    "IA.geometry_metric.S05"
+   ]
+  },
+  "IA_2018_追試_D2_1_Q3": {
+   "patterns": [
+    "IA.geometry_metric.P18"
+   ],
+   "skills": [
+    "IA.geometry_metric.S13",
+    "IA.geometry_metric.S03"
+   ]
+  },
+  "IA_2019_本試_D2_1_Q1": {
+   "patterns": [
+    "IA.geometry_metric.P01"
+   ],
+   "skills": [
+    "IA.geometry_metric.S01"
+   ]
+  },
+  "IA_2019_本試_D2_1_Q2": {
+   "patterns": [
+    "IA.geometry_metric.P01",
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S03"
+   ]
+  },
+  "IA_2019_本試_D2_1_Q3": {
+   "patterns": [
+    "IA.geometry_metric.P01"
+   ],
+   "skills": [
+    "IA.geometry_metric.S13",
+    "IA.geometry_metric.S01"
+   ]
+  },
+  "IA_2019_本試_D2_1_Q4": {
+   "patterns": [
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S03",
+    "IA.geometry_metric.S16"
+   ]
+  },
+  "IA_2019_追試_D2_1_Q1": {
+   "patterns": [
+    "IA.geometry_metric.P01",
+    "IA.geometry_metric.P18"
+   ],
+   "skills": [
+    "IA.geometry_metric.S01",
+    "IA.geometry_metric.S03",
+    "IA.geometry_metric.S02"
+   ]
+  },
+  "IA_2020_本試_D2_1_Q1": {
+   "patterns": [
+    "IA.geometry_metric.P01"
+   ],
+   "skills": [
+    "IA.geometry_metric.S01"
+   ]
+  },
+  "IA_2020_本試_D2_1_Q2": {
+   "patterns": [
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S02",
+    "IA.geometry_metric.S06"
+   ]
+  },
+  "IA_2020_本試_D2_1_Q3": {
+   "patterns": [
+    "IA.geometry_metric.P09"
+   ],
+   "skills": [
+    "IA.geometry_metric.S14"
+   ]
+  },
+  "IA_2020_本試_D2_1_Q4": {
+   "patterns": [
+    "IA.geometry_metric.P01"
+   ],
+   "skills": [
+    "IA.geometry_metric.S07",
+    "IA.geometry_metric.S01"
+   ]
+  },
+  "IA_2020_本試_D2_1_Q5": {
+   "patterns": [
+    "IA.geometry_metric.P18"
+   ],
+   "skills": [
+    "IA.geometry_metric.S02",
+    "IA.geometry_metric.S03"
+   ]
+  },
+  "IA_2020_追試_D2_1_Q1": {
+   "patterns": [
+    "IA.geometry_metric.P01"
+   ],
+   "skills": [
+    "IA.geometry_metric.S01",
+    "IA.geometry_metric.S06",
+    "IA.geometry_metric.S07"
+   ]
+  },
+  "IA_2020_追試_D2_1_Q2": {
+   "patterns": [
+    "IA.geometry_metric.P01"
+   ],
+   "skills": [
+    "IA.geometry_metric.S01",
+    "IA.geometry_metric.S13"
+   ]
+  },
+  "IA_2020_追試_D2_1_Q3": {
+   "patterns": [
+    "IA.geometry_metric.P18"
+   ],
+   "skills": [
+    "IA.geometry_metric.S02",
+    "IA.geometry_metric.S17",
+    "IA.geometry_metric.S03"
+   ]
+  },
+  "IA_2021_本試_D1_2_Q1": {
+   "patterns": [
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S03",
+    "IA.geometry_metric.S11",
+    "IA.geometry_metric.S16"
+   ]
+  },
+  "IA_2021_本試_D1_2_Q2": {
+   "patterns": [
+    "IA.geometry_metric.P01"
+   ],
+   "skills": [
+    "IA.geometry_metric.S01",
+    "IA.geometry_metric.S22"
+   ]
+  },
+  "IA_2021_本試_D1_2_Q3": {
+   "patterns": [
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S11",
+    "IA.geometry_metric.S21"
+   ]
+  },
+  "IA_2021_本試_D1_2_Q4": {
+   "patterns": [
+    "IA.geometry_metric.P18",
+    "IA.geometry_metric.P01"
+   ],
+   "skills": [
+    "IA.geometry_metric.S02",
+    "IA.geometry_metric.S11",
+    "IA.geometry_metric.S21",
+    "IA.geometry_metric.S05"
+   ]
+  },
+  "IA_2021_追試_D1_2_Q1": {
+   "patterns": [
+    "IA.geometry_metric.P18"
+   ],
+   "skills": [
+    "IA.geometry_metric.S02",
+    "IA.geometry_metric.S15"
+   ]
+  },
+  "IA_2021_追試_D1_2_Q2": {
+   "patterns": [
+    "IA.geometry_metric.P18",
+    "IA.geometry_metric.P03"
+   ],
+   "skills": [
+    "IA.geometry_metric.S15",
+    "IA.geometry_metric.S17",
+    "IA.geometry_metric.S05"
+   ]
+  },
+  "IA_2021_追試_D1_2_Q3": {
+   "patterns": [
+    "IA.geometry_metric.P20"
+   ],
+   "skills": [
+    "IA.geometry_metric.S15",
+    "IA.geometry_metric.S02",
+    "IA.geometry_metric.S05"
+   ]
+  },
+  "IA_2021_追試_D1_2_Q4": {
+   "patterns": [
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S03",
+    "IA.geometry_metric.S02",
+    "IA.geometry_metric.S05"
+   ]
+  },
+  "IA_2022_本試_D1_2_Q1": {
+   "patterns": [
+    "IA.geometry_metric.P05"
+   ],
+   "skills": [
+    "IA.geometry_metric.S08",
+    "IA.geometry_metric.S21"
+   ]
+  },
+  "IA_2022_本試_D1_2_Q2": {
+   "patterns": [
+    "IA.geometry_metric.P05"
+   ],
+   "skills": [
+    "IA.geometry_metric.S08",
+    "IA.geometry_metric.S22"
+   ]
+  },
+  "IA_2022_本試_D1_3_Q1": {
+   "patterns": [
+    "IA.geometry_metric.P18"
+   ],
+   "skills": [
+    "IA.geometry_metric.S02",
+    "IA.geometry_metric.S03"
+   ]
+  },
+  "IA_2022_本試_D1_3_Q2": {
+   "patterns": [
+    "IA.geometry_metric.P18"
+   ],
+   "skills": [
+    "IA.geometry_metric.S02",
+    "IA.geometry_metric.S20"
+   ]
+  },
+  "IA_2022_追試_D1_2_Q1": {
+   "patterns": [
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S08",
+    "IA.geometry_metric.S09"
+   ]
+  },
+  "IA_2022_追試_D1_2_Q2": {
+   "patterns": [
+    "IA.geometry_metric.P01"
+   ],
+   "skills": [
+    "IA.geometry_metric.S08",
+    "IA.geometry_metric.S09"
+   ]
+  },
+  "IA_2022_追試_D1_2_Q3": {
+   "patterns": [
+    "IA.geometry_metric.P03"
+   ],
+   "skills": [
+    "IA.geometry_metric.S08",
+    "IA.geometry_metric.S09"
+   ]
+  },
+  "IA_2022_追試_D1_3_Q1": {
+   "patterns": [
+    "IA.geometry_metric.P01"
+   ],
+   "skills": [
+    "IA.geometry_metric.S01",
+    "IA.geometry_metric.S03"
+   ]
+  },
+  "IA_2022_追試_D1_3_Q2": {
+   "patterns": [
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S06",
+    "IA.geometry_metric.S07",
+    "IA.geometry_metric.S01"
+   ]
+  },
+  "IA_2022_追試_D1_3_Q3": {
+   "patterns": [
+    "IA.geometry_metric.P01"
+   ],
+   "skills": [
+    "IA.geometry_metric.S01",
+    "IA.geometry_metric.S06",
+    "IA.geometry_metric.S07"
+   ]
+  },
+  "IA_2023_本試_D1_2_Q1": {
+   "patterns": [
+    "IA.geometry_metric.P01",
+    "IA.geometry_metric.P18"
+   ],
+   "skills": [
+    "IA.geometry_metric.S02",
+    "IA.geometry_metric.S01"
+   ]
+  },
+  "IA_2023_本試_D1_2_Q2": {
+   "patterns": [
+    "IA.geometry_metric.P19",
+    "IA.geometry_metric.P03"
+   ],
+   "skills": [
+    "IA.geometry_metric.S05"
+   ]
+  },
+  "IA_2023_本試_D1_2_Q3": {
+   "patterns": [
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S03",
+    "IA.geometry_metric.S01"
+   ]
+  },
+  "IA_2023_本試_D1_2_Q4": {
+   "patterns": [
+    "IA.geometry_metric.P03"
+   ],
+   "skills": [
+    "IA.geometry_metric.S05",
+    "IA.geometry_metric.S13",
+    "IA.geometry_metric.S18"
+   ]
+  },
+  "IA_2023_本試_D1_2_Q5": {
+   "patterns": [
+    "IA.geometry_metric.P18",
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S02",
+    "IA.geometry_metric.S05",
+    "IA.geometry_metric.S18"
+   ]
+  },
+  "IA_2023_追試_D1_2_Q1": {
+   "patterns": [
+    "IA.geometry_metric.P01"
+   ],
+   "skills": [
+    "IA.geometry_metric.S06"
+   ]
+  },
+  "IA_2023_追試_D1_2_Q2": {
+   "patterns": [
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S02"
+   ]
+  },
+  "IA_2023_追試_D1_2_Q3": {
+   "patterns": [
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S01",
+    "IA.geometry_metric.S07",
+    "IA.geometry_metric.S06"
+   ]
+  },
+  "IA_2023_追試_D1_2_Q4": {
+   "patterns": [
+    "IA.geometry_metric.P18",
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S01",
+    "IA.geometry_metric.S21"
+   ]
+  },
+  "IA_2023_追試_D1_2_Q5": {
+   "patterns": [
+    "IA.geometry_metric.P19",
+    "IA.geometry_metric.P01"
+   ],
+   "skills": [
+    "IA.geometry_metric.S03",
+    "IA.geometry_metric.S20"
+   ]
+  },
+  "IA_2023_追試_D1_2_Q6": {
+   "patterns": [
+    "IA.geometry_metric.P03",
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S20"
+   ]
+  },
+  "IA_2023_追試_D1_2_Q7": {
+   "patterns": [
+    "IA.geometry_metric.P01"
+   ],
+   "skills": [
+    "IA.geometry_metric.S01"
+   ]
+  },
+  "IA_2024_本試_D1_2_Q1": {
+   "patterns": [
+    "IA.geometry_metric.P05"
+   ],
+   "skills": [
+    "IA.geometry_metric.S08"
+   ]
+  },
+  "IA_2024_本試_D1_2_Q2": {
+   "patterns": [
+    "IA.geometry_metric.P01",
+    "IA.geometry_metric.P05"
+   ],
+   "skills": [
+    "IA.geometry_metric.S09"
+   ]
+  },
+  "IA_2024_本試_D1_2_Q3": {
+   "patterns": [
+    "IA.geometry_metric.P01"
+   ],
+   "skills": [
+    "IA.geometry_metric.S09"
+   ]
+  },
+  "IA_2024_本試_D1_2_Q4": {
+   "patterns": [
+    "IA.geometry_metric.P05"
+   ],
+   "skills": [
+    "IA.geometry_metric.S09",
+    "IA.geometry_metric.S08"
+   ]
+  },
+  "IA_2024_本試_D1_2_Q5": {
+   "patterns": [
+    "IA.geometry_metric.P19",
+    "IA.geometry_metric.P01"
+   ],
+   "skills": [
+    "IA.geometry_metric.S09",
+    "IA.geometry_metric.S21"
+   ]
+  },
+  "IA_2024_追試_D1_3_Q1": {
+   "patterns": [
+    "IA.geometry_metric.P18",
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S02",
+    "IA.geometry_metric.S06"
+   ]
+  },
+  "IA_2024_追試_D1_3_Q2": {
+   "patterns": [
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S03",
+    "IA.geometry_metric.S01"
+   ]
+  },
+  "IA_2024_追試_D1_3_Q3": {
+   "patterns": [
+    "IA.geometry_metric.P04"
+   ],
+   "skills": [
+    "IA.geometry_metric.S03",
+    "IA.geometry_metric.S07"
+   ]
+  },
+  "IA_2024_追試_D1_3_Q4": {
+   "patterns": [
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S20",
+    "IA.geometry_metric.S06",
+    "IA.geometry_metric.S21"
+   ]
+  },
+  "IA_2025_本試_D1_2_Q1": {
+   "patterns": [
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S02",
+    "IA.geometry_metric.S05"
+   ]
+  },
+  "IA_2025_本試_D1_2_Q2": {
+   "patterns": [
+    "IA.geometry_metric.P18",
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S02"
+   ]
+  },
+  "IA_2025_本試_D1_2_Q3": {
+   "patterns": [
+    "IA.geometry_metric.P19",
+    "IA.geometry_metric.P18"
+   ],
+   "skills": [
+    "IA.geometry_metric.S02",
+    "IA.geometry_metric.S05"
+   ]
+  },
+  "IA_2025_本試_D1_2_Q4": {
+   "patterns": [
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S02",
+    "IA.geometry_metric.S06",
+    "IA.geometry_metric.S21"
+   ]
+  },
+  "IA_2025_本試_D1_2_Q5": {
+   "patterns": [
+    "IA.geometry_metric.P18"
+   ],
+   "skills": [
+    "IA.geometry_metric.S02"
+   ]
+  },
+  "IA_2025_本試_D1_2_Q6": {
+   "patterns": [
+    "IA.geometry_metric.P01",
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S06",
+    "IA.geometry_metric.S01",
+    "IA.geometry_metric.S11"
+   ]
+  },
+  "IA_2025_追試_D1_2_Q1": {
+   "patterns": [
+    "IA.geometry_metric.P01",
+    "IA.geometry_metric.P05"
+   ],
+   "skills": [
+    "IA.geometry_metric.S01",
+    "IA.geometry_metric.S09",
+    "IA.geometry_metric.S08"
+   ]
+  },
+  "IA_2025_追試_D1_2_Q2": {
+   "patterns": [
+    "IA.geometry_metric.P01"
+   ],
+   "skills": [
+    "IA.geometry_metric.S01"
+   ]
+  },
+  "IA_2025_追試_D1_2_Q3": {
+   "patterns": [
+    "IA.geometry_metric.P10"
+   ],
+   "skills": [
+    "IA.geometry_metric.S12"
+   ]
+  },
+  "IA_2025_追試_D1_2_Q4": {
+   "patterns": [
+    "IA.geometry_metric.P05"
+   ],
+   "skills": [
+    "IA.geometry_metric.S08"
+   ]
+  },
+  "IA_2025_追試_D1_2_Q5": {
+   "patterns": [
+    "IA.geometry_metric.P01",
+    "IA.geometry_metric.P05"
+   ],
+   "skills": [
+    "IA.geometry_metric.S05",
+    "IA.geometry_metric.S01"
+   ]
+  },
+  "IA_2025_追試_D1_2_Q6": {
+   "patterns": [
+    "IA.geometry_metric.P05",
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S08",
+    "IA.geometry_metric.S03",
+    "IA.geometry_metric.S20"
+   ]
+  },
+  "IA_2026_本試_D1_2_Q1": {
+   "patterns": [
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S03",
+    "IA.geometry_metric.S11"
+   ]
+  },
+  "IA_2026_本試_D1_2_Q2": {
+   "patterns": [
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S03",
+    "IA.geometry_metric.S17"
+   ]
+  },
+  "IA_2026_本試_D1_2_Q3": {
+   "patterns": [
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S03"
+   ]
+  },
+  "IA_2026_本試_D1_2_Q4": {
+   "patterns": [
+    "IA.geometry_metric.P18",
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S02"
+   ]
+  },
+  "IA_2026_追試_D1_2_Q1": {
+   "patterns": [
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S03",
+    "IA.geometry_metric.S01"
+   ]
+  },
+  "IA_2026_追試_D1_2_Q2": {
+   "patterns": [
+    "IA.geometry_metric.P19",
+    "IA.geometry_metric.P01"
+   ],
+   "skills": [
+    "IA.geometry_metric.S01",
+    "IA.geometry_metric.S05",
+    "IA.geometry_metric.S21"
+   ]
+  },
+  "IA_2026_追試_D1_2_Q3": {
+   "patterns": [
+    "IA.geometry_metric.P18",
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S02",
+    "IA.geometry_metric.S01",
+    "IA.geometry_metric.S21"
+   ]
+  },
+  "IA_2026_追試_D1_2_Q4": {
+   "patterns": [
+    "IA.geometry_metric.P01",
+    "IA.geometry_metric.P18"
+   ],
+   "skills": [
+    "IA.geometry_metric.S06",
+    "IA.geometry_metric.S11",
+    "IA.geometry_metric.S02"
+   ]
+  },
+  "黒本2023_IA_第1回_D1_2_Q1": {
+   "patterns": [
+    "IA.geometry_metric.P19",
+    "IA.geometry_metric.P01"
+   ],
+   "skills": [
+    "IA.geometry_metric.S01",
+    "IA.geometry_metric.S03",
+    "IA.geometry_metric.S04"
+   ]
+  },
+  "黒本2023_IA_第1回_D1_2_Q3": {
+   "patterns": [
+    "IA.geometry_metric.P18",
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S17",
+    "IA.geometry_metric.S02",
+    "IA.geometry_metric.S14",
+    "IA.geometry_metric.S15"
+   ]
+  },
+  "黒本2023_IA_第2回_D1_2_Q1": {
+   "patterns": [
+    "IA.geometry_metric.P06"
+   ],
+   "skills": [
+    "IA.geometry_metric.S09",
+    "IA.geometry_metric.S21"
+   ]
+  },
+  "黒本2023_IA_第2回_D1_2_Q2": {
+   "patterns": [
+    "IA.geometry_metric.P06"
+   ],
+   "skills": [
+    "IA.geometry_metric.S09",
+    "IA.geometry_metric.S02"
+   ]
+  },
+  "黒本2023_IA_第2回_D1_2_Q3": {
+   "patterns": [
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S02",
+    "IA.geometry_metric.S08"
+   ]
+  },
+  "黒本2023_IA_第2回_D1_2_Q4": {
+   "patterns": [
+    "IA.geometry_metric.P18"
+   ],
+   "skills": [
+    "IA.geometry_metric.S02",
+    "IA.geometry_metric.S09"
+   ]
+  },
+  "黒本2023_IA_第3回_D1_2_Q1": {
+   "patterns": [
+    "IA.geometry_metric.P01"
+   ],
+   "skills": [
+    "IA.geometry_metric.S01",
+    "IA.geometry_metric.S03"
+   ]
+  },
+  "黒本2023_IA_第3回_D1_2_Q2": {
+   "patterns": [
+    "IA.geometry_metric.P18"
+   ],
+   "skills": [
+    "IA.geometry_metric.S02"
+   ]
+  },
+  "黒本2023_IA_第3回_D1_2_Q3": {
+   "patterns": [
+    "IA.geometry_metric.P01",
+    "IA.geometry_metric.P05"
+   ],
+   "skills": [
+    "IA.geometry_metric.S08",
+    "IA.geometry_metric.S15"
+   ]
+  },
+  "黒本2023_IA_第3回_D1_2_Q4": {
+   "patterns": [
+    "IA.geometry_metric.P19",
+    "IA.geometry_metric.P18"
+   ],
+   "skills": [
+    "IA.geometry_metric.S02",
+    "IA.geometry_metric.S08"
+   ]
+  },
+  "黒本2023_IA_第3回_D1_2_Q5": {
+   "patterns": [
+    "IA.geometry_metric.P05"
+   ],
+   "skills": [
+    "IA.geometry_metric.S09",
+    "IA.geometry_metric.S21"
+   ]
+  },
+  "黒本2023_IA_第4回_D1_2_Q1": {
+   "patterns": [
+    "IA.geometry_metric.P11"
+   ],
+   "skills": [
+    "IA.geometry_metric.S18",
+    "IA.geometry_metric.S16"
+   ]
+  },
+  "黒本2023_IA_第4回_D1_2_Q2": {
+   "patterns": [
+    "IA.geometry_metric.P11"
+   ],
+   "skills": [
+    "IA.geometry_metric.S18",
+    "IA.geometry_metric.S16"
+   ]
+  },
+  "黒本2023_IA_第4回_D1_2_Q3": {
+   "patterns": [
+    "IA.geometry_metric.P11"
+   ],
+   "skills": [
+    "IA.geometry_metric.S01",
+    "IA.geometry_metric.S03"
+   ]
+  },
+  "黒本2023_IA_第4回_D1_2_Q4": {
+   "patterns": [
+    "IA.geometry_metric.P01",
+    "IA.geometry_metric.P20"
+   ],
+   "skills": [
+    "IA.geometry_metric.S01",
+    "IA.geometry_metric.S18"
+   ]
+  },
+  "黒本2023_IA_第5回_D2_1_Q1": {
+   "patterns": [
+    "IA.geometry_metric.P01",
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S01",
+    "IA.geometry_metric.S03"
+   ]
+  },
+  "黒本2023_IA_第5回_D2_1_Q2": {
+   "patterns": [
+    "IA.geometry_metric.P01",
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S11",
+    "IA.geometry_metric.S01"
+   ]
+  },
+  "黒本2023_IA_第5回_D2_1_Q3": {
+   "patterns": [
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S16",
+    "IA.geometry_metric.S03"
+   ]
+  },
+  "黒本2024_IA_第1回_D1_2_Q1": {
+   "patterns": [
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S03",
+    "IA.geometry_metric.S04",
+    "IA.geometry_metric.S12"
+   ]
+  },
+  "黒本2024_IA_第1回_D1_2_Q2": {
+   "patterns": [
+    "IA.geometry_metric.P01"
+   ],
+   "skills": [
+    "IA.geometry_metric.S12",
+    "IA.geometry_metric.S01"
+   ]
+  },
+  "黒本2024_IA_第1回_D1_2_Q3": {
+   "patterns": [
+    "IA.geometry_metric.P03"
+   ],
+   "skills": [
+    "IA.geometry_metric.S12"
+   ]
+  },
+  "黒本2024_IA_第2回_D1_2_Q1": {
+   "patterns": [
+    "IA.geometry_metric.P01"
+   ],
+   "skills": [
+    "IA.geometry_metric.S01"
+   ]
+  },
+  "黒本2024_IA_第2回_D1_2_Q2": {
+   "patterns": [
+    "IA.geometry_metric.P01"
+   ],
+   "skills": [
+    "IA.geometry_metric.S01"
+   ]
+  },
+  "黒本2024_IA_第2回_D1_2_Q3": {
+   "patterns": [
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S03",
+    "IA.geometry_metric.S16"
+   ]
+  },
+  "黒本2024_IA_第2回_D1_3_Q1": {
+   "patterns": [
+    "IA.geometry_metric.P06"
+   ],
+   "skills": [
+    "IA.geometry_metric.S09",
+    "IA.geometry_metric.S21"
+   ]
+  },
+  "黒本2024_IA_第2回_D1_3_Q2": {
+   "patterns": [
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S02",
+    "IA.geometry_metric.S08",
+    "IA.geometry_metric.S09"
+   ]
+  },
+  "黒本2024_IA_第2回_D1_3_Q3": {
+   "patterns": [
+    "IA.geometry_metric.P06"
+   ],
+   "skills": [
+    "IA.geometry_metric.S09",
+    "IA.geometry_metric.S21",
+    "IA.geometry_metric.S22"
+   ]
+  },
+  "黒本2024_IA_第2回_D1_3_Q4": {
+   "patterns": [
+    "IA.geometry_metric.P01"
+   ],
+   "skills": [
+    "IA.geometry_metric.S08",
+    "IA.geometry_metric.S09",
+    "IA.geometry_metric.S23"
+   ]
+  },
+  "黒本2024_IA_第3回_D1_2_Q1": {
+   "patterns": [
+    "IA.geometry_metric.P05"
+   ],
+   "skills": [
+    "IA.geometry_metric.S08",
+    "IA.geometry_metric.S09",
+    "IA.geometry_metric.S21"
+   ]
+  },
+  "黒本2024_IA_第3回_D1_2_Q2": {
+   "patterns": [
+    "IA.geometry_metric.P19",
+    "IA.geometry_metric.P05"
+   ],
+   "skills": [
+    "IA.geometry_metric.S02",
+    "IA.geometry_metric.S08",
+    "IA.geometry_metric.S09"
+   ]
+  },
+  "黒本2024_IA_第3回_D1_3_Q1": {
+   "patterns": [
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S02",
+    "IA.geometry_metric.S03"
+   ]
+  },
+  "黒本2024_IA_第3回_D1_3_Q2": {
+   "patterns": [
+    "IA.geometry_metric.P01",
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S01",
+    "IA.geometry_metric.S03"
+   ]
+  },
+  "黒本2024_IA_第3回_D1_3_Q3": {
+   "patterns": [
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S05",
+    "IA.geometry_metric.S13",
+    "IA.geometry_metric.S09"
+   ]
+  },
+  "黒本2024_IA_第4回_D1_2_Q1": {
+   "patterns": [
+    "IA.geometry_metric.P08"
+   ],
+   "skills": [
+    "IA.geometry_metric.S09",
+    "IA.geometry_metric.S08"
+   ]
+  },
+  "黒本2024_IA_第4回_D1_2_Q2": {
+   "patterns": [
+    "IA.geometry_metric.P19",
+    "IA.geometry_metric.P11"
+   ],
+   "skills": [
+    "IA.geometry_metric.S18",
+    "IA.geometry_metric.S16"
+   ]
+  },
+  "黒本2024_IA_第4回_D1_2_Q3": {
+   "patterns": [
+    "IA.geometry_metric.P07",
+    "IA.geometry_metric.P05"
+   ],
+   "skills": [
+    "IA.geometry_metric.S08",
+    "IA.geometry_metric.S09",
+    "IA.geometry_metric.S21"
+   ]
+  },
+  "黒本2024_IA_第4回_D1_3_Q1": {
+   "patterns": [
+    "IA.geometry_metric.P01"
+   ],
+   "skills": [
+    "IA.geometry_metric.S01",
+    "IA.geometry_metric.S03"
+   ]
+  },
+  "黒本2024_IA_第4回_D1_3_Q2": {
+   "patterns": [
+    "IA.geometry_metric.P18",
+    "IA.geometry_metric.P01"
+   ],
+   "skills": [
+    "IA.geometry_metric.S02",
+    "IA.geometry_metric.S03"
+   ]
+  },
+  "黒本2024_IA_第4回_D1_3_Q3": {
+   "patterns": [
+    "IA.geometry_metric.P19",
+    "IA.geometry_metric.P02"
+   ],
+   "skills": [
+    "IA.geometry_metric.S04",
+    "IA.geometry_metric.S17"
+   ]
+  },
+  "黒本2024_IA_第4回_D1_3_Q4": {
+   "patterns": [
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S05",
+    "IA.geometry_metric.S13",
+    "IA.geometry_metric.S04"
+   ]
+  },
+  "黒本2024_IA_第5回_D1_2_Q1": {
+   "patterns": [
+    "IA.geometry_metric.P12",
+    "IA.geometry_metric.P01"
+   ],
+   "skills": [
+    "IA.geometry_metric.S10",
+    "IA.geometry_metric.S01"
+   ]
+  },
+  "黒本2024_IA_第5回_D1_2_Q2": {
+   "patterns": [
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S03",
+    "IA.geometry_metric.S10"
+   ]
+  },
+  "黒本2024_IA_第5回_D1_2_Q3": {
+   "patterns": [
+    "IA.geometry_metric.P01",
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S10",
+    "IA.geometry_metric.S21"
+   ]
+  },
+  "黒本2024_IA_第5回_D1_2_Q4": {
+   "patterns": [
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S10",
+    "IA.geometry_metric.S03"
+   ]
+  },
+  "黒本2025_IA_第1回_D1_2_Q1": {
+   "patterns": [
+    "IA.geometry_metric.P01",
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S19"
+   ]
+  },
+  "黒本2025_IA_第1回_D1_2_Q2": {
+   "patterns": [
+    "IA.geometry_metric.P01"
+   ],
+   "skills": [
+    "IA.geometry_metric.S01",
+    "IA.geometry_metric.S19"
+   ]
+  },
+  "黒本2025_IA_第1回_D1_2_Q3": {
+   "patterns": [
+    "IA.geometry_metric.P20"
+   ],
+   "skills": [
+    "IA.geometry_metric.S16",
+    "IA.geometry_metric.S02",
+    "IA.geometry_metric.S06"
+   ]
+  },
+  "黒本2025_IA_第2回_D1_2_Q1": {
+   "patterns": [
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S01",
+    "IA.geometry_metric.S03",
+    "IA.geometry_metric.S04"
+   ]
+  },
+  "黒本2025_IA_第2回_D1_2_Q3": {
+   "patterns": [
+    "IA.geometry_metric.P17"
+   ],
+   "skills": [
+    "IA.geometry_metric.S14",
+    "IA.geometry_metric.S17",
+    "IA.geometry_metric.S13"
+   ]
+  },
+  "黒本2025_IA_第3回_D1_2_Q1": {
+   "patterns": [
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S03",
+    "IA.geometry_metric.S08"
+   ]
+  },
+  "黒本2025_IA_第3回_D1_2_Q2": {
+   "patterns": [
+    "IA.geometry_metric.P19",
+    "IA.geometry_metric.P05"
+   ],
+   "skills": [
+    "IA.geometry_metric.S08",
+    "IA.geometry_metric.S09"
+   ]
+  },
+  "黒本2025_IA_第3回_D1_2_Q3": {
+   "patterns": [
+    "IA.geometry_metric.P15",
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S03",
+    "IA.geometry_metric.S13"
+   ]
+  },
+  "黒本2025_IA_第3回_D1_2_Q4": {
+   "patterns": [
+    "IA.geometry_metric.P01"
+   ],
+   "skills": [
+    "IA.geometry_metric.S08"
+   ]
+  },
+  "黒本2025_IA_第4回_D1_2_Q1": {
+   "patterns": [
+    "IA.geometry_metric.P01"
+   ],
+   "skills": [
+    "IA.geometry_metric.S01",
+    "IA.geometry_metric.S11"
+   ]
+  },
+  "黒本2025_IA_第4回_D1_2_Q2": {
+   "patterns": [
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S11",
+    "IA.geometry_metric.S03",
+    "IA.geometry_metric.S16"
+   ]
+  },
+  "黒本2025_IA_第4回_D1_2_Q3": {
+   "patterns": [
+    "IA.geometry_metric.P01"
+   ],
+   "skills": [
+    "IA.geometry_metric.S01",
+    "IA.geometry_metric.S11"
+   ]
+  },
+  "黒本2025_IA_第4回_D1_2_Q4": {
+   "patterns": [
+    "IA.geometry_metric.P18",
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S02",
+    "IA.geometry_metric.S06",
+    "IA.geometry_metric.S22"
+   ]
+  },
+  "黒本2026_IA_第1回_D1_2_Q1": {
+   "patterns": [
+    "IA.geometry_metric.P01"
+   ],
+   "skills": [
+    "IA.geometry_metric.S01",
+    "IA.geometry_metric.S03"
+   ]
+  },
+  "黒本2026_IA_第1回_D1_2_Q2": {
+   "patterns": [
+    "IA.geometry_metric.P18"
+   ],
+   "skills": [
+    "IA.geometry_metric.S02"
+   ]
+  },
+  "黒本2026_IA_第1回_D1_2_Q3": {
+   "patterns": [
+    "IA.geometry_metric.P01",
+    "IA.geometry_metric.P03"
+   ],
+   "skills": [
+    "IA.geometry_metric.S05",
+    "IA.geometry_metric.S11"
+   ]
+  },
+  "黒本2026_IA_第1回_D1_2_Q4": {
+   "patterns": [
+    "IA.geometry_metric.P18",
+    "IA.geometry_metric.P01"
+   ],
+   "skills": [
+    "IA.geometry_metric.S15",
+    "IA.geometry_metric.S02"
+   ]
+  },
+  "黒本2026_IA_第1回_D1_2_Q5": {
+   "patterns": [
+    "IA.geometry_metric.P16"
+   ],
+   "skills": [
+    "IA.geometry_metric.S19",
+    "IA.geometry_metric.S15"
+   ]
+  },
+  "黒本2026_IA_第2回_D1_2_Q1": {
+   "patterns": [
+    "IA.geometry_metric.P01"
+   ],
+   "skills": [
+    "IA.geometry_metric.S01",
+    "IA.geometry_metric.S02",
+    "IA.geometry_metric.S13"
+   ]
+  },
+  "黒本2026_IA_第2回_D1_2_Q2": {
+   "patterns": [
+    "IA.geometry_metric.P13"
+   ],
+   "skills": [
+    "IA.geometry_metric.S13"
+   ]
+  },
+  "黒本2026_IA_第2回_D1_2_Q3": {
+   "patterns": [
+    "IA.geometry_metric.P13",
+    "IA.geometry_metric.P01"
+   ],
+   "skills": [
+    "IA.geometry_metric.S13"
+   ]
+  },
+  "黒本2026_IA_第3回_D1_2_Q1": {
+   "patterns": [
+    "IA.geometry_metric.P04",
+    "IA.geometry_metric.P01"
+   ],
+   "skills": [
+    "IA.geometry_metric.S07"
+   ]
+  },
+  "黒本2026_IA_第3回_D1_2_Q2": {
+   "patterns": [
+    "IA.geometry_metric.P04"
+   ],
+   "skills": [
+    "IA.geometry_metric.S07"
+   ]
+  },
+  "黒本2026_IA_第3回_D1_2_Q3": {
+   "patterns": [
+    "IA.geometry_metric.P01"
+   ],
+   "skills": [
+    "IA.geometry_metric.S07",
+    "IA.geometry_metric.S21"
+   ]
+  },
+  "黒本2026_IA_第3回_D1_2_Q4": {
+   "patterns": [
+    "IA.geometry_metric.P01"
+   ],
+   "skills": [
+    "IA.geometry_metric.S08",
+    "IA.geometry_metric.S07"
+   ]
+  },
+  "黒本2026_IA_第4回_D1_2_Q1": {
+   "patterns": [
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S08",
+    "IA.geometry_metric.S09"
+   ]
+  },
+  "黒本2026_IA_第4回_D1_2_Q2": {
+   "patterns": [
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S09",
+    "IA.geometry_metric.S02"
+   ]
+  },
+  "黒本2026_IA_第4回_D1_2_Q3": {
+   "patterns": [
+    "IA.geometry_metric.P05",
+    "IA.geometry_metric.P19"
+   ],
+   "skills": [
+    "IA.geometry_metric.S09"
+   ]
+  }
+ }
+}

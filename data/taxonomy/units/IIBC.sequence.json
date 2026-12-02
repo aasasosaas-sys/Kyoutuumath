@@ -1,0 +1,2369 @@
+{
+ "unit": "IIBC.sequence",
+ "name": "数B 数列(数列・漸化式)",
+ "skills": [
+  {
+   "id": "IIBC.sequence.S01",
+   "name": "等差数列・等比数列の基本量(初項・公差・公比)を条件から決める",
+   "description": "2つの項の値や和の条件から初項・公差・公比を連立して求める。等比数列では積や比の条件から公比の符号も決める。判別式・解と係数との組合せも含む。",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [],
+   "cross_skills": [
+    "X.check_conditions",
+    "X.modeling"
+   ],
+   "aliases": [
+    "NEW:2つの項の値から等差数列の公差と一般項を出す",
+    "NEW:等差数列の条件を一般項で連立する",
+    "NEW:隣り合う和の2式の差で 2a を消して d を出す",
+    "NEW:積の2条件を割り算して b を消し、公比の符号は積の符号で決める",
+    "eq-s9",
+    "eq-s8"
+   ],
+   "diagnostic_idea": "「第3項が7、第6項が16の等差数列の公差と初項」のように、2つの項の値だけから基本量を出させる。"
+  },
+  {
+   "id": "IIBC.sequence.S02",
+   "name": "等差数列の和(項数×(初項+末項)/2、奇数項は項数×中央項)",
+   "description": "Sₙ=n(a₁+aₙ)/2 を因数分解した形のまま扱う。項数が奇数なら S=項数×中央項。和の符号条件を項の符号に言い換える。",
+   "kind": "知識",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [
+    "X.calc_accuracy",
+    "X.reuse_previous"
+   ],
+   "aliases": [
+    "seq-s10",
+    "NEW:等差数列の和は n(初項+末項)/2 と因数分解の形を残す"
+   ],
+   "diagnostic_idea": "「初項3、公差2の等差数列の初項から第20項までの和」を、公式をどの形で使うかも含めて1問で測る。"
+  },
+  {
+   "id": "IIBC.sequence.S03",
+   "name": "等比数列の和の公式と項数・公比の処理",
+   "description": "a(rⁿ−1)/(r−1) の項数 n の数え方と、公比が逆数・指数が等差の等比数列の扱い。積立・複利のように入金ごとに指数が違う和も等比数列の和にまとめる。",
+   "kind": "知識",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.sequence.S01"
+   ],
+   "cross_skills": [
+    "X.modeling",
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "NEW:等比数列の和の公式",
+    "NEW:積立は入金ごとの利息の回数を数えて等比数列の和にする",
+    "NEW:等比数列の逆数の和は公比の逆数の等比数列として和をとる",
+    "explog-s1"
+   ],
+   "diagnostic_idea": "「初項2、公比3の等比数列の第2項から第6項までの和」のように項数を数えさせる。"
+  },
+  {
+   "id": "IIBC.sequence.S04",
+   "name": "等差数列の和の最大・最小(符号が変わる項まで)",
+   "description": "公差の符号で和が増減する範囲を見て、符号が変わる項までの和が最大・最小。頂点 n の値を丸めて代入しない。等号(同じ値が2つ)の場合の端も確認する。",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.sequence.S02"
+   ],
+   "cross_skills": [
+    "X.check_conditions",
+    "X.graph_thinking"
+   ],
+   "aliases": [
+    "seq-s9",
+    "seq-m10"
+   ],
+   "diagnostic_idea": "「aₙ=3n−26 の Sₙ の最小値とそのときの n」だけを聞く。"
+  },
+  {
+   "id": "IIBC.sequence.S05",
+   "name": "Σの公式による和の計算と検算(共通因数でくくる・n=1 で確認)",
+   "description": "Σk, Σk², Σ定数 を使って和を出し、共通因数でくくって整理する。上端が 2n などのときの代入ミスを n=1 の検算で防ぐ。対になる項を先にまとめる工夫も含む。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [
+    "X.calc_accuracy",
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "NEW:Σ の結果は共通因数でくくり n=1 で検算する",
+    "NEW:上端が 2n の Σ の代入と n=1 での検算",
+    "NEW:対になる2項を先にまとめてから和をとる"
+   ],
+   "diagnostic_idea": "「Σ_{k=1}^{n}(k²+k) を n(n+1)(n+2)/3 の形に整理せよ」。"
+  },
+  {
+   "id": "IIBC.sequence.S06",
+   "name": "(等差)×(等比)の和は S−rS",
+   "description": "S から rS を引いて等比数列の和に帰着する。最後の項の符号、等比部分の項数(n か n−1 か)、(1−r) で割る符号に注意。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.sequence.S03"
+   ],
+   "cross_skills": [
+    "X.calc_accuracy",
+    "X.choice_elimination"
+   ],
+   "aliases": [
+    "seq-s3",
+    "seq-m9"
+   ],
+   "diagnostic_idea": "「Σ_{k=1}^{n} k·2^k」を S−2S の形から求めさせる。"
+  },
+  {
+   "id": "IIBC.sequence.S07",
+   "name": "(多項式)×2ⁿ の和は階差をもつ数列を作って求める",
+   "description": "(an+b)2ⁿ の差が 2ⁿ·(…) になることを利用し、Σ の項を (cₖ₊₁−cₖ) の形に直して打ち消し合わせる。S−rS と同じ答えになることを検算に使う。",
+   "kind": "発想",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.sequence.S06"
+   ],
+   "cross_skills": [
+    "X.reuse_previous",
+    "X.back_solve"
+   ],
+   "aliases": [
+    "NEW:(多項式)×2ⁿ の和は同次の多項式×2ⁿ を階差にもつ数列を作る"
+   ],
+   "diagnostic_idea": "「(k+1)2^(k+1)−k·2ᵏ を計算し、Σ_{k=1}^{n}(k+2)2ᵏ を求めよ」と誘導つきで測る。"
+  },
+  {
+   "id": "IIBC.sequence.S08",
+   "name": "部分分数分解と望遠鏡和(打ち消し合う和)",
+   "description": "1/(k(k+1)) や 1/((2k−1)(2k+1)) を差に分けて、中間の項を消す。最初と最後に残る項を数え間違えない。分子が割り切れる形なら先に約分する。",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [],
+   "cross_skills": [
+    "X.calc_accuracy",
+    "X.reuse_previous"
+   ],
+   "aliases": [
+    "seq-s5",
+    "NEW:bₙ に k(k−1) の因数があるとき割って約分し、1/(k(k−1)) と1次式に分ける"
+   ],
+   "diagnostic_idea": "「Σ_{k=1}^{n}1/((2k−1)(2k+1))」を1問で。"
+  },
+  {
+   "id": "IIBC.sequence.S09",
+   "name": "階差数列から一般項(上端 n−1 と n=1 の確認)",
+   "description": "aₙ=a₁+Σ_{k=1}^{n−1}bₖ(n≧2)。上端を n にしない。最後に n=1 でも成り立つか確かめる。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [
+    "X.check_conditions",
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "seq-s2",
+    "seq-m1"
+   ],
+   "diagnostic_idea": "「a₁=2, aₙ₊₁−aₙ=2n+1 の一般項」。"
+  },
+  {
+   "id": "IIBC.sequence.S10",
+   "name": "和 Sₙ から一般項(n=1 は別扱い)",
+   "description": "aₙ=Sₙ−Sₙ₋₁ は n≧2 のみ。a₁=S₁ と一致するか確認。Sₙ² などの関係式は差を因数分解して aₙ₊₁ で約分する。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "seq-s7",
+    "seq-m4",
+    "NEW:和の2乗の差は(S_{n+1}−S_n)(S_{n+1}+S_n)と因数分解して a_{n+1} で約分"
+   ],
+   "diagnostic_idea": "「Sₙ=n²+2n+1 の一般項」。a₁ の確認で差がつく。"
+  },
+  {
+   "id": "IIBC.sequence.S11",
+   "name": "2項間漸化式 aₙ₊₁=paₙ+q(特性方程式で等比に帰着)",
+   "description": "α=pα+q の解 α を引いて公比 p の等比数列にする。初項は a₁−α。指数が n か n−1 かを n=1 で検算する。和が一定の型は公比 −1。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [
+    "X.check_conditions",
+    "X.choice_elimination",
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "seq-s1",
+    "seq-m2",
+    "seq-m3",
+    "NEW:n=1 を代入して指数のずれを検算する",
+    "NEW:隣接2項の和が一定の漸化式は α=−α+1 を引いて公比−1にし、始まりの項を確認する"
+   ],
+   "diagnostic_idea": "「a₁=1, aₙ₊₁=3aₙ+2 の一般項」。"
+  },
+  {
+   "id": "IIBC.sequence.S12",
+   "name": "誘導の置き換えで漸化式を基本形に直す(定数・rⁿ を含む型)",
+   "description": "aₙ₊₁=paₙ+rⁿ や定数を含む型で、誘導の置き換え(両辺を rⁿ⁺¹ で割る、定数をずらす)に従って bₙ の基本形の漸化式へ変形する。",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.sequence.S10"
+   ],
+   "cross_skills": [
+    "X.reuse_previous",
+    "X.back_solve"
+   ],
+   "aliases": [
+    "NEW:定数と rⁿ を含む漸化式は誘導の置き換え(定数をずらして rⁿ で割る)で基本形へ"
+   ],
+   "diagnostic_idea": "「xₙ₊₁=2xₙ+3ⁿ を yₙ=xₙ/2ⁿ とおいて階差型にせよ」のように置き換えを指定して測る。"
+  },
+  {
+   "id": "IIBC.sequence.S13",
+   "name": "分数型漸化式(逆数をとる・不動点で変換)",
+   "description": "aₙ₊₁=aₙ/(paₙ+q) は逆数で等差・等比型。不動点を使った (aₙ−α)/(aₙ−β) の変換で等比にする型も。",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.sequence.S10"
+   ],
+   "cross_skills": [
+    "X.reuse_previous"
+   ],
+   "aliases": [
+    "seq-s6",
+    "NEW:不動点±1を使った (1+a)/(1−a) 変換で分数型漸化式を等比に帰着する"
+   ],
+   "diagnostic_idea": "「a₁=1, aₙ₊₁=aₙ/(3aₙ+1) の一般項」。"
+  },
+  {
+   "id": "IIBC.sequence.S14",
+   "name": "2乗型の漸化式は対数をとって1次式に直す",
+   "description": "yₙ₊₁=c·yₙ² は zₙ=log yₙ とおくと zₙ₊₁=2zₙ+log c。対数の計算(底・符号)も正確に。",
+   "kind": "発想",
+   "importance": "C",
+   "depends_on": [
+    "IIBC.sequence.S10"
+   ],
+   "cross_skills": [
+    "X.reuse_previous",
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "seq-s13",
+    "explog-s14",
+    "explog-s4",
+    "eq-s2"
+   ],
+   "diagnostic_idea": "「y₁=1/4, yₙ₊₁=2yₙ² のとき zₙ=log₂yₙ の漸化式」。"
+  },
+  {
+   "id": "IIBC.sequence.S15",
+   "name": "連立漸化式・3項間漸化式(一方を消す・和と差で等比に)",
+   "description": "2本の連立式から一方を消去して3項間にする、または和・差の数列を作る。α^n+β^n 型の係数は α+β と αβ から決まる。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.sequence.S10"
+   ],
+   "cross_skills": [
+    "X.reuse_previous",
+    "X.back_solve"
+   ],
+   "aliases": [
+    "seq-s14",
+    "NEW:3項間漸化式から bₙbₙ₊₂−bₙ₊₁² の漸化式を作る",
+    "NEW:3項間漸化式の dₙ=cₙcₙ₊₂−cₙ₊₁² が公比 −q の等比数列になる",
+    "NEW:α^n+β^n の3項間漸化式(係数は α+β と −αβ)",
+    "eq-s4"
+   ],
+   "diagnostic_idea": "「aₙ₊₁=3aₙ+2bₙ, bₙ₊₁=aₙ+2bₙ から aₙ₊₂ の式を作れ」。"
+  },
+  {
+   "id": "IIBC.sequence.S16",
+   "name": "偶奇で異なる漸化式は奇数項・偶数項に分ける",
+   "description": "cₙ=b₂ₙ₋₁, dₙ=b₂ₙ とおき、2式を続けて使って cₙ₊₁=pcₙ+q を作る。dₙ は cₙ から直接出す。",
+   "kind": "発想",
+   "importance": "C",
+   "depends_on": [
+    "IIBC.sequence.S10"
+   ],
+   "cross_skills": [
+    "X.case_split",
+    "X.reuse_previous"
+   ],
+   "aliases": [
+    "seq-s11"
+   ],
+   "diagnostic_idea": "「b₂ₙ=−2b₂ₙ₋₁+3, b₂ₙ₊₁=−b₂ₙ+1 から cₙ₊₁ を cₙ で表せ」。"
+  },
+  {
+   "id": "IIBC.sequence.S17",
+   "name": "群数列は群の末尾の番号で位置を決める",
+   "description": "第 k 群の末尾の通し番号 Nₖ を Σ で出し、Nₖ₋₁<m≦Nₖ となる k を探す。値→通し番号→群の順で位置を決める。群の先頭・末尾の項数の数え漏れに注意。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.sequence.S02",
+    "IIBC.sequence.S05"
+   ],
+   "cross_skills": [
+    "X.modeling",
+    "X.check_conditions",
+    "X.reuse_previous"
+   ],
+   "aliases": [
+    "seq-s8",
+    "NEW:値→通し番号→群の順で位置を決める"
+   ],
+   "diagnostic_idea": "「分母 k の群に k−1 項ある群数列の第50項」。"
+  },
+  {
+   "id": "IIBC.sequence.S18",
+   "name": "格子点の個数は列(行)ごとに数えて Σ にする",
+   "description": "x=k 上の格子点を「大−小+1」(境界を含まないなら −1)で数え、k について Σ。境界上の点を含むか含まないかを読み取り、対称性で半分に省く工夫も。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.sequence.S05"
+   ],
+   "cross_skills": [
+    "X.graph_thinking",
+    "X.symmetry",
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "NEW:格子点は1列ずつ数えて Σ(境界の扱いに注意)",
+    "NEW:格子点を縦線ごとに数えΣにする(大−小+1)",
+    "NEW:格子点の個数を列ごとに数えて Σ にする",
+    "NEW:対称性を使って半分を省く",
+    "seq-m5"
+   ],
+   "diagnostic_idea": "「0<y<3x, 1≦x≦20 の格子点(境界を含まない)の個数」。"
+  },
+  {
+   "id": "IIBC.sequence.S19",
+   "name": "文章題・場合の数から漸化式を立てる",
+   "description": "預金・移動・タイル・増殖などの設定を、n 番目と n+1 番目の関係として式にする。右端・最後の操作で場合分けし、条件(入金・利息・停止の回数)を落とさない。",
+   "kind": "読解",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [
+    "X.modeling",
+    "X.case_split",
+    "X.reading_dialogue"
+   ],
+   "aliases": [
+    "seq-s16",
+    "seq-m6",
+    "NEW:図形の折れ線の長さを等比数列で",
+    "IA-PR-S14"
+   ],
+   "diagnostic_idea": "「縦3×横2n に1列足すとき、右端の置き方で場合分けして漸化式を立てよ」。"
+  },
+  {
+   "id": "IIBC.sequence.S20",
+   "name": "余りの数列は書き出して周期を見つける",
+   "description": "余りだけで漸化式を回して周期を見つけ、周期に入る前の項と、項数÷周期の端数を分けて数える。係数を m の倍数+1 にまとめる変形も。",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [],
+   "cross_skills": [
+    "X.estimation",
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "seq-s12",
+    "seq-m11",
+    "NEW:周期の始点がずれる数列は先頭項を別扱いして周期ごとに和をまとめる",
+    "NEW:漸化式を2回使って係数を m の倍数+1 にまとめ、余りの周期を示す",
+    "IA-NT-S6"
+   ],
+   "diagnostic_idea": "「a₁=2, a₂=14, aₙ₊₂=2aₙ₊₁+5aₙ を9で割った余りの周期」。"
+  },
+  {
+   "id": "IIBC.sequence.S21",
+   "name": "階差の符号・差の数列で増減や大小を判定する",
+   "description": "aₙ₊₁−aₙ の符号で増減を読む。等号が成り立つと最小が2つ。2つの数列の大小は差の数列で調べ、逆数をとると増減が反転する。2乗の非負性で上下界を先に決める。",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.sequence.S09"
+   ],
+   "cross_skills": [
+    "X.graph_thinking",
+    "X.check_conditions",
+    "X.case_split"
+   ],
+   "aliases": [
+    "seq-s15",
+    "NEW:逆数をとると同符号の範囲で増減が反転する",
+    "NEW:漸化式の不動点から収束先を予測し具体値で増減を確認する",
+    "NEW:2つの数列の大小は差の数列で判定する",
+    "NEW:同じ漸化式の2数列の差は初項の差で一定",
+    "NEW:非線形漸化式は2乗の非負性で無条件の上界(下界)を先に確定する"
+   ],
+   "diagnostic_idea": "「bₙ=n²−10n のとき bₙ₊₁−bₙ の符号と最小の n」。"
+  },
+  {
+   "id": "IIBC.sequence.S22",
+   "name": "数学的帰納法の証明の組み立て",
+   "description": "n=1 の確認、n=k の仮定から n=k+1 を示す向き、仮定の代入と不等式の評価の道具を区別する。選択肢では仮定・結論・使う式の対応を取り違えない。",
+   "kind": "読解",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.sequence.S11"
+   ],
+   "cross_skills": [
+    "X.reuse_previous",
+    "X.check_conditions",
+    "X.reading_dialogue"
+   ],
+   "aliases": [
+    "seq-m7",
+    "NEW:数学的帰納法の証明で仮定・結論・道具を区別する",
+    "NEW:数学的帰納法で不等式を示す(仮定の代入と評価)"
+   ],
+   "diagnostic_idea": "「n=k のとき成り立つと仮定して n=k+1 を示す」の各ステップに当てはまる式を選ばせる。"
+  },
+  {
+   "id": "IIBC.sequence.S23",
+   "name": "積=0 型の漸化式の分岐と命題の真偽判定",
+   "description": "(aₙ₊₁−p)(aₙ₊₁−q aₙ)=0 のように各項で2通りに分かれる漸化式で、可能な値を列挙し、存在する/しないを判定する。",
+   "kind": "読解",
+   "importance": "C",
+   "depends_on": [],
+   "cross_skills": [
+    "X.case_split",
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "NEW:積=0 型の漸化式の分岐",
+    "NEW:命題の真偽判定(存在する/しない)"
+   ],
+   "diagnostic_idea": "「aₙ₊₁(aₙ₊₁−2aₙ)=0, a₁=1 のとき a₃ のとりうる値」。"
+  },
+  {
+   "id": "IIBC.sequence.S24",
+   "name": "選択肢は n=1, 2 の代入で消去する",
+   "description": "一般項・和の選択肢は小さい n の値を代入して比べると絞れる。一般式の導出にこだわらず、一般化した式に具体値を代入して検算する。",
+   "kind": "速度",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [
+    "X.choice_elimination",
+    "X.calc_speed",
+    "X.skip_judgment"
+   ],
+   "aliases": [
+    "seq-s4",
+    "seq-m8",
+    "x-elimination",
+    "NEW:一般化した式に具体値(k=1, k=5)を代入して検算し、選択肢を絞る"
+   ],
+   "diagnostic_idea": "「Σ_{k=1}^{n}(2k+1)2ᵏ に等しいものを3択から」代入だけで選ばせる。"
+  },
+  {
+   "id": "IIBC.sequence.S25",
+   "name": "具体例から一般化する誘導をたどる",
+   "description": "n=1,2,3 などの具体例から規則を見つけ、一般の n・k の式に直す誘導の流れを読む。",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [],
+   "cross_skills": [
+    "X.reuse_previous",
+    "X.modeling"
+   ],
+   "aliases": [
+    "x-generalize"
+   ],
+   "diagnostic_idea": "「a₁,a₂,a₃ を求め、aₙ を推定せよ」。"
+  },
+  {
+   "id": "IIBC.sequence.S26",
+   "name": "会話文・答案の誤り探しを読む",
+   "description": "生徒の会話や答案の途中式を読み、どこが誤りか・何を使っているかを見極める。",
+   "kind": "読解",
+   "importance": "B",
+   "depends_on": [],
+   "cross_skills": [
+    "X.reading_dialogue"
+   ],
+   "aliases": [
+    "x-dialog",
+    "x-review"
+   ],
+   "diagnostic_idea": "「Sₙ から aₙ を出す答案の誤りを指摘せよ」。"
+  },
+  {
+   "id": "IIBC.sequence.S27",
+   "name": "最後の空欄は後回しにする見切り",
+   "description": "時間配分のため、難しい最終小問は部分点や検算でなく後回しにして先に取れる問題を取る判断。",
+   "kind": "速度",
+   "importance": "C",
+   "depends_on": [],
+   "cross_skills": [
+    "X.skip_judgment"
+   ],
+   "aliases": [
+    "x-lastmark"
+   ],
+   "diagnostic_idea": "時間制限つきの複数問から、取る順序を選ばせる(診断は結果の時間配分で行う)。"
+  }
+ ],
+ "patterns": [
+  {
+   "id": "IIBC.sequence.P01",
+   "name": "等差数列・等比数列の基本量と和",
+   "description": "初項・公差・公比を条件から決め、和の公式で処理する基本の大問(の一部)。",
+   "typical_flow": "条件の連立で基本量→一般項→和の公式→不等式・最小値の判定",
+   "key_skills": [
+    "IIBC.sequence.S01",
+    "IIBC.sequence.S02",
+    "IIBC.sequence.S03"
+   ],
+   "frequency_note": "小問数 25(新課程の本試・追試 2、旧課程の本試・追試 9、黒本 14)。誘導の入口として出るほか、黒本では単独の小問でも頻出。",
+   "question_ids": [
+    "IIBC_2025_本試_D4_Q2",
+    "IIBC_2025_追試_D4_Q1",
+    "IIB_2015_本試_D3_Q4",
+    "IIB_2016_本試_D3_Q3",
+    "IIB_2016_追試_D3_Q1",
+    "IIB_2016_追試_D3_Q2",
+    "IIB_2017_本試_D3_Q2",
+    "IIB_2017_本試_D3_Q3",
+    "IIB_2018_本試_D3_Q1",
+    "IIB_2019_追試_D3_Q1",
+    "IIB_2021_追試_D4_1_Q1",
+    "黒本2023_IIB_第1回_D4_Q1",
+    "黒本2023_IIB_第2回_D4_1_Q1",
+    "黒本2023_IIB_第4回_D4_1_Q1",
+    "黒本2024_IIB_第1回_D4_Q1",
+    "黒本2024_IIB_第1回_D4_Q2",
+    "黒本2024_IIB_第5回_D4_Q1",
+    "黒本2024_IIB_第5回_D4_Q2",
+    "黒本2025_IIBC_第1回_D4_Q1",
+    "黒本2025_IIBC_第1回_D4_Q3",
+    "黒本2025_IIBC_第2回_D4_Q1",
+    "黒本2025_IIBC_第3回_D4_Q2",
+    "黒本2026_IIBC_第1回_D4_Q1",
+    "黒本2026_IIBC_第1回_D4_Q2",
+    "黒本2026_IIBC_第4回_D4_1_Q1"
+   ]
+  },
+  {
+   "id": "IIBC.sequence.P02",
+   "name": "階差数列・和 Sₙ から一般項を求める",
+   "description": "階差型漸化式や Sₙ の式から aₙ を求め、n=1 を確認する。",
+   "typical_flow": "bₙ=aₙ₊₁−aₙ を求める→Σ で aₙ→n=1 の確認→(必要なら)Sₙ を作る",
+   "key_skills": [
+    "IIBC.sequence.S09",
+    "IIBC.sequence.S10",
+    "IIBC.sequence.S24"
+   ],
+   "frequency_note": "小問数 33(新課程の本試・追試 3、旧課程の本試・追試 19、黒本 11)。新課程の本試(2026)でも出題。",
+   "question_ids": [
+    "IIBC_2025_本試_D4_Q4",
+    "IIBC_2026_本試_D4_Q1",
+    "IIBC_2026_本試_D4_Q2",
+    "IIB_2015_本試_D3_Q2",
+    "IIB_2015_追試_D3_Q1",
+    "IIB_2015_追試_D3_Q2",
+    "IIB_2015_追試_D3_Q4",
+    "IIB_2016_本試_D3_Q2",
+    "IIB_2017_本試_D3_Q3",
+    "IIB_2017_追試_D3_Q1",
+    "IIB_2017_追試_D3_Q3",
+    "IIB_2018_本試_D3_Q3",
+    "IIB_2018_本試_D3_Q4",
+    "IIB_2018_追試_D3_Q2",
+    "IIB_2019_本試_D3_Q1",
+    "IIB_2019_本試_D3_Q2",
+    "IIB_2020_本試_D3_Q2",
+    "IIB_2020_本試_D3_Q3",
+    "IIB_2021_本試_D4_Q2",
+    "IIB_2021_追試_D4_1_Q1",
+    "IIB_2022_本試_D4_Q3",
+    "IIB_2022_追試_D4_Q1",
+    "黒本2023_IIB_第1回_D4_Q2",
+    "黒本2023_IIB_第1回_D4_Q3",
+    "黒本2023_IIB_第3回_D4_Q2",
+    "黒本2023_IIB_第4回_D4_2_Q1",
+    "黒本2023_IIB_第5回_D3_Q1",
+    "黒本2023_IIB_第5回_D3_Q2",
+    "黒本2024_IIB_第2回_D4_Q1",
+    "黒本2024_IIB_第4回_D4_Q1",
+    "黒本2024_IIB_第5回_D4_Q3",
+    "黒本2024_IIB_第5回_D4_Q4",
+    "黒本2025_IIBC_第4回_D4_1_Q1"
+   ]
+  },
+  {
+   "id": "IIBC.sequence.P03",
+   "name": "Σの計算(Σ公式・(等差)×(等比)・(多項式)×2ⁿ)",
+   "description": "Σ の公式や S−rS、階差を作る方法で和を閉じた式にする。",
+   "typical_flow": "項を分解→公式 or S−rS→整理→n=1 で検算→選択肢で照合",
+   "key_skills": [
+    "IIBC.sequence.S05",
+    "IIBC.sequence.S06",
+    "IIBC.sequence.S07",
+    "IIBC.sequence.S24"
+   ],
+   "frequency_note": "小問数 20(新課程の本試・追試 2、旧課程の本試・追試 9、黒本 9)。新課程の本試(2026)では (多項式)×2ⁿ が出題。",
+   "question_ids": [
+    "IIBC_2026_本試_D4_Q3",
+    "IIBC_2026_本試_D4_Q4",
+    "IIB_2015_本試_D3_Q3",
+    "IIB_2016_追試_D3_Q2",
+    "IIB_2017_本試_D3_Q4",
+    "IIB_2017_追試_D3_Q4",
+    "IIB_2018_本試_D3_Q2",
+    "IIB_2018_本試_D3_Q4",
+    "IIB_2023_本試_D4_Q2",
+    "IIB_2023_本試_D4_Q3",
+    "IIB_2024_追試_D4_Q3",
+    "黒本2023_IIB_第1回_D4_Q2",
+    "黒本2023_IIB_第2回_D4_2_Q3",
+    "黒本2023_IIB_第5回_D3_Q7",
+    "黒本2023_IIB_第5回_D3_Q8",
+    "黒本2024_IIB_第2回_D4_Q3",
+    "黒本2025_IIBC_第3回_D4_Q2",
+    "黒本2025_IIBC_第3回_D4_Q3",
+    "黒本2025_IIBC_第3回_D4_Q4",
+    "黒本2026_IIBC_第1回_D4_Q4"
+   ]
+  },
+  {
+   "id": "IIBC.sequence.P04",
+   "name": "部分分数分解と望遠鏡和",
+   "description": "1/(k(k+1)) 型などを差に分けて和を求める。",
+   "typical_flow": "分数を差の形に分解→Σ を並べて打ち消す→残る項を確認",
+   "key_skills": [
+    "IIBC.sequence.S08",
+    "IIBC.sequence.S05"
+   ],
+   "frequency_note": "小問数 6(新課程の本試・追試 0、旧課程の本試・追試 2、黒本 4)。旧課程から繰り返し出る定番。",
+   "question_ids": [
+    "IIB_2018_追試_D3_Q5",
+    "IIB_2020_本試_D3_Q3",
+    "黒本2023_IIB_第1回_D4_Q3",
+    "黒本2024_IIB_第4回_D4_Q1",
+    "黒本2025_IIBC_第2回_D4_Q1",
+    "黒本2026_IIBC_第4回_D4_1_Q2"
+   ]
+  },
+  {
+   "id": "IIBC.sequence.P05",
+   "name": "2項間漸化式 aₙ₊₁=paₙ+q と置き換え(特性方程式・定数や rⁿ を含む型)",
+   "description": "特性方程式で等比に帰着する。誘導の置き換えで基本形に直す型も含む。",
+   "typical_flow": "α を求める→aₙ−α の等比数列→一般項→n=1 の検算→和・不等式へ",
+   "key_skills": [
+    "IIBC.sequence.S11",
+    "IIBC.sequence.S12",
+    "IIBC.sequence.S24"
+   ],
+   "frequency_note": "小問数 42(新課程の本試・追試 1、旧課程の本試・追試 26、黒本 15)。ほぼ毎回のように出る最重要型。2025追試でも評価付きで出題。",
+   "question_ids": [
+    "IIBC_2025_追試_D4_Q2",
+    "IIB_2015_追試_D3_Q3",
+    "IIB_2015_追試_D3_Q4",
+    "IIB_2015_追試_D3_Q5",
+    "IIB_2017_本試_D3_Q1",
+    "IIB_2017_追試_D3_Q2",
+    "IIB_2018_本試_D3_Q2",
+    "IIB_2018_追試_D3_Q1",
+    "IIB_2018_追試_D3_Q3",
+    "IIB_2018_追試_D3_Q4",
+    "IIB_2019_本試_D3_Q2",
+    "IIB_2020_本試_D3_Q1",
+    "IIB_2020_追試_D3_Q3",
+    "IIB_2021_本試_D4_Q1",
+    "IIB_2021_本試_D4_Q3",
+    "IIB_2021_本試_D4_Q4",
+    "IIB_2022_本試_D4_Q3",
+    "IIB_2023_本試_D4_Q1",
+    "IIB_2023_本試_D4_Q2",
+    "IIB_2023_本試_D4_Q3",
+    "IIB_2023_本試_D4_Q4",
+    "IIB_2023_追試_D4_Q3",
+    "IIB_2024_本試_D4_Q1",
+    "IIB_2024_本試_D4_Q3",
+    "IIB_2024_本試_D4_Q4",
+    "IIB_2024_追試_D4_Q1",
+    "IIB_2024_追試_D4_Q2",
+    "黒本2023_IIB_第2回_D4_2_Q2",
+    "黒本2023_IIB_第3回_D4_Q1",
+    "黒本2023_IIB_第3回_D4_Q3",
+    "黒本2023_IIB_第4回_D4_1_Q1",
+    "黒本2023_IIB_第4回_D4_2_Q1",
+    "黒本2023_IIB_第5回_D3_Q3",
+    "黒本2023_IIB_第5回_D3_Q4",
+    "黒本2024_IIB_第2回_D4_Q2",
+    "黒本2024_IIB_第3回_D4_Q1",
+    "黒本2024_IIB_第4回_D4_Q2",
+    "黒本2025_IIBC_第2回_D4_Q3",
+    "黒本2025_IIBC_第3回_D4_Q3",
+    "黒本2026_IIBC_第2回_D4_Q1",
+    "黒本2026_IIBC_第3回_D4_Q1",
+    "黒本2026_IIBC_第3回_D4_Q3"
+   ]
+  },
+  {
+   "id": "IIBC.sequence.P06",
+   "name": "分数型・非線形漸化式(逆数・対数・不動点変換)",
+   "description": "逆数や対数、不動点を使った変換で等差・等比型にする。",
+   "typical_flow": "置き換えの指示を読む→bₙ の漸化式→一般項→元の数列へ戻す",
+   "key_skills": [
+    "IIBC.sequence.S13",
+    "IIBC.sequence.S14",
+    "IIBC.sequence.S10"
+   ],
+   "frequency_note": "小問数 12(新課程の本試・追試 0、旧課程の本試・追試 7、黒本 5)。新課程の黒本(2025第2回)で対数型が出題。本試・追試では少ない。",
+   "question_ids": [
+    "IIB_2018_追試_D3_Q2",
+    "IIB_2018_追試_D3_Q3",
+    "IIB_2018_追試_D3_Q5",
+    "IIB_2020_本試_D3_Q2",
+    "IIB_2020_本試_D3_Q4",
+    "IIB_2021_本試_D4_Q3",
+    "IIB_2023_追試_D4_Q3",
+    "黒本2024_IIB_第1回_D4_Q1",
+    "黒本2025_IIBC_第2回_D4_Q2",
+    "黒本2025_IIBC_第2回_D4_Q3",
+    "黒本2025_IIBC_第2回_D4_Q4",
+    "黒本2026_IIBC_第1回_D4_Q3"
+   ]
+  },
+  {
+   "id": "IIBC.sequence.P07",
+   "name": "連立漸化式・3項間漸化式・偶奇で異なる漸化式",
+   "description": "2本の式から1本を作る、和と差で等比にする、奇数項・偶数項に分けるなど。",
+   "typical_flow": "式を並べて消去→3項間 or 和・差の数列→等比→一般項",
+   "key_skills": [
+    "IIBC.sequence.S15",
+    "IIBC.sequence.S16",
+    "IIBC.sequence.S11"
+   ],
+   "frequency_note": "小問数 14(新課程の本試・追試 2、旧課程の本試・追試 6、黒本 6)。新課程の追試(2026)で3項間+帰納法が出題。黒本でも連立型が毎年。",
+   "question_ids": [
+    "IIBC_2026_追試_D4_Q2",
+    "IIBC_2026_追試_D4_Q3",
+    "IIB_2015_追試_D3_Q3",
+    "IIB_2015_追試_D3_Q5",
+    "IIB_2021_追試_D4_2_Q1",
+    "IIB_2021_追試_D4_2_Q2",
+    "IIB_2022_追試_D4_Q2",
+    "IIB_2022_追試_D4_Q3",
+    "黒本2023_IIB_第2回_D4_2_Q1",
+    "黒本2023_IIB_第2回_D4_2_Q2",
+    "黒本2023_IIB_第3回_D4_Q3",
+    "黒本2024_IIB_第4回_D4_Q2",
+    "黒本2026_IIBC_第2回_D4_Q2",
+    "黒本2026_IIBC_第4回_D4_2_Q1"
+   ]
+  },
+  {
+   "id": "IIBC.sequence.P08",
+   "name": "群数列",
+   "description": "数列を群に分け、群の位置や群ごとの和を求める。",
+   "typical_flow": "群ごとの項数→末尾の通し番号を Σ→位置決め→群内の何番目か→和",
+   "key_skills": [
+    "IIBC.sequence.S17",
+    "IIBC.sequence.S02",
+    "IIBC.sequence.S05"
+   ],
+   "frequency_note": "小問数 15(新課程の本試・追試 0、旧課程の本試・追試 7、黒本 8)。旧課程の本試・追試と黒本で頻出。新課程の本試・追試ではまだ。",
+   "question_ids": [
+    "IIB_2015_本試_D3_Q4",
+    "IIB_2016_本試_D3_Q1",
+    "IIB_2016_本試_D3_Q2",
+    "IIB_2016_本試_D3_Q3",
+    "IIB_2020_追試_D3_Q1",
+    "IIB_2020_追試_D3_Q2",
+    "IIB_2020_追試_D3_Q3",
+    "黒本2025_IIBC_第1回_D4_Q2",
+    "黒本2025_IIBC_第1回_D4_Q3",
+    "黒本2025_IIBC_第1回_D4_Q4",
+    "黒本2025_IIBC_第3回_D4_Q1",
+    "黒本2025_IIBC_第4回_D4_2_Q1",
+    "黒本2025_IIBC_第4回_D4_2_Q2",
+    "黒本2026_IIBC_第2回_D4_Q3",
+    "黒本2026_IIBC_第2回_D4_Q4"
+   ]
+  },
+  {
+   "id": "IIBC.sequence.P09",
+   "name": "格子点の個数",
+   "description": "領域内の格子点を列ごとに数え、Σ で全体を出す。",
+   "typical_flow": "境界の扱いを読む→x=k 上の個数 aₖ→等差数列の和→一般化(n)へ",
+   "key_skills": [
+    "IIBC.sequence.S18",
+    "IIBC.sequence.S05",
+    "IIBC.sequence.S02"
+   ],
+   "frequency_note": "小問数 6(新課程の本試・追試 4、旧課程の本試・追試 1、黒本 1)。新課程の本試(2025)で出題。旧課程でも追試などで出ている。",
+   "question_ids": [
+    "IIBC_2025_本試_D4_Q1",
+    "IIBC_2025_本試_D4_Q2",
+    "IIBC_2025_本試_D4_Q3",
+    "IIBC_2025_本試_D4_Q4",
+    "IIB_2016_追試_D3_Q1",
+    "黒本2024_IIB_第3回_D4_Q3"
+   ]
+  },
+  {
+   "id": "IIBC.sequence.P10",
+   "name": "文章題・場合の数から漸化式を立てる",
+   "description": "預金・移動・タイル・増殖の設定を漸化式に直して解く。",
+   "typical_flow": "設定を表に整理→n と n+1 の関係→漸化式→一般項→不等式・最小の n",
+   "key_skills": [
+    "IIBC.sequence.S19",
+    "IIBC.sequence.S11",
+    "IIBC.sequence.S03"
+   ],
+   "frequency_note": "小問数 7(新課程の本試・追試 0、旧課程の本試・追試 5、黒本 2)。本試・追試で毎回のように出る形式(預金・自転車・タイルなど)。",
+   "question_ids": [
+    "IIB_2021_追試_D4_2_Q1",
+    "IIB_2022_本試_D4_Q1",
+    "IIB_2022_本試_D4_Q2",
+    "IIB_2022_本試_D4_Q4",
+    "IIB_2024_追試_D4_Q3",
+    "黒本2026_IIBC_第3回_D4_Q1",
+    "黒本2026_IIBC_第3回_D4_Q2"
+   ]
+  },
+  {
+   "id": "IIBC.sequence.P11",
+   "name": "等差数列の和の最大・最小",
+   "description": "和が最小・最大になる項数を、項の符号の変わり目から決める。",
+   "typical_flow": "項の符号を調べる→符号が変わる項まで加える→Sₙ の値→選択肢との照合",
+   "key_skills": [
+    "IIBC.sequence.S04",
+    "IIBC.sequence.S02"
+   ],
+   "frequency_note": "小問数 6(新課程の本試・追試 0、旧課程の本試・追試 2、黒本 4)。旧課程の追試と黒本で出題。",
+   "question_ids": [
+    "IIB_2023_追試_D4_Q1",
+    "IIB_2023_追試_D4_Q2",
+    "黒本2023_IIB_第1回_D4_Q4",
+    "黒本2023_IIB_第2回_D4_1_Q1",
+    "黒本2024_IIB_第1回_D4_Q2",
+    "黒本2024_IIB_第1回_D4_Q3"
+   ]
+  },
+  {
+   "id": "IIBC.sequence.P12",
+   "name": "周期・余りをもつ数列",
+   "description": "余りや一の位の周期を見つけ、大きな番号の項を求める。",
+   "typical_flow": "書き出す→周期と周期前の項→番号÷周期→余り",
+   "key_skills": [
+    "IIBC.sequence.S20"
+   ],
+   "frequency_note": "小問数 6(新課程の本試・追試 0、旧課程の本試・追試 4、黒本 2)。旧課程と黒本で出題。新課程の本試・追試ではまだ。",
+   "question_ids": [
+    "IIB_2015_本試_D3_Q1",
+    "IIB_2015_本試_D3_Q2",
+    "IIB_2020_本試_D3_Q5",
+    "IIB_2020_追試_D3_Q1",
+    "黒本2024_IIB_第5回_D4_Q4",
+    "黒本2026_IIBC_第4回_D4_2_Q2"
+   ]
+  },
+  {
+   "id": "IIBC.sequence.P13",
+   "name": "数学的帰納法と不等式の証明",
+   "description": "誘導つきの帰納法で、仮定の使い方・不等式の評価を埋める。",
+   "typical_flow": "n=1 の確認→n=k を仮定→n=k+1 の式変形→評価→結論",
+   "key_skills": [
+    "IIBC.sequence.S22",
+    "IIBC.sequence.S21"
+   ],
+   "frequency_note": "小問数 5(新課程の本試・追試 3、旧課程の本試・追試 0、黒本 2)。新課程の本試・追試(2025追試・2026追試)で出題。重要。",
+   "question_ids": [
+    "IIBC_2025_追試_D4_Q3",
+    "IIBC_2025_追試_D4_Q4",
+    "IIBC_2026_追試_D4_Q1",
+    "黒本2024_IIB_第3回_D4_Q2",
+    "黒本2025_IIBC_第2回_D4_Q2"
+   ]
+  },
+  {
+   "id": "IIBC.sequence.P14",
+   "name": "数列の増減・大小の判定",
+   "description": "階差の符号、差の数列、逆数・不動点から増減や大小を調べる。",
+   "typical_flow": "aₙ₊₁−aₙ の符号→範囲ごとに増減→最小・最大→不動点との比較",
+   "key_skills": [
+    "IIBC.sequence.S21",
+    "IIBC.sequence.S09"
+   ],
+   "frequency_note": "小問数 7(新課程の本試・追試 1、旧課程の本試・追試 5、黒本 1)。旧課程の追試と黒本で出題。2025追試では上下界の評価で出た。",
+   "question_ids": [
+    "IIBC_2025_追試_D4_Q3",
+    "IIB_2021_本試_D4_Q4",
+    "IIB_2022_追試_D4_Q2",
+    "IIB_2022_追試_D4_Q3",
+    "IIB_2023_追試_D4_Q2",
+    "IIB_2023_追試_D4_Q4",
+    "黒本2023_IIB_第1回_D4_Q4"
+   ]
+  },
+  {
+   "id": "IIBC.sequence.P15",
+   "name": "積=0 型・絶対値など場合分けのある漸化式",
+   "description": "各項で2通りに分かれる漸化式の値の列挙と真偽判定。",
+   "typical_flow": "式を分解→各場合で値を計算→とりうる値の列挙→命題の真偽",
+   "key_skills": [
+    "IIBC.sequence.S23",
+    "IIBC.sequence.S10"
+   ],
+   "frequency_note": "小問数 3(新課程の本試・追試 0、旧課程の本試・追試 3、黒本 0)。2024本試で出題。他は絶対値型(2015追試)。",
+   "question_ids": [
+    "IIB_2024_本試_D4_Q2",
+    "IIB_2024_本試_D4_Q3",
+    "IIB_2024_本試_D4_Q4"
+   ]
+  },
+  {
+   "id": "IIBC.sequence.P16",
+   "name": "具体例から一般化・誤り探し・会話文",
+   "description": "具体例の規則から一般式を導く誘導、答案の誤り探し、会話文の読解。",
+   "typical_flow": "具体例を数える→規則→一般式→当てはめ(検算)",
+   "key_skills": [
+    "IIBC.sequence.S25",
+    "IIBC.sequence.S26",
+    "IIBC.sequence.S24"
+   ],
+   "frequency_note": "小問数 6(新課程の本試・追試 2、旧課程の本試・追試 0、黒本 4)。黒本の誤り探し型・会話文型。新課程の本試・追試の誘導にも含まれる。",
+   "question_ids": [
+    "IIBC_2025_本試_D4_Q1",
+    "IIBC_2026_追試_D4_Q3",
+    "黒本2023_IIB_第5回_D3_Q5",
+    "黒本2023_IIB_第5回_D3_Q6",
+    "黒本2024_IIB_第2回_D4_Q2",
+    "黒本2026_IIBC_第2回_D4_Q2"
+   ]
+  }
+ ],
+ "question_map": {
+  "IIBC_2025_本試_D4_Q1": {
+   "patterns": [
+    "IIBC.sequence.P09",
+    "IIBC.sequence.P16"
+   ],
+   "skills": [
+    "IIBC.sequence.S18",
+    "IIBC.sequence.S25"
+   ]
+  },
+  "IIBC_2025_本試_D4_Q2": {
+   "patterns": [
+    "IIBC.sequence.P01",
+    "IIBC.sequence.P09"
+   ],
+   "skills": [
+    "IIBC.sequence.S02",
+    "IIBC.sequence.S18"
+   ]
+  },
+  "IIBC_2025_本試_D4_Q3": {
+   "patterns": [
+    "IIBC.sequence.P09"
+   ],
+   "skills": [
+    "IIBC.sequence.S24",
+    "IIBC.sequence.S18"
+   ]
+  },
+  "IIBC_2025_本試_D4_Q4": {
+   "patterns": [
+    "IIBC.sequence.P02",
+    "IIBC.sequence.P09"
+   ],
+   "skills": [
+    "IIBC.sequence.S10",
+    "IIBC.sequence.S18"
+   ]
+  },
+  "IIBC_2025_追試_D4_Q1": {
+   "patterns": [
+    "IIBC.sequence.P01"
+   ],
+   "skills": [
+    "IIBC.sequence.S01",
+    "IIBC.sequence.S24"
+   ]
+  },
+  "IIBC_2025_追試_D4_Q2": {
+   "patterns": [
+    "IIBC.sequence.P05"
+   ],
+   "skills": [
+    "IIBC.sequence.S11",
+    "IIBC.sequence.S24"
+   ]
+  },
+  "IIBC_2025_追試_D4_Q3": {
+   "patterns": [
+    "IIBC.sequence.P13",
+    "IIBC.sequence.P14"
+   ],
+   "skills": [
+    "IIBC.sequence.S22",
+    "IIBC.sequence.S21"
+   ]
+  },
+  "IIBC_2025_追試_D4_Q4": {
+   "patterns": [
+    "IIBC.sequence.P13"
+   ],
+   "skills": [
+    "IIBC.sequence.S22",
+    "IIBC.sequence.S24",
+    "IIBC.sequence.S27"
+   ]
+  },
+  "IIBC_2026_本試_D4_Q1": {
+   "patterns": [
+    "IIBC.sequence.P02"
+   ],
+   "skills": [
+    "IIBC.sequence.S09"
+   ]
+  },
+  "IIBC_2026_本試_D4_Q2": {
+   "patterns": [
+    "IIBC.sequence.P02"
+   ],
+   "skills": [
+    "IIBC.sequence.S09",
+    "IIBC.sequence.S24"
+   ]
+  },
+  "IIBC_2026_本試_D4_Q3": {
+   "patterns": [
+    "IIBC.sequence.P03"
+   ],
+   "skills": [
+    "IIBC.sequence.S06",
+    "IIBC.sequence.S24",
+    "IIBC.sequence.S07"
+   ]
+  },
+  "IIBC_2026_本試_D4_Q4": {
+   "patterns": [
+    "IIBC.sequence.P03"
+   ],
+   "skills": [
+    "IIBC.sequence.S24",
+    "IIBC.sequence.S07",
+    "IIBC.sequence.S27"
+   ]
+  },
+  "IIBC_2026_追試_D4_Q1": {
+   "patterns": [
+    "IIBC.sequence.P13"
+   ],
+   "skills": [
+    "IIBC.sequence.S22"
+   ]
+  },
+  "IIBC_2026_追試_D4_Q2": {
+   "patterns": [
+    "IIBC.sequence.P07"
+   ],
+   "skills": [
+    "IIBC.sequence.S15"
+   ]
+  },
+  "IIBC_2026_追試_D4_Q3": {
+   "patterns": [
+    "IIBC.sequence.P16",
+    "IIBC.sequence.P07"
+   ],
+   "skills": [
+    "IIBC.sequence.S25",
+    "IIBC.sequence.S24",
+    "IIBC.sequence.S15"
+   ]
+  },
+  "IIB_2015_本試_D3_Q1": {
+   "patterns": [
+    "IIBC.sequence.P12"
+   ],
+   "skills": [
+    "IIBC.sequence.S20"
+   ]
+  },
+  "IIB_2015_本試_D3_Q2": {
+   "patterns": [
+    "IIBC.sequence.P12",
+    "IIBC.sequence.P02"
+   ],
+   "skills": [
+    "IIBC.sequence.S20",
+    "IIBC.sequence.S09"
+   ]
+  },
+  "IIB_2015_本試_D3_Q3": {
+   "patterns": [
+    "IIBC.sequence.P03"
+   ],
+   "skills": [
+    "IIBC.sequence.S06"
+   ]
+  },
+  "IIB_2015_本試_D3_Q4": {
+   "patterns": [
+    "IIBC.sequence.P08",
+    "IIBC.sequence.P01"
+   ],
+   "skills": [
+    "IIBC.sequence.S17",
+    "IIBC.sequence.S03"
+   ]
+  },
+  "IIB_2015_追試_D3_Q1": {
+   "patterns": [
+    "IIBC.sequence.P02"
+   ],
+   "skills": [
+    "IIBC.sequence.S24",
+    "IIBC.sequence.S09"
+   ]
+  },
+  "IIB_2015_追試_D3_Q2": {
+   "patterns": [
+    "IIBC.sequence.P02"
+   ],
+   "skills": [
+    "IIBC.sequence.S09",
+    "IIBC.sequence.S24"
+   ]
+  },
+  "IIB_2015_追試_D3_Q3": {
+   "patterns": [
+    "IIBC.sequence.P05",
+    "IIBC.sequence.P07"
+   ],
+   "skills": [
+    "IIBC.sequence.S11",
+    "IIBC.sequence.S15"
+   ]
+  },
+  "IIB_2015_追試_D3_Q4": {
+   "patterns": [
+    "IIBC.sequence.P05",
+    "IIBC.sequence.P02"
+   ],
+   "skills": [
+    "IIBC.sequence.S11",
+    "IIBC.sequence.S09"
+   ]
+  },
+  "IIB_2015_追試_D3_Q5": {
+   "patterns": [
+    "IIBC.sequence.P05",
+    "IIBC.sequence.P07"
+   ],
+   "skills": [
+    "IIBC.sequence.S11",
+    "IIBC.sequence.S15"
+   ]
+  },
+  "IIB_2016_本試_D3_Q1": {
+   "patterns": [
+    "IIBC.sequence.P08"
+   ],
+   "skills": [
+    "IIBC.sequence.S17"
+   ]
+  },
+  "IIB_2016_本試_D3_Q2": {
+   "patterns": [
+    "IIBC.sequence.P08",
+    "IIBC.sequence.P02"
+   ],
+   "skills": [
+    "IIBC.sequence.S17",
+    "IIBC.sequence.S09"
+   ]
+  },
+  "IIB_2016_本試_D3_Q3": {
+   "patterns": [
+    "IIBC.sequence.P01",
+    "IIBC.sequence.P08"
+   ],
+   "skills": [
+    "IIBC.sequence.S02",
+    "IIBC.sequence.S17"
+   ]
+  },
+  "IIB_2016_追試_D3_Q1": {
+   "patterns": [
+    "IIBC.sequence.P09",
+    "IIBC.sequence.P01"
+   ],
+   "skills": [
+    "IIBC.sequence.S18",
+    "IIBC.sequence.S02"
+   ]
+  },
+  "IIB_2016_追試_D3_Q2": {
+   "patterns": [
+    "IIBC.sequence.P01",
+    "IIBC.sequence.P03"
+   ],
+   "skills": [
+    "IIBC.sequence.S02",
+    "IIBC.sequence.S05"
+   ]
+  },
+  "IIB_2017_本試_D3_Q1": {
+   "patterns": [
+    "IIBC.sequence.P05"
+   ],
+   "skills": [
+    "IIBC.sequence.S24"
+   ]
+  },
+  "IIB_2017_本試_D3_Q2": {
+   "patterns": [
+    "IIBC.sequence.P01"
+   ],
+   "skills": [
+    "IIBC.sequence.S24",
+    "IIBC.sequence.S01"
+   ]
+  },
+  "IIB_2017_本試_D3_Q3": {
+   "patterns": [
+    "IIBC.sequence.P01",
+    "IIBC.sequence.P02"
+   ],
+   "skills": [
+    "IIBC.sequence.S01",
+    "IIBC.sequence.S10"
+   ]
+  },
+  "IIB_2017_本試_D3_Q4": {
+   "patterns": [
+    "IIBC.sequence.P03"
+   ],
+   "skills": [
+    "IIBC.sequence.S06"
+   ]
+  },
+  "IIB_2017_追試_D3_Q1": {
+   "patterns": [
+    "IIBC.sequence.P02"
+   ],
+   "skills": [
+    "IIBC.sequence.S09",
+    "IIBC.sequence.S24"
+   ]
+  },
+  "IIB_2017_追試_D3_Q2": {
+   "patterns": [
+    "IIBC.sequence.P05"
+   ],
+   "skills": [
+    "IIBC.sequence.S11"
+   ]
+  },
+  "IIB_2017_追試_D3_Q3": {
+   "patterns": [
+    "IIBC.sequence.P02"
+   ],
+   "skills": [
+    "IIBC.sequence.S09",
+    "IIBC.sequence.S24"
+   ]
+  },
+  "IIB_2017_追試_D3_Q4": {
+   "patterns": [
+    "IIBC.sequence.P03"
+   ],
+   "skills": [
+    "IIBC.sequence.S24",
+    "IIBC.sequence.S06"
+   ]
+  },
+  "IIB_2018_本試_D3_Q1": {
+   "patterns": [
+    "IIBC.sequence.P01"
+   ],
+   "skills": [
+    "IIBC.sequence.S02",
+    "IIBC.sequence.S24"
+   ]
+  },
+  "IIB_2018_本試_D3_Q2": {
+   "patterns": [
+    "IIBC.sequence.P05",
+    "IIBC.sequence.P03"
+   ],
+   "skills": [
+    "IIBC.sequence.S11",
+    "IIBC.sequence.S06"
+   ]
+  },
+  "IIB_2018_本試_D3_Q3": {
+   "patterns": [
+    "IIBC.sequence.P02"
+   ],
+   "skills": [
+    "IIBC.sequence.S09",
+    "IIBC.sequence.S10"
+   ]
+  },
+  "IIB_2018_本試_D3_Q4": {
+   "patterns": [
+    "IIBC.sequence.P02",
+    "IIBC.sequence.P03"
+   ],
+   "skills": [
+    "IIBC.sequence.S09",
+    "IIBC.sequence.S06",
+    "IIBC.sequence.S10"
+   ]
+  },
+  "IIB_2018_追試_D3_Q1": {
+   "patterns": [
+    "IIBC.sequence.P05"
+   ],
+   "skills": [
+    "IIBC.sequence.S11",
+    "IIBC.sequence.S24"
+   ]
+  },
+  "IIB_2018_追試_D3_Q2": {
+   "patterns": [
+    "IIBC.sequence.P06",
+    "IIBC.sequence.P02"
+   ],
+   "skills": [
+    "IIBC.sequence.S13",
+    "IIBC.sequence.S09"
+   ]
+  },
+  "IIB_2018_追試_D3_Q3": {
+   "patterns": [
+    "IIBC.sequence.P05",
+    "IIBC.sequence.P06"
+   ],
+   "skills": [
+    "IIBC.sequence.S11",
+    "IIBC.sequence.S13"
+   ]
+  },
+  "IIB_2018_追試_D3_Q4": {
+   "patterns": [
+    "IIBC.sequence.P05"
+   ],
+   "skills": [
+    "IIBC.sequence.S11"
+   ]
+  },
+  "IIB_2018_追試_D3_Q5": {
+   "patterns": [
+    "IIBC.sequence.P04",
+    "IIBC.sequence.P06"
+   ],
+   "skills": [
+    "IIBC.sequence.S08",
+    "IIBC.sequence.S13",
+    "IIBC.sequence.S06"
+   ]
+  },
+  "IIB_2019_本試_D3_Q1": {
+   "patterns": [
+    "IIBC.sequence.P02"
+   ],
+   "skills": [
+    "IIBC.sequence.S09",
+    "IIBC.sequence.S24",
+    "IIBC.sequence.S10"
+   ]
+  },
+  "IIB_2019_本試_D3_Q2": {
+   "patterns": [
+    "IIBC.sequence.P05",
+    "IIBC.sequence.P02"
+   ],
+   "skills": [
+    "IIBC.sequence.S11",
+    "IIBC.sequence.S24",
+    "IIBC.sequence.S10"
+   ]
+  },
+  "IIB_2019_追試_D3_Q1": {
+   "patterns": [
+    "IIBC.sequence.P01"
+   ],
+   "skills": [
+    "IIBC.sequence.S01"
+   ]
+  },
+  "IIB_2020_本試_D3_Q1": {
+   "patterns": [
+    "IIBC.sequence.P05"
+   ],
+   "skills": [
+    "IIBC.sequence.S24"
+   ]
+  },
+  "IIB_2020_本試_D3_Q2": {
+   "patterns": [
+    "IIBC.sequence.P06",
+    "IIBC.sequence.P02"
+   ],
+   "skills": [
+    "IIBC.sequence.S13",
+    "IIBC.sequence.S09"
+   ]
+  },
+  "IIB_2020_本試_D3_Q3": {
+   "patterns": [
+    "IIBC.sequence.P02",
+    "IIBC.sequence.P04"
+   ],
+   "skills": [
+    "IIBC.sequence.S09",
+    "IIBC.sequence.S08",
+    "IIBC.sequence.S06"
+   ]
+  },
+  "IIB_2020_本試_D3_Q4": {
+   "patterns": [
+    "IIBC.sequence.P06"
+   ],
+   "skills": [
+    "IIBC.sequence.S13"
+   ]
+  },
+  "IIB_2020_本試_D3_Q5": {
+   "patterns": [
+    "IIBC.sequence.P12"
+   ],
+   "skills": [
+    "IIBC.sequence.S20"
+   ]
+  },
+  "IIB_2020_追試_D3_Q1": {
+   "patterns": [
+    "IIBC.sequence.P12",
+    "IIBC.sequence.P08"
+   ],
+   "skills": [
+    "IIBC.sequence.S20",
+    "IIBC.sequence.S17"
+   ]
+  },
+  "IIB_2020_追試_D3_Q2": {
+   "patterns": [
+    "IIBC.sequence.P08"
+   ],
+   "skills": [
+    "IIBC.sequence.S17",
+    "IIBC.sequence.S24"
+   ]
+  },
+  "IIB_2020_追試_D3_Q3": {
+   "patterns": [
+    "IIBC.sequence.P05",
+    "IIBC.sequence.P08"
+   ],
+   "skills": [
+    "IIBC.sequence.S24",
+    "IIBC.sequence.S11",
+    "IIBC.sequence.S17"
+   ]
+  },
+  "IIB_2021_本試_D4_Q1": {
+   "patterns": [
+    "IIBC.sequence.P05"
+   ],
+   "skills": [
+    "IIBC.sequence.S11",
+    "IIBC.sequence.S24"
+   ]
+  },
+  "IIB_2021_本試_D4_Q2": {
+   "patterns": [
+    "IIBC.sequence.P02"
+   ],
+   "skills": [
+    "IIBC.sequence.S09",
+    "IIBC.sequence.S24"
+   ]
+  },
+  "IIB_2021_本試_D4_Q3": {
+   "patterns": [
+    "IIBC.sequence.P05",
+    "IIBC.sequence.P06"
+   ],
+   "skills": [
+    "IIBC.sequence.S11",
+    "IIBC.sequence.S13"
+   ]
+  },
+  "IIB_2021_本試_D4_Q4": {
+   "patterns": [
+    "IIBC.sequence.P05",
+    "IIBC.sequence.P14"
+   ],
+   "skills": [
+    "IIBC.sequence.S11",
+    "IIBC.sequence.S21"
+   ]
+  },
+  "IIB_2021_追試_D4_1_Q1": {
+   "patterns": [
+    "IIBC.sequence.P02",
+    "IIBC.sequence.P01"
+   ],
+   "skills": [
+    "IIBC.sequence.S10",
+    "IIBC.sequence.S03"
+   ]
+  },
+  "IIB_2021_追試_D4_2_Q1": {
+   "patterns": [
+    "IIBC.sequence.P10",
+    "IIBC.sequence.P07"
+   ],
+   "skills": [
+    "IIBC.sequence.S19",
+    "IIBC.sequence.S15"
+   ]
+  },
+  "IIB_2021_追試_D4_2_Q2": {
+   "patterns": [
+    "IIBC.sequence.P07"
+   ],
+   "skills": [
+    "IIBC.sequence.S15"
+   ]
+  },
+  "IIB_2022_本試_D4_Q1": {
+   "patterns": [
+    "IIBC.sequence.P10"
+   ],
+   "skills": [
+    "IIBC.sequence.S19"
+   ]
+  },
+  "IIB_2022_本試_D4_Q2": {
+   "patterns": [
+    "IIBC.sequence.P10"
+   ],
+   "skills": [
+    "IIBC.sequence.S19",
+    "IIBC.sequence.S24"
+   ]
+  },
+  "IIB_2022_本試_D4_Q3": {
+   "patterns": [
+    "IIBC.sequence.P05",
+    "IIBC.sequence.P02"
+   ],
+   "skills": [
+    "IIBC.sequence.S11",
+    "IIBC.sequence.S09",
+    "IIBC.sequence.S24"
+   ]
+  },
+  "IIB_2022_本試_D4_Q4": {
+   "patterns": [
+    "IIBC.sequence.P10"
+   ],
+   "skills": [
+    "IIBC.sequence.S24",
+    "IIBC.sequence.S19"
+   ]
+  },
+  "IIB_2022_追試_D4_Q1": {
+   "patterns": [
+    "IIBC.sequence.P02"
+   ],
+   "skills": [
+    "IIBC.sequence.S09",
+    "IIBC.sequence.S24"
+   ]
+  },
+  "IIB_2022_追試_D4_Q2": {
+   "patterns": [
+    "IIBC.sequence.P07",
+    "IIBC.sequence.P14"
+   ],
+   "skills": [
+    "IIBC.sequence.S24",
+    "IIBC.sequence.S16",
+    "IIBC.sequence.S21"
+   ]
+  },
+  "IIB_2022_追試_D4_Q3": {
+   "patterns": [
+    "IIBC.sequence.P07",
+    "IIBC.sequence.P14"
+   ],
+   "skills": [
+    "IIBC.sequence.S16",
+    "IIBC.sequence.S21",
+    "IIBC.sequence.S24"
+   ]
+  },
+  "IIB_2023_本試_D4_Q1": {
+   "patterns": [
+    "IIBC.sequence.P05"
+   ],
+   "skills": [
+    "IIBC.sequence.S11",
+    "IIBC.sequence.S24"
+   ]
+  },
+  "IIB_2023_本試_D4_Q2": {
+   "patterns": [
+    "IIBC.sequence.P05",
+    "IIBC.sequence.P03"
+   ],
+   "skills": [
+    "IIBC.sequence.S11",
+    "IIBC.sequence.S24",
+    "IIBC.sequence.S06"
+   ]
+  },
+  "IIB_2023_本試_D4_Q3": {
+   "patterns": [
+    "IIBC.sequence.P05",
+    "IIBC.sequence.P03"
+   ],
+   "skills": [
+    "IIBC.sequence.S11",
+    "IIBC.sequence.S24",
+    "IIBC.sequence.S06"
+   ]
+  },
+  "IIB_2023_本試_D4_Q4": {
+   "patterns": [
+    "IIBC.sequence.P05"
+   ],
+   "skills": [
+    "IIBC.sequence.S24"
+   ]
+  },
+  "IIB_2023_追試_D4_Q1": {
+   "patterns": [
+    "IIBC.sequence.P11"
+   ],
+   "skills": [
+    "IIBC.sequence.S04",
+    "IIBC.sequence.S24"
+   ]
+  },
+  "IIB_2023_追試_D4_Q2": {
+   "patterns": [
+    "IIBC.sequence.P14",
+    "IIBC.sequence.P11"
+   ],
+   "skills": [
+    "IIBC.sequence.S21",
+    "IIBC.sequence.S04"
+   ]
+  },
+  "IIB_2023_追試_D4_Q3": {
+   "patterns": [
+    "IIBC.sequence.P06",
+    "IIBC.sequence.P05"
+   ],
+   "skills": [
+    "IIBC.sequence.S13",
+    "IIBC.sequence.S11",
+    "IIBC.sequence.S24"
+   ]
+  },
+  "IIB_2023_追試_D4_Q4": {
+   "patterns": [
+    "IIBC.sequence.P14"
+   ],
+   "skills": [
+    "IIBC.sequence.S21"
+   ]
+  },
+  "IIB_2024_本試_D4_Q1": {
+   "patterns": [
+    "IIBC.sequence.P05"
+   ],
+   "skills": [
+    "IIBC.sequence.S11"
+   ]
+  },
+  "IIB_2024_本試_D4_Q2": {
+   "patterns": [
+    "IIBC.sequence.P15"
+   ],
+   "skills": [
+    "IIBC.sequence.S23"
+   ]
+  },
+  "IIB_2024_本試_D4_Q3": {
+   "patterns": [
+    "IIBC.sequence.P05",
+    "IIBC.sequence.P15"
+   ],
+   "skills": [
+    "IIBC.sequence.S11",
+    "IIBC.sequence.S23"
+   ]
+  },
+  "IIB_2024_本試_D4_Q4": {
+   "patterns": [
+    "IIBC.sequence.P05",
+    "IIBC.sequence.P15"
+   ],
+   "skills": [
+    "IIBC.sequence.S11",
+    "IIBC.sequence.S23"
+   ]
+  },
+  "IIB_2024_追試_D4_Q1": {
+   "patterns": [
+    "IIBC.sequence.P05"
+   ],
+   "skills": [
+    "IIBC.sequence.S11"
+   ]
+  },
+  "IIB_2024_追試_D4_Q2": {
+   "patterns": [
+    "IIBC.sequence.P05"
+   ],
+   "skills": [
+    "IIBC.sequence.S11"
+   ]
+  },
+  "IIB_2024_追試_D4_Q3": {
+   "patterns": [
+    "IIBC.sequence.P03",
+    "IIBC.sequence.P10"
+   ],
+   "skills": [
+    "IIBC.sequence.S06",
+    "IIBC.sequence.S19"
+   ]
+  },
+  "黒本2023_IIB_第1回_D4_Q1": {
+   "patterns": [
+    "IIBC.sequence.P01"
+   ],
+   "skills": [
+    "IIBC.sequence.S02"
+   ]
+  },
+  "黒本2023_IIB_第1回_D4_Q2": {
+   "patterns": [
+    "IIBC.sequence.P03",
+    "IIBC.sequence.P02"
+   ],
+   "skills": [
+    "IIBC.sequence.S05",
+    "IIBC.sequence.S09"
+   ]
+  },
+  "黒本2023_IIB_第1回_D4_Q3": {
+   "patterns": [
+    "IIBC.sequence.P02",
+    "IIBC.sequence.P04"
+   ],
+   "skills": [
+    "IIBC.sequence.S09",
+    "IIBC.sequence.S08",
+    "IIBC.sequence.S10"
+   ]
+  },
+  "黒本2023_IIB_第1回_D4_Q4": {
+   "patterns": [
+    "IIBC.sequence.P14",
+    "IIBC.sequence.P11"
+   ],
+   "skills": [
+    "IIBC.sequence.S21",
+    "IIBC.sequence.S04"
+   ]
+  },
+  "黒本2023_IIB_第2回_D4_1_Q1": {
+   "patterns": [
+    "IIBC.sequence.P11",
+    "IIBC.sequence.P01"
+   ],
+   "skills": [
+    "IIBC.sequence.S04",
+    "IIBC.sequence.S02"
+   ]
+  },
+  "黒本2023_IIB_第2回_D4_2_Q1": {
+   "patterns": [
+    "IIBC.sequence.P07"
+   ],
+   "skills": [
+    "IIBC.sequence.S16",
+    "IIBC.sequence.S15"
+   ]
+  },
+  "黒本2023_IIB_第2回_D4_2_Q2": {
+   "patterns": [
+    "IIBC.sequence.P05",
+    "IIBC.sequence.P07"
+   ],
+   "skills": [
+    "IIBC.sequence.S11",
+    "IIBC.sequence.S16",
+    "IIBC.sequence.S15"
+   ]
+  },
+  "黒本2023_IIB_第2回_D4_2_Q3": {
+   "patterns": [
+    "IIBC.sequence.P03"
+   ],
+   "skills": [
+    "IIBC.sequence.S06",
+    "IIBC.sequence.S05"
+   ]
+  },
+  "黒本2023_IIB_第3回_D4_Q1": {
+   "patterns": [
+    "IIBC.sequence.P05"
+   ],
+   "skills": [
+    "IIBC.sequence.S11",
+    "IIBC.sequence.S24"
+   ]
+  },
+  "黒本2023_IIB_第3回_D4_Q2": {
+   "patterns": [
+    "IIBC.sequence.P02"
+   ],
+   "skills": [
+    "IIBC.sequence.S10"
+   ]
+  },
+  "黒本2023_IIB_第3回_D4_Q3": {
+   "patterns": [
+    "IIBC.sequence.P05",
+    "IIBC.sequence.P07"
+   ],
+   "skills": [
+    "IIBC.sequence.S11",
+    "IIBC.sequence.S16",
+    "IIBC.sequence.S10"
+   ]
+  },
+  "黒本2023_IIB_第4回_D4_1_Q1": {
+   "patterns": [
+    "IIBC.sequence.P05",
+    "IIBC.sequence.P01"
+   ],
+   "skills": [
+    "IIBC.sequence.S11",
+    "IIBC.sequence.S24",
+    "IIBC.sequence.S03"
+   ]
+  },
+  "黒本2023_IIB_第4回_D4_2_Q1": {
+   "patterns": [
+    "IIBC.sequence.P05",
+    "IIBC.sequence.P02"
+   ],
+   "skills": [
+    "IIBC.sequence.S11",
+    "IIBC.sequence.S09",
+    "IIBC.sequence.S15",
+    "IIBC.sequence.S26"
+   ]
+  },
+  "黒本2023_IIB_第5回_D3_Q1": {
+   "patterns": [
+    "IIBC.sequence.P02"
+   ],
+   "skills": [
+    "IIBC.sequence.S10"
+   ]
+  },
+  "黒本2023_IIB_第5回_D3_Q2": {
+   "patterns": [
+    "IIBC.sequence.P02"
+   ],
+   "skills": [
+    "IIBC.sequence.S10"
+   ]
+  },
+  "黒本2023_IIB_第5回_D3_Q3": {
+   "patterns": [
+    "IIBC.sequence.P05"
+   ],
+   "skills": [
+    "IIBC.sequence.S24"
+   ]
+  },
+  "黒本2023_IIB_第5回_D3_Q4": {
+   "patterns": [
+    "IIBC.sequence.P05"
+   ],
+   "skills": [
+    "IIBC.sequence.S24"
+   ]
+  },
+  "黒本2023_IIB_第5回_D3_Q5": {
+   "patterns": [
+    "IIBC.sequence.P16"
+   ],
+   "skills": [
+    "IIBC.sequence.S25",
+    "IIBC.sequence.S24"
+   ]
+  },
+  "黒本2023_IIB_第5回_D3_Q6": {
+   "patterns": [
+    "IIBC.sequence.P16"
+   ],
+   "skills": [
+    "IIBC.sequence.S25"
+   ]
+  },
+  "黒本2023_IIB_第5回_D3_Q7": {
+   "patterns": [
+    "IIBC.sequence.P03"
+   ],
+   "skills": [
+    "IIBC.sequence.S06"
+   ]
+  },
+  "黒本2023_IIB_第5回_D3_Q8": {
+   "patterns": [
+    "IIBC.sequence.P03"
+   ],
+   "skills": [
+    "IIBC.sequence.S06",
+    "IIBC.sequence.S24"
+   ]
+  },
+  "黒本2024_IIB_第1回_D4_Q1": {
+   "patterns": [
+    "IIBC.sequence.P01",
+    "IIBC.sequence.P06"
+   ],
+   "skills": [
+    "IIBC.sequence.S24",
+    "IIBC.sequence.S02",
+    "IIBC.sequence.S14"
+   ]
+  },
+  "黒本2024_IIB_第1回_D4_Q2": {
+   "patterns": [
+    "IIBC.sequence.P01",
+    "IIBC.sequence.P11"
+   ],
+   "skills": [
+    "IIBC.sequence.S02",
+    "IIBC.sequence.S04"
+   ]
+  },
+  "黒本2024_IIB_第1回_D4_Q3": {
+   "patterns": [
+    "IIBC.sequence.P11"
+   ],
+   "skills": [
+    "IIBC.sequence.S04"
+   ]
+  },
+  "黒本2024_IIB_第2回_D4_Q1": {
+   "patterns": [
+    "IIBC.sequence.P02"
+   ],
+   "skills": [
+    "IIBC.sequence.S09",
+    "IIBC.sequence.S10"
+   ]
+  },
+  "黒本2024_IIB_第2回_D4_Q2": {
+   "patterns": [
+    "IIBC.sequence.P05",
+    "IIBC.sequence.P16"
+   ],
+   "skills": [
+    "IIBC.sequence.S11",
+    "IIBC.sequence.S26"
+   ]
+  },
+  "黒本2024_IIB_第2回_D4_Q3": {
+   "patterns": [
+    "IIBC.sequence.P03"
+   ],
+   "skills": [
+    "IIBC.sequence.S06",
+    "IIBC.sequence.S24"
+   ]
+  },
+  "黒本2024_IIB_第3回_D4_Q1": {
+   "patterns": [
+    "IIBC.sequence.P05"
+   ],
+   "skills": [
+    "IIBC.sequence.S24"
+   ]
+  },
+  "黒本2024_IIB_第3回_D4_Q2": {
+   "patterns": [
+    "IIBC.sequence.P13"
+   ],
+   "skills": [
+    "IIBC.sequence.S22"
+   ]
+  },
+  "黒本2024_IIB_第3回_D4_Q3": {
+   "patterns": [
+    "IIBC.sequence.P09"
+   ],
+   "skills": [
+    "IIBC.sequence.S24",
+    "IIBC.sequence.S18"
+   ]
+  },
+  "黒本2024_IIB_第4回_D4_Q1": {
+   "patterns": [
+    "IIBC.sequence.P02",
+    "IIBC.sequence.P04"
+   ],
+   "skills": [
+    "IIBC.sequence.S10",
+    "IIBC.sequence.S08"
+   ]
+  },
+  "黒本2024_IIB_第4回_D4_Q2": {
+   "patterns": [
+    "IIBC.sequence.P07",
+    "IIBC.sequence.P05"
+   ],
+   "skills": [
+    "IIBC.sequence.S15",
+    "IIBC.sequence.S11"
+   ]
+  },
+  "黒本2024_IIB_第5回_D4_Q1": {
+   "patterns": [
+    "IIBC.sequence.P01"
+   ],
+   "skills": [
+    "IIBC.sequence.S01"
+   ]
+  },
+  "黒本2024_IIB_第5回_D4_Q2": {
+   "patterns": [
+    "IIBC.sequence.P01"
+   ],
+   "skills": [
+    "IIBC.sequence.S01",
+    "IIBC.sequence.S24"
+   ]
+  },
+  "黒本2024_IIB_第5回_D4_Q3": {
+   "patterns": [
+    "IIBC.sequence.P02"
+   ],
+   "skills": [
+    "IIBC.sequence.S10"
+   ]
+  },
+  "黒本2024_IIB_第5回_D4_Q4": {
+   "patterns": [
+    "IIBC.sequence.P12",
+    "IIBC.sequence.P02"
+   ],
+   "skills": [
+    "IIBC.sequence.S20",
+    "IIBC.sequence.S10"
+   ]
+  },
+  "黒本2025_IIBC_第1回_D4_Q1": {
+   "patterns": [
+    "IIBC.sequence.P01"
+   ],
+   "skills": [
+    "IIBC.sequence.S01",
+    "IIBC.sequence.S24"
+   ]
+  },
+  "黒本2025_IIBC_第1回_D4_Q2": {
+   "patterns": [
+    "IIBC.sequence.P08"
+   ],
+   "skills": [
+    "IIBC.sequence.S17"
+   ]
+  },
+  "黒本2025_IIBC_第1回_D4_Q3": {
+   "patterns": [
+    "IIBC.sequence.P08",
+    "IIBC.sequence.P01"
+   ],
+   "skills": [
+    "IIBC.sequence.S17",
+    "IIBC.sequence.S02"
+   ]
+  },
+  "黒本2025_IIBC_第1回_D4_Q4": {
+   "patterns": [
+    "IIBC.sequence.P08"
+   ],
+   "skills": [
+    "IIBC.sequence.S17",
+    "IIBC.sequence.S24"
+   ]
+  },
+  "黒本2025_IIBC_第2回_D4_Q1": {
+   "patterns": [
+    "IIBC.sequence.P04",
+    "IIBC.sequence.P01"
+   ],
+   "skills": [
+    "IIBC.sequence.S08",
+    "IIBC.sequence.S24",
+    "IIBC.sequence.S01"
+   ]
+  },
+  "黒本2025_IIBC_第2回_D4_Q2": {
+   "patterns": [
+    "IIBC.sequence.P06",
+    "IIBC.sequence.P13"
+   ],
+   "skills": [
+    "IIBC.sequence.S14",
+    "IIBC.sequence.S22"
+   ]
+  },
+  "黒本2025_IIBC_第2回_D4_Q3": {
+   "patterns": [
+    "IIBC.sequence.P06",
+    "IIBC.sequence.P05"
+   ],
+   "skills": [
+    "IIBC.sequence.S14",
+    "IIBC.sequence.S11"
+   ]
+  },
+  "黒本2025_IIBC_第2回_D4_Q4": {
+   "patterns": [
+    "IIBC.sequence.P06"
+   ],
+   "skills": [
+    "IIBC.sequence.S14"
+   ]
+  },
+  "黒本2025_IIBC_第3回_D4_Q1": {
+   "patterns": [
+    "IIBC.sequence.P08"
+   ],
+   "skills": [
+    "IIBC.sequence.S17"
+   ]
+  },
+  "黒本2025_IIBC_第3回_D4_Q2": {
+   "patterns": [
+    "IIBC.sequence.P03",
+    "IIBC.sequence.P01"
+   ],
+   "skills": [
+    "IIBC.sequence.S06",
+    "IIBC.sequence.S02"
+   ]
+  },
+  "黒本2025_IIBC_第3回_D4_Q3": {
+   "patterns": [
+    "IIBC.sequence.P03",
+    "IIBC.sequence.P05"
+   ],
+   "skills": [
+    "IIBC.sequence.S06",
+    "IIBC.sequence.S11"
+   ]
+  },
+  "黒本2025_IIBC_第3回_D4_Q4": {
+   "patterns": [
+    "IIBC.sequence.P03"
+   ],
+   "skills": [
+    "IIBC.sequence.S06",
+    "IIBC.sequence.S24"
+   ]
+  },
+  "黒本2025_IIBC_第4回_D4_1_Q1": {
+   "patterns": [
+    "IIBC.sequence.P02"
+   ],
+   "skills": [
+    "IIBC.sequence.S09",
+    "IIBC.sequence.S24",
+    "IIBC.sequence.S10"
+   ]
+  },
+  "黒本2025_IIBC_第4回_D4_2_Q1": {
+   "patterns": [
+    "IIBC.sequence.P08"
+   ],
+   "skills": [
+    "IIBC.sequence.S17",
+    "IIBC.sequence.S24"
+   ]
+  },
+  "黒本2025_IIBC_第4回_D4_2_Q2": {
+   "patterns": [
+    "IIBC.sequence.P08"
+   ],
+   "skills": [
+    "IIBC.sequence.S17",
+    "IIBC.sequence.S24",
+    "IIBC.sequence.S27"
+   ]
+  },
+  "黒本2026_IIBC_第1回_D4_Q1": {
+   "patterns": [
+    "IIBC.sequence.P01"
+   ],
+   "skills": [
+    "IIBC.sequence.S01"
+   ]
+  },
+  "黒本2026_IIBC_第1回_D4_Q2": {
+   "patterns": [
+    "IIBC.sequence.P01"
+   ],
+   "skills": [
+    "IIBC.sequence.S02"
+   ]
+  },
+  "黒本2026_IIBC_第1回_D4_Q3": {
+   "patterns": [
+    "IIBC.sequence.P06"
+   ],
+   "skills": [
+    "IIBC.sequence.S24",
+    "IIBC.sequence.S14"
+   ]
+  },
+  "黒本2026_IIBC_第1回_D4_Q4": {
+   "patterns": [
+    "IIBC.sequence.P03"
+   ],
+   "skills": [
+    "IIBC.sequence.S06",
+    "IIBC.sequence.S24"
+   ]
+  },
+  "黒本2026_IIBC_第2回_D4_Q1": {
+   "patterns": [
+    "IIBC.sequence.P05"
+   ],
+   "skills": [
+    "IIBC.sequence.S11",
+    "IIBC.sequence.S24"
+   ]
+  },
+  "黒本2026_IIBC_第2回_D4_Q2": {
+   "patterns": [
+    "IIBC.sequence.P07",
+    "IIBC.sequence.P16"
+   ],
+   "skills": [
+    "IIBC.sequence.S15",
+    "IIBC.sequence.S26"
+   ]
+  },
+  "黒本2026_IIBC_第2回_D4_Q3": {
+   "patterns": [
+    "IIBC.sequence.P08"
+   ],
+   "skills": [
+    "IIBC.sequence.S17"
+   ]
+  },
+  "黒本2026_IIBC_第2回_D4_Q4": {
+   "patterns": [
+    "IIBC.sequence.P08"
+   ],
+   "skills": [
+    "IIBC.sequence.S17",
+    "IIBC.sequence.S24",
+    "IIBC.sequence.S27"
+   ]
+  },
+  "黒本2026_IIBC_第3回_D4_Q1": {
+   "patterns": [
+    "IIBC.sequence.P10",
+    "IIBC.sequence.P05"
+   ],
+   "skills": [
+    "IIBC.sequence.S19",
+    "IIBC.sequence.S11",
+    "IIBC.sequence.S24"
+   ]
+  },
+  "黒本2026_IIBC_第3回_D4_Q2": {
+   "patterns": [
+    "IIBC.sequence.P10"
+   ],
+   "skills": [
+    "IIBC.sequence.S19"
+   ]
+  },
+  "黒本2026_IIBC_第3回_D4_Q3": {
+   "patterns": [
+    "IIBC.sequence.P05"
+   ],
+   "skills": [
+    "IIBC.sequence.S11",
+    "IIBC.sequence.S24",
+    "IIBC.sequence.S12"
+   ]
+  },
+  "黒本2026_IIBC_第4回_D4_1_Q1": {
+   "patterns": [
+    "IIBC.sequence.P01"
+   ],
+   "skills": [
+    "IIBC.sequence.S03"
+   ]
+  },
+  "黒本2026_IIBC_第4回_D4_1_Q2": {
+   "patterns": [
+    "IIBC.sequence.P04"
+   ],
+   "skills": [
+    "IIBC.sequence.S08",
+    "IIBC.sequence.S24"
+   ]
+  },
+  "黒本2026_IIBC_第4回_D4_2_Q1": {
+   "patterns": [
+    "IIBC.sequence.P07"
+   ],
+   "skills": [
+    "IIBC.sequence.S15"
+   ]
+  },
+  "黒本2026_IIBC_第4回_D4_2_Q2": {
+   "patterns": [
+    "IIBC.sequence.P12"
+   ],
+   "skills": [
+    "IIBC.sequence.S20"
+   ]
+  }
+ }
+}

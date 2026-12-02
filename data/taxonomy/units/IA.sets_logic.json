@@ -1,0 +1,934 @@
+{
+ "unit": "IA.sets_logic",
+ "name": "集合と論理",
+ "skills": [
+  {
+   "id": "IA.sets_logic.S01",
+   "name": "必要条件・十分条件を「⇒」の向きで判定する",
+   "description": "p⇒q が真なら p は q の十分条件、q は p の必要条件。「矢印の先が必要」と向きを固定して判定する。",
+   "kind": "知識",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "IA-NL-M2"
+   ],
+   "diagnostic_idea": "p: x=2、q: x²=4 で、どちらが必要でどちらが十分かを矢印を書いて答えさせる。"
+  },
+  {
+   "id": "IA.sets_logic.S02",
+   "name": "条件を区間(集合)にして包含関係で判定する",
+   "description": "条件を数直線上の区間や集合に直し、P⊂Q なら p⇒q と判断する。端点の等号の有無で包含が変わる点を確認する。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [
+    "IA.sets_logic.S01"
+   ],
+   "cross_skills": [
+    "X.graph_thinking",
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "IA-NL-S5",
+    "NEW:2つの閉区間が共通点をもつ条件を『離れる場合を外す』で作る"
+   ],
+   "diagnostic_idea": "p: 1<x≦3、q: 0<x<4 を数直線にかいて必要・十分を判定させる。"
+  },
+  {
+   "id": "IA.sets_logic.S03",
+   "name": "反例を0・負の数・端点・小さな数から探す",
+   "description": "命題が偽であることを示す反例は、0、負の数、1、端点の値、最小の数から試す。",
+   "kind": "発想",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [
+    "X.case_split",
+    "X.skip_judgment"
+   ],
+   "aliases": [
+    "IA-NL-S6",
+    "IA-NL-M4"
+   ],
+   "diagnostic_idea": "「x²>x ⇒ x>1」が偽であることを示す反例を答えさせる。"
+  },
+  {
+   "id": "IA.sets_logic.S04",
+   "name": "否定・対偶・逆・ド・モルガンを正しく作る",
+   "description": "「かつ」と「または」を入れ替える否定、「すべて」と「ある」の入れ替え、対偶=否定してひっくり返す。",
+   "kind": "知識",
+   "importance": "B",
+   "depends_on": [],
+   "cross_skills": [
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "IA-NL-S7",
+    "IA-NL-M3"
+   ],
+   "diagnostic_idea": "「x>0 かつ y>0」の否定、「p⇒q」の逆・裏・対偶を書き分けさせる。"
+  },
+  {
+   "id": "IA.sets_logic.S05",
+   "name": "否定条件の必要・十分を補集合で判定する",
+   "description": "¬p, ¬q の必要・十分は、補集合で包含が逆転することを使って判定する。",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [
+    "IA.sets_logic.S02",
+    "IA.sets_logic.S04"
+   ],
+   "cross_skills": [
+    "X.graph_thinking"
+   ],
+   "aliases": [
+    "IA-NL-S14"
+   ],
+   "diagnostic_idea": "P⊂Q のとき、¬P と ¬Q のどちらが他方の十分条件かを数直線で答えさせる。"
+  },
+  {
+   "id": "IA.sets_logic.S06",
+   "name": "集合の要素数・共通部分・補集合を数える",
+   "description": "袋と球などで決まる集合の要素を書き出し、共通部分・和集合・補集合を求める。書き出して漏れなく数える。",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [],
+   "cross_skills": [
+    "X.case_split",
+    "X.calc_accuracy"
+   ],
+   "aliases": [],
+   "diagnostic_idea": "1〜30 の整数で、2の倍数の集合と3の倍数の集合の共通部分・補集合の要素数を数えさせる。"
+  },
+  {
+   "id": "IA.sets_logic.S07",
+   "name": "倍数・公約数を素因数の言い換えで扱う",
+   "description": "「1以外の公約数をもつ」を共通の素因数をもつ(2の倍数または3の倍数…)に言い換える。n²がkの倍数⇒nがkの倍数の成否を素因数の指数・平方因子の有無で判定する。",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [
+    "IA.sets_logic.S03"
+   ],
+   "cross_skills": [
+    "X.case_split"
+   ],
+   "aliases": [
+    "NEW:『1以外の公約数をもつ』を素因数の倍数に言い換える",
+    "NEW:「n² が k の倍数」型の命題は素因数の個数で考える",
+    "NEW:平方因子の有無で「n²がkの倍数 ⇒ nがkの倍数」を一括判定する",
+    "IA-NT-S1"
+   ],
+   "diagnostic_idea": "n² が12の倍数 ⇒ n が12の倍数 は真か偽かを素因数分解で答えさせる。"
+  },
+  {
+   "id": "IA.sets_logic.S08",
+   "name": "絶対値不等式・2次不等式を区間に直す",
+   "description": "|x−a|<b を区間に、2次不等式を因数分解して区間にする。共通部分と和集合を数直線で作る。",
+   "kind": "手順",
+   "importance": "C",
+   "depends_on": [],
+   "cross_skills": [
+    "X.graph_thinking"
+   ],
+   "aliases": [
+    "IA-NL-S3",
+    "IA-NL-S4",
+    "IA-NL-M1",
+    "IA-NL-S8",
+    "IA-NL-S13"
+   ],
+   "diagnostic_idea": "|x−1|<3 と x²−x−6≦0 の解を区間で書き、共通部分を求めさせる。"
+  },
+  {
+   "id": "IA.sets_logic.S09",
+   "name": "文字係数の不等式を場合分けして集合を決める",
+   "description": "ax>b 型の文字係数の不等式で a の正負・0で場合分けし、解の集合・空集合・整数解の個数を調べる。",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [
+    "IA.sets_logic.S08"
+   ],
+   "cross_skills": [
+    "X.case_split",
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "IA-NL-S10"
+   ],
+   "diagnostic_idea": "tx>2 の解を t>0, t=0, t<0 の場合に分けて書かせる。"
+  },
+  {
+   "id": "IA.sets_logic.S10",
+   "name": "方程式・不等式の解の条件に翻訳する(判別式・因数分解)",
+   "description": "複2次式の因数分解や判別式から、実数解をもつ・解の個数・解が条件を満たすことを、文字の条件に直す。",
+   "kind": "手順",
+   "importance": "C",
+   "depends_on": [],
+   "cross_skills": [
+    "X.case_split",
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "IA-QF-S1",
+    "IA-QF-S6"
+   ],
+   "diagnostic_idea": "x⁴−5x²+4=0 が実数解をもつための条件を、因数分解で考えさせる。"
+  },
+  {
+   "id": "IA.sets_logic.S11",
+   "name": "有理数・無理数の命題と背理法",
+   "description": "有理数と無理数の和・積の真偽、a+b√2 の形の集合の包含を、反例または背理法で判定する。",
+   "kind": "発想",
+   "importance": "C",
+   "depends_on": [
+    "IA.sets_logic.S03"
+   ],
+   "cross_skills": [
+    "X.check_conditions"
+   ],
+   "aliases": [],
+   "diagnostic_idea": "「有理数と無理数の和は無理数」を背理法で示す手順を穴埋めさせる。"
+  },
+  {
+   "id": "IA.sets_logic.S12",
+   "name": "偶奇・整数の性質で真偽を調べる",
+   "description": "偶数・奇数の和と積、n と n² の偶奇などを使い、命題の真偽と必要十分を判定する。",
+   "kind": "知識",
+   "importance": "C",
+   "depends_on": [
+    "IA.sets_logic.S03"
+   ],
+   "cross_skills": [
+    "X.case_split"
+   ],
+   "aliases": [],
+   "diagnostic_idea": "「m+n が偶数 ⇒ mn が偶数」の真偽を偶奇で場合分けして答えさせる。"
+  },
+  {
+   "id": "IA.sets_logic.S13",
+   "name": "判断系の設問は数えて・具体例で確かめる",
+   "description": "必要・十分の判断を直感でなく、具体的な数値の表や数え上げで確かめる。誘導(具体例→一般化)や選択肢の形も手がかりにする。",
+   "kind": "読解",
+   "importance": "C",
+   "depends_on": [],
+   "cross_skills": [
+    "X.choice_elimination",
+    "X.reuse_previous",
+    "X.reading_dialogue"
+   ],
+   "aliases": [
+    "IA-X7",
+    "IA-X2",
+    "IA-X5"
+   ],
+   "diagnostic_idea": "四つの選択肢のうち、真の命題だけをそれぞれ具体的な数を代入して確かめて選ばせる。"
+  }
+ ],
+ "patterns": [
+  {
+   "id": "IA.sets_logic.P01",
+   "name": "区間の包含による必要・十分条件",
+   "description": "条件 p, q を区間にして、包含関係から必要条件・十分条件・必要十分条件を判定する型。",
+   "typical_flow": "①条件を区間に ②数直線で包含 ③端点の等号を確認 ④p⇒q の向きを答える",
+   "key_skills": [
+    "IA.sets_logic.S02",
+    "IA.sets_logic.S01",
+    "IA.sets_logic.S09"
+   ],
+   "frequency_note": "新課程の本試・黒本でも毎年出る定番。 [集計] 本試3問・追試7問・黒本2問(うち新課程2025年以降 0問)。",
+   "question_ids": [
+    "IA_2015_追試_D2_1_Q1",
+    "IA_2015_追試_D2_1_Q2",
+    "IA_2018_本試_D1_2_Q1",
+    "IA_2018_本試_D1_2_Q2",
+    "IA_2018_追試_D1_2_Q1",
+    "IA_2018_追試_D1_2_Q2",
+    "IA_2019_追試_D1_2_Q1",
+    "IA_2020_追試_D1_2_Q1",
+    "IA_2020_追試_D1_2_Q2",
+    "IA_2022_本試_D2_1_Q4",
+    "黒本2023_IA_第3回_D1_1_Q2",
+    "黒本2023_IA_第3回_D1_1_Q3"
+   ]
+  },
+  {
+   "id": "IA.sets_logic.P02",
+   "name": "反例を見つけて偽を示す",
+   "description": "命題が偽であることを具体的な反例で示す型。",
+   "typical_flow": "①0・負・端点で試す ②反例を選択肢から選ぶ ③真偽を決める",
+   "key_skills": [
+    "IA.sets_logic.S03",
+    "IA.sets_logic.S01"
+   ],
+   "frequency_note": "反例の選択は複数の黒本で出る。 [集計] 本試8問・追試2問・黒本7問(うち新課程2025年以降 3問)。",
+   "question_ids": [
+    "IA_2015_本試_D2_1_Q1",
+    "IA_2015_本試_D2_1_Q2",
+    "IA_2017_本試_D1_2_Q1",
+    "IA_2017_本試_D1_2_Q2",
+    "IA_2020_本試_D1_2_Q1",
+    "IA_2020_本試_D1_2_Q2",
+    "IA_2020_本試_D1_2_Q3",
+    "IA_2020_本試_D1_2_Q4",
+    "IA_2020_追試_D1_2_Q1",
+    "IA_2020_追試_D1_2_Q2",
+    "黒本2024_IA_第4回_D1_1_Q1",
+    "黒本2024_IA_第4回_D1_1_Q2",
+    "黒本2024_IA_第4回_D1_1_Q3",
+    "黒本2024_IA_第4回_D1_1_Q4",
+    "黒本2026_IA_第3回_D1_1_Q1",
+    "黒本2026_IA_第3回_D1_1_Q2",
+    "黒本2026_IA_第3回_D1_1_Q3"
+   ]
+  },
+  {
+   "id": "IA.sets_logic.P03",
+   "name": "対偶・逆・否定の作成と真偽",
+   "description": "逆・裏・対偶・否定やド・モルガンで命題を作り、真偽を判定する型。",
+   "typical_flow": "①p, q を特定 ②対偶・否定を作る ③真偽",
+   "key_skills": [
+    "IA.sets_logic.S04",
+    "IA.sets_logic.S01"
+   ],
+   "frequency_note": "新課程でも小問として出る。 [集計] 本試4問・追試2問・黒本0問(うち新課程2025年以降 0問)。",
+   "question_ids": [
+    "IA_2015_本試_D2_1_Q1",
+    "IA_2015_本試_D2_1_Q2",
+    "IA_2016_追試_D1_1_Q1",
+    "IA_2016_追試_D1_1_Q2",
+    "IA_2017_本試_D1_2_Q1",
+    "IA_2017_本試_D1_2_Q2"
+   ]
+  },
+  {
+   "id": "IA.sets_logic.P04",
+   "name": "倍数・公約数と素因数(n²がkの倍数など)",
+   "description": "倍数や公約数の条件を素因数に言い換えて、命題の真偽・必要十分を判定する型。",
+   "typical_flow": "①素因数に言い換え ②平方因子の有無 ③反例を探す",
+   "key_skills": [
+    "IA.sets_logic.S07",
+    "IA.sets_logic.S03"
+   ],
+   "frequency_note": "整数の性質が新課程で消えた分、ここで出る。 [集計] 本試8問・追試0問・黒本2問(うち新課程2025年以降 4問)。",
+   "question_ids": [
+    "IA_2020_本試_D1_2_Q1",
+    "IA_2020_本試_D1_2_Q2",
+    "IA_2020_本試_D1_2_Q3",
+    "IA_2020_本試_D1_2_Q4",
+    "IA_2026_本試_D1_1_Q1",
+    "IA_2026_本試_D1_1_Q2",
+    "IA_2026_本試_D1_1_Q3",
+    "IA_2026_本試_D1_1_Q4",
+    "黒本2023_IA_第1回_D1_1_Q1",
+    "黒本2023_IA_第1回_D1_1_Q2"
+   ]
+  },
+  {
+   "id": "IA.sets_logic.P05",
+   "name": "有理数・無理数と必要十分・背理法",
+   "description": "有理数・無理数を含む命題や、{p+q√2} 型の集合の包含を判定する型。",
+   "typical_flow": "①具体例 ②背理法 ③必要十分",
+   "key_skills": [
+    "IA.sets_logic.S11",
+    "IA.sets_logic.S03"
+   ],
+   "frequency_note": "旧課程後半〜新課程で時々出る。 [集計] 本試2問・追試2問・黒本2問(うち新課程2025年以降 0問)。",
+   "question_ids": [
+    "IA_2016_本試_D1_2_Q1",
+    "IA_2016_本試_D1_2_Q2",
+    "IA_2017_追試_D1_2_Q1",
+    "IA_2017_追試_D1_2_Q2",
+    "黒本2023_IA_第2回_D1_1_Q3",
+    "黒本2023_IA_第2回_D1_1_Q4"
+   ]
+  },
+  {
+   "id": "IA.sets_logic.P06",
+   "name": "袋と球・集合の要素数と必要十分",
+   "description": "要素を書き出して集合の個数・共通部分・補集合を求め、必要十分を調べる型。",
+   "typical_flow": "①要素の書き出し ②集合の演算 ③反例さがし",
+   "key_skills": [
+    "IA.sets_logic.S06",
+    "IA.sets_logic.S03"
+   ],
+   "frequency_note": "黒本の模試で出る。 [集計] 本試0問・追試0問・黒本3問(うち新課程2025年以降 3問)。",
+   "question_ids": [
+    "黒本2026_IA_第3回_D1_1_Q1",
+    "黒本2026_IA_第3回_D1_1_Q2",
+    "黒本2026_IA_第3回_D1_1_Q3"
+   ]
+  },
+  {
+   "id": "IA.sets_logic.P07",
+   "name": "文字係数の1次不等式と集合",
+   "description": "文字 t を含む1次不等式の解の集合・整数解・空集合・命題の真偽を問う型。",
+   "typical_flow": "①t の符号で場合分け ②解集合 ③命題の真偽",
+   "key_skills": [
+    "IA.sets_logic.S09",
+    "IA.sets_logic.S02"
+   ],
+   "frequency_note": "t<0 の場合の落とし穴が頻出。 [集計] 本試0問・追試0問・黒本4問(うち新課程2025年以降 0問)。",
+   "question_ids": [
+    "黒本2024_IA_第4回_D1_1_Q1",
+    "黒本2024_IA_第4回_D1_1_Q2",
+    "黒本2024_IA_第4回_D1_1_Q3",
+    "黒本2024_IA_第4回_D1_1_Q4"
+   ]
+  },
+  {
+   "id": "IA.sets_logic.P08",
+   "name": "方程式の解の条件の必要十分",
+   "description": "因数分解・複2次式・判別式を使い、実数解の個数と必要十分条件を調べる型。",
+   "typical_flow": "①因数分解 ②解の条件 ③必要十分の判定",
+   "key_skills": [
+    "IA.sets_logic.S10",
+    "IA.sets_logic.S02"
+   ],
+   "frequency_note": "数と式・2次関数との融合型。 [集計] 本試2問・追試0問・黒本1問(うち新課程2025年以降 2問)。",
+   "question_ids": [
+    "IA_2022_本試_D2_1_Q4",
+    "IA_2025_本試_D1_1_Q4",
+    "黒本2025_IA_第3回_D1_1_Q4"
+   ]
+  },
+  {
+   "id": "IA.sets_logic.P09",
+   "name": "偶奇の条件と必要十分",
+   "description": "偶数・奇数の条件で命題の真偽を調べる型。",
+   "typical_flow": "①偶奇で場合分け ②真偽 ③必要十分",
+   "key_skills": [
+    "IA.sets_logic.S12",
+    "IA.sets_logic.S03"
+   ],
+   "frequency_note": "古い本試で出た。 [集計] 本試2問・追試0問・黒本0問(うち新課程2025年以降 0問)。",
+   "question_ids": [
+    "IA_2019_本試_D1_2_Q1",
+    "IA_2019_本試_D1_2_Q2"
+   ]
+  },
+  {
+   "id": "IA.sets_logic.P10",
+   "name": "否定条件の必要・十分(補集合)",
+   "description": "否定した条件の必要・十分を区間の補集合で判定する型。",
+   "typical_flow": "①区間 ②補集合 ③包含の向きが逆転",
+   "key_skills": [
+    "IA.sets_logic.S05",
+    "IA.sets_logic.S02"
+   ],
+   "frequency_note": "新課程でも出題される発展形。 [集計] 本試0問・追試2問・黒本2問(うち新課程2025年以降 0問)。",
+   "question_ids": [
+    "IA_2020_追試_D1_2_Q1",
+    "IA_2020_追試_D1_2_Q2",
+    "黒本2023_IA_第3回_D1_1_Q2",
+    "黒本2023_IA_第3回_D1_1_Q3"
+   ]
+  }
+ ],
+ "question_map": {
+  "IA_2015_本試_D2_1_Q1": {
+   "patterns": [
+    "IA.sets_logic.P02",
+    "IA.sets_logic.P03"
+   ],
+   "skills": [
+    "IA.sets_logic.S04",
+    "IA.sets_logic.S03"
+   ]
+  },
+  "IA_2015_本試_D2_1_Q2": {
+   "patterns": [
+    "IA.sets_logic.P02",
+    "IA.sets_logic.P03"
+   ],
+   "skills": [
+    "IA.sets_logic.S03",
+    "IA.sets_logic.S04"
+   ]
+  },
+  "IA_2015_追試_D2_1_Q1": {
+   "patterns": [
+    "IA.sets_logic.P01"
+   ],
+   "skills": [
+    "IA.sets_logic.S02",
+    "IA.sets_logic.S05",
+    "IA.sets_logic.S03",
+    "IA.sets_logic.S01",
+    "IA.sets_logic.S08"
+   ]
+  },
+  "IA_2015_追試_D2_1_Q2": {
+   "patterns": [
+    "IA.sets_logic.P01"
+   ],
+   "skills": [
+    "IA.sets_logic.S02",
+    "IA.sets_logic.S03",
+    "IA.sets_logic.S01",
+    "IA.sets_logic.S08"
+   ]
+  },
+  "IA_2016_本試_D1_2_Q1": {
+   "patterns": [
+    "IA.sets_logic.P05"
+   ],
+   "skills": [
+    "IA.sets_logic.S02",
+    "IA.sets_logic.S11",
+    "IA.sets_logic.S01"
+   ]
+  },
+  "IA_2016_本試_D1_2_Q2": {
+   "patterns": [
+    "IA.sets_logic.P05"
+   ],
+   "skills": [
+    "IA.sets_logic.S03",
+    "IA.sets_logic.S02",
+    "IA.sets_logic.S11",
+    "IA.sets_logic.S01"
+   ]
+  },
+  "IA_2016_追試_D1_1_Q1": {
+   "patterns": [
+    "IA.sets_logic.P03"
+   ],
+   "skills": [
+    "IA.sets_logic.S04",
+    "IA.sets_logic.S05",
+    "IA.sets_logic.S01"
+   ]
+  },
+  "IA_2016_追試_D1_1_Q2": {
+   "patterns": [
+    "IA.sets_logic.P03"
+   ],
+   "skills": [
+    "IA.sets_logic.S03",
+    "IA.sets_logic.S02",
+    "IA.sets_logic.S13",
+    "IA.sets_logic.S01",
+    "IA.sets_logic.S04"
+   ]
+  },
+  "IA_2017_本試_D1_2_Q1": {
+   "patterns": [
+    "IA.sets_logic.P02",
+    "IA.sets_logic.P03"
+   ],
+   "skills": [
+    "IA.sets_logic.S02",
+    "IA.sets_logic.S04",
+    "IA.sets_logic.S01"
+   ]
+  },
+  "IA_2017_本試_D1_2_Q2": {
+   "patterns": [
+    "IA.sets_logic.P02",
+    "IA.sets_logic.P03"
+   ],
+   "skills": [
+    "IA.sets_logic.S03",
+    "IA.sets_logic.S04",
+    "IA.sets_logic.S01"
+   ]
+  },
+  "IA_2017_追試_D1_2_Q1": {
+   "patterns": [
+    "IA.sets_logic.P05"
+   ],
+   "skills": [
+    "IA.sets_logic.S03",
+    "IA.sets_logic.S11",
+    "IA.sets_logic.S01"
+   ]
+  },
+  "IA_2017_追試_D1_2_Q2": {
+   "patterns": [
+    "IA.sets_logic.P05"
+   ],
+   "skills": [
+    "IA.sets_logic.S02",
+    "IA.sets_logic.S04",
+    "IA.sets_logic.S11",
+    "IA.sets_logic.S01"
+   ]
+  },
+  "IA_2018_本試_D1_2_Q1": {
+   "patterns": [
+    "IA.sets_logic.P01"
+   ],
+   "skills": [
+    "IA.sets_logic.S04",
+    "IA.sets_logic.S03",
+    "IA.sets_logic.S02",
+    "IA.sets_logic.S01",
+    "IA.sets_logic.S08"
+   ]
+  },
+  "IA_2018_本試_D1_2_Q2": {
+   "patterns": [
+    "IA.sets_logic.P01"
+   ],
+   "skills": [
+    "IA.sets_logic.S08",
+    "IA.sets_logic.S02",
+    "IA.sets_logic.S01"
+   ]
+  },
+  "IA_2018_追試_D1_2_Q1": {
+   "patterns": [
+    "IA.sets_logic.P01"
+   ],
+   "skills": [
+    "IA.sets_logic.S02",
+    "IA.sets_logic.S03",
+    "IA.sets_logic.S01",
+    "IA.sets_logic.S08"
+   ]
+  },
+  "IA_2018_追試_D1_2_Q2": {
+   "patterns": [
+    "IA.sets_logic.P01"
+   ],
+   "skills": [
+    "IA.sets_logic.S02",
+    "IA.sets_logic.S10",
+    "IA.sets_logic.S01",
+    "IA.sets_logic.S08"
+   ]
+  },
+  "IA_2019_本試_D1_2_Q1": {
+   "patterns": [
+    "IA.sets_logic.P09"
+   ],
+   "skills": [
+    "IA.sets_logic.S04",
+    "IA.sets_logic.S12",
+    "IA.sets_logic.S01"
+   ]
+  },
+  "IA_2019_本試_D1_2_Q2": {
+   "patterns": [
+    "IA.sets_logic.P09"
+   ],
+   "skills": [
+    "IA.sets_logic.S02",
+    "IA.sets_logic.S03",
+    "IA.sets_logic.S05",
+    "IA.sets_logic.S12",
+    "IA.sets_logic.S01"
+   ]
+  },
+  "IA_2019_追試_D1_2_Q1": {
+   "patterns": [
+    "IA.sets_logic.P01"
+   ],
+   "skills": [
+    "IA.sets_logic.S02",
+    "IA.sets_logic.S03",
+    "IA.sets_logic.S01"
+   ]
+  },
+  "IA_2020_本試_D1_2_Q1": {
+   "patterns": [
+    "IA.sets_logic.P02",
+    "IA.sets_logic.P04"
+   ],
+   "skills": [
+    "IA.sets_logic.S04",
+    "IA.sets_logic.S03",
+    "IA.sets_logic.S07",
+    "IA.sets_logic.S01"
+   ]
+  },
+  "IA_2020_本試_D1_2_Q2": {
+   "patterns": [
+    "IA.sets_logic.P02",
+    "IA.sets_logic.P04"
+   ],
+   "skills": [
+    "IA.sets_logic.S07",
+    "IA.sets_logic.S01",
+    "IA.sets_logic.S03"
+   ]
+  },
+  "IA_2020_本試_D1_2_Q3": {
+   "patterns": [
+    "IA.sets_logic.P02",
+    "IA.sets_logic.P04"
+   ],
+   "skills": [
+    "IA.sets_logic.S03",
+    "IA.sets_logic.S07",
+    "IA.sets_logic.S01"
+   ]
+  },
+  "IA_2020_本試_D1_2_Q4": {
+   "patterns": [
+    "IA.sets_logic.P02",
+    "IA.sets_logic.P04"
+   ],
+   "skills": [
+    "IA.sets_logic.S03",
+    "IA.sets_logic.S04",
+    "IA.sets_logic.S07",
+    "IA.sets_logic.S01"
+   ]
+  },
+  "IA_2020_追試_D1_2_Q1": {
+   "patterns": [
+    "IA.sets_logic.P01",
+    "IA.sets_logic.P02",
+    "IA.sets_logic.P10"
+   ],
+   "skills": [
+    "IA.sets_logic.S02",
+    "IA.sets_logic.S03",
+    "IA.sets_logic.S08",
+    "IA.sets_logic.S01",
+    "IA.sets_logic.S05"
+   ]
+  },
+  "IA_2020_追試_D1_2_Q2": {
+   "patterns": [
+    "IA.sets_logic.P01",
+    "IA.sets_logic.P02",
+    "IA.sets_logic.P10"
+   ],
+   "skills": [
+    "IA.sets_logic.S05",
+    "IA.sets_logic.S02",
+    "IA.sets_logic.S01",
+    "IA.sets_logic.S03",
+    "IA.sets_logic.S08"
+   ]
+  },
+  "IA_2022_本試_D2_1_Q4": {
+   "patterns": [
+    "IA.sets_logic.P01",
+    "IA.sets_logic.P08"
+   ],
+   "skills": [
+    "IA.sets_logic.S02",
+    "IA.sets_logic.S05",
+    "IA.sets_logic.S13",
+    "IA.sets_logic.S10",
+    "IA.sets_logic.S01"
+   ]
+  },
+  "IA_2025_本試_D1_1_Q4": {
+   "patterns": [
+    "IA.sets_logic.P08"
+   ],
+   "skills": [
+    "IA.sets_logic.S02",
+    "IA.sets_logic.S03",
+    "IA.sets_logic.S10",
+    "IA.sets_logic.S09",
+    "IA.sets_logic.S01"
+   ]
+  },
+  "IA_2026_本試_D1_1_Q1": {
+   "patterns": [
+    "IA.sets_logic.P04"
+   ],
+   "skills": [
+    "IA.sets_logic.S07",
+    "IA.sets_logic.S01",
+    "IA.sets_logic.S03"
+   ]
+  },
+  "IA_2026_本試_D1_1_Q2": {
+   "patterns": [
+    "IA.sets_logic.P04"
+   ],
+   "skills": [
+    "IA.sets_logic.S04",
+    "IA.sets_logic.S07",
+    "IA.sets_logic.S01",
+    "IA.sets_logic.S03"
+   ]
+  },
+  "IA_2026_本試_D1_1_Q3": {
+   "patterns": [
+    "IA.sets_logic.P04"
+   ],
+   "skills": [
+    "IA.sets_logic.S07",
+    "IA.sets_logic.S05",
+    "IA.sets_logic.S01",
+    "IA.sets_logic.S03"
+   ]
+  },
+  "IA_2026_本試_D1_1_Q4": {
+   "patterns": [
+    "IA.sets_logic.P04"
+   ],
+   "skills": [
+    "IA.sets_logic.S07",
+    "IA.sets_logic.S13",
+    "IA.sets_logic.S01",
+    "IA.sets_logic.S03"
+   ]
+  },
+  "黒本2023_IA_第1回_D1_1_Q1": {
+   "patterns": [
+    "IA.sets_logic.P04"
+   ],
+   "skills": [
+    "IA.sets_logic.S03",
+    "IA.sets_logic.S02",
+    "IA.sets_logic.S07",
+    "IA.sets_logic.S01"
+   ]
+  },
+  "黒本2023_IA_第1回_D1_1_Q2": {
+   "patterns": [
+    "IA.sets_logic.P04"
+   ],
+   "skills": [
+    "IA.sets_logic.S03",
+    "IA.sets_logic.S07",
+    "IA.sets_logic.S01"
+   ]
+  },
+  "黒本2023_IA_第2回_D1_1_Q3": {
+   "patterns": [
+    "IA.sets_logic.P05"
+   ],
+   "skills": [
+    "IA.sets_logic.S03",
+    "IA.sets_logic.S13",
+    "IA.sets_logic.S01"
+   ]
+  },
+  "黒本2023_IA_第2回_D1_1_Q4": {
+   "patterns": [
+    "IA.sets_logic.P05"
+   ],
+   "skills": [
+    "IA.sets_logic.S05",
+    "IA.sets_logic.S04",
+    "IA.sets_logic.S01"
+   ]
+  },
+  "黒本2023_IA_第3回_D1_1_Q2": {
+   "patterns": [
+    "IA.sets_logic.P01",
+    "IA.sets_logic.P10"
+   ],
+   "skills": [
+    "IA.sets_logic.S02",
+    "IA.sets_logic.S05",
+    "IA.sets_logic.S01",
+    "IA.sets_logic.S08"
+   ]
+  },
+  "黒本2023_IA_第3回_D1_1_Q3": {
+   "patterns": [
+    "IA.sets_logic.P01",
+    "IA.sets_logic.P10"
+   ],
+   "skills": [
+    "IA.sets_logic.S04",
+    "IA.sets_logic.S05",
+    "IA.sets_logic.S01",
+    "IA.sets_logic.S08"
+   ]
+  },
+  "黒本2024_IA_第4回_D1_1_Q1": {
+   "patterns": [
+    "IA.sets_logic.P02",
+    "IA.sets_logic.P07"
+   ],
+   "skills": [
+    "IA.sets_logic.S08",
+    "IA.sets_logic.S09"
+   ]
+  },
+  "黒本2024_IA_第4回_D1_1_Q2": {
+   "patterns": [
+    "IA.sets_logic.P02",
+    "IA.sets_logic.P07"
+   ],
+   "skills": [
+    "IA.sets_logic.S03",
+    "IA.sets_logic.S08",
+    "IA.sets_logic.S09"
+   ]
+  },
+  "黒本2024_IA_第4回_D1_1_Q3": {
+   "patterns": [
+    "IA.sets_logic.P02",
+    "IA.sets_logic.P07"
+   ],
+   "skills": [
+    "IA.sets_logic.S03",
+    "IA.sets_logic.S02",
+    "IA.sets_logic.S05",
+    "IA.sets_logic.S09"
+   ]
+  },
+  "黒本2024_IA_第4回_D1_1_Q4": {
+   "patterns": [
+    "IA.sets_logic.P02",
+    "IA.sets_logic.P07"
+   ],
+   "skills": [
+    "IA.sets_logic.S08",
+    "IA.sets_logic.S02",
+    "IA.sets_logic.S03",
+    "IA.sets_logic.S09"
+   ]
+  },
+  "黒本2025_IA_第3回_D1_1_Q4": {
+   "patterns": [
+    "IA.sets_logic.P08"
+   ],
+   "skills": [
+    "IA.sets_logic.S02",
+    "IA.sets_logic.S03",
+    "IA.sets_logic.S10",
+    "IA.sets_logic.S01"
+   ]
+  },
+  "黒本2026_IA_第3回_D1_1_Q1": {
+   "patterns": [
+    "IA.sets_logic.P02",
+    "IA.sets_logic.P06"
+   ],
+   "skills": [
+    "IA.sets_logic.S04",
+    "IA.sets_logic.S06",
+    "IA.sets_logic.S01",
+    "IA.sets_logic.S03"
+   ]
+  },
+  "黒本2026_IA_第3回_D1_1_Q2": {
+   "patterns": [
+    "IA.sets_logic.P02",
+    "IA.sets_logic.P06"
+   ],
+   "skills": [
+    "IA.sets_logic.S02",
+    "IA.sets_logic.S03",
+    "IA.sets_logic.S01",
+    "IA.sets_logic.S06"
+   ]
+  },
+  "黒本2026_IA_第3回_D1_1_Q3": {
+   "patterns": [
+    "IA.sets_logic.P02",
+    "IA.sets_logic.P06"
+   ],
+   "skills": [
+    "IA.sets_logic.S03",
+    "IA.sets_logic.S13",
+    "IA.sets_logic.S06",
+    "IA.sets_logic.S01"
+   ]
+  }
+ }
+}
