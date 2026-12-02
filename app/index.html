@@ -450,17 +450,18 @@ async function make(kind,o){
  const t0=Date.now(),PG=prog(N,kind,t0);let prev='',txt='';const upd=()=>PG.show(prev+txt,calls);JOB.abort=()=>ctl.abort();let tk=0;
  const timer=setInterval(()=>{tk++;if(tk%12===0){PG.report(prev+txt,calls);if(reqId)rqDoc().update({hb:Date.now(),what:'このページで作成中: '+(JOB?.what||'')}).catch(()=>{});lg.el=Math.round((Date.now()-t0)/1000);lg.what=JOB?.what;flush()}else upd()},5000);upd();
  const tools=[{name:'calc',description:'数式を計算して数値を返す。使えるもの: 数字、+ - * / ^ ( )、sqrt abs sin cos tan(ラジアン) log(自然対数) log10 log2 exp pi comb(n,r) perm(n,r) fact(n)。',inputSchema:{type:'object',properties:{expr:{type:'string',description:'計算する式'}},required:['expr']},execute:({expr})=>{calls++;upd();try{return{value:calc(expr)}}catch(e){return{error:e.message}}}}];
- const good=[];let bad=0,r0=null,lastErr=null;
+ const good=[];let bad=0,r0=null,lastErr=null,noTools=false;
  for(let i=0;i<parts.length;i++){
   const pt=parts[i];
   const prompt=promptFor(i);
   try{
-   const r=await sample.json(prompt,{modelTier:S.settings.tier||'default',tools,signal:ctl.signal,cache:false,onText:({text})=>{txt=text;upd()}});
+   const r=await sample.json(prompt,{modelTier:S.settings.tier||'default',...(noTools?{}:{tools}),signal:ctl.signal,cache:false,onText:({text})=>{txt=text;upd()}});
    r0=r0||r;const items=(r?.items||[]).map(x=>({...x,choices:x.choices?.length?x.choices:null}));
    const g=items.filter(checkItem);good.push(...g);bad+=items.length-g.length;lg.ok=i+1;
   }catch(e){
    if(e?.code==='cancelled'||e?.name==='AbortError'){clearInterval(timer);lg.st='stop';if(reqId){rqDoc().delete().catch(()=>{});S.reqs=S.reqs.filter(z=>z.id!==reqId);renderReqs()}flush();JOB=null;renderJob();return}
    lastErr=e;lg.err={code:e?.code||String(e?.name||'?'),msg:String(e?.message||'').slice(0,300),len:e?.text?.length||0,tail:(e?.text||'').slice(-300),at:i+1};flush();
+   if(e?.code==='upstream_error'&&!noTools&&!e?.text){noTools=true;i--;txt='';continue}
    if(!['invalid_json','empty_completion','upstream_error'].includes(e?.code))break;
   }
   prev+=txt;txt='';
@@ -485,6 +486,7 @@ async function pollReqs(){
  if(!db)return;
  for(const r of (S.reqs||[]).filter(r=>['pending','working','done','page'].includes(r.status)&&r.id!==(JOB?.state==='run'?JOB.reqId:null))){
   let d;try{const x=await db.doc(`data/users/${uid}/req_${r.id}`).get();if(!x.exists){r.status='gone';continue}d=x.data()}catch(e){continue}
+  if(d.status==='page'&&!(JOB?.state==='run'&&JOB.reqId===r.id)){try{await db.doc(`data/users/${uid}/req_${r.id}`).update({status:'pending',what:'ページが閉じられたので予定タスクに回しました'})}catch(e){}d.status='pending';d.what='ページが閉じられたので予定タスクに回しました'}
   r.status=d.status;r.what=d.what||'';
   if(d.status==='done'){
    let res=d.result;try{if(typeof res==='string')res=JSON.parse(res)}catch(e){res=null}
