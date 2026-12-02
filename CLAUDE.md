@@ -15,7 +15,7 @@
 - 公開は Cloudflare Pages(無料)を予定。過去問・黒本由来のデータを含むのでリポジトリは非公開のまま。
 - 原本PDF・ページ画像はリポジトリに入れない(.gitignore)。
 - 学習記録・問題バンク・分析データの保存先は Google Drive。
-- キャラクター画像はユーザーが ChatGPT で生成して提供する。こちらは仕様書と仮素材のみ。
+- キャラクターは Claude Code がコード(SVG/Canvas のパーツ構成)で制作する(2026-12-02 ユーザー決定。ChatGPT画像はやめた)。質感・内部構造・可動機能・5段階の進化は docs/CHARACTER_ASSETS.md と IMAGE_GENERATION_PROMPTS.md のダンプカー仕様に従う。
 - 10MB超の黒本4回分は、ユーザーがネットワーク設定で `*.dl.dropboxusercontent.com` を許可したあと Dropbox から取得して画像で読み直す。
 
 ## 作業場所
