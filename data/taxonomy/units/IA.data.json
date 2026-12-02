@@ -1,0 +1,2496 @@
+{
+ "unit": "IA.data",
+ "name": "データの分析(数Ⅰ)",
+ "skills": [
+  {
+   "id": "IA.data.S01",
+   "name": "データ数から四分位数の位置を決める",
+   "description": "n が偶数なら半分ずつ、奇数なら中央値を除いて半分ずつに分け、それぞれの中央の順位(何番目と何番目の平均か)を即決する。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "IA-DA-S1",
+    "IA-DA-M1"
+   ],
+   "diagnostic_idea": "「47 個のデータの第1四分位数は何番目か」「40 個の場合は」を並べて答えさせる。順位だけを問い、値は問わない。"
+  },
+  {
+   "id": "IA.data.S02",
+   "name": "累積度数で中央値・四分位数が入る階級を特定する",
+   "description": "度数分布表やヒストグラムの度数を左から足し、第1四分位数・中央値・第3四分位数の順位が入る階級を探す。その階級を箱ひげ図の箱の位置と対応づける。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [
+    "IA.data.S01"
+   ],
+   "cross_skills": [
+    "X.graph_thinking"
+   ],
+   "aliases": [],
+   "diagnostic_idea": "度数が 4,9,12,8,5 の階級で n=38 のとき、Q1・中央値・Q3 が入る階級を答えさせる。"
+  },
+  {
+   "id": "IA.data.S03",
+   "name": "ヒストグラム・箱ひげ図から「言えること/言えないこと」を分ける",
+   "description": "箱ひげ図から読めるのは最小・Q1・中央値・Q3・最大だけで、平均値・個々のデータ・人数は読めない。ヒストグラムは階級ごとの度数しか分からず、平均は階級の端で上下から評価するしかない。",
+   "kind": "知識",
+   "importance": "A",
+   "depends_on": [
+    "IA.data.S01"
+   ],
+   "cross_skills": [
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "IA-DA-S15",
+    "IA-DA-M5"
+   ],
+   "diagnostic_idea": "箱ひげ図1枚を示して「次の記述が言えるか・言えないか」を 4 つ判定させる(平均・人数・中央値・範囲)。"
+  },
+  {
+   "id": "IA.data.S04",
+   "name": "外れ値の境界(1.5×四分位範囲)を計算して判定する",
+   "description": "Q1−1.5×IQR 未満、Q3+1.5×IQR 超を外れ値とし、見た目でなく数値を計算して判定する。「以上・未満」の境界の扱いに注意する。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [
+    "IA.data.S01",
+    "IA.data.S05"
+   ],
+   "cross_skills": [
+    "X.check_conditions",
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "IA-DA-S4",
+    "IA-DA-M8",
+    "IA-DA-M11",
+    "IA-DA-M12"
+   ],
+   "diagnostic_idea": "Q1=20, Q3=48 のとき外れ値になる範囲と、値 90 が外れ値かを答えさせる。"
+  },
+  {
+   "id": "IA.data.S05",
+   "name": "箱ひげ図から範囲・四分位範囲などを読み比べる",
+   "description": "範囲(最大−最小)と四分位範囲(Q3−Q1)を区別し、箱ひげ図から目盛りで読んで大小や倍数関係を比べる。",
+   "kind": "知識",
+   "importance": "B",
+   "depends_on": [
+    "IA.data.S01"
+   ],
+   "cross_skills": [
+    "X.graph_thinking"
+   ],
+   "aliases": [
+    "IA-DA-M4"
+   ],
+   "diagnostic_idea": "2 つの箱ひげ図で範囲と四分位範囲の大小が逆転している例を作り、どちらが大きいかを答えさせる。"
+  },
+  {
+   "id": "IA.data.S06",
+   "name": "データの追加・除去・変更で統計量がどう変わるか数え直す",
+   "description": "1つ除く・加えるとデータ数の偶奇が変わり四分位数の位置が変わる。「必ず減る」「必ず強まる」などの直感を使わず、実際に数え直す。",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [
+    "IA.data.S01"
+   ],
+   "cross_skills": [
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "IA-DA-S13"
+   ],
+   "diagnostic_idea": "10 個のデータから最大値を除いたとき、中央値と Q1 の位置がどう変わるかを答えさせる。"
+  },
+  {
+   "id": "IA.data.S07",
+   "name": "散布図を正しく読む(軸・向き・強さ・点の位置)",
+   "description": "縦軸と横軸、黒丸と白丸、重なった点を見落とさず、右上がりか右下がりか、点がまとまっているかを先に判定する。",
+   "kind": "読解",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [
+    "X.graph_thinking"
+   ],
+   "aliases": [
+    "IA-DA-M7"
+   ],
+   "diagnostic_idea": "散布図1枚を示し、軸のラベルを答えさせてから相関の向きと強さを判定させる。"
+  },
+  {
+   "id": "IA.data.S08",
+   "name": "散布図の補助線で差・比・積を読み取る",
+   "description": "傾き1の直線は「差が一定」、原点を通る直線は「比が一定」、反比例の曲線は「積が一定」。不等式を直線の上下に直して点を数える。",
+   "kind": "発想",
+   "importance": "A",
+   "depends_on": [
+    "IA.data.S07"
+   ],
+   "cross_skills": [
+    "X.graph_thinking"
+   ],
+   "aliases": [
+    "IA-DA-S14"
+   ],
+   "diagnostic_idea": "「y−x≧50」を満たす点を数えるため、補助線の式を書かせ、上下どちらを数えるか答えさせる。"
+  },
+  {
+   "id": "IA.data.S09",
+   "name": "複数の図表で同じ個体を対応づける",
+   "description": "共通の軸(同じ変量)をもつ2つの図から、値の同じ点を結んで同じ個体を特定する。箱ひげ図・ヒストグラムと散布図の軸を対応させる。",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [
+    "IA.data.S07"
+   ],
+   "cross_skills": [
+    "X.graph_thinking"
+   ],
+   "aliases": [
+    "IA-DA-M17"
+   ],
+   "diagnostic_idea": "図A(面積-海岸線)と図B(海岸線-島の数)を示して、同じ県の点を特定させる。"
+  },
+  {
+   "id": "IA.data.S10",
+   "name": "相関係数を定義式で計算・概算する",
+   "description": "r=共分散÷(x の標準偏差×y の標準偏差)。分母は分散ではなく標準偏差の積。値が与えられていれば掛け算と割り算で概算する。偏差=値のデータでは Σxy/√(Σx²Σy²) を使う。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "IA-DA-S3",
+    "IA-DA-M3",
+    "NEW:平均0のデータでは偏差=値として和の比で相関係数を出す"
+   ],
+   "diagnostic_idea": "s_x=3.0, s_y=2.0, 共分散=4.2 から r を出させる。分散が与えられた場合との違いも問う。"
+  },
+  {
+   "id": "IA.data.S11",
+   "name": "相関係数の符号・大きさと散布図を対応づける",
+   "description": "r の符号は共分散の符号だけで決まる。まず符号(向き)、次に大きさ(強さ)で散布図の候補を絞る。",
+   "kind": "知識",
+   "importance": "B",
+   "depends_on": [
+    "IA.data.S07",
+    "IA.data.S10"
+   ],
+   "cross_skills": [
+    "X.choice_elimination",
+    "X.graph_thinking"
+   ],
+   "aliases": [
+    "NEW:相関係数の符号は共分散の符号だけで判定する"
+   ],
+   "diagnostic_idea": "r=−0.76, 0.10, 0.98 を 3 枚の散布図に対応させる。"
+  },
+  {
+   "id": "IA.data.S12",
+   "name": "相関係数の定義に戻って極端な場合を判断する",
+   "description": "標準偏差が 0 なら r は定義できない、直線上なら ±1、層別すると相関が消えることがある。定義式の分母・分子で考える。",
+   "kind": "知識",
+   "importance": "B",
+   "depends_on": [
+    "IA.data.S10"
+   ],
+   "cross_skills": [
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "IA-DA-S12",
+    "IA-DA-M13"
+   ],
+   "diagnostic_idea": "y が一定のデータで r は定義できるかを理由つきで答えさせる。"
+  },
+  {
+   "id": "IA.data.S13",
+   "name": "1次変換 y=ax+b が平均・分散・共分散・相関係数に与える影響",
+   "description": "平均は a 倍して b を足す。分散は a² 倍、標準偏差は |a| 倍、共分散は ac 倍。相関係数は符号だけが a・c の符号で決まる。",
+   "kind": "知識",
+   "importance": "B",
+   "depends_on": [],
+   "cross_skills": [
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "IA-DA-S2",
+    "IA-DA-M2",
+    "IA-DA-M14"
+   ],
+   "diagnostic_idea": "x を 2 倍して 3 引いたとき、平均・分散・相関係数がそれぞれ何倍・何になるかを答えさせる。"
+  },
+  {
+   "id": "IA.data.S14",
+   "name": "分散の式変形(2乗の平均−平均の2乗)と誘導を使う変形",
+   "description": "偏差の展開で Σx=nx̄ を使い、「2乗の平均−平均の2乗」で分散を出す。合併データの分散や度数分布表の分散も同じ形。誘導の途中結果を代入して使う。",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [],
+   "cross_skills": [
+    "X.reuse_previous",
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "IA-DA-S5",
+    "IA-X5",
+    "IA-X3"
+   ],
+   "diagnostic_idea": "データ 1,3,5,7 の分散を定義と公式で2通りに求めさせる。"
+  },
+  {
+   "id": "IA.data.S15",
+   "name": "0/1 の2値データの平均・分散を p(1−p) で出す",
+   "description": "1 が m 個の n 個のデータでは平均 p=m/n、分散 p(1−p)。値が a,b の2値なら p(1−p)(a−b)²。",
+   "kind": "知識",
+   "importance": "B",
+   "depends_on": [
+    "IA.data.S14"
+   ],
+   "cross_skills": [
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "IA-DA-S6"
+   ],
+   "diagnostic_idea": "賛成=1、反対=0 の 10 人で賛成 3 人のときの分散を求めさせる。"
+  },
+  {
+   "id": "IA.data.S16",
+   "name": "和の変量の分散・共分散を分解して扱う",
+   "description": "z=x+y の分散は s_x²+s_y²+2s_xy。共分散は線形で、s_xw=s_xz−s_xy のように分けられる。",
+   "kind": "知識",
+   "importance": "B",
+   "depends_on": [
+    "IA.data.S14"
+   ],
+   "cross_skills": [
+    "X.reuse_previous"
+   ],
+   "aliases": [
+    "IA-DA-S7"
+   ],
+   "diagnostic_idea": "z=x+y の分散を x,y の分散と共分散で表す式を書かせる。"
+  },
+  {
+   "id": "IA.data.S17",
+   "name": "標準化(z値・偏差値)とその性質を使う",
+   "description": "標準化した変量の平均は 0、分散は 1、2乗の和は n、共分散は相関係数。偏差値=50+10×z。",
+   "kind": "知識",
+   "importance": "B",
+   "depends_on": [
+    "IA.data.S13"
+   ],
+   "cross_skills": [
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "IA-DA-S8",
+    "IA-DA-S11",
+    "IA-DA-M15"
+   ],
+   "diagnostic_idea": "標準化した変量の2乗和が n になることを分散の定義から説明させる。"
+  },
+  {
+   "id": "IA.data.S18",
+   "name": "回帰直線の傾きから共分散・標準偏差を逆算する",
+   "description": "回帰直線 y=ax+b(x の y への回帰)の傾き a=共分散÷(x の分散)。分散と標準偏差、x と y の軸を取り違えない。",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [
+    "IA.data.S10"
+   ],
+   "cross_skills": [
+    "X.back_solve"
+   ],
+   "aliases": [
+    "IA-DA-S10",
+    "IA-DA-M10"
+   ],
+   "diagnostic_idea": "a=0.8, s_x=5 のとき共分散を求めさせる(分散は 25 を使う点を確認)。"
+  },
+  {
+   "id": "IA.data.S19",
+   "name": "仮説検定:「以上」の割合を足して 5% と比べ、結論の向きを正しく書く",
+   "description": "観測値「以上」の割合を表から足し、5% 未満なら仮説を棄却、5% 以上なら棄却できない(成り立つとは限らない)。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "IA-DA-S9",
+    "IA-DA-M16"
+   ],
+   "diagnostic_idea": "表の割合から「23 人以上」の確率を足し、結論の文を選ばせる。"
+  },
+  {
+   "id": "IA.data.S20",
+   "name": "母数の異なる集団は割合で比べる",
+   "description": "人数・総数が異なるときは個数でなく割合(分子÷分母)で比べる。分子が同じなら分母が小さいほど大きい。",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [],
+   "cross_skills": [
+    "X.modeling"
+   ],
+   "aliases": [
+    "NEW:母数の異なる集団は割合で比べる"
+   ],
+   "diagnostic_idea": "P:分子7,分母8 と Q:分子7,分母20 のどちらが大きいかを分数で答えさせる。"
+  },
+  {
+   "id": "IA.data.S21",
+   "name": "度数分布表から平均・分散を出す(仮平均を使う)",
+   "description": "階級値 xᵢ=x₁+(i−1)h とおき、平均は x₁+h×(i−1 の平均)に変形して計算を軽くする。",
+   "kind": "手順",
+   "importance": "C",
+   "depends_on": [
+    "IA.data.S14"
+   ],
+   "cross_skills": [
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "NEW:仮平均を使った度数分布の平均の計算"
+   ],
+   "diagnostic_idea": "階級値 10,20,30,40 の度数 2,5,3,2 の平均を仮平均 20 を使って求めさせる。"
+  },
+  {
+   "id": "IA.data.S22",
+   "name": "「つねに」「判断できない」の設問は数えて確かめる",
+   "description": "「つねに」「変化しない」「判断できる」などの断定は直感でなく、具体値を代入し、境目を数え直して判定する。",
+   "kind": "知識",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "IA-X7",
+    "IA-DA-M6"
+   ],
+   "diagnostic_idea": "「外れ値を除くと必ず分散が減る」を反例で偽にさせる。"
+  },
+  {
+   "id": "IA.data.S23",
+   "name": "選択肢を消去法で絞る",
+   "description": "ありえない値(|r|>1)や定数倍・平行移動で変わらない量を先に消し、「すべて」「だけ」は反例 1 つで消す。",
+   "kind": "速度",
+   "importance": "C",
+   "depends_on": [],
+   "cross_skills": [
+    "X.choice_elimination"
+   ],
+   "aliases": [
+    "IA-X2"
+   ],
+   "diagnostic_idea": "4 択の相関係数の問題で、符号だけで 2 択に絞らせる。"
+  },
+  {
+   "id": "IA.data.S24",
+   "name": "相関・散らばりの条件を不等式や必要十分で処理する",
+   "description": "r の分母は正なので符号は共分散で決まる。条件を不等式にして解く、反例で必要十分を判定する。",
+   "kind": "手順",
+   "importance": "C",
+   "depends_on": [
+    "IA.data.S10"
+   ],
+   "cross_skills": [
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "IA-NL-S5",
+    "IA-NL-S6",
+    "IA-QF-S8"
+   ],
+   "diagnostic_idea": "r=4a²/(4a²+0.8)≧0.95 を a² の不等式に直して解かせる。"
+  },
+  {
+   "id": "IA.data.S25",
+   "name": "図の読み取りに時間をかけず計算マークを先に取る",
+   "description": "図の読み取りで3分を超えそうな小問は後回しにし、計算だけで解ける相関係数・分散などのマークを先に取る。",
+   "kind": "速度",
+   "importance": "C",
+   "depends_on": [],
+   "cross_skills": [
+    "X.skip_judgment"
+   ],
+   "aliases": [
+    "IA-DA-M9",
+    "x-lastmark"
+   ],
+   "diagnostic_idea": "図を使う小問と相関係数の計算小問を示し、先に解く順序とその理由を答えさせる。"
+  }
+ ],
+ "patterns": [
+  {
+   "id": "IA.data.P01",
+   "name": "ヒストグラムと箱ひげ図の対応",
+   "description": "ヒストグラムの度数から累積して Q1・中央値・Q3 の階級を決め、箱ひげ図を選ぶ。",
+   "typical_flow": "累積度数 → 5 数の入る階級 → 最小・最大の階級 → 箱ひげ図を 1 つずつ照合",
+   "key_skills": [
+    "IA.data.S02",
+    "IA.data.S01",
+    "IA.data.S03"
+   ],
+   "frequency_note": "本試6問・追試2問・黒本4問(うち新課程2025〜2問) (箱ひげ図とヒストグラムの対応は旧課程から毎年出る定番。)",
+   "question_ids": [
+    "IA_2015_本試_D3_1_Q2",
+    "IA_2016_本試_D2_3_Q1",
+    "IA_2016_追試_D2_3_Q2",
+    "IA_2017_本試_D2_2_Q3",
+    "IA_2017_追試_D2_2_Q1",
+    "IA_2019_本試_D2_2_Q1",
+    "IA_2020_本試_D2_2_Q3",
+    "IA_2021_本試_D2_2_Q2",
+    "黒本2023_IA_第3回_D2_2_Q1",
+    "黒本2023_IA_第4回_D2_2_Q2",
+    "黒本2025_IA_第3回_D2_2_Q1",
+    "黒本2025_IA_第4回_D2_2_Q2"
+   ]
+  },
+  {
+   "id": "IA.data.P02",
+   "name": "四分位数・中央値の位置と値を求める",
+   "description": "データ数から四分位数の順位を決め、表・度数分布から値や階級を読む。",
+   "typical_flow": "n を偶奇で分ける → 順位 → 値(階級)",
+   "key_skills": [
+    "IA.data.S01",
+    "IA.data.S02"
+   ],
+   "frequency_note": "本試4問・追試4問・黒本11問(うち新課程2025〜4問)",
+   "question_ids": [
+    "IA_2015_本試_D3_1_Q1",
+    "IA_2015_追試_D3_1_Q1",
+    "IA_2016_追試_D2_2_Q1",
+    "IA_2017_追試_D2_2_Q1",
+    "IA_2020_追試_D2_2_Q2",
+    "IA_2023_本試_D2_1_Q1",
+    "IA_2024_本試_D2_2_Q1",
+    "IA_2024_本試_D2_2_Q2",
+    "黒本2023_IA_第2回_D2_2_Q1",
+    "黒本2023_IA_第4回_D2_2_Q1",
+    "黒本2023_IA_第5回_D2_2_Q2",
+    "黒本2024_IA_第2回_D2_2_Q1",
+    "黒本2024_IA_第3回_D2_2_Q1",
+    "黒本2024_IA_第4回_D2_2_Q1",
+    "黒本2024_IA_第5回_D2_2_Q2",
+    "黒本2025_IA_第4回_D2_2_Q1",
+    "黒本2026_IA_第1回_D2_2_Q1",
+    "黒本2026_IA_第3回_D2_2_Q1",
+    "黒本2026_IA_第4回_D2_2_Q1"
+   ]
+  },
+  {
+   "id": "IA.data.P03",
+   "name": "箱ひげ図・ヒストグラムの記述の正誤",
+   "description": "箱ひげ図で言えること・言えないことを選択肢ごとに判定する。",
+   "typical_flow": "各選択肢が 5 数で言えるかを確認 → 言えないものを消す",
+   "key_skills": [
+    "IA.data.S03",
+    "IA.data.S22",
+    "IA.data.S23"
+   ],
+   "frequency_note": "本試9問・追試3問・黒本7問(うち新課程2025〜3問)",
+   "question_ids": [
+    "IA_2015_本試_D3_1_Q3",
+    "IA_2015_追試_D3_1_Q2",
+    "IA_2016_追試_D2_3_Q1",
+    "IA_2018_本試_D2_2_Q1",
+    "IA_2018_追試_D2_2_Q2",
+    "IA_2019_本試_D2_2_Q2",
+    "IA_2020_本試_D2_2_Q1",
+    "IA_2020_本試_D2_2_Q2",
+    "IA_2021_本試_D2_2_Q1",
+    "IA_2022_本試_D2_2_Q1",
+    "IA_2023_本試_D2_1_Q2",
+    "IA_2026_本試_D2_2_Q4",
+    "黒本2023_IA_第1回_D2_2_Q1",
+    "黒本2024_IA_第1回_D2_2_Q1",
+    "黒本2024_IA_第3回_D2_2_Q2",
+    "黒本2024_IA_第4回_D2_2_Q2",
+    "黒本2024_IA_第5回_D2_2_Q1",
+    "黒本2025_IA_第3回_D2_2_Q2",
+    "黒本2026_IA_第4回_D2_2_Q2"
+   ]
+  },
+  {
+   "id": "IA.data.P04",
+   "name": "外れ値の判定と四分位範囲",
+   "description": "1.5×IQR の境界を計算し外れ値の有無を決める。除いた後の変化も数え直す。",
+   "typical_flow": "Q1,Q3 → IQR → 境界 → 判定",
+   "key_skills": [
+    "IA.data.S04",
+    "IA.data.S01",
+    "IA.data.S05"
+   ],
+   "frequency_note": "本試3問・追試1問・黒本4問(うち新課程2025〜8問) (外れ値は新課程 2025 以降で頻出。)",
+   "question_ids": [
+    "IA_2025_本試_D2_2_Q2",
+    "IA_2026_本試_D2_2_Q3",
+    "IA_2026_本試_D2_2_Q4",
+    "IA_2026_追試_D2_2_Q1",
+    "黒本2025_IA_第1回_D2_2_Q1",
+    "黒本2025_IA_第4回_D2_2_Q2",
+    "黒本2026_IA_第1回_D2_2_Q2",
+    "黒本2026_IA_第3回_D2_2_Q3"
+   ]
+  },
+  {
+   "id": "IA.data.P05",
+   "name": "範囲・四分位範囲を読み比べる",
+   "description": "箱ひげ図の箱の幅・全体の幅を目盛りで読み、倍数や大小を比べる。",
+   "typical_flow": "目盛りで値を読む → 範囲/IQR を計算 → 比較",
+   "key_skills": [
+    "IA.data.S05",
+    "IA.data.S03"
+   ],
+   "frequency_note": "本試5問・追試3問・黒本3問(うち新課程2025〜2問)",
+   "question_ids": [
+    "IA_2015_追試_D3_1_Q2",
+    "IA_2016_追試_D2_3_Q1",
+    "IA_2018_本試_D2_2_Q1",
+    "IA_2018_追試_D2_2_Q2",
+    "IA_2019_本試_D2_2_Q2",
+    "IA_2020_本試_D2_2_Q2",
+    "IA_2021_本試_D2_2_Q1",
+    "IA_2024_本試_D2_2_Q2",
+    "黒本2023_IA_第1回_D2_2_Q1",
+    "黒本2025_IA_第3回_D2_2_Q2",
+    "黒本2026_IA_第2回_D2_2_Q1"
+   ]
+  },
+  {
+   "id": "IA.data.P06",
+   "name": "散布図の記述の正誤・相関の読み取り",
+   "description": "散布図の向き・強さ、点の数、断定表現の正誤を判定する。",
+   "typical_flow": "軸確認 → 向き → 強さ → 端の点で断定を検証",
+   "key_skills": [
+    "IA.data.S07",
+    "IA.data.S22",
+    "IA.data.S23"
+   ],
+   "frequency_note": "本試7問・追試5問・黒本8問(うち新課程2025〜8問)",
+   "question_ids": [
+    "IA_2015_追試_D3_2_Q1",
+    "IA_2016_本試_D2_2_Q1",
+    "IA_2016_本試_D2_3_Q2",
+    "IA_2017_本試_D2_2_Q1",
+    "IA_2019_追試_D2_2_Q1",
+    "IA_2021_本試_D2_2_Q3",
+    "IA_2021_追試_D2_2_Q1",
+    "IA_2022_本試_D2_2_Q4",
+    "IA_2022_追試_D2_2_Q2",
+    "IA_2025_本試_D2_2_Q1",
+    "IA_2026_本試_D2_2_Q1",
+    "IA_2026_追試_D2_2_Q3",
+    "黒本2023_IA_第3回_D2_2_Q2",
+    "黒本2023_IA_第4回_D2_2_Q3",
+    "黒本2024_IA_第1回_D2_2_Q2",
+    "黒本2025_IA_第1回_D2_2_Q2",
+    "黒本2025_IA_第3回_D2_2_Q3",
+    "黒本2025_IA_第4回_D2_2_Q3",
+    "黒本2026_IA_第2回_D2_2_Q2",
+    "黒本2026_IA_第4回_D2_2_Q3"
+   ]
+  },
+  {
+   "id": "IA.data.P07",
+   "name": "散布図の補助線(差・比・積・割合)で点を数える",
+   "description": "y=x+k、原点を通る直線、反比例の曲線を引いて条件を満たす点を数える。",
+   "typical_flow": "条件を直線の式に直す → 上下を決める → 点を数える",
+   "key_skills": [
+    "IA.data.S08",
+    "IA.data.S07"
+   ],
+   "frequency_note": "本試3問・追試1問・黒本7問(うち新課程2025〜5問) (補助線は 2020 以降ほぼ毎年。)",
+   "question_ids": [
+    "IA_2018_本試_D2_2_Q2",
+    "IA_2020_本試_D2_2_Q4",
+    "IA_2022_追試_D2_2_Q3",
+    "IA_2025_本試_D2_2_Q1",
+    "黒本2023_IA_第3回_D2_2_Q4",
+    "黒本2024_IA_第1回_D2_2_Q3",
+    "黒本2024_IA_第4回_D2_2_Q3",
+    "黒本2025_IA_第2回_D2_2_Q2",
+    "黒本2025_IA_第2回_D2_2_Q3",
+    "黒本2026_IA_第1回_D2_2_Q4",
+    "黒本2026_IA_第3回_D2_2_Q2"
+   ]
+  },
+  {
+   "id": "IA.data.P08",
+   "name": "複数の図の対応づけ(散布図・箱ひげ図・ヒストグラム)",
+   "description": "同じ個体・同じ変量を図の間で対応づけて正しい図を選ぶ。",
+   "typical_flow": "共通の軸を探す → 値を結ぶ → 候補を消す",
+   "key_skills": [
+    "IA.data.S09",
+    "IA.data.S02",
+    "IA.data.S23"
+   ],
+   "frequency_note": "本試2問・追試2問・黒本6問(うち新課程2025〜3問)",
+   "question_ids": [
+    "IA_2020_追試_D2_2_Q1",
+    "IA_2022_本試_D2_2_Q2",
+    "IA_2022_追試_D2_2_Q2",
+    "IA_2024_本試_D2_2_Q4",
+    "黒本2024_IA_第2回_D2_2_Q4",
+    "黒本2024_IA_第3回_D2_2_Q3",
+    "黒本2024_IA_第5回_D2_2_Q3",
+    "黒本2025_IA_第2回_D2_2_Q1",
+    "黒本2026_IA_第1回_D2_2_Q3",
+    "黒本2026_IA_第3回_D2_2_Q4"
+   ]
+  },
+  {
+   "id": "IA.data.P09",
+   "name": "相関係数を定義式で計算する",
+   "description": "表の共分散・標準偏差から r を概算する。",
+   "typical_flow": "定義式 → 標準偏差の積 → 割り算で概算",
+   "key_skills": [
+    "IA.data.S10",
+    "IA.data.S25"
+   ],
+   "frequency_note": "本試4問・追試6問・黒本7問(うち新課程2025〜4問) (ほぼ毎年、表から代入する形。)",
+   "question_ids": [
+    "IA_2015_本試_D3_2_Q1",
+    "IA_2017_追試_D2_2_Q2",
+    "IA_2018_追試_D2_2_Q1",
+    "IA_2019_追試_D2_2_Q1",
+    "IA_2022_本試_D2_2_Q3",
+    "IA_2022_追試_D2_2_Q1",
+    "IA_2023_本試_D2_1_Q4",
+    "IA_2025_追試_D2_2_Q3",
+    "IA_2026_本試_D2_2_Q2",
+    "IA_2026_追試_D2_2_Q4",
+    "黒本2023_IA_第1回_D2_2_Q2",
+    "黒本2023_IA_第4回_D2_2_Q4",
+    "黒本2024_IA_第1回_D2_2_Q4",
+    "黒本2024_IA_第2回_D2_2_Q2",
+    "黒本2024_IA_第3回_D2_2_Q4",
+    "黒本2024_IA_第5回_D2_2_Q4",
+    "黒本2025_IA_第3回_D2_2_Q4"
+   ]
+  },
+  {
+   "id": "IA.data.P10",
+   "name": "相関係数と散布図の対応",
+   "description": "相関係数の値や符号から散布図を選ぶ。",
+   "typical_flow": "符号 → 強さ → 候補を消す",
+   "key_skills": [
+    "IA.data.S11",
+    "IA.data.S10",
+    "IA.data.S23"
+   ],
+   "frequency_note": "本試1問・追試2問・黒本4問(うち新課程2025〜1問)",
+   "question_ids": [
+    "IA_2016_追試_D2_4_Q1",
+    "IA_2018_追試_D2_2_Q4",
+    "IA_2019_本試_D2_2_Q4",
+    "黒本2023_IA_第2回_D2_2_Q2",
+    "黒本2023_IA_第5回_D2_2_Q3",
+    "黒本2024_IA_第4回_D2_2_Q4",
+    "黒本2026_IA_第2回_D2_2_Q3"
+   ]
+  },
+  {
+   "id": "IA.data.P11",
+   "name": "相関係数の定義・極端な場合・層別・符号",
+   "description": "標準偏差が 0、定数、層別での相関の消失、負の相関の意味など。",
+   "typical_flow": "定義に戻る → 極端な場合を調べる",
+   "key_skills": [
+    "IA.data.S12",
+    "IA.data.S11"
+   ],
+   "frequency_note": "本試0問・追試3問・黒本2問(うち新課程2025〜4問)",
+   "question_ids": [
+    "IA_2025_追試_D2_2_Q1",
+    "IA_2025_追試_D2_2_Q2",
+    "IA_2025_追試_D2_2_Q4",
+    "黒本2023_IA_第2回_D2_2_Q3",
+    "黒本2025_IA_第4回_D2_2_Q4"
+   ]
+  },
+  {
+   "id": "IA.data.P12",
+   "name": "変量変換が統計量に与える影響",
+   "description": "定数倍・平行移動・単位変換、y→100−y が平均・分散・相関に与える影響。",
+   "typical_flow": "a,b の役割を分ける → 公式を適用",
+   "key_skills": [
+    "IA.data.S13"
+   ],
+   "frequency_note": "本試3問・追試4問・黒本4問(うち新課程2025〜1問)",
+   "question_ids": [
+    "IA_2016_本試_D2_3_Q3",
+    "IA_2016_追試_D2_4_Q2",
+    "IA_2017_本試_D2_2_Q2",
+    "IA_2017_追試_D2_2_Q3",
+    "IA_2018_追試_D2_2_Q3",
+    "IA_2021_本試_D2_2_Q4",
+    "IA_2022_追試_D2_2_Q4",
+    "黒本2023_IA_第3回_D2_2_Q3",
+    "黒本2024_IA_第3回_D2_2_Q4",
+    "黒本2024_IA_第5回_D2_2_Q5",
+    "黒本2026_IA_第1回_D2_2_Q5"
+   ]
+  },
+  {
+   "id": "IA.data.P13",
+   "name": "標準化と偏差値",
+   "description": "標準化後の平均・分散・2乗和・散布図の形を使う。",
+   "typical_flow": "z=(x−x̄)/s → 平均0・分散1 → 性質を適用",
+   "key_skills": [
+    "IA.data.S17",
+    "IA.data.S13"
+   ],
+   "frequency_note": "本試3問・追試1問・黒本2問(うち新課程2025〜2問)",
+   "question_ids": [
+    "IA_2017_追試_D2_2_Q3",
+    "IA_2019_本試_D2_2_Q3",
+    "IA_2019_本試_D2_2_Q4",
+    "IA_2024_本試_D2_2_Q3",
+    "黒本2026_IA_第2回_D2_2_Q4",
+    "黒本2026_IA_第4回_D2_2_Q4"
+   ]
+  },
+  {
+   "id": "IA.data.P14",
+   "name": "分散の式変形・合併分散・度数分布の分散",
+   "description": "偏差の展開や合併データの分散を誘導に従って計算する。",
+   "typical_flow": "展開 → Σx=nx̄ を代入 → 公式にまとめる",
+   "key_skills": [
+    "IA.data.S14",
+    "IA.data.S16",
+    "IA.data.S21"
+   ],
+   "frequency_note": "本試2問・追試4問・黒本0問(うち新課程2025〜0問)",
+   "question_ids": [
+    "IA_2017_追試_D2_3_Q1",
+    "IA_2017_追試_D2_3_Q2",
+    "IA_2018_本試_D2_2_Q3",
+    "IA_2021_追試_D2_2_Q3",
+    "IA_2021_追試_D2_2_Q4",
+    "IA_2023_本試_D2_1_Q3"
+   ]
+  },
+  {
+   "id": "IA.data.P15",
+   "name": "2値(0/1)データの平均・分散",
+   "description": "賛成=1などのデータの平均・分散を m,n で表す。",
+   "typical_flow": "和=個数 → 平均 p → 分散 p(1−p)",
+   "key_skills": [
+    "IA.data.S15",
+    "IA.data.S14"
+   ],
+   "frequency_note": "本試0問・追試5問・黒本0問(うち新課程2025〜0問)",
+   "question_ids": [
+    "IA_2023_追試_D2_2_Q1",
+    "IA_2023_追試_D2_2_Q2",
+    "IA_2023_追試_D2_2_Q3",
+    "IA_2024_追試_D2_2_Q3",
+    "IA_2024_追試_D2_2_Q4"
+   ]
+  },
+  {
+   "id": "IA.data.P16",
+   "name": "和の変量の分散・共分散",
+   "description": "z=x+y の分散・共分散を分解して計算する。",
+   "typical_flow": "z の偏差を和に分ける → 2乗して平均",
+   "key_skills": [
+    "IA.data.S16",
+    "IA.data.S14"
+   ],
+   "frequency_note": "本試1問・追試0問・黒本2問(うち新課程2025〜1問)",
+   "question_ids": [
+    "IA_2025_本試_D2_2_Q3",
+    "黒本2023_IA_第1回_D2_2_Q3",
+    "黒本2024_IA_第4回_D2_2_Q5"
+   ]
+  },
+  {
+   "id": "IA.data.P17",
+   "name": "データの追加・除去・変更による統計量の変化",
+   "description": "1点の追加・除去、全員が下がった場合の順位値の変化、追加点で相関がどう変わるか。",
+   "typical_flow": "データ数の偶奇 → 位置を数え直す → 再計算",
+   "key_skills": [
+    "IA.data.S06",
+    "IA.data.S14",
+    "IA.data.S22"
+   ],
+   "frequency_note": "本試1問・追試8問・黒本0問(うち新課程2025〜1問)",
+   "question_ids": [
+    "IA_2015_本試_D3_1_Q3",
+    "IA_2020_追試_D2_2_Q3",
+    "IA_2023_追試_D2_3_Q1",
+    "IA_2023_追試_D2_3_Q2",
+    "IA_2023_追試_D2_3_Q3",
+    "IA_2023_追試_D2_3_Q4",
+    "IA_2024_追試_D2_2_Q1",
+    "IA_2024_追試_D2_2_Q2",
+    "IA_2026_追試_D2_2_Q2"
+   ]
+  },
+  {
+   "id": "IA.data.P18",
+   "name": "回帰直線・共分散と標準偏差の逆算",
+   "description": "r や回帰直線の傾きから標準偏差・共分散を逆算する。",
+   "typical_flow": "定義式を変形 → 未知数を 1 つに絞る",
+   "key_skills": [
+    "IA.data.S18",
+    "IA.data.S10"
+   ],
+   "frequency_note": "本試0問・追試1問・黒本3問(うち新課程2025〜2問)",
+   "question_ids": [
+    "IA_2020_追試_D2_2_Q4",
+    "黒本2024_IA_第2回_D2_2_Q3",
+    "黒本2025_IA_第2回_D2_2_Q4",
+    "黒本2026_IA_第3回_D2_2_Q5"
+   ]
+  },
+  {
+   "id": "IA.data.P19",
+   "name": "仮説検定",
+   "description": "観測値以上の割合を足して 5% と比べ、結論を選ぶ。",
+   "typical_flow": "仮説 → 以上を足す → 5% と比較 → 結論",
+   "key_skills": [
+    "IA.data.S19"
+   ],
+   "frequency_note": "本試1問・追試0問・黒本6問(うち新課程2025〜7問) (仮説検定は新課程 2025 から新出。)",
+   "question_ids": [
+    "IA_2025_本試_D2_2_Q4",
+    "黒本2025_IA_第1回_D2_2_Q3",
+    "黒本2025_IA_第3回_D2_3_Q1",
+    "黒本2025_IA_第4回_D2_3_Q1",
+    "黒本2025_IA_第4回_D2_3_Q2",
+    "黒本2026_IA_第2回_D2_2_Q5",
+    "黒本2026_IA_第4回_D2_2_Q5"
+   ]
+  },
+  {
+   "id": "IA.data.P20",
+   "name": "割合で比べる・割合の調べ方",
+   "description": "母数が違う集団を割合で比べ、割合を調べる式を選ぶ。",
+   "typical_flow": "分子・分母を確認 → 割合に直す → 比較",
+   "key_skills": [
+    "IA.data.S20",
+    "IA.data.S23"
+   ],
+   "frequency_note": "本試1問・追試2問・黒本0問(うち新課程2025〜1問)",
+   "question_ids": [
+    "IA_2015_追試_D3_2_Q2",
+    "IA_2021_追試_D2_2_Q2",
+    "IA_2026_本試_D2_2_Q5"
+   ]
+  },
+  {
+   "id": "IA.data.P21",
+   "name": "相関・散らばりの条件を不等式や必要十分で処理する",
+   "description": "r の範囲を不等式で求める、標準偏差・四分位数の条件の必要十分を調べる。",
+   "typical_flow": "式を不等式に直す → 解く / 反例を探す",
+   "key_skills": [
+    "IA.data.S24",
+    "IA.data.S12"
+   ],
+   "frequency_note": "本試0問・追試1問・黒本1問(うち新課程2025〜0問)",
+   "question_ids": [
+    "IA_2023_追試_D2_3_Q4",
+    "黒本2023_IA_第5回_D2_2_Q1"
+   ]
+  }
+ ],
+ "question_map": {
+  "IA_2015_本試_D3_1_Q1": {
+   "patterns": [
+    "IA.data.P02"
+   ],
+   "skills": [
+    "IA.data.S01"
+   ]
+  },
+  "IA_2015_本試_D3_1_Q2": {
+   "patterns": [
+    "IA.data.P01"
+   ],
+   "skills": [
+    "IA.data.S02",
+    "IA.data.S03"
+   ]
+  },
+  "IA_2015_本試_D3_1_Q3": {
+   "patterns": [
+    "IA.data.P03",
+    "IA.data.P17"
+   ],
+   "skills": [
+    "IA.data.S06",
+    "IA.data.S03"
+   ]
+  },
+  "IA_2015_本試_D3_2_Q1": {
+   "patterns": [
+    "IA.data.P09"
+   ],
+   "skills": [
+    "IA.data.S10"
+   ]
+  },
+  "IA_2015_追試_D3_1_Q1": {
+   "patterns": [
+    "IA.data.P02"
+   ],
+   "skills": [
+    "IA.data.S01"
+   ]
+  },
+  "IA_2015_追試_D3_1_Q2": {
+   "patterns": [
+    "IA.data.P03",
+    "IA.data.P05"
+   ],
+   "skills": [
+    "IA.data.S05",
+    "IA.data.S01",
+    "X.choice_elimination"
+   ]
+  },
+  "IA_2015_追試_D3_2_Q1": {
+   "patterns": [
+    "IA.data.P06"
+   ],
+   "skills": [
+    "IA.data.S07",
+    "X.choice_elimination"
+   ]
+  },
+  "IA_2015_追試_D3_2_Q2": {
+   "patterns": [
+    "IA.data.P20"
+   ],
+   "skills": [
+    "IA.data.S20",
+    "X.choice_elimination"
+   ]
+  },
+  "IA_2016_本試_D2_2_Q1": {
+   "patterns": [
+    "IA.data.P06"
+   ],
+   "skills": [
+    "IA.data.S07",
+    "X.choice_elimination"
+   ]
+  },
+  "IA_2016_本試_D2_3_Q1": {
+   "patterns": [
+    "IA.data.P01"
+   ],
+   "skills": [
+    "IA.data.S02",
+    "IA.data.S03",
+    "IA.data.S01"
+   ]
+  },
+  "IA_2016_本試_D2_3_Q2": {
+   "patterns": [
+    "IA.data.P06"
+   ],
+   "skills": [
+    "IA.data.S07",
+    "IA.data.S11"
+   ]
+  },
+  "IA_2016_本試_D2_3_Q3": {
+   "patterns": [
+    "IA.data.P12"
+   ],
+   "skills": [
+    "IA.data.S13"
+   ]
+  },
+  "IA_2016_追試_D2_2_Q1": {
+   "patterns": [
+    "IA.data.P02"
+   ],
+   "skills": [
+    "IA.data.S01",
+    "IA.data.S02"
+   ]
+  },
+  "IA_2016_追試_D2_3_Q1": {
+   "patterns": [
+    "IA.data.P03",
+    "IA.data.P05"
+   ],
+   "skills": [
+    "IA.data.S03",
+    "IA.data.S05",
+    "X.choice_elimination"
+   ]
+  },
+  "IA_2016_追試_D2_3_Q2": {
+   "patterns": [
+    "IA.data.P01"
+   ],
+   "skills": [
+    "IA.data.S02",
+    "IA.data.S01",
+    "X.choice_elimination"
+   ]
+  },
+  "IA_2016_追試_D2_4_Q1": {
+   "patterns": [
+    "IA.data.P10"
+   ],
+   "skills": [
+    "IA.data.S11",
+    "IA.data.S10",
+    "X.choice_elimination"
+   ]
+  },
+  "IA_2016_追試_D2_4_Q2": {
+   "patterns": [
+    "IA.data.P12"
+   ],
+   "skills": [
+    "IA.data.S13"
+   ]
+  },
+  "IA_2017_本試_D2_2_Q1": {
+   "patterns": [
+    "IA.data.P06"
+   ],
+   "skills": [
+    "IA.data.S07",
+    "IA.data.S03",
+    "IA.data.S22"
+   ]
+  },
+  "IA_2017_本試_D2_2_Q2": {
+   "patterns": [
+    "IA.data.P12"
+   ],
+   "skills": [
+    "IA.data.S13"
+   ]
+  },
+  "IA_2017_本試_D2_2_Q3": {
+   "patterns": [
+    "IA.data.P01"
+   ],
+   "skills": [
+    "IA.data.S02",
+    "IA.data.S03"
+   ]
+  },
+  "IA_2017_追試_D2_2_Q1": {
+   "patterns": [
+    "IA.data.P01",
+    "IA.data.P02"
+   ],
+   "skills": [
+    "IA.data.S01",
+    "IA.data.S02"
+   ]
+  },
+  "IA_2017_追試_D2_2_Q2": {
+   "patterns": [
+    "IA.data.P09"
+   ],
+   "skills": [
+    "IA.data.S10",
+    "IA.data.S07"
+   ]
+  },
+  "IA_2017_追試_D2_2_Q3": {
+   "patterns": [
+    "IA.data.P13",
+    "IA.data.P12"
+   ],
+   "skills": [
+    "IA.data.S17",
+    "IA.data.S13"
+   ]
+  },
+  "IA_2017_追試_D2_3_Q1": {
+   "patterns": [
+    "IA.data.P14"
+   ],
+   "skills": [
+    "IA.data.S14",
+    "IA.data.S16"
+   ]
+  },
+  "IA_2017_追試_D2_3_Q2": {
+   "patterns": [
+    "IA.data.P14"
+   ],
+   "skills": [
+    "IA.data.S14",
+    "IA.data.S16"
+   ]
+  },
+  "IA_2018_本試_D2_2_Q1": {
+   "patterns": [
+    "IA.data.P03",
+    "IA.data.P05"
+   ],
+   "skills": [
+    "IA.data.S03",
+    "IA.data.S05",
+    "IA.data.S01"
+   ]
+  },
+  "IA_2018_本試_D2_2_Q2": {
+   "patterns": [
+    "IA.data.P07"
+   ],
+   "skills": [
+    "IA.data.S08",
+    "IA.data.S25"
+   ]
+  },
+  "IA_2018_本試_D2_2_Q3": {
+   "patterns": [
+    "IA.data.P14"
+   ],
+   "skills": [
+    "IA.data.S14",
+    "IA.data.S16",
+    "X.reuse_previous"
+   ]
+  },
+  "IA_2018_追試_D2_2_Q1": {
+   "patterns": [
+    "IA.data.P09"
+   ],
+   "skills": [
+    "IA.data.S10"
+   ]
+  },
+  "IA_2018_追試_D2_2_Q2": {
+   "patterns": [
+    "IA.data.P03",
+    "IA.data.P05"
+   ],
+   "skills": [
+    "IA.data.S03",
+    "IA.data.S05",
+    "IA.data.S01",
+    "X.choice_elimination"
+   ]
+  },
+  "IA_2018_追試_D2_2_Q3": {
+   "patterns": [
+    "IA.data.P12"
+   ],
+   "skills": [
+    "IA.data.S13",
+    "X.choice_elimination"
+   ]
+  },
+  "IA_2018_追試_D2_2_Q4": {
+   "patterns": [
+    "IA.data.P10"
+   ],
+   "skills": [
+    "IA.data.S11",
+    "X.choice_elimination"
+   ]
+  },
+  "IA_2019_本試_D2_2_Q1": {
+   "patterns": [
+    "IA.data.P01"
+   ],
+   "skills": [
+    "IA.data.S02",
+    "IA.data.S03",
+    "IA.data.S01"
+   ]
+  },
+  "IA_2019_本試_D2_2_Q2": {
+   "patterns": [
+    "IA.data.P03",
+    "IA.data.P05"
+   ],
+   "skills": [
+    "IA.data.S05",
+    "IA.data.S03"
+   ]
+  },
+  "IA_2019_本試_D2_2_Q3": {
+   "patterns": [
+    "IA.data.P13"
+   ],
+   "skills": [
+    "IA.data.S17"
+   ]
+  },
+  "IA_2019_本試_D2_2_Q4": {
+   "patterns": [
+    "IA.data.P13",
+    "IA.data.P10"
+   ],
+   "skills": [
+    "IA.data.S17",
+    "IA.data.S11"
+   ]
+  },
+  "IA_2019_追試_D2_2_Q1": {
+   "patterns": [
+    "IA.data.P06",
+    "IA.data.P09"
+   ],
+   "skills": [
+    "IA.data.S07",
+    "IA.data.S10",
+    "IA.data.S25"
+   ]
+  },
+  "IA_2020_本試_D2_2_Q1": {
+   "patterns": [
+    "IA.data.P03"
+   ],
+   "skills": [
+    "IA.data.S01",
+    "IA.data.S22",
+    "IA.data.S03"
+   ]
+  },
+  "IA_2020_本試_D2_2_Q2": {
+   "patterns": [
+    "IA.data.P03",
+    "IA.data.P05"
+   ],
+   "skills": [
+    "IA.data.S03",
+    "IA.data.S05",
+    "IA.data.S22"
+   ]
+  },
+  "IA_2020_本試_D2_2_Q3": {
+   "patterns": [
+    "IA.data.P01"
+   ],
+   "skills": [
+    "IA.data.S02",
+    "IA.data.S01",
+    "IA.data.S03"
+   ]
+  },
+  "IA_2020_本試_D2_2_Q4": {
+   "patterns": [
+    "IA.data.P07"
+   ],
+   "skills": [
+    "IA.data.S08"
+   ]
+  },
+  "IA_2020_追試_D2_2_Q1": {
+   "patterns": [
+    "IA.data.P08"
+   ],
+   "skills": [
+    "IA.data.S09",
+    "IA.data.S03",
+    "IA.data.S02"
+   ]
+  },
+  "IA_2020_追試_D2_2_Q2": {
+   "patterns": [
+    "IA.data.P02"
+   ],
+   "skills": [
+    "IA.data.S01",
+    "IA.data.S02"
+   ]
+  },
+  "IA_2020_追試_D2_2_Q3": {
+   "patterns": [
+    "IA.data.P17"
+   ],
+   "skills": [
+    "IA.data.S06",
+    "IA.data.S07"
+   ]
+  },
+  "IA_2020_追試_D2_2_Q4": {
+   "patterns": [
+    "IA.data.P18"
+   ],
+   "skills": [
+    "IA.data.S18",
+    "IA.data.S10"
+   ]
+  },
+  "IA_2021_本試_D2_2_Q1": {
+   "patterns": [
+    "IA.data.P03",
+    "IA.data.P05"
+   ],
+   "skills": [
+    "IA.data.S03",
+    "IA.data.S05",
+    "IA.data.S22"
+   ]
+  },
+  "IA_2021_本試_D2_2_Q2": {
+   "patterns": [
+    "IA.data.P01"
+   ],
+   "skills": [
+    "IA.data.S02",
+    "IA.data.S01"
+   ]
+  },
+  "IA_2021_本試_D2_2_Q3": {
+   "patterns": [
+    "IA.data.P06"
+   ],
+   "skills": [
+    "IA.data.S07",
+    "IA.data.S11",
+    "IA.data.S10"
+   ]
+  },
+  "IA_2021_本試_D2_2_Q4": {
+   "patterns": [
+    "IA.data.P12"
+   ],
+   "skills": [
+    "IA.data.S13",
+    "IA.data.S07"
+   ]
+  },
+  "IA_2021_追試_D2_2_Q1": {
+   "patterns": [
+    "IA.data.P06"
+   ],
+   "skills": [
+    "IA.data.S07",
+    "IA.data.S10",
+    "IA.data.S05"
+   ]
+  },
+  "IA_2021_追試_D2_2_Q2": {
+   "patterns": [
+    "IA.data.P20"
+   ],
+   "skills": [
+    "IA.data.S21"
+   ]
+  },
+  "IA_2021_追試_D2_2_Q3": {
+   "patterns": [
+    "IA.data.P14"
+   ],
+   "skills": [
+    "IA.data.S14"
+   ]
+  },
+  "IA_2021_追試_D2_2_Q4": {
+   "patterns": [
+    "IA.data.P14"
+   ],
+   "skills": [
+    "IA.data.S14"
+   ]
+  },
+  "IA_2022_本試_D2_2_Q1": {
+   "patterns": [
+    "IA.data.P03"
+   ],
+   "skills": [
+    "IA.data.S03",
+    "IA.data.S01",
+    "IA.data.S05"
+   ]
+  },
+  "IA_2022_本試_D2_2_Q2": {
+   "patterns": [
+    "IA.data.P08"
+   ],
+   "skills": [
+    "IA.data.S09",
+    "X.choice_elimination"
+   ]
+  },
+  "IA_2022_本試_D2_2_Q3": {
+   "patterns": [
+    "IA.data.P09"
+   ],
+   "skills": [
+    "IA.data.S10"
+   ]
+  },
+  "IA_2022_本試_D2_2_Q4": {
+   "patterns": [
+    "IA.data.P06"
+   ],
+   "skills": [
+    "IA.data.S07",
+    "IA.data.S11",
+    "X.choice_elimination"
+   ]
+  },
+  "IA_2022_追試_D2_2_Q1": {
+   "patterns": [
+    "IA.data.P09"
+   ],
+   "skills": [
+    "IA.data.S10",
+    "X.calc_accuracy"
+   ]
+  },
+  "IA_2022_追試_D2_2_Q2": {
+   "patterns": [
+    "IA.data.P08",
+    "IA.data.P06"
+   ],
+   "skills": [
+    "IA.data.S09",
+    "IA.data.S03",
+    "IA.data.S22"
+   ]
+  },
+  "IA_2022_追試_D2_2_Q3": {
+   "patterns": [
+    "IA.data.P07"
+   ],
+   "skills": [
+    "IA.data.S08",
+    "IA.data.S05",
+    "IA.data.S22"
+   ]
+  },
+  "IA_2022_追試_D2_2_Q4": {
+   "patterns": [
+    "IA.data.P12"
+   ],
+   "skills": [
+    "IA.data.S13",
+    "IA.data.S10"
+   ]
+  },
+  "IA_2023_本試_D2_1_Q1": {
+   "patterns": [
+    "IA.data.P02"
+   ],
+   "skills": [
+    "IA.data.S01",
+    "IA.data.S02"
+   ]
+  },
+  "IA_2023_本試_D2_1_Q2": {
+   "patterns": [
+    "IA.data.P03"
+   ],
+   "skills": [
+    "IA.data.S03",
+    "X.choice_elimination"
+   ]
+  },
+  "IA_2023_本試_D2_1_Q3": {
+   "patterns": [
+    "IA.data.P14"
+   ],
+   "skills": [
+    "IA.data.S14"
+   ]
+  },
+  "IA_2023_本試_D2_1_Q4": {
+   "patterns": [
+    "IA.data.P09"
+   ],
+   "skills": [
+    "IA.data.S10"
+   ]
+  },
+  "IA_2023_追試_D2_2_Q1": {
+   "patterns": [
+    "IA.data.P15"
+   ],
+   "skills": [
+    "IA.data.S15"
+   ]
+  },
+  "IA_2023_追試_D2_2_Q2": {
+   "patterns": [
+    "IA.data.P15"
+   ],
+   "skills": [
+    "IA.data.S15",
+    "IA.data.S14"
+   ]
+  },
+  "IA_2023_追試_D2_2_Q3": {
+   "patterns": [
+    "IA.data.P15"
+   ],
+   "skills": [
+    "IA.data.S15",
+    "IA.data.S14"
+   ]
+  },
+  "IA_2023_追試_D2_3_Q1": {
+   "patterns": [
+    "IA.data.P17"
+   ],
+   "skills": [
+    "IA.data.S06"
+   ]
+  },
+  "IA_2023_追試_D2_3_Q2": {
+   "patterns": [
+    "IA.data.P17"
+   ],
+   "skills": [
+    "IA.data.S06",
+    "IA.data.S13"
+   ]
+  },
+  "IA_2023_追試_D2_3_Q3": {
+   "patterns": [
+    "IA.data.P17"
+   ],
+   "skills": [
+    "IA.data.S14",
+    "IA.data.S17",
+    "IA.data.S06"
+   ]
+  },
+  "IA_2023_追試_D2_3_Q4": {
+   "patterns": [
+    "IA.data.P17",
+    "IA.data.P21"
+   ],
+   "skills": [
+    "IA.data.S10",
+    "IA.data.S24",
+    "IA.data.S06"
+   ]
+  },
+  "IA_2024_本試_D2_2_Q1": {
+   "patterns": [
+    "IA.data.P02"
+   ],
+   "skills": [
+    "IA.data.S01",
+    "IA.data.S02",
+    "IA.data.S03"
+   ]
+  },
+  "IA_2024_本試_D2_2_Q2": {
+   "patterns": [
+    "IA.data.P02",
+    "IA.data.P05"
+   ],
+   "skills": [
+    "IA.data.S01",
+    "IA.data.S05",
+    "IA.data.S02"
+   ]
+  },
+  "IA_2024_本試_D2_2_Q3": {
+   "patterns": [
+    "IA.data.P13"
+   ],
+   "skills": [
+    "IA.data.S17"
+   ]
+  },
+  "IA_2024_本試_D2_2_Q4": {
+   "patterns": [
+    "IA.data.P08"
+   ],
+   "skills": [
+    "IA.data.S09",
+    "IA.data.S07",
+    "IA.data.S25"
+   ]
+  },
+  "IA_2024_追試_D2_2_Q1": {
+   "patterns": [
+    "IA.data.P17"
+   ],
+   "skills": [
+    "IA.data.S06",
+    "IA.data.S14"
+   ]
+  },
+  "IA_2024_追試_D2_2_Q2": {
+   "patterns": [
+    "IA.data.P17"
+   ],
+   "skills": [
+    "IA.data.S06",
+    "X.reuse_previous"
+   ]
+  },
+  "IA_2024_追試_D2_2_Q3": {
+   "patterns": [
+    "IA.data.P15"
+   ],
+   "skills": [
+    "IA.data.S15"
+   ]
+  },
+  "IA_2024_追試_D2_2_Q4": {
+   "patterns": [
+    "IA.data.P15"
+   ],
+   "skills": [
+    "IA.data.S15",
+    "X.choice_elimination"
+   ]
+  },
+  "IA_2025_本試_D2_2_Q1": {
+   "patterns": [
+    "IA.data.P06",
+    "IA.data.P07"
+   ],
+   "skills": [
+    "IA.data.S07",
+    "IA.data.S08",
+    "IA.data.S22"
+   ]
+  },
+  "IA_2025_本試_D2_2_Q2": {
+   "patterns": [
+    "IA.data.P04"
+   ],
+   "skills": [
+    "IA.data.S04",
+    "IA.data.S01"
+   ]
+  },
+  "IA_2025_本試_D2_2_Q3": {
+   "patterns": [
+    "IA.data.P16"
+   ],
+   "skills": [
+    "IA.data.S16"
+   ]
+  },
+  "IA_2025_本試_D2_2_Q4": {
+   "patterns": [
+    "IA.data.P19"
+   ],
+   "skills": [
+    "IA.data.S19"
+   ]
+  },
+  "IA_2025_追試_D2_2_Q1": {
+   "patterns": [
+    "IA.data.P11"
+   ],
+   "skills": [
+    "IA.data.S12",
+    "IA.data.S11"
+   ]
+  },
+  "IA_2025_追試_D2_2_Q2": {
+   "patterns": [
+    "IA.data.P11"
+   ],
+   "skills": [
+    "IA.data.S12",
+    "IA.data.S07"
+   ]
+  },
+  "IA_2025_追試_D2_2_Q3": {
+   "patterns": [
+    "IA.data.P09"
+   ],
+   "skills": [
+    "IA.data.S10",
+    "IA.data.S14"
+   ]
+  },
+  "IA_2025_追試_D2_2_Q4": {
+   "patterns": [
+    "IA.data.P11"
+   ],
+   "skills": [
+    "IA.data.S11",
+    "IA.data.S06"
+   ]
+  },
+  "IA_2026_本試_D2_2_Q1": {
+   "patterns": [
+    "IA.data.P06"
+   ],
+   "skills": [
+    "IA.data.S07",
+    "X.choice_elimination"
+   ]
+  },
+  "IA_2026_本試_D2_2_Q2": {
+   "patterns": [
+    "IA.data.P09"
+   ],
+   "skills": [
+    "IA.data.S10"
+   ]
+  },
+  "IA_2026_本試_D2_2_Q3": {
+   "patterns": [
+    "IA.data.P04"
+   ],
+   "skills": [
+    "IA.data.S04"
+   ]
+  },
+  "IA_2026_本試_D2_2_Q4": {
+   "patterns": [
+    "IA.data.P03",
+    "IA.data.P04"
+   ],
+   "skills": [
+    "IA.data.S04",
+    "IA.data.S03"
+   ]
+  },
+  "IA_2026_本試_D2_2_Q5": {
+   "patterns": [
+    "IA.data.P20"
+   ],
+   "skills": [
+    "IA.data.S20"
+   ]
+  },
+  "IA_2026_追試_D2_2_Q1": {
+   "patterns": [
+    "IA.data.P04"
+   ],
+   "skills": [
+    "IA.data.S04",
+    "IA.data.S01"
+   ]
+  },
+  "IA_2026_追試_D2_2_Q2": {
+   "patterns": [
+    "IA.data.P17"
+   ],
+   "skills": [
+    "IA.data.S06",
+    "IA.data.S01"
+   ]
+  },
+  "IA_2026_追試_D2_2_Q3": {
+   "patterns": [
+    "IA.data.P06"
+   ],
+   "skills": [
+    "IA.data.S07",
+    "X.choice_elimination"
+   ]
+  },
+  "IA_2026_追試_D2_2_Q4": {
+   "patterns": [
+    "IA.data.P09"
+   ],
+   "skills": [
+    "IA.data.S10"
+   ]
+  },
+  "黒本2023_IA_第1回_D2_2_Q1": {
+   "patterns": [
+    "IA.data.P03",
+    "IA.data.P05"
+   ],
+   "skills": [
+    "IA.data.S05",
+    "IA.data.S03",
+    "IA.data.S01",
+    "X.choice_elimination"
+   ]
+  },
+  "黒本2023_IA_第1回_D2_2_Q2": {
+   "patterns": [
+    "IA.data.P09"
+   ],
+   "skills": [
+    "IA.data.S10",
+    "IA.data.S12"
+   ]
+  },
+  "黒本2023_IA_第1回_D2_2_Q3": {
+   "patterns": [
+    "IA.data.P16"
+   ],
+   "skills": [
+    "IA.data.S16",
+    "IA.data.S13"
+   ]
+  },
+  "黒本2023_IA_第2回_D2_2_Q1": {
+   "patterns": [
+    "IA.data.P02"
+   ],
+   "skills": [
+    "IA.data.S01",
+    "IA.data.S02"
+   ]
+  },
+  "黒本2023_IA_第2回_D2_2_Q2": {
+   "patterns": [
+    "IA.data.P10"
+   ],
+   "skills": [
+    "IA.data.S11",
+    "IA.data.S10",
+    "X.choice_elimination"
+   ]
+  },
+  "黒本2023_IA_第2回_D2_2_Q3": {
+   "patterns": [
+    "IA.data.P11"
+   ],
+   "skills": [
+    "IA.data.S12"
+   ]
+  },
+  "黒本2023_IA_第3回_D2_2_Q1": {
+   "patterns": [
+    "IA.data.P01"
+   ],
+   "skills": [
+    "IA.data.S02",
+    "IA.data.S01",
+    "IA.data.S03"
+   ]
+  },
+  "黒本2023_IA_第3回_D2_2_Q2": {
+   "patterns": [
+    "IA.data.P06"
+   ],
+   "skills": [
+    "IA.data.S07",
+    "IA.data.S10"
+   ]
+  },
+  "黒本2023_IA_第3回_D2_2_Q3": {
+   "patterns": [
+    "IA.data.P12"
+   ],
+   "skills": [
+    "IA.data.S13"
+   ]
+  },
+  "黒本2023_IA_第3回_D2_2_Q4": {
+   "patterns": [
+    "IA.data.P07"
+   ],
+   "skills": [
+    "IA.data.S08",
+    "IA.data.S13"
+   ]
+  },
+  "黒本2023_IA_第4回_D2_2_Q1": {
+   "patterns": [
+    "IA.data.P02"
+   ],
+   "skills": [
+    "IA.data.S01",
+    "IA.data.S02",
+    "IA.data.S03"
+   ]
+  },
+  "黒本2023_IA_第4回_D2_2_Q2": {
+   "patterns": [
+    "IA.data.P01"
+   ],
+   "skills": [
+    "IA.data.S02",
+    "IA.data.S01"
+   ]
+  },
+  "黒本2023_IA_第4回_D2_2_Q3": {
+   "patterns": [
+    "IA.data.P06"
+   ],
+   "skills": [
+    "IA.data.S07",
+    "IA.data.S03"
+   ]
+  },
+  "黒本2023_IA_第4回_D2_2_Q4": {
+   "patterns": [
+    "IA.data.P09"
+   ],
+   "skills": [
+    "IA.data.S10",
+    "IA.data.S13"
+   ]
+  },
+  "黒本2023_IA_第5回_D2_2_Q1": {
+   "patterns": [
+    "IA.data.P21"
+   ],
+   "skills": [
+    "IA.data.S24",
+    "IA.data.S12",
+    "IA.data.S01"
+   ]
+  },
+  "黒本2023_IA_第5回_D2_2_Q2": {
+   "patterns": [
+    "IA.data.P02"
+   ],
+   "skills": [
+    "IA.data.S01",
+    "IA.data.S04"
+   ]
+  },
+  "黒本2023_IA_第5回_D2_2_Q3": {
+   "patterns": [
+    "IA.data.P10"
+   ],
+   "skills": [
+    "IA.data.S11",
+    "IA.data.S13"
+   ]
+  },
+  "黒本2024_IA_第1回_D2_2_Q1": {
+   "patterns": [
+    "IA.data.P03"
+   ],
+   "skills": [
+    "IA.data.S03",
+    "IA.data.S01",
+    "IA.data.S22"
+   ]
+  },
+  "黒本2024_IA_第1回_D2_2_Q2": {
+   "patterns": [
+    "IA.data.P06"
+   ],
+   "skills": [
+    "IA.data.S07",
+    "IA.data.S22"
+   ]
+  },
+  "黒本2024_IA_第1回_D2_2_Q3": {
+   "patterns": [
+    "IA.data.P07"
+   ],
+   "skills": [
+    "IA.data.S08",
+    "IA.data.S25"
+   ]
+  },
+  "黒本2024_IA_第1回_D2_2_Q4": {
+   "patterns": [
+    "IA.data.P09"
+   ],
+   "skills": [
+    "IA.data.S10"
+   ]
+  },
+  "黒本2024_IA_第2回_D2_2_Q1": {
+   "patterns": [
+    "IA.data.P02"
+   ],
+   "skills": [
+    "IA.data.S01",
+    "IA.data.S05"
+   ]
+  },
+  "黒本2024_IA_第2回_D2_2_Q2": {
+   "patterns": [
+    "IA.data.P09"
+   ],
+   "skills": [
+    "IA.data.S10"
+   ]
+  },
+  "黒本2024_IA_第2回_D2_2_Q3": {
+   "patterns": [
+    "IA.data.P18"
+   ],
+   "skills": [
+    "IA.data.S18"
+   ]
+  },
+  "黒本2024_IA_第2回_D2_2_Q4": {
+   "patterns": [
+    "IA.data.P08"
+   ],
+   "skills": [
+    "IA.data.S09",
+    "IA.data.S07",
+    "X.choice_elimination"
+   ]
+  },
+  "黒本2024_IA_第3回_D2_2_Q1": {
+   "patterns": [
+    "IA.data.P02"
+   ],
+   "skills": [
+    "IA.data.S01",
+    "IA.data.S02"
+   ]
+  },
+  "黒本2024_IA_第3回_D2_2_Q2": {
+   "patterns": [
+    "IA.data.P03"
+   ],
+   "skills": [
+    "IA.data.S22",
+    "IA.data.S03",
+    "IA.data.S07"
+   ]
+  },
+  "黒本2024_IA_第3回_D2_2_Q3": {
+   "patterns": [
+    "IA.data.P08"
+   ],
+   "skills": [
+    "IA.data.S09",
+    "IA.data.S07"
+   ]
+  },
+  "黒本2024_IA_第3回_D2_2_Q4": {
+   "patterns": [
+    "IA.data.P12",
+    "IA.data.P09"
+   ],
+   "skills": [
+    "IA.data.S13",
+    "IA.data.S10"
+   ]
+  },
+  "黒本2024_IA_第4回_D2_2_Q1": {
+   "patterns": [
+    "IA.data.P02"
+   ],
+   "skills": [
+    "IA.data.S01",
+    "IA.data.S06"
+   ]
+  },
+  "黒本2024_IA_第4回_D2_2_Q2": {
+   "patterns": [
+    "IA.data.P03"
+   ],
+   "skills": [
+    "IA.data.S03"
+   ]
+  },
+  "黒本2024_IA_第4回_D2_2_Q3": {
+   "patterns": [
+    "IA.data.P07"
+   ],
+   "skills": [
+    "IA.data.S08",
+    "X.choice_elimination"
+   ]
+  },
+  "黒本2024_IA_第4回_D2_2_Q4": {
+   "patterns": [
+    "IA.data.P10"
+   ],
+   "skills": [
+    "IA.data.S11",
+    "X.choice_elimination"
+   ]
+  },
+  "黒本2024_IA_第4回_D2_2_Q5": {
+   "patterns": [
+    "IA.data.P16"
+   ],
+   "skills": [
+    "IA.data.S16",
+    "IA.data.S24"
+   ]
+  },
+  "黒本2024_IA_第5回_D2_2_Q1": {
+   "patterns": [
+    "IA.data.P03"
+   ],
+   "skills": [
+    "IA.data.S03",
+    "X.choice_elimination"
+   ]
+  },
+  "黒本2024_IA_第5回_D2_2_Q2": {
+   "patterns": [
+    "IA.data.P02"
+   ],
+   "skills": [
+    "IA.data.S01"
+   ]
+  },
+  "黒本2024_IA_第5回_D2_2_Q3": {
+   "patterns": [
+    "IA.data.P08"
+   ],
+   "skills": [
+    "IA.data.S09",
+    "IA.data.S07",
+    "X.choice_elimination"
+   ]
+  },
+  "黒本2024_IA_第5回_D2_2_Q4": {
+   "patterns": [
+    "IA.data.P09"
+   ],
+   "skills": [
+    "IA.data.S10"
+   ]
+  },
+  "黒本2024_IA_第5回_D2_2_Q5": {
+   "patterns": [
+    "IA.data.P12"
+   ],
+   "skills": [
+    "IA.data.S13"
+   ]
+  },
+  "黒本2025_IA_第1回_D2_2_Q1": {
+   "patterns": [
+    "IA.data.P04"
+   ],
+   "skills": [
+    "IA.data.S04",
+    "IA.data.S01"
+   ]
+  },
+  "黒本2025_IA_第1回_D2_2_Q2": {
+   "patterns": [
+    "IA.data.P06"
+   ],
+   "skills": [
+    "IA.data.S07",
+    "IA.data.S22"
+   ]
+  },
+  "黒本2025_IA_第1回_D2_2_Q3": {
+   "patterns": [
+    "IA.data.P19"
+   ],
+   "skills": [
+    "IA.data.S19"
+   ]
+  },
+  "黒本2025_IA_第2回_D2_2_Q1": {
+   "patterns": [
+    "IA.data.P08"
+   ],
+   "skills": [
+    "IA.data.S09",
+    "IA.data.S01"
+   ]
+  },
+  "黒本2025_IA_第2回_D2_2_Q2": {
+   "patterns": [
+    "IA.data.P07"
+   ],
+   "skills": [
+    "IA.data.S08",
+    "X.choice_elimination"
+   ]
+  },
+  "黒本2025_IA_第2回_D2_2_Q3": {
+   "patterns": [
+    "IA.data.P07"
+   ],
+   "skills": [
+    "IA.data.S08",
+    "X.choice_elimination"
+   ]
+  },
+  "黒本2025_IA_第2回_D2_2_Q4": {
+   "patterns": [
+    "IA.data.P18"
+   ],
+   "skills": [
+    "IA.data.S18",
+    "IA.data.S10",
+    "IA.data.S14"
+   ]
+  },
+  "黒本2025_IA_第3回_D2_2_Q1": {
+   "patterns": [
+    "IA.data.P01"
+   ],
+   "skills": [
+    "IA.data.S02",
+    "X.choice_elimination"
+   ]
+  },
+  "黒本2025_IA_第3回_D2_2_Q2": {
+   "patterns": [
+    "IA.data.P03",
+    "IA.data.P05"
+   ],
+   "skills": [
+    "IA.data.S05",
+    "IA.data.S03"
+   ]
+  },
+  "黒本2025_IA_第3回_D2_2_Q3": {
+   "patterns": [
+    "IA.data.P06"
+   ],
+   "skills": [
+    "IA.data.S07",
+    "IA.data.S08",
+    "X.choice_elimination"
+   ]
+  },
+  "黒本2025_IA_第3回_D2_2_Q4": {
+   "patterns": [
+    "IA.data.P09"
+   ],
+   "skills": [
+    "IA.data.S10"
+   ]
+  },
+  "黒本2025_IA_第3回_D2_3_Q1": {
+   "patterns": [
+    "IA.data.P19"
+   ],
+   "skills": [
+    "IA.data.S19"
+   ]
+  },
+  "黒本2025_IA_第4回_D2_2_Q1": {
+   "patterns": [
+    "IA.data.P02"
+   ],
+   "skills": [
+    "IA.data.S01",
+    "IA.data.S02"
+   ]
+  },
+  "黒本2025_IA_第4回_D2_2_Q2": {
+   "patterns": [
+    "IA.data.P01",
+    "IA.data.P04"
+   ],
+   "skills": [
+    "IA.data.S02",
+    "IA.data.S04",
+    "IA.data.S01"
+   ]
+  },
+  "黒本2025_IA_第4回_D2_2_Q3": {
+   "patterns": [
+    "IA.data.P06"
+   ],
+   "skills": [
+    "IA.data.S07",
+    "IA.data.S22",
+    "IA.data.S08"
+   ]
+  },
+  "黒本2025_IA_第4回_D2_2_Q4": {
+   "patterns": [
+    "IA.data.P11"
+   ],
+   "skills": [
+    "IA.data.S12"
+   ]
+  },
+  "黒本2025_IA_第4回_D2_3_Q1": {
+   "patterns": [
+    "IA.data.P19"
+   ],
+   "skills": [
+    "IA.data.S19"
+   ]
+  },
+  "黒本2025_IA_第4回_D2_3_Q2": {
+   "patterns": [
+    "IA.data.P19"
+   ],
+   "skills": [
+    "IA.data.S19"
+   ]
+  },
+  "黒本2026_IA_第1回_D2_2_Q1": {
+   "patterns": [
+    "IA.data.P02"
+   ],
+   "skills": [
+    "IA.data.S01",
+    "IA.data.S02"
+   ]
+  },
+  "黒本2026_IA_第1回_D2_2_Q2": {
+   "patterns": [
+    "IA.data.P04"
+   ],
+   "skills": [
+    "IA.data.S04",
+    "IA.data.S01"
+   ]
+  },
+  "黒本2026_IA_第1回_D2_2_Q3": {
+   "patterns": [
+    "IA.data.P08"
+   ],
+   "skills": [
+    "IA.data.S09",
+    "IA.data.S01"
+   ]
+  },
+  "黒本2026_IA_第1回_D2_2_Q4": {
+   "patterns": [
+    "IA.data.P07"
+   ],
+   "skills": [
+    "IA.data.S08",
+    "IA.data.S07"
+   ]
+  },
+  "黒本2026_IA_第1回_D2_2_Q5": {
+   "patterns": [
+    "IA.data.P12"
+   ],
+   "skills": [
+    "IA.data.S13"
+   ]
+  },
+  "黒本2026_IA_第2回_D2_2_Q1": {
+   "patterns": [
+    "IA.data.P05"
+   ],
+   "skills": [
+    "IA.data.S05",
+    "IA.data.S03"
+   ]
+  },
+  "黒本2026_IA_第2回_D2_2_Q2": {
+   "patterns": [
+    "IA.data.P06"
+   ],
+   "skills": [
+    "IA.data.S07",
+    "X.choice_elimination"
+   ]
+  },
+  "黒本2026_IA_第2回_D2_2_Q3": {
+   "patterns": [
+    "IA.data.P10"
+   ],
+   "skills": [
+    "IA.data.S11"
+   ]
+  },
+  "黒本2026_IA_第2回_D2_2_Q4": {
+   "patterns": [
+    "IA.data.P13"
+   ],
+   "skills": [
+    "IA.data.S17"
+   ]
+  },
+  "黒本2026_IA_第2回_D2_2_Q5": {
+   "patterns": [
+    "IA.data.P19"
+   ],
+   "skills": [
+    "IA.data.S19"
+   ]
+  },
+  "黒本2026_IA_第3回_D2_2_Q1": {
+   "patterns": [
+    "IA.data.P02"
+   ],
+   "skills": [
+    "IA.data.S01",
+    "IA.data.S05"
+   ]
+  },
+  "黒本2026_IA_第3回_D2_2_Q2": {
+   "patterns": [
+    "IA.data.P07"
+   ],
+   "skills": [
+    "IA.data.S08",
+    "IA.data.S22"
+   ]
+  },
+  "黒本2026_IA_第3回_D2_2_Q3": {
+   "patterns": [
+    "IA.data.P04"
+   ],
+   "skills": [
+    "IA.data.S04"
+   ]
+  },
+  "黒本2026_IA_第3回_D2_2_Q4": {
+   "patterns": [
+    "IA.data.P08"
+   ],
+   "skills": [
+    "IA.data.S09"
+   ]
+  },
+  "黒本2026_IA_第3回_D2_2_Q5": {
+   "patterns": [
+    "IA.data.P18"
+   ],
+   "skills": [
+    "IA.data.S18",
+    "IA.data.S10"
+   ]
+  },
+  "黒本2026_IA_第4回_D2_2_Q1": {
+   "patterns": [
+    "IA.data.P02"
+   ],
+   "skills": [
+    "IA.data.S01",
+    "IA.data.S02",
+    "IA.data.S03"
+   ]
+  },
+  "黒本2026_IA_第4回_D2_2_Q2": {
+   "patterns": [
+    "IA.data.P03"
+   ],
+   "skills": [
+    "IA.data.S03",
+    "IA.data.S02"
+   ]
+  },
+  "黒本2026_IA_第4回_D2_2_Q3": {
+   "patterns": [
+    "IA.data.P06"
+   ],
+   "skills": [
+    "IA.data.S07",
+    "IA.data.S22",
+    "X.choice_elimination"
+   ]
+  },
+  "黒本2026_IA_第4回_D2_2_Q4": {
+   "patterns": [
+    "IA.data.P13"
+   ],
+   "skills": [
+    "IA.data.S17"
+   ]
+  },
+  "黒本2026_IA_第4回_D2_2_Q5": {
+   "patterns": [
+    "IA.data.P19"
+   ],
+   "skills": [
+    "IA.data.S19"
+   ]
+  }
+ }
+}
