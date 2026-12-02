@@ -1,0 +1,1225 @@
+{
+ "schema_version": 1,
+ "exam_id": "IA_2019_追試",
+ "source": {
+  "type": "past",
+  "year": 2019,
+  "subject": "IA",
+  "session": "追試",
+  "curriculum": "旧",
+  "duplicate_of": null,
+  "drive_file_ids": [
+   "1ombuZd9uPzH9h-aatUvQhztzQxehFdKT"
+  ],
+  "average_score": null,
+  "average_score_note": "不明(追試のため非公表)。問題PDFなし、解答PDF(共テ過去問_数学1A_2019_追試_解答.pdf)のみ。第1問・第2問必答(各30点)、第3〜5問から2問選択(各20点)。大問内の配点配分は推定。"
+ },
+ "daimon": [
+  {
+   "id": "IA_2019_追試_D1_1",
+   "no": 1,
+   "sub": "〔1〕",
+   "title": "数と式:根号を含む式の計算・有理化(推定)",
+   "units": [
+    "IA.numbers_expr"
+   ],
+   "points": 10,
+   "recommended_time_sec": 240,
+   "structure": {
+    "dependencies": [],
+    "independent": [
+     "Q1"
+    ],
+    "solvable_without_prev": [
+     "Q1"
+    ],
+    "recovery": [],
+    "high_value": [],
+    "low_efficiency": [],
+    "solve_order": [
+     "Q1"
+    ],
+    "chain_risk": "問題文なしのため連鎖は不明。 問題文がないため構造は推定。"
+   },
+   "questions": [
+    {
+     "id": "IA_2019_追試_D1_1_Q1",
+     "marks": [
+      "アイ√ウ",
+      "エ〜キ",
+      "ク",
+      "ケ",
+      "√コ+サ√シ"
+     ],
+     "answers": {
+      "アイ√ウ": "−2√3",
+      "エ〜キ": "√6+2√3 系(「又は」で2通り可、OCR不確実)",
+      "ク": "6",
+      "ケ": "6",
+      "√コ+サ√シ": "√6+2√3"
+     },
+     "points": 10,
+     "accuracy_rate": null,
+     "ocr_uncertain": true,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2019年度 大学入試センター試験 数学Ⅰ・数学A 追試験(旧課程) 第1問〔1〕(推定)(問題PDFなし。解答表のOCRからの推定)",
+      "unit": "IA.numbers_expr",
+      "related_units": [
+       "IA.numbers_expr"
+      ],
+      "prerequisites": [
+       "有理化",
+       "和・積と対称式",
+       "(a±b)²の展開"
+      ],
+      "formulas": [
+       "問題文なし(解答表のみ)"
+      ],
+      "theorems": [
+       "問題文なし(解答表のみ)"
+      ],
+      "difficulty": "A基本(推定)",
+      "standard_solution": "問題文なし(解答表のみ)。公式解答(OCR不確実)の読み取り値: −2√3, √6+2√3, 6",
+      "efficient_solution": "問題文なし(解答表のみ)",
+      "alt_solutions": [
+       "問題文なし(解答表のみ)"
+      ],
+      "focus_points": [
+       "問題文なし(解答表のみ)"
+      ],
+      "thought_process": "問題文なし(解答表のみ)",
+      "why_formula": "問題文なし(解答表のみ)",
+      "formula_triggers": [
+       "問題文なし(解答表のみ)"
+      ],
+      "guidance_intent": "問題文なし(解答表のみ)",
+      "use_previous": "問題文なし(解答表のみ)",
+      "skippable_calc": [
+       "問題文なし(解答表のみ)"
+      ],
+      "unnecessary_values": [
+       "問題文なし(解答表のみ)"
+      ],
+      "choice_methods": [
+       "問題文なし(解答表のみ)"
+      ],
+      "time_tips": [
+       {
+        "tip": "問題文なし(解答表のみ)",
+        "conditions": "",
+        "exceptions": "",
+        "risk": ""
+       }
+      ],
+      "expected_wrong_answers": [],
+      "wrong_causes": [
+       {
+        "cause": "有理化・二重根号の外し方の符号ミス(一般的傾向)",
+        "category": "計算能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "問題文なし(解答表のみ)"
+      ],
+      "skills_needed": [
+       "IA-NL-S1",
+       "IA-NL-M6"
+      ],
+      "recommended_time": {
+       "sec": 240,
+       "reason": "根号の計算で第1問の得点源(推定。問題文なし)"
+      },
+      "skip_criteria": "問題文なし(解答表のみ)。一般論: 基本計算は飛ばさず、2〜3分で方針が立たなければ後回し",
+      "application": "対称式は和と積に直す。有理化の符号管理は2次方程式の解・三角比の値の計算にも共通。",
+      "similar_patterns": [
+       "IA-NL-S1 和と積だけで対称式の値を出す"
+      ],
+      "diagnosis_method": "問題文なし(解答表のみ)。問題PDFが入手できたら作り直す。",
+      "mastery_check_ideas": [
+       "問題文なし(解答表のみ)"
+      ]
+     },
+     "strategy_tags": [],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "問題PDFなし。解答表のOCRのみ(複数列が混在し、マークの対応・区切りが不確実)。単元・配点・難易度は推定。マーク名と値の対応は照合できていない。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "IA_2019_追試_D1_2",
+   "no": 1,
+   "sub": "〔2〕",
+   "title": "集合と命題:必要条件・十分条件の判定(推定)",
+   "units": [
+    "IA.sets_logic"
+   ],
+   "points": 6,
+   "recommended_time_sec": 180,
+   "structure": {
+    "dependencies": [],
+    "independent": [
+     "Q1"
+    ],
+    "solvable_without_prev": [
+     "Q1"
+    ],
+    "recovery": [],
+    "high_value": [],
+    "low_efficiency": [],
+    "solve_order": [
+     "Q1"
+    ],
+    "chain_risk": "独立と推定。 問題文がないため構造は推定。"
+   },
+   "questions": [
+    {
+     "id": "IA_2019_追試_D1_2_Q1",
+     "marks": [
+      "タ",
+      "チ"
+     ],
+     "answers": {
+      "タ": "0(選択肢番号、OCR不確実)",
+      "チ": "1(選択肢番号、OCR不確実)"
+     },
+     "points": 6,
+     "accuracy_rate": null,
+     "ocr_uncertain": true,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2019年度 大学入試センター試験 数学Ⅰ・数学A 追試験(旧課程) 第1問〔2〕(推定)(問題PDFなし。解答表のOCRからの推定)",
+      "unit": "IA.sets_logic",
+      "related_units": [
+       "IA.sets_logic"
+      ],
+      "prerequisites": [
+       "必要条件・十分条件",
+       "集合の包含",
+       "反例"
+      ],
+      "formulas": [
+       "問題文なし(解答表のみ)"
+      ],
+      "theorems": [
+       "問題文なし(解答表のみ)"
+      ],
+      "difficulty": "A基本(推定)",
+      "standard_solution": "問題文なし(解答表のみ)。公式解答(OCR不確実)の読み取り値: タ=0, チ=1(選択肢番号)",
+      "efficient_solution": "問題文なし(解答表のみ)",
+      "alt_solutions": [
+       "問題文なし(解答表のみ)"
+      ],
+      "focus_points": [
+       "問題文なし(解答表のみ)"
+      ],
+      "thought_process": "問題文なし(解答表のみ)",
+      "why_formula": "問題文なし(解答表のみ)",
+      "formula_triggers": [
+       "問題文なし(解答表のみ)"
+      ],
+      "guidance_intent": "問題文なし(解答表のみ)",
+      "use_previous": "問題文なし(解答表のみ)",
+      "skippable_calc": [
+       "問題文なし(解答表のみ)"
+      ],
+      "unnecessary_values": [
+       "問題文なし(解答表のみ)"
+      ],
+      "choice_methods": [
+       "問題文なし(解答表のみ)"
+      ],
+      "time_tips": [
+       {
+        "tip": "問題文なし(解答表のみ)",
+        "conditions": "",
+        "exceptions": "",
+        "risk": ""
+       }
+      ],
+      "expected_wrong_answers": [],
+      "wrong_causes": [
+       {
+        "cause": "必要と十分の取り違え(一般的傾向)",
+        "category": "公式の意味の理解不足"
+       }
+      ],
+      "inefficient_correct": [
+       "問題文なし(解答表のみ)"
+      ],
+      "skills_needed": [
+       "IA-NL-S5",
+       "IA-NL-S6",
+       "IA-NL-M2"
+      ],
+      "recommended_time": {
+       "sec": 180,
+       "reason": "必要・十分の判定(推定。問題文なし)"
+      },
+      "skip_criteria": "問題文なし(解答表のみ)。一般論: 基本計算は飛ばさず、2〜3分で方針が立たなければ後回し",
+      "application": "条件を集合(区間)にして包含で判定する。反例は0・負の数・端点から探す。",
+      "similar_patterns": [
+       "IA-NL-S5 条件を区間にして包含で必要・十分を判定する"
+      ],
+      "diagnosis_method": "問題文なし(解答表のみ)。問題PDFが入手できたら作り直す。",
+      "mastery_check_ideas": [
+       "問題文なし(解答表のみ)"
+      ]
+     },
+     "strategy_tags": [],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "問題PDFなし。解答表のOCRのみ(複数列が混在し、マークの対応・区切りが不確実)。単元・配点・難易度は推定。マーク名と値の対応は照合できていない。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "IA_2019_追試_D1_3",
+   "no": 1,
+   "sub": "〔3〕",
+   "title": "2次関数:条件から文字 a の範囲を求める(推定)",
+   "units": [
+    "IA.quadratic"
+   ],
+   "points": 14,
+   "recommended_time_sec": 420,
+   "structure": {
+    "dependencies": [],
+    "independent": [],
+    "solvable_without_prev": [],
+    "recovery": [],
+    "high_value": [],
+    "low_efficiency": [],
+    "solve_order": [
+     "Q1"
+    ],
+    "chain_risk": "前半の結果を後半で使う可能性があるが不明。 問題文がないため構造は推定。"
+   },
+   "questions": [
+    {
+     "id": "IA_2019_追試_D1_3_Q1",
+     "marks": [
+      "ト",
+      "ナ<a<ニ",
+      "ヌ",
+      "ネ"
+     ],
+     "answers": {
+      "ト": "2",
+      "ナ<a<ニ": "1<a<3",
+      "ヌ": "0",
+      "ネ": "3"
+     },
+     "points": 14,
+     "accuracy_rate": null,
+     "ocr_uncertain": true,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2019年度 大学入試センター試験 数学Ⅰ・数学A 追試験(旧課程) 第1問〔3〕(推定)(問題PDFなし。解答表のOCRからの推定)",
+      "unit": "IA.quadratic",
+      "related_units": [
+       "IA.quadratic"
+      ],
+      "prerequisites": [
+       "平方完成",
+       "判別式と軸・端点の条件",
+       "2次不等式"
+      ],
+      "formulas": [
+       "問題文なし(解答表のみ)"
+      ],
+      "theorems": [
+       "問題文なし(解答表のみ)"
+      ],
+      "difficulty": "B標準(推定)",
+      "standard_solution": "問題文なし(解答表のみ)。公式解答(OCR不確実)の読み取り値: ト=2, 1<a<3, ヌ=0, ネ=3",
+      "efficient_solution": "問題文なし(解答表のみ)",
+      "alt_solutions": [
+       "問題文なし(解答表のみ)"
+      ],
+      "focus_points": [
+       "問題文なし(解答表のみ)"
+      ],
+      "thought_process": "問題文なし(解答表のみ)",
+      "why_formula": "問題文なし(解答表のみ)",
+      "formula_triggers": [
+       "問題文なし(解答表のみ)"
+      ],
+      "guidance_intent": "問題文なし(解答表のみ)",
+      "use_previous": "問題文なし(解答表のみ)",
+      "skippable_calc": [
+       "問題文なし(解答表のみ)"
+      ],
+      "unnecessary_values": [
+       "問題文なし(解答表のみ)"
+      ],
+      "choice_methods": [
+       "問題文なし(解答表のみ)"
+      ],
+      "time_tips": [
+       {
+        "tip": "問題文なし(解答表のみ)",
+        "conditions": "",
+        "exceptions": "",
+        "risk": ""
+       }
+      ],
+      "expected_wrong_answers": [],
+      "wrong_causes": [
+       {
+        "cause": "2次不等式の端点・判別式の等号の扱いの見落とし(一般的傾向)",
+        "category": "条件整理能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "問題文なし(解答表のみ)"
+      ],
+      "skills_needed": [
+       "IA-QF-S1",
+       "IA-QF-S11",
+       "IA-QF-M4"
+      ],
+      "recommended_time": {
+       "sec": 420,
+       "reason": "a の範囲を条件から求める(推定。問題文なし)"
+      },
+      "skip_criteria": "問題文なし(解答表のみ)。一般論: 基本計算は飛ばさず、2〜3分で方針が立たなければ後回し",
+      "application": "グラフの条件を『判別式・軸・端点の値』の3点に翻訳する。",
+      "similar_patterns": [
+       "IA-QF-S11 区間で a<f(x)<b は最大<b かつ 最小>a に分ける"
+      ],
+      "diagnosis_method": "問題文なし(解答表のみ)。問題PDFが入手できたら作り直す。",
+      "mastery_check_ideas": [
+       "問題文なし(解答表のみ)"
+      ]
+     },
+     "strategy_tags": [],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "問題PDFなし。解答表のOCRのみ(複数列が混在し、マークの対応・区切りが不確実)。単元・配点・難易度は推定。マーク名と値の対応は照合できていない。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "IA_2019_追試_D2_1",
+   "no": 2,
+   "sub": "〔1〕",
+   "title": "図形と計量:余弦定理・正弦定理・面積(推定)",
+   "units": [
+    "IA.geometry_metric"
+   ],
+   "points": 15,
+   "recommended_time_sec": 540,
+   "structure": {
+    "dependencies": [],
+    "independent": [],
+    "solvable_without_prev": [],
+    "recovery": [],
+    "high_value": [],
+    "low_efficiency": [],
+    "solve_order": [
+     "Q1"
+    ],
+    "chain_risk": "前半で出した cos・辺が後半で使われる可能性が高い。 問題文がないため構造は推定。"
+   },
+   "questions": [
+    {
+     "id": "IA_2019_追試_D2_1_Q1",
+     "marks": [
+      "ア",
+      "イ√ウ/エ",
+      "オ〜カ",
+      "ク√ケコ",
+      "サ",
+      "シ"
+     ],
+     "answers": {
+      "ア": "4",
+      "イ√ウ/エ": "2√6/3",
+      "オ〜カ": "2, 2/3 付近(OCR不確実)",
+      "ク√ケコ": "2√17",
+      "サ": "3",
+      "シ": "2"
+     },
+     "points": 15,
+     "accuracy_rate": null,
+     "ocr_uncertain": true,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2019年度 大学入試センター試験 数学Ⅰ・数学A 追試験(旧課程) 第2問〔1〕(推定)(問題PDFなし。解答表のOCRからの推定)",
+      "unit": "IA.geometry_metric",
+      "related_units": [
+       "IA.geometry_metric"
+      ],
+      "prerequisites": [
+       "余弦定理・正弦定理",
+       "sin²θ+cos²θ=1",
+       "三角形の面積"
+      ],
+      "formulas": [
+       "問題文なし(解答表のみ)"
+      ],
+      "theorems": [
+       "問題文なし(解答表のみ)"
+      ],
+      "difficulty": "B標準(推定)",
+      "standard_solution": "問題文なし(解答表のみ)。公式解答(OCR不確実)の読み取り値: ア=4, 2√6/3, 2√17, サ=3, シ=2(オ〜カは不確実)",
+      "efficient_solution": "問題文なし(解答表のみ)",
+      "alt_solutions": [
+       "問題文なし(解答表のみ)"
+      ],
+      "focus_points": [
+       "問題文なし(解答表のみ)"
+      ],
+      "thought_process": "問題文なし(解答表のみ)",
+      "why_formula": "問題文なし(解答表のみ)",
+      "formula_triggers": [
+       "問題文なし(解答表のみ)"
+      ],
+      "guidance_intent": "問題文なし(解答表のみ)",
+      "use_previous": "問題文なし(解答表のみ)",
+      "skippable_calc": [
+       "問題文なし(解答表のみ)"
+      ],
+      "unnecessary_values": [
+       "問題文なし(解答表のみ)"
+      ],
+      "choice_methods": [
+       "問題文なし(解答表のみ)"
+      ],
+      "time_tips": [
+       {
+        "tip": "問題文なし(解答表のみ)",
+        "conditions": "",
+        "exceptions": "",
+        "risk": ""
+       }
+      ],
+      "expected_wrong_answers": [],
+      "wrong_causes": [
+       {
+        "cause": "余弦定理で辺と対角の対応を誤る(一般的傾向)",
+        "category": "公式選択能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "問題文なし(解答表のみ)"
+      ],
+      "skills_needed": [
+       "IA-TR-S1",
+       "IA-TR-S3",
+       "IA-TR-M3"
+      ],
+      "recommended_time": {
+       "sec": 540,
+       "reason": "余弦定理→sin→面積の流れ(推定。問題文なし)"
+      },
+      "skip_criteria": "問題文なし(解答表のみ)。一般論: 基本計算は飛ばさず、2〜3分で方針が立たなければ後回し",
+      "application": "3辺→余弦定理、辺と対角のペア→正弦定理。cos→sin→面積を一気に出す。",
+      "similar_patterns": [
+       "IA-TR-S3 cos → sin → 面積を一気に出す"
+      ],
+      "diagnosis_method": "問題文なし(解答表のみ)。問題PDFが入手できたら作り直す。",
+      "mastery_check_ideas": [
+       "問題文なし(解答表のみ)"
+      ]
+     },
+     "strategy_tags": [],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "問題PDFなし。解答表のOCRのみ(複数列が混在し、マークの対応・区切りが不確実)。単元・配点・難易度は推定。マーク名と値の対応は照合できていない。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "IA_2019_追試_D2_2",
+   "no": 2,
+   "sub": "〔2〕",
+   "title": "データの分析:散布図・箱ひげ図・相関の読み取り(推定)",
+   "units": [
+    "IA.data"
+   ],
+   "points": 15,
+   "recommended_time_sec": 540,
+   "structure": {
+    "dependencies": [],
+    "independent": [
+     "Q1"
+    ],
+    "solvable_without_prev": [
+     "Q1"
+    ],
+    "recovery": [],
+    "high_value": [],
+    "low_efficiency": [
+     "Q1"
+    ],
+    "solve_order": [
+     "Q1"
+    ],
+    "chain_risk": "図の読み取りに時間がかかる。 問題文がないため構造は推定。"
+   },
+   "questions": [
+    {
+     "id": "IA_2019_追試_D2_2_Q1",
+     "marks": [
+      "ス",
+      "セ",
+      "ソ",
+      "タ"
+     ],
+     "answers": {
+      "ス": "0",
+      "セ": "0",
+      "ソ": "6",
+      "タ": "7(いずれも選択肢番号、OCR不確実)"
+     },
+     "points": 15,
+     "accuracy_rate": null,
+     "ocr_uncertain": true,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2019年度 大学入試センター試験 数学Ⅰ・数学A 追試験(旧課程) 第2問〔2〕(推定)(問題PDFなし。解答表のOCRからの推定)",
+      "unit": "IA.data",
+      "related_units": [
+       "IA.data"
+      ],
+      "prerequisites": [
+       "箱ひげ図・散布図・相関",
+       "平均・分散・相関係数の性質"
+      ],
+      "formulas": [
+       "問題文なし(解答表のみ)"
+      ],
+      "theorems": [
+       "問題文なし(解答表のみ)"
+      ],
+      "difficulty": "B標準(推定)",
+      "standard_solution": "問題文なし(解答表のみ)。公式解答(OCR不確実)の読み取り値: ス=0, セ=0, ソ=6, タ=7(選択肢番号)",
+      "efficient_solution": "問題文なし(解答表のみ)",
+      "alt_solutions": [
+       "問題文なし(解答表のみ)"
+      ],
+      "focus_points": [
+       "問題文なし(解答表のみ)"
+      ],
+      "thought_process": "問題文なし(解答表のみ)",
+      "why_formula": "問題文なし(解答表のみ)",
+      "formula_triggers": [
+       "問題文なし(解答表のみ)"
+      ],
+      "guidance_intent": "問題文なし(解答表のみ)",
+      "use_previous": "問題文なし(解答表のみ)",
+      "skippable_calc": [
+       "問題文なし(解答表のみ)"
+      ],
+      "unnecessary_values": [
+       "問題文なし(解答表のみ)"
+      ],
+      "choice_methods": [
+       "問題文なし(解答表のみ)"
+      ],
+      "time_tips": [
+       {
+        "tip": "問題文なし(解答表のみ)",
+        "conditions": "",
+        "exceptions": "",
+        "risk": ""
+       }
+      ],
+      "expected_wrong_answers": [],
+      "wrong_causes": [
+       {
+        "cause": "『正しくないもの』を『正しいもの』と読み違える(一般的傾向)",
+        "category": "問題文の読解不足"
+       }
+      ],
+      "inefficient_correct": [
+       "問題文なし(解答表のみ)"
+      ],
+      "skills_needed": [
+       "IA-DA-S3",
+       "IA-DA-M6",
+       "IA-DA-M9"
+      ],
+      "recommended_time": {
+       "sec": 540,
+       "reason": "図の読み取りを消去法で(推定。問題文なし)"
+      },
+      "skip_criteria": "問題文なし(解答表のみ)。一般論: 基本計算は飛ばさず、2〜3分で方針が立たなければ後回し",
+      "application": "図の読み取りは消去法で、反例1つで偽とする。",
+      "similar_patterns": [
+       "IA-DA-M6 『正しくないもの』を『正しいもの』と読む"
+      ],
+      "diagnosis_method": "問題文なし(解答表のみ)。問題PDFが入手できたら作り直す。",
+      "mastery_check_ideas": [
+       "問題文なし(解答表のみ)"
+      ]
+     },
+     "strategy_tags": [],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "問題PDFなし。解答表のOCRのみ(複数列が混在し、マークの対応・区切りが不確実)。単元・配点・難易度は推定。マーク名と値の対応は照合できていない。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "IA_2019_追試_D3",
+   "no": 3,
+   "sub": null,
+   "title": "場合の数と確率:反復試行と条件付き確率(推定)",
+   "units": [
+    "IA.probability"
+   ],
+   "points": 20,
+   "recommended_time_sec": 720,
+   "structure": {
+    "dependencies": [
+     {
+      "from": "Q1",
+      "to": "Q2",
+      "kind": "値",
+      "note": "前半の確率を後半の条件付き確率の分母・分子に使うと推定"
+     }
+    ],
+    "independent": [
+     "Q1"
+    ],
+    "solvable_without_prev": [
+     "Q1"
+    ],
+    "recovery": [],
+    "high_value": [],
+    "low_efficiency": [],
+    "solve_order": [
+     "Q1",
+     "Q2"
+    ],
+    "chain_risk": "前半の誤りが後半に連鎖すると推定。 問題文がないため構造は推定。"
+   },
+   "questions": [
+    {
+     "id": "IA_2019_追試_D3_Q1",
+     "marks": [
+      "アイウ",
+      "エオカ",
+      "キク",
+      "ケコ"
+     ],
+     "answers": {
+      "アイウ": "1/27",
+      "エオカ": "8/27",
+      "キク": "1/3",
+      "ケコ": "2/3"
+     },
+     "points": 10,
+     "accuracy_rate": null,
+     "ocr_uncertain": true,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2019年度 大学入試センター試験 数学Ⅰ・数学A 追試験(旧課程) 第3問 前半(推定)(問題PDFなし。解答表のOCRからの推定)",
+      "unit": "IA.probability",
+      "related_units": [
+       "IA.probability"
+      ],
+      "prerequisites": [
+       "独立試行の確率",
+       "反復試行 ₙCᵣ pʳ(1−p)ⁿ⁻ʳ"
+      ],
+      "formulas": [
+       "問題文なし(解答表のみ)"
+      ],
+      "theorems": [
+       "問題文なし(解答表のみ)"
+      ],
+      "difficulty": "B標準(推定)",
+      "standard_solution": "問題文なし(解答表のみ)。公式解答(OCR不確実)の読み取り値: 1/27, 8/27, 1/3, 2/3",
+      "efficient_solution": "問題文なし(解答表のみ)",
+      "alt_solutions": [
+       "問題文なし(解答表のみ)"
+      ],
+      "focus_points": [
+       "問題文なし(解答表のみ)"
+      ],
+      "thought_process": "問題文なし(解答表のみ)",
+      "why_formula": "問題文なし(解答表のみ)",
+      "formula_triggers": [
+       "問題文なし(解答表のみ)"
+      ],
+      "guidance_intent": "問題文なし(解答表のみ)",
+      "use_previous": "問題文なし(解答表のみ)",
+      "skippable_calc": [
+       "問題文なし(解答表のみ)"
+      ],
+      "unnecessary_values": [
+       "問題文なし(解答表のみ)"
+      ],
+      "choice_methods": [
+       "問題文なし(解答表のみ)"
+      ],
+      "time_tips": [
+       {
+        "tip": "問題文なし(解答表のみ)",
+        "conditions": "",
+        "exceptions": "",
+        "risk": ""
+       }
+      ],
+      "expected_wrong_answers": [],
+      "wrong_causes": [
+       {
+        "cause": "₍ₙ₎Cᵣ の掛け忘れ(一般的傾向)",
+        "category": "公式の暗記不足"
+       }
+      ],
+      "inefficient_correct": [
+       "問題文なし(解答表のみ)"
+      ],
+      "skills_needed": [
+       "IA-PR-S2",
+       "IA-PR-M1"
+      ],
+      "recommended_time": {
+       "sec": 300,
+       "reason": "反復試行の基本(推定。問題文なし)"
+      },
+      "skip_criteria": "問題文なし(解答表のみ)。一般論: 基本計算は飛ばさず、2〜3分で方針が立たなければ後回し",
+      "application": "反復試行・余事象で検算する。",
+      "similar_patterns": [
+       "IA-PR-S2 反復試行は ₙCᵣ を忘れない"
+      ],
+      "diagnosis_method": "問題文なし(解答表のみ)。問題PDFが入手できたら作り直す。",
+      "mastery_check_ideas": [
+       "問題文なし(解答表のみ)"
+      ]
+     },
+     "strategy_tags": [],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "問題PDFなし。解答表のOCRのみ(複数列が混在し、マークの対応・区切りが不確実)。単元・配点・難易度は推定。マーク名と値の対応は照合できていない。"
+     }
+    },
+    {
+     "id": "IA_2019_追試_D3_Q2",
+     "marks": [
+      "サ〜テ"
+     ],
+     "answers": {
+      "サ〜テ": "2/9, 7/27, 7/10 等(OCR不確実)"
+     },
+     "points": 10,
+     "accuracy_rate": null,
+     "ocr_uncertain": true,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2019年度 大学入試センター試験 数学Ⅰ・数学A 追試験(旧課程) 第3問 後半(推定)(問題PDFなし。解答表のOCRからの推定)",
+      "unit": "IA.probability",
+      "related_units": [
+       "IA.probability"
+      ],
+      "prerequisites": [
+       "条件付き確率 P_A(B)=P(A∩B)/P(A)"
+      ],
+      "formulas": [
+       "問題文なし(解答表のみ)"
+      ],
+      "theorems": [
+       "問題文なし(解答表のみ)"
+      ],
+      "difficulty": "B標準(推定)",
+      "standard_solution": "問題文なし(解答表のみ)。公式解答(OCR不確実)の読み取り値: 2/9, 7/27, 7/10 等",
+      "efficient_solution": "問題文なし(解答表のみ)",
+      "alt_solutions": [
+       "問題文なし(解答表のみ)"
+      ],
+      "focus_points": [
+       "問題文なし(解答表のみ)"
+      ],
+      "thought_process": "問題文なし(解答表のみ)",
+      "why_formula": "問題文なし(解答表のみ)",
+      "formula_triggers": [
+       "問題文なし(解答表のみ)"
+      ],
+      "guidance_intent": "問題文なし(解答表のみ)",
+      "use_previous": "問題文なし(解答表のみ)",
+      "skippable_calc": [
+       "問題文なし(解答表のみ)"
+      ],
+      "unnecessary_values": [
+       "問題文なし(解答表のみ)"
+      ],
+      "choice_methods": [
+       "問題文なし(解答表のみ)"
+      ],
+      "time_tips": [
+       {
+        "tip": "問題文なし(解答表のみ)",
+        "conditions": "",
+        "exceptions": "",
+        "risk": ""
+       }
+      ],
+      "expected_wrong_answers": [],
+      "wrong_causes": [
+       {
+        "cause": "条件付き確率で分母を全体のままにする(一般的傾向)",
+        "category": "公式の意味の理解不足"
+       }
+      ],
+      "inefficient_correct": [
+       "問題文なし(解答表のみ)"
+      ],
+      "skills_needed": [
+       "IA-PR-S3",
+       "IA-PR-M2",
+       "IA-PR-M3"
+      ],
+      "recommended_time": {
+       "sec": 420,
+       "reason": "条件付き確率(推定。問題文なし)"
+      },
+      "skip_criteria": "問題文なし(解答表のみ)。一般論: 基本計算は飛ばさず、2〜3分で方針が立たなければ後回し",
+      "application": "分母は条件の確率、分子は同時に起こる確率。",
+      "similar_patterns": [
+       "IA-PR-S3 原因の確率は比で計算する"
+      ],
+      "diagnosis_method": "問題文なし(解答表のみ)。問題PDFが入手できたら作り直す。",
+      "mastery_check_ideas": [
+       "問題文なし(解答表のみ)"
+      ]
+     },
+     "strategy_tags": [],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "問題PDFなし。解答表のOCRのみ(複数列が混在し、マークの対応・区切りが不確実)。単元・配点・難易度は推定。マーク名と値の対応は照合できていない。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "IA_2019_追試_D4",
+   "no": 4,
+   "sub": null,
+   "title": "整数の性質(旧課程のみ・分析省略)",
+   "units": [
+    "IA.integers"
+   ],
+   "points": 20,
+   "recommended_time_sec": 720,
+   "questions": [
+    {
+     "id": "IA_2019_追試_D4_Q1",
+     "marks": [
+      "アイ",
+      "ウエ",
+      "オ",
+      "カキ"
+     ],
+     "answers": {
+      "アイ": "35",
+      "ウエ": "43",
+      "オ": "8",
+      "カキ": "12"
+     },
+     "points": 10,
+     "accuracy_rate": null,
+     "ocr_uncertain": true,
+     "old_curriculum_only": true,
+     "a": {},
+     "strategy_tags": [],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "旧課程のみ(整数の性質)のため30項目の分析は省略。解答表のOCR値のみ記録(マーク対応は不確実)。"
+     }
+    },
+    {
+     "id": "IA_2019_追試_D4_Q2",
+     "marks": [
+      "ケコ",
+      "サ",
+      "シス",
+      "セ",
+      "ソタ",
+      "チツ",
+      "テト",
+      "ナニヌ"
+     ],
+     "answers": {
+      "ケコ": "16",
+      "サ": "1",
+      "シス": "13",
+      "セ": "0",
+      "ソタ": "64",
+      "チツ": "12",
+      "テト": "24",
+      "ナニヌ": "144"
+     },
+     "points": 10,
+     "accuracy_rate": null,
+     "ocr_uncertain": true,
+     "old_curriculum_only": true,
+     "a": {},
+     "strategy_tags": [],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "旧課程のみ(整数の性質)のため30項目の分析は省略。解答表のOCR値のみ記録(マーク対応は不確実)。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "IA_2019_追試_D5",
+   "no": 5,
+   "sub": null,
+   "title": "図形の性質:長さの計算(三平方・方べき・相似、推定)",
+   "units": [
+    "IA.plane_geometry"
+   ],
+   "points": 20,
+   "recommended_time_sec": 720,
+   "structure": {
+    "dependencies": [
+     {
+      "from": "Q1",
+      "to": "Q2",
+      "kind": "値",
+      "note": "前半の長さを後半で使う可能性(推定)"
+     }
+    ],
+    "independent": [],
+    "solvable_without_prev": [],
+    "recovery": [],
+    "high_value": [],
+    "low_efficiency": [],
+    "solve_order": [
+     "Q1",
+     "Q2"
+    ],
+    "chain_risk": "不明。 問題文がないため構造は推定。"
+   },
+   "questions": [
+    {
+     "id": "IA_2019_追試_D5_Q1",
+     "marks": [
+      "√キクケ 等"
+     ],
+     "answers": {
+      "√キクケ 等": "√51/3, √51/51 系(OCR不確実)"
+     },
+     "points": 10,
+     "accuracy_rate": null,
+     "ocr_uncertain": true,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2019年度 大学入試センター試験 数学Ⅰ・数学A 追試験(旧課程) 第5問 前半(推定)(問題PDFなし。解答表のOCRからの推定)",
+      "unit": "IA.plane_geometry",
+      "related_units": [
+       "IA.plane_geometry"
+      ],
+      "prerequisites": [
+       "三平方の定理",
+       "方べきの定理",
+       "相似比"
+      ],
+      "formulas": [
+       "問題文なし(解答表のみ)"
+      ],
+      "theorems": [
+       "問題文なし(解答表のみ)"
+      ],
+      "difficulty": "B標準(推定)",
+      "standard_solution": "問題文なし(解答表のみ)。公式解答(OCR不確実)の読み取り値: √51/3, √51/51 系",
+      "efficient_solution": "問題文なし(解答表のみ)",
+      "alt_solutions": [
+       "問題文なし(解答表のみ)"
+      ],
+      "focus_points": [
+       "問題文なし(解答表のみ)"
+      ],
+      "thought_process": "問題文なし(解答表のみ)",
+      "why_formula": "問題文なし(解答表のみ)",
+      "formula_triggers": [
+       "問題文なし(解答表のみ)"
+      ],
+      "guidance_intent": "問題文なし(解答表のみ)",
+      "use_previous": "問題文なし(解答表のみ)",
+      "skippable_calc": [
+       "問題文なし(解答表のみ)"
+      ],
+      "unnecessary_values": [
+       "問題文なし(解答表のみ)"
+      ],
+      "choice_methods": [
+       "問題文なし(解答表のみ)"
+      ],
+      "time_tips": [
+       {
+        "tip": "問題文なし(解答表のみ)",
+        "conditions": "",
+        "exceptions": "",
+        "risk": ""
+       }
+      ],
+      "expected_wrong_answers": [],
+      "wrong_causes": [
+       {
+        "cause": "方べきの定理で線分の取り方を誤る(一般的傾向)",
+        "category": "公式選択能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "問題文なし(解答表のみ)"
+      ],
+      "skills_needed": [
+       "IA-GE-S1",
+       "IA-GE-M1"
+      ],
+      "recommended_time": {
+       "sec": 360,
+       "reason": "長さの計算(推定。問題文なし)"
+      },
+      "skip_criteria": "問題文なし(解答表のみ)。一般論: 基本計算は飛ばさず、2〜3分で方針が立たなければ後回し",
+      "application": "円が出れば方べき、直角が出れば三平方。",
+      "similar_patterns": [
+       "IA-GE-S1 方べきの定理を『外の点から2本』で即適用"
+      ],
+      "diagnosis_method": "問題文なし(解答表のみ)。問題PDFが入手できたら作り直す。",
+      "mastery_check_ideas": [
+       "問題文なし(解答表のみ)"
+      ]
+     },
+     "strategy_tags": [],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "問題PDFなし。解答表のOCRのみ(複数列が混在し、マークの対応・区切りが不確実)。単元・配点・難易度は推定。マーク名と値の対応は照合できていない。"
+     }
+    },
+    {
+     "id": "IA_2019_追試_D5_Q2",
+     "marks": [
+      "チ",
+      "ツ√テ"
+     ],
+     "answers": {
+      "チ": "4",
+      "ツ√テ": "5√2"
+     },
+     "points": 10,
+     "accuracy_rate": null,
+     "ocr_uncertain": true,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2019年度 大学入試センター試験 数学Ⅰ・数学A 追試験(旧課程) 第5問 後半(推定)(問題PDFなし。解答表のOCRからの推定)",
+      "unit": "IA.plane_geometry",
+      "related_units": [
+       "IA.plane_geometry"
+      ],
+      "prerequisites": [
+       "三平方の定理",
+       "平面・空間図形の計量"
+      ],
+      "formulas": [
+       "問題文なし(解答表のみ)"
+      ],
+      "theorems": [
+       "問題文なし(解答表のみ)"
+      ],
+      "difficulty": "B標準(推定)",
+      "standard_solution": "問題文なし(解答表のみ)。公式解答(OCR不確実)の読み取り値: チ=4, ツ√テ=5√2",
+      "efficient_solution": "問題文なし(解答表のみ)",
+      "alt_solutions": [
+       "問題文なし(解答表のみ)"
+      ],
+      "focus_points": [
+       "問題文なし(解答表のみ)"
+      ],
+      "thought_process": "問題文なし(解答表のみ)",
+      "why_formula": "問題文なし(解答表のみ)",
+      "formula_triggers": [
+       "問題文なし(解答表のみ)"
+      ],
+      "guidance_intent": "問題文なし(解答表のみ)",
+      "use_previous": "問題文なし(解答表のみ)",
+      "skippable_calc": [
+       "問題文なし(解答表のみ)"
+      ],
+      "unnecessary_values": [
+       "問題文なし(解答表のみ)"
+      ],
+      "choice_methods": [
+       "問題文なし(解答表のみ)"
+      ],
+      "time_tips": [
+       {
+        "tip": "問題文なし(解答表のみ)",
+        "conditions": "",
+        "exceptions": "",
+        "risk": ""
+       }
+      ],
+      "expected_wrong_answers": [],
+      "wrong_causes": [
+       {
+        "cause": "比の向きの取り違え(一般的傾向)",
+        "category": "図形的思考力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "問題文なし(解答表のみ)"
+      ],
+      "skills_needed": [
+       "IA-GE-S8",
+       "IA-GE-M10"
+      ],
+      "recommended_time": {
+       "sec": 360,
+       "reason": "後半の長さ(平面または空間)(推定。問題文なし)"
+      },
+      "skip_criteria": "問題文なし(解答表のみ)。一般論: 基本計算は飛ばさず、2〜3分で方針が立たなければ後回し",
+      "application": "図を正確に描き、必要なら座標を置く。",
+      "similar_patterns": [
+       "IA-GE-S8 空間は断面・高さの比で処理する"
+      ],
+      "diagnosis_method": "問題文なし(解答表のみ)。問題PDFが入手できたら作り直す。",
+      "mastery_check_ideas": [
+       "問題文なし(解答表のみ)"
+      ]
+     },
+     "strategy_tags": [],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "問題PDFなし。解答表のOCRのみ(複数列が混在し、マークの対応・区切りが不確実)。単元・配点・難易度は推定。マーク名と値の対応は照合できていない。"
+     }
+    }
+   ]
+  }
+ ]
+}
