@@ -1,0 +1,373 @@
+{
+ "unit": "IIBC.complex_eq",
+ "name": "複素数と方程式",
+ "skills": [
+  {
+   "id": "IIBC.complex_eq.S01",
+   "name": "複素数の計算(i²=−1・符号)",
+   "description": "(a+bi)² の展開、i² の符号ミス、実部・虚部の整理。",
+   "kind": "知識",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "eq-m1"
+   ],
+   "diagnostic_idea": "(1+2i)² を計算させる。"
+  },
+  {
+   "id": "IIBC.complex_eq.S02",
+   "name": "共役複素数解の利用(和と積で2次式を作る)",
+   "description": "p+qi が解なら p−qi も解(実数係数)。和と積から2次式、因数分解。",
+   "kind": "発想",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.complex_eq.S01"
+   ],
+   "cross_skills": [
+    "X.reuse_previous"
+   ],
+   "aliases": [
+    "eq-s4"
+   ],
+   "diagnostic_idea": "1+√2 i を解にもつ実数係数の2次方程式を作らせる。"
+  },
+  {
+   "id": "IIBC.complex_eq.S03",
+   "name": "2次方程式の解の公式で虚数解を求める",
+   "description": "b=2b′ のとき x=−b′±√(b′²−ac)、判別式が負なら ±√(−k)=±√k i。",
+   "kind": "知識",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.complex_eq.S01"
+   ],
+   "cross_skills": [
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "NEW:2次方程式の解の公式・b' の公式で虚数解を求める"
+   ],
+   "diagnostic_idea": "x²−4x+16=0 を解かせる。"
+  },
+  {
+   "id": "IIBC.complex_eq.S04",
+   "name": "複素数係数の2次方程式を平方完成で解く",
+   "description": "1次の係数の半分で平方完成し (z+i)²=… の形にする。共役の性質は使えない。",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.complex_eq.S01"
+   ],
+   "cross_skills": [
+    "X.reuse_previous"
+   ],
+   "aliases": [
+    "NEW:複素数係数の2次方程式を平方完成で解く"
+   ],
+   "diagnostic_idea": "z²+2iz−5=0 を (z+i)²=… の形にさせる。"
+  },
+  {
+   "id": "IIBC.complex_eq.S05",
+   "name": "複素数の平方根(|w|² と実部・虚部の比較)",
+   "description": "w²=p+qi で w=a+bi、a²−b²=p, 2ab=q に a²+b²=|p+qi| を加えて連立。符号の組を落とさない。",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.complex_eq.S06"
+   ],
+   "cross_skills": [
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "eq-s5",
+    "eq-m7"
+   ],
+   "diagnostic_idea": "w²=6−8i のとき a²+b² の値を答えさせる。"
+  },
+  {
+   "id": "IIBC.complex_eq.S06",
+   "name": "複素数の相等(実部・虚部の比較)",
+   "description": "a+bi=c+di ⇔ a=c,b=d(a,b,c,d は実数)で未知数を決める。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.complex_eq.S01"
+   ],
+   "cross_skills": [],
+   "aliases": [
+    "NEW:複素数の相等で実部・虚部を比較する",
+    "NEW:複素数の相等で実部・虚部を分けて未知数を決める"
+   ],
+   "diagnostic_idea": "(k−10)x+(l−21)=0 が x の恒等式…または複素数の等式から2本の式を立てさせる。"
+  },
+  {
+   "id": "IIBC.complex_eq.S07",
+   "name": "整式の筆算(欠けた次数を0で補う)と検算",
+   "description": "0x² を書く、2次式で割る筆算、係数による検算。列ずれ防止。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "NEW:欠けた次数を 0 で補う整式の筆算と係数による検算",
+    "NEW:2次式での整式の筆算",
+    "eq-m4"
+   ],
+   "diagnostic_idea": "x³+2x−1 を x²+1 で筆算させる。"
+  },
+  {
+   "id": "IIBC.complex_eq.S08",
+   "name": "2次式で割った余りは2解を代入して連立",
+   "description": "余り mx+n と置き、S=0 の解(複素数でもよい)を代入して実部・虚部を比較。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.complex_eq.S06",
+    "IIBC.complex_eq.S02"
+   ],
+   "cross_skills": [
+    "X.reuse_previous"
+   ],
+   "aliases": [
+    "eq-s2",
+    "eq-m3"
+   ],
+   "diagnostic_idea": "x²−2x+3 で割った余りを、解 1+√2 i を代入して決めさせる。"
+  },
+  {
+   "id": "IIBC.complex_eq.S09",
+   "name": "1次式で割った余りは代入1回",
+   "description": "P(x) を x−a で割った余り=P(a)。",
+   "kind": "知識",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [],
+   "aliases": [
+    "eq-s1"
+   ],
+   "diagnostic_idea": "P(x)=x³−2x+1 を x−2 で割った余りを答えさせる。"
+  },
+  {
+   "id": "IIBC.complex_eq.S10",
+   "name": "高次式の余りは因数で代入して消す",
+   "description": "S=(x−2)(x+1) のとき P(2),P(−1) を作り、x¹⁰−2x⁹=0 のような消える項を見抜く。",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.complex_eq.S08",
+    "IIBC.complex_eq.S09"
+   ],
+   "cross_skills": [
+    "X.calc_speed"
+   ],
+   "aliases": [
+    "NEW:高次式の余りは因数で代入して消す"
+   ],
+   "diagnostic_idea": "x¹⁰−2x⁹ に x=2 を代入して 0 になることを確かめさせる。"
+  },
+  {
+   "id": "IIBC.complex_eq.S11",
+   "name": "解と係数の関係(2次・3次)",
+   "description": "α+β=−b/a, αβ=c/a で値を決める、対称式への利用。",
+   "kind": "知識",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [
+    "X.reuse_previous"
+   ],
+   "aliases": [],
+   "diagnostic_idea": "x²−3x+1=0 の2解の2乗和を求めさせる。"
+  },
+  {
+   "id": "IIBC.complex_eq.S12",
+   "name": "判別式による解の判別と3次方程式の因数分解",
+   "description": "D の符号で実数解/虚数解、因数定理で3次方程式の解を調べる。",
+   "kind": "知識",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.complex_eq.S03"
+   ],
+   "cross_skills": [
+    "X.check_conditions"
+   ],
+   "aliases": [],
+   "diagnostic_idea": "x²+kx+1=0 が虚数解をもつ k の範囲を答えさせる。"
+  }
+ ],
+ "patterns": [
+  {
+   "id": "IIBC.complex_eq.P01",
+   "name": "複素数係数の2次方程式と複素数の平方根",
+   "description": "平方完成と平方根で複素数係数の2次方程式を解き、w²=α の w を連立で求める。",
+   "typical_flow": "1次の係数の半分で平方完成→平方根→|w|² を加えて連立→符号の組",
+   "key_skills": [
+    "IIBC.complex_eq.S04",
+    "IIBC.complex_eq.S05",
+    "IIBC.complex_eq.S03"
+   ],
+   "frequency_note": "2026追試D1で全面出題(新課程)。",
+   "question_ids": [
+    "IIBC_2026_追試_D1_Q1",
+    "IIBC_2026_追試_D1_Q2",
+    "IIBC_2026_追試_D1_Q3",
+    "IIBC_2026_追試_D1_Q4"
+   ]
+  },
+  {
+   "id": "IIBC.complex_eq.P02",
+   "name": "共役複素数解と2次式で割った余り",
+   "description": "虚数解の共役から2次式を作り、余り mx+n を解の代入で決める。",
+   "typical_flow": "共役→和・積→2次式→割る→余り=0 なら因数分解→解",
+   "key_skills": [
+    "IIBC.complex_eq.S02",
+    "IIBC.complex_eq.S08",
+    "IIBC.complex_eq.S06"
+   ],
+   "frequency_note": "2023追試D1。",
+   "question_ids": [
+    "IIB_2023_追試_D1_1_Q1",
+    "IIB_2023_追試_D1_1_Q2"
+   ]
+  },
+  {
+   "id": "IIBC.complex_eq.P03",
+   "name": "余りが定数になる条件と高次式の余り",
+   "description": "P(α)=P(β) を作り、因数に分けて10次式の余りを求める。",
+   "typical_flow": "2解→P(α),P(β)→消える項→余りの係数",
+   "key_skills": [
+    "IIBC.complex_eq.S10",
+    "IIBC.complex_eq.S08",
+    "IIBC.complex_eq.S09"
+   ],
+   "frequency_note": "2024本試D1。誘導が長く最後の小問は難。",
+   "question_ids": [
+    "IIB_2024_本試_D1_2_Q1",
+    "IIB_2024_本試_D1_2_Q3"
+   ]
+  },
+  {
+   "id": "IIBC.complex_eq.P04",
+   "name": "整式の筆算と係数比較",
+   "description": "欠けた次数を0で補う筆算、余りの係数を0にして条件を決める。",
+   "typical_flow": "筆算→余り→係数=0 の連立→因数分解",
+   "key_skills": [
+    "IIBC.complex_eq.S07",
+    "IIBC.complex_eq.S06"
+   ],
+   "frequency_note": "2023追・2024本の前半。",
+   "question_ids": [
+    "IIB_2023_追試_D1_1_Q2",
+    "IIB_2024_本試_D1_2_Q1"
+   ]
+  },
+  {
+   "id": "IIBC.complex_eq.P05",
+   "name": "解と係数の関係で式の値・2解を決める(未出)",
+   "description": "2解の和・積から対称式や係数を決める。",
+   "typical_flow": "和・積→対称式→値",
+   "key_skills": [
+    "IIBC.complex_eq.S11",
+    "IIBC.complex_eq.S01"
+   ],
+   "frequency_note": "この単元では未出。新課程の複素数と方程式の基本として重要(根拠:共通テスト数学II・B・Cの出題範囲)。",
+   "question_ids": []
+  },
+  {
+   "id": "IIBC.complex_eq.P06",
+   "name": "判別式による解の種類と3次方程式(未出)",
+   "description": "判別式、因数定理で3次方程式の虚数解の個数を調べる。",
+   "typical_flow": "判別式→場合分け→因数定理",
+   "key_skills": [
+    "IIBC.complex_eq.S12",
+    "IIBC.complex_eq.S02"
+   ],
+   "frequency_note": "この単元では未出。数学II範囲の重要事項。",
+   "question_ids": []
+  }
+ ],
+ "question_map": {
+  "IIBC_2026_追試_D1_Q1": {
+   "patterns": [
+    "IIBC.complex_eq.P01"
+   ],
+   "skills": [
+    "IIBC.complex_eq.S03",
+    "IIBC.complex_eq.S02"
+   ]
+  },
+  "IIBC_2026_追試_D1_Q2": {
+   "patterns": [
+    "IIBC.complex_eq.P01"
+   ],
+   "skills": [
+    "IIBC.complex_eq.S05",
+    "IIBC.complex_eq.S04"
+   ]
+  },
+  "IIBC_2026_追試_D1_Q3": {
+   "patterns": [
+    "IIBC.complex_eq.P01"
+   ],
+   "skills": [
+    "IIBC.complex_eq.S05",
+    "IIBC.complex_eq.S04"
+   ]
+  },
+  "IIBC_2026_追試_D1_Q4": {
+   "patterns": [
+    "IIBC.complex_eq.P01"
+   ],
+   "skills": [
+    "IIBC.complex_eq.S05",
+    "IIBC.complex_eq.S06",
+    "IIBC.complex_eq.S01"
+   ]
+  },
+  "IIB_2023_追試_D1_1_Q1": {
+   "patterns": [
+    "IIBC.complex_eq.P02"
+   ],
+   "skills": [
+    "IIBC.complex_eq.S02",
+    "IIBC.complex_eq.S08",
+    "IIBC.complex_eq.S06"
+   ]
+  },
+  "IIB_2023_追試_D1_1_Q2": {
+   "patterns": [
+    "IIBC.complex_eq.P02",
+    "IIBC.complex_eq.P04"
+   ],
+   "skills": [
+    "IIBC.complex_eq.S08",
+    "IIBC.complex_eq.S02",
+    "IIBC.complex_eq.S07"
+   ]
+  },
+  "IIB_2024_本試_D1_2_Q1": {
+   "patterns": [
+    "IIBC.complex_eq.P03",
+    "IIBC.complex_eq.P04"
+   ],
+   "skills": [
+    "IIBC.complex_eq.S08",
+    "IIBC.complex_eq.S07",
+    "IIBC.complex_eq.S03"
+   ]
+  },
+  "IIB_2024_本試_D1_2_Q3": {
+   "patterns": [
+    "IIBC.complex_eq.P03"
+   ],
+   "skills": [
+    "IIBC.complex_eq.S08",
+    "IIBC.complex_eq.S09",
+    "IIBC.complex_eq.S10"
+   ]
+  }
+ }
+}

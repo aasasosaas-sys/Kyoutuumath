@@ -483,7 +483,7 @@
     "IA.probability.S03",
     "IA.probability.S23"
    ],
-   "frequency_note": "本試11問・追試10問・黒本12問(うち新課程2025〜6問) (確率の基本で全時期に出る。)",
+   "frequency_note": "本試8問・追試9問・黒本5問(うち新課程2025〜1問) (確率の基本で全時期に出る。)",
    "question_ids": [
     "IA_2016_本試_D3_Q2",
     "IA_2016_本試_D3_Q3",
@@ -492,32 +492,21 @@
     "IA_2016_追試_D3_Q3",
     "IA_2016_追試_D3_Q4",
     "IA_2017_本試_D3_Q3",
-    "IA_2017_追試_D3_1_Q4",
     "IA_2018_本試_D3_Q1",
     "IA_2018_本試_D3_Q2",
     "IA_2018_本試_D3_Q3",
-    "IA_2018_本試_D3_Q4",
     "IA_2018_追試_D3_Q3",
     "IA_2019_本試_D3_Q3",
     "IA_2019_追試_D3_Q2",
-    "IA_2020_本試_D3_2_Q5",
     "IA_2020_追試_D3_Q4",
-    "IA_2022_本試_D3_Q5",
     "IA_2023_追試_D3_Q4",
     "IA_2023_追試_D3_Q8",
     "IA_2024_追試_D3_Q4",
-    "黒本2023_IA_第1回_D3_Q2",
     "黒本2023_IA_第2回_D3_Q5",
     "黒本2023_IA_第3回_D3_Q6",
-    "黒本2023_IA_第5回_D3_Q1",
     "黒本2024_IA_第1回_D3_Q3",
     "黒本2024_IA_第5回_D3_Q1",
-    "黒本2025_IA_第1回_D4_Q3",
-    "黒本2025_IA_第3回_D4_Q4",
-    "黒本2025_IA_第4回_D4_Q5",
-    "黒本2026_IA_第1回_D4_Q2",
-    "黒本2026_IA_第2回_D4_Q4",
-    "黒本2026_IA_第4回_D4_Q4"
+    "黒本2025_IA_第3回_D4_Q4"
    ]
   },
   {
@@ -863,6 +852,31 @@
    ]
   },
   {
+   "id": "IA.probability.P21",
+   "name": "別の型の最終小問として付く条件付き確率",
+   "description": "状態推移・数え上げ・順列などの問題の最後に、前問で出した確率を分母にして条件付き確率を出す。",
+   "typical_flow": "前問の確率(分母) → 条件と事象が両方成り立つ確率(分子) → 割る",
+   "key_skills": [
+    "IA.probability.S03",
+    "IA.probability.S23",
+    "IA.probability.S11"
+   ],
+   "frequency_note": "本試3問・追試1問・黒本7問(うち新課程2025〜5問)",
+   "question_ids": [
+    "IA_2017_追試_D3_1_Q4",
+    "IA_2018_本試_D3_Q4",
+    "IA_2020_本試_D3_2_Q5",
+    "IA_2022_本試_D3_Q5",
+    "黒本2023_IA_第1回_D3_Q2",
+    "黒本2023_IA_第5回_D3_Q1",
+    "黒本2025_IA_第1回_D4_Q3",
+    "黒本2025_IA_第4回_D4_Q5",
+    "黒本2026_IA_第1回_D4_Q2",
+    "黒本2026_IA_第2回_D4_Q4",
+    "黒本2026_IA_第4回_D4_Q4"
+   ]
+  },
+  {
    "id": "IA.probability.P20",
    "name": "持ち点の推移・再び 0 で終了するゲーム",
    "description": "持ち点の推移を表・回数の連立で数え、終了時点を決める。",
@@ -1087,7 +1101,7 @@
   "IA_2017_追試_D3_1_Q4": {
    "patterns": [
     "IA.probability.P08",
-    "IA.probability.P03"
+    "IA.probability.P21"
    ],
    "skills": [
     "IA.probability.S03",
@@ -1131,7 +1145,7 @@
   "IA_2018_本試_D3_Q4": {
    "patterns": [
     "IA.probability.P02",
-    "IA.probability.P03"
+    "IA.probability.P21"
    ],
    "skills": [
     "IA.probability.S05",
@@ -1258,7 +1272,7 @@
   "IA_2020_本試_D3_2_Q5": {
    "patterns": [
     "IA.probability.P20",
-    "IA.probability.P03"
+    "IA.probability.P21"
    ],
    "skills": [
     "IA.probability.S03",
@@ -1413,7 +1427,7 @@
   "IA_2022_本試_D3_Q5": {
    "patterns": [
     "IA.probability.P12",
-    "IA.probability.P03"
+    "IA.probability.P21"
    ],
    "skills": [
     "IA.probability.S03",
@@ -1780,7 +1794,7 @@
   "黒本2023_IA_第1回_D3_Q2": {
    "patterns": [
     "IA.probability.P13",
-    "IA.probability.P03"
+    "IA.probability.P21"
    ],
    "skills": [
     "IA.probability.S17",
@@ -1919,7 +1933,7 @@
   "黒本2023_IA_第5回_D3_Q1": {
    "patterns": [
     "IA.probability.P10",
-    "IA.probability.P03"
+    "IA.probability.P21"
    ],
    "skills": [
     "IA.probability.S16",
@@ -2105,7 +2119,7 @@
   "黒本2025_IA_第1回_D4_Q3": {
    "patterns": [
     "IA.probability.P09",
-    "IA.probability.P03"
+    "IA.probability.P21"
    ],
    "skills": [
     "IA.probability.S03"
@@ -2219,7 +2233,7 @@
   "黒本2025_IA_第4回_D4_Q5": {
    "patterns": [
     "IA.probability.P18",
-    "IA.probability.P03"
+    "IA.probability.P21"
    ],
    "skills": [
     "IA.probability.S19",
@@ -2237,7 +2251,7 @@
   "黒本2026_IA_第1回_D4_Q2": {
    "patterns": [
     "IA.probability.P05",
-    "IA.probability.P03"
+    "IA.probability.P21"
    ],
    "skills": [
     "IA.probability.S07",
@@ -2290,7 +2304,7 @@
   "黒本2026_IA_第2回_D4_Q4": {
    "patterns": [
     "IA.probability.P11",
-    "IA.probability.P03"
+    "IA.probability.P21"
    ],
    "skills": [
     "IA.probability.S03",
@@ -2351,7 +2365,7 @@
   "黒本2026_IA_第4回_D4_Q4": {
    "patterns": [
     "IA.probability.P18",
-    "IA.probability.P03"
+    "IA.probability.P21"
    ],
    "skills": [
     "IA.probability.S17",

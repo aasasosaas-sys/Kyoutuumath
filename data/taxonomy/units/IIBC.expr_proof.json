@@ -1,0 +1,340 @@
+{
+ "unit": "IIBC.expr_proof",
+ "name": "式と証明",
+ "skills": [
+  {
+   "id": "IIBC.expr_proof.S01",
+   "name": "1次式で割った余りは代入1回(剰余の定理)",
+   "description": "P(x) を ax−b で割った余りは P(b/a)。2x−1 なら x=1/2(係数に引きずられない)。",
+   "kind": "知識",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "eq-s1",
+    "eq-m2"
+   ],
+   "diagnostic_idea": "x^n を x−2 で割った余りを求めさせる。"
+  },
+  {
+   "id": "IIBC.expr_proof.S02",
+   "name": "2次式で割った余りは2解を代入して連立",
+   "description": "余りを ax+b と置き、割る式=0 の2解を代入して a,b を決める。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.expr_proof.S01",
+    "IIBC.expr_proof.S05"
+   ],
+   "cross_skills": [
+    "X.reuse_previous"
+   ],
+   "aliases": [
+    "eq-s2"
+   ],
+   "diagnostic_idea": "x^10 を x²−x−2 で割った余りの a,b の式を2本立てさせる。"
+  },
+  {
+   "id": "IIBC.expr_proof.S03",
+   "name": "(x−a)² で割った余りは X=x−a と置いて二項定理",
+   "description": "x^n=(X+a)^n を展開し、X² 以上は割り切れるので1次以下だけ残す。",
+   "kind": "発想",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.expr_proof.S09"
+   ],
+   "cross_skills": [
+    "X.reading_dialogue"
+   ],
+   "aliases": [
+    "eq-s3"
+   ],
+   "diagnostic_idea": "x^n を (x−2)² で割った余りを、X=x−2 の置換で求めさせる。"
+  },
+  {
+   "id": "IIBC.expr_proof.S04",
+   "name": "係数つきの割る式(2x−1)の置換と整理",
+   "description": "X=2x−1 とおくと x=(X+1)/2 となり分母 2^n が出る。戻すときの係数処理。",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.expr_proof.S03"
+   ],
+   "cross_skills": [
+    "X.calc_accuracy"
+   ],
+   "aliases": [],
+   "diagnostic_idea": "x^n を (2x−1)² で割った余りの x の係数を求めさせる。"
+  },
+  {
+   "id": "IIBC.expr_proof.S05",
+   "name": "除法の等式 A=BQ+R(Rの次数<Bの次数)",
+   "description": "商・余りを文字で置き、余りの次数条件を使う。形の誤りに注意。",
+   "kind": "知識",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [],
+   "aliases": [
+    "eq-m3",
+    "eq-m4"
+   ],
+   "diagnostic_idea": "x³+1 を x²+1 で割った式を A=BQ+R の形で書かせる。"
+  },
+  {
+   "id": "IIBC.expr_proof.S06",
+   "name": "余りが定数になる条件の論証(仮定と結論の書き分け)",
+   "description": "P=ST+k と S(α)=S(β)=0 から P(α)=P(β)=k。逆向きの吟味、命題の向き。",
+   "kind": "読解",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.expr_proof.S02",
+    "IIBC.expr_proof.S05"
+   ],
+   "cross_skills": [
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "NEW:整式の除法の証明問題で仮定と結論を書き分ける",
+    "eq-m5",
+    "eq-m8"
+   ],
+   "diagnostic_idea": "「余りが定数 ⇒ P(α)=P(β)」と逆の成否を答えさせる。"
+  },
+  {
+   "id": "IIBC.expr_proof.S07",
+   "name": "相加平均・相乗平均で最小値",
+   "description": "積が定数の2項の和に AM-GM、等号条件 t=3/t を範囲内で確認。",
+   "kind": "発想",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "eq-s6"
+   ],
+   "diagnostic_idea": "t+3/t (t>0) の最小値と等号成立の t を答えさせる。"
+  },
+  {
+   "id": "IIBC.expr_proof.S08",
+   "name": "AM-GM で作った範囲から2次関数・値を決める",
+   "description": "AM-GM で変数の範囲を出し、その範囲で2次関数を調べる。等号条件・範囲の確認漏れに注意。",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.expr_proof.S07"
+   ],
+   "cross_skills": [
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "eq-s9",
+    "eq-m6"
+   ],
+   "diagnostic_idea": "u+1/u≧2 を使い、u+1/u=t の範囲から t の2次式の最小値を求めさせる。"
+  },
+  {
+   "id": "IIBC.expr_proof.S09",
+   "name": "二項定理で展開して低次の項だけ使う",
+   "description": "(X+a)^n=a^n+n a^(n−1)X+… の最初の2項。",
+   "kind": "知識",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "seq-s4"
+   ],
+   "diagnostic_idea": "(X+3)^n の X の係数と定数項を答えさせる。"
+  },
+  {
+   "id": "IIBC.expr_proof.S10",
+   "name": "恒等式の係数比較・未定係数法",
+   "description": "両辺の係数を比べて文字を決める。",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.expr_proof.S05"
+   ],
+   "cross_skills": [
+    "X.back_solve"
+   ],
+   "aliases": [],
+   "diagnostic_idea": "x²+ax+b=(x−1)(x−2)+c(x−1) が恒等式となる a,b,c を求めさせる。"
+  },
+  {
+   "id": "IIBC.expr_proof.S11",
+   "name": "背理法・反例による論証",
+   "description": "結論を否定して矛盾、または反例1つで偽を示す。",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [],
+   "cross_skills": [
+    "X.choice_elimination"
+   ],
+   "aliases": [],
+   "diagnostic_idea": "「a+b が無理数なら a,b の少なくとも一方は無理数」を背理法で示す方針を答えさせる。"
+  },
+  {
+   "id": "IIBC.expr_proof.S12",
+   "name": "対称式・x−1/x の変形",
+   "description": "x−1/x=a から x²+1/x²=a²+2, x³−1/x³=a³+3a。",
+   "kind": "手順",
+   "importance": "C",
+   "depends_on": [],
+   "cross_skills": [
+    "X.calc_speed"
+   ],
+   "aliases": [
+    "eq-s8"
+   ],
+   "diagnostic_idea": "x−1/x=2 のとき x²+1/x² を求めさせる。"
+  }
+ ],
+ "patterns": [
+  {
+   "id": "IIBC.expr_proof.P01",
+   "name": "x^n を1次式で割った余り",
+   "description": "一般の n の整式を1次式で割った余りを剰余の定理で求める。",
+   "typical_flow": "筆算できない→商の項を消す代入→余り",
+   "key_skills": [
+    "IIBC.expr_proof.S01",
+    "IIBC.expr_proof.S05"
+   ],
+   "frequency_note": "2025追試D1。",
+   "question_ids": [
+    "IIBC_2025_追試_D1_Q1"
+   ]
+  },
+  {
+   "id": "IIBC.expr_proof.P02",
+   "name": "(1次式)² で割った余り(二項定理)",
+   "description": "X=x−a の置換と二項定理で低次の項だけ取る。係数つきの式も。",
+   "typical_flow": "X と置く→二項定理→X²以上を捨てる→x に戻す",
+   "key_skills": [
+    "IIBC.expr_proof.S03",
+    "IIBC.expr_proof.S04",
+    "IIBC.expr_proof.S09"
+   ],
+   "frequency_note": "2025追試D1で全面出題。数Ⅱ二項定理と式と証明の融合。",
+   "question_ids": [
+    "IIBC_2025_追試_D1_Q2",
+    "IIBC_2025_追試_D1_Q3"
+   ]
+  },
+  {
+   "id": "IIBC.expr_proof.P03",
+   "name": "余りが定数になる条件の論証",
+   "description": "仮定と結論を書き分け、割る式の解を代入して P(α)=P(β) を導く。",
+   "typical_flow": "何から何が出るかを整理→解を代入→余りの値→逆の成否",
+   "key_skills": [
+    "IIBC.expr_proof.S06",
+    "IIBC.expr_proof.S02",
+    "IIBC.expr_proof.S05"
+   ],
+   "frequency_note": "2024本試D1(複素数と方程式と合わせた大問)。",
+   "question_ids": [
+    "IIB_2024_本試_D1_2_Q2"
+   ]
+  },
+  {
+   "id": "IIBC.expr_proof.P04",
+   "name": "相加相乗平均による最小(他分野との融合)",
+   "description": "微積・図形の途中で出る積が定数の和を AM-GM で最小にする。",
+   "typical_flow": "積が定数と気づく→AM-GM→等号条件→範囲確認",
+   "key_skills": [
+    "IIBC.expr_proof.S07",
+    "IIBC.expr_proof.S08"
+   ],
+   "frequency_note": "2015追試。新課程でも他分野に混ざって出る。",
+   "question_ids": [
+    "IIB_2015_追試_D2_Q3"
+   ]
+  },
+  {
+   "id": "IIBC.expr_proof.P05",
+   "name": "恒等式・係数比較(未出)",
+   "description": "等式が恒等式となる文字の値を係数比較で決める。",
+   "typical_flow": "展開→係数比較→連立",
+   "key_skills": [
+    "IIBC.expr_proof.S10"
+   ],
+   "frequency_note": "新課程の本試ではまだ。式と証明の基本のため備える。",
+   "question_ids": []
+  },
+  {
+   "id": "IIBC.expr_proof.P06",
+   "name": "背理法・反例による論証(未出)",
+   "description": "命題の真偽、背理法、反例。",
+   "typical_flow": "否定の仮定→矛盾/反例",
+   "key_skills": [
+    "IIBC.expr_proof.S11"
+   ],
+   "frequency_note": "対数の無理数証明(2023本試)で別単元に出題。式と証明でも重要。",
+   "question_ids": []
+  },
+  {
+   "id": "IIBC.expr_proof.P07",
+   "name": "等式・不等式の証明(相加相乗・対称式)(未出)",
+   "description": "x−1/x などの対称式の変形、AM-GM を使った不等式の証明。",
+   "typical_flow": "式変形→対称式→AM-GM→等号条件",
+   "key_skills": [
+    "IIBC.expr_proof.S12",
+    "IIBC.expr_proof.S07"
+   ],
+   "frequency_note": "新課程本試ではまだ。",
+   "question_ids": []
+  }
+ ],
+ "question_map": {
+  "IIBC_2025_追試_D1_Q1": {
+   "patterns": [
+    "IIBC.expr_proof.P01"
+   ],
+   "skills": [
+    "IIBC.expr_proof.S01"
+   ]
+  },
+  "IIBC_2025_追試_D1_Q2": {
+   "patterns": [
+    "IIBC.expr_proof.P02"
+   ],
+   "skills": [
+    "IIBC.expr_proof.S03",
+    "IIBC.expr_proof.S09"
+   ]
+  },
+  "IIBC_2025_追試_D1_Q3": {
+   "patterns": [
+    "IIBC.expr_proof.P02"
+   ],
+   "skills": [
+    "IIBC.expr_proof.S04",
+    "IIBC.expr_proof.S03",
+    "IIBC.expr_proof.S09"
+   ]
+  },
+  "IIB_2015_追試_D2_Q3": {
+   "patterns": [
+    "IIBC.expr_proof.P04"
+   ],
+   "skills": [
+    "IIBC.expr_proof.S07",
+    "IIBC.expr_proof.S08"
+   ]
+  },
+  "IIB_2024_本試_D1_2_Q2": {
+   "patterns": [
+    "IIBC.expr_proof.P03"
+   ],
+   "skills": [
+    "IIBC.expr_proof.S02",
+    "IIBC.expr_proof.S06",
+    "IIBC.expr_proof.S05"
+   ]
+  }
+ }
+}
