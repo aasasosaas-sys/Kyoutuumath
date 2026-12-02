@@ -286,6 +286,401 @@ async function bakeTextures() {
     if (url) im.setAttribute('href', url);
   }));
 }
+
+/* ---------- 3. グラデーション(金属・ガラス・光) ---------- */
+const CYL_STOPS = { // 円柱の陰影: 0=光の当たる側 → 1=影側
+  chrome: [[0, '#4d535a'], [.1, '#f6fafd'], [.24, '#b4bcc4'], [.42, '#353a40'], [.6, '#d2d8de'], [.8, '#6b737a'], [1, '#1d2125']],
+  steel:  [[0, '#7f858b'], [.18, '#d6dadd'], [.5, '#6d7379'], [1, '#262a2e']],
+  rust:   [[0, '#6d5243'], [.22, '#a07455'], [.6, '#4f3a2d'], [1, '#22191440']],
+  rubber: [[0, '#38393c'], [.25, '#2a2b2e'], [1, '#0b0b0c']],
+  black:  [[0, '#3a3c40'], [.22, '#5c5f64'], [.6, '#1a1b1e'], [1, '#070708']],
+  yellow: [[0, '#d89c1c'], [.2, '#ffd978'], [.6, '#c08510'], [1, '#5a3a04']],
+  gun:    [[0, '#555b63'], [.22, '#a4acb5'], [.6, '#363b42'], [1, '#121417']],
+  brass:  [[0, '#6c4f18'], [.2, '#f5da92'], [.5, '#b48a33'], [1, '#3e2c0c']],
+  amber:  [[0, 'rgba(255,170,60,.62)'], [.25, 'rgba(255,226,160,.8)'], [.6, 'rgba(225,120,20,.62)'], [1, 'rgba(110,45,5,.75)']],
+  tarp:   [[0, '#3c4a39'], [.3, '#2d382b'], [1, '#101410']],
+  red:    [[0, '#7a1a14'], [.2, '#d0493c'], [.6, '#6e130e'], [1, '#2a0605']],
+  alu:    [[0, '#8e959c'], [.15, '#f1f4f6'], [.45, '#a3abb3'], [.75, '#5f666d'], [1, '#30353a']],
+};
+const CAP_COL = { chrome: '#c9d0d6', steel: '#a9aeb3', rust: '#6c5141', rubber: '#26272a', black: '#2a2c2f', yellow: '#e3ab2a', gun: '#5b6169', brass: '#c9a14e', amber: '#ffcf7a', tarp: '#2b3529', red: '#9a2a20', alu: '#cfd4d9' };
+function staticDefs() {
+  const g = (id, a, stops, tag = 'linearGradient') => `<${tag} id="${id}" ${a}>${stops.map(([o, c, op]) => `<stop offset="${o}" stop-color="${c}"${op != null ? ` stop-opacity="${op}"` : ''}/>`).join('')}</${tag}>`;
+  let s = '';
+  s += g('g-sheen', 'x1="0" y1="0" x2=".55" y2="1"', [[0, '#fff', .13], [.45, '#fff', 0], [.8, '#000', 0], [1, '#000', .2]]);
+  s += g('g-spec', 'cx=".32" cy=".28" r=".75"', [[0, '#fff', .9], [.35, '#fff', .25], [1, '#fff', 0]], 'radialGradient');
+  s += g('g-chrome', 'x1="0" y1="0" x2=".25" y2="1"', [[0, '#2b2f34'], [.16, '#eef3f7'], [.3, '#9aa2aa'], [.47, '#1e2226'], [.6, '#bcc4cb'], [.78, '#f7fbff'], [1, '#5b6168']]);
+  s += g('g-chromeD', 'x1="0" y1="0" x2=".2" y2="1"', [[0, '#1a1c20'], [.2, '#9aa1a8'], [.4, '#2a2e33'], [.7, '#6b737b'], [1, '#15171a']]);
+  for (const [k, op] of [['1', 1], ['2', 1]]) s += g('g-glass' + k, 'x1="0" y1="0" x2=".35" y2="1"', k === '1'
+    ? [[0, '#4a4e4c'], [.35, '#2a2d2c'], [.5, '#585d5a'], [.58, '#2b2e2d'], [1, '#191b1a']]
+    : [[0, '#56687a'], [.3, '#1c252f'], [.48, '#6f8193'], [.56, '#1e2731'], [1, '#0c1116']]);
+  s += g('g-refl', 'x1="0" y1="0" x2="1" y2="0"', [[0, '#fff', 0], [.5, '#fff', .55], [1, '#fff', 0]]);
+  s += g('g-lens', 'cx=".38" cy=".35" r=".7"', [[0, '#f4f6f2'], [.35, '#a9b1b0'], [.75, '#4a5153'], [1, '#1e2223']], 'radialGradient');
+  s += g('g-lensOn', 'cx=".5" cy=".5" r=".5"', [[0, '#fffef6'], [.55, '#fff3c8'], [1, '#ffe39a', .6]], 'radialGradient');
+  s += g('g-glow', 'cx=".5" cy=".5" r=".5"', [[0, '#fff6dc', .95], [.3, '#ffe9b0', .45], [1, '#ffd27a', 0]], 'radialGradient');
+  s += g('g-glowW', 'cx=".5" cy=".5" r=".5"', [[0, '#f4fbff', .95], [.3, '#d8ecff', .45], [1, '#bfe0ff', 0]], 'radialGradient');
+  s += g('g-glowA', 'cx=".5" cy=".5" r=".5"', [[0, '#fff1c4', 1], [.25, '#ffb43c', .7], [1, '#ff8a00', 0]], 'radialGradient');
+  s += g('g-glowR', 'cx=".5" cy=".5" r=".5"', [[0, '#ffd6cf', 1], [.3, '#ff3b2a', .6], [1, '#ff1a00', 0]], 'radialGradient');
+  s += g('g-glowC', 'cx=".5" cy=".5" r=".5"', [[0, '#e6fbff', .9], [.4, '#7fdcff', .35], [1, '#3ab8ff', 0]], 'radialGradient');
+  s += g('g-amber', 'x1="0" y1="0" x2="0" y2="1"', [[0, '#ffcf7a'], [.5, '#e07b12'], [1, '#8a3d06']]);
+  s += g('g-redL', 'x1="0" y1="0" x2="0" y2="1"', [[0, '#ff6a5a'], [.5, '#b3170d'], [1, '#5c0905']]);
+  s += g('g-slat', 'x1="0" y1="0" x2="0" y2="1"', [[0, '#fff', .28], [.4, '#fff', 0], [1, '#000', .45]]);
+  s += g('g-sidewall', 'cx=".5" cy=".5" r=".5"', [[0, '#000', .3], [.62, '#000', .25], [.8, '#fff', .07], [.93, '#000', .1], [1, '#000', .55]], 'radialGradient');
+  s += g('g-dish', 'cx=".5" cy=".5" r=".5"', [[0, '#000', 0], [.75, '#000', .25], [1, '#000', .7]], 'radialGradient');
+  s += g('g-rimlight', 'cx=".3" cy=".25" r=".85"', [[0, '#fff', .28], [.45, '#fff', .04], [.75, '#000', .1], [1, '#000', .38]], 'radialGradient');
+  s += g('g-tread', 'x1="0" y1="0" x2="1" y2=".3"', [[0, '#fff', .1], [.35, '#fff', .02], [1, '#000', .55]]);
+  s += g('g-plinth', 'cx=".46" cy=".42" r=".6"', [[0, '#2c3037'], [.55, '#17191d'], [1, '#0b0c0e']], 'radialGradient');
+  s += g('g-plinthSide', 'x1="0" y1="0" x2="1" y2="0"', [[0, '#16181c'], [.35, '#2a2d33'], [.7, '#101114'], [1, '#08090a']]);
+  s += g('g-spot', 'x1="0" y1="0" x2="0" y2="1"', [[0, '#fff6e0', .0], [.15, '#fff6e0', .07], [1, '#fff6e0', .03]]);
+  s += g('g-pool', 'cx=".5" cy=".5" r=".5"', [[0, '#fff3dc', .16], [1, '#fff3dc', 0]], 'radialGradient');
+  s += g('g-shadow', 'cx=".5" cy=".5" r=".5"', [[0, '#000', .75], [1, '#000', 0]], 'radialGradient');
+  s += g('g-wash', 'cx=".45" cy=".55" r=".55"', [[0, '#ff9a1f', .55], [1, '#ff7a00', 0]], 'radialGradient');
+  s += g('g-gauge', 'cx=".5" cy=".5" r=".5"', [[0, '#14191d'], [.85, '#0a0c0e'], [1, '#6c7177']], 'radialGradient');
+  for (const [k, st] of Object.entries({
+    rust: [[0, '#c7a58d'], [.4, '#7a5440'], [1, '#2b1d16']], steel: [[0, '#f2f4f5'], [.45, '#9aa0a6'], [1, '#33373b']],
+    chrome: [[0, '#ffffff'], [.3, '#cfd6dc'], [.7, '#4a5056'], [1, '#e9eef2']], brass: [[0, '#fff1c2'], [.4, '#c9a04a'], [1, '#4f390f']],
+    black: [[0, '#6b6e73'], [.4, '#25272a'], [1, '#050506']] }))
+    s += g('g-bolt-' + k, 'cx=".35" cy=".3" r=".75"', st, 'radialGradient');
+  for (const [k, st] of Object.entries({
+    alu: [[0, '#ffffff'], [.18, '#e3e8ec'], [.55, '#8d959d'], [.8, '#3b4046'], [1, '#aeb6bd']],
+    chrome: [[0, '#ffffff'], [.2, '#d9e0e6'], [.45, '#2a2f34'], [.62, '#9ca5ad'], [.85, '#30353a'], [1, '#d1d8de']],
+    amber: [[0, '#fff3d0'], [.35, '#ffb02e'], [1, '#7a3604']], dark: [[0, '#5a5d62'], [.5, '#1c1d20'], [1, '#060607']],
+    red: [[0, '#ffb3a8'], [.35, '#d02a1c'], [1, '#4a0603']], brass: [[0, '#fff1c2'], [.4, '#c9a04a'], [1, '#4f390f']] }))
+    s += g('g-sph-' + k, 'cx=".36" cy=".3" r=".75"', st, 'radialGradient');
+  // 錆・木などのフィルタ(生のまま使う小さなもの): 光のにじみ、影のぼかし
+  s += `<filter id="f-blur" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="11"/></filter>`;
+  s += `<filter id="f-blurS" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="4"/></filter>`;
+  s += `<filter id="f-soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>`;
+  // 回転灯ドームのつや(鏡面反射を feSpecularLighting で)
+  s += `<filter id="f-gloss" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur in="SourceAlpha" stdDeviation="2" result="b"/><feSpecularLighting in="b" surfaceScale="3" specularConstant="1.1" specularExponent="22" lighting-color="#fff" result="s"><fePointLight x="-200" y="-400" z="300"/></feSpecularLighting><feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/><feComposite in="SourceGraphic" in2="s2" operator="arithmetic" k2="1" k3=".55"/></filter>`;
+  // 石の形
+  const r = rng(77);
+  for (let i = 0; i < 8; i++) {
+    const n = 6 + (i % 3), pts = [];
+    for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2 + r() * .4, rr = .78 + r() * .32; pts.push([Math.cos(a) * rr, Math.sin(a) * rr * .78]); }
+    s += `<path id="st${i}" d="${polyD(pts)}"/>`;
+  }
+  s += g('g-stA', 'cx=".35" cy=".3" r=".8"', [[0, '#c9c4bb'], [.5, '#8b857c'], [1, '#3b3833']], 'radialGradient');
+  s += g('g-stB', 'cx=".35" cy=".3" r=".8"', [[0, '#c7ad94'], [.5, '#8a6d55'], [1, '#3a2c22']], 'radialGradient');
+  s += g('g-stC', 'cx=".35" cy=".3" r=".8"', [[0, '#9a9792'], [.5, '#5d5a55'], [1, '#22211f']], 'radialGradient');
+  $('#defs').insertAdjacentHTML('beforeend', s);
+}
+
+/* ---------- 4. 段階ごとの素材 ---------- */
+let LV = 1;
+const LVINFO = {
+  1: { name: '未開拓', title: '錆びたダンプ', desc: '下塗りの灰色の鋼板に赤錆が浮き、荷台の側板は風化した木。荷台はボルト留めで動かず、ヘッドライトは割れている。触れられるのはタイヤだけ。ドアは錆びついて固着している。' },
+  2: { name: '基礎習得', title: '整備されたダンプ', desc: '工業用の黄色の焼付塗装、黒い樹脂バンパー、新品のタイヤ、鋼板の荷台。運転席の中にシート・ハンドル・計器ができた。ドアが開き、ヘッドライトが点く。' },
+  3: { name: '標準攻略', title: '油圧ダンプ', desc: '黄色の車体に艶消しグレーの車台。荷台の下に銀色の油圧シリンダー(外筒+内筒)と後部あおりのヒンジ。荷台を上げると、積んだ砕石が滑り落ちる。' },
+  4: { name: '実戦攻略', title: '重ダンプ', desc: '濃い黄色とガンメタル。LED作業灯、回転灯、ステンレスの手すり、巻き取り式の幌、3軸目のリフトアクスル。積荷は削り出しのアルミの幾何立体。' },
+  5: { name: '完全攻略', title: 'コレクターモデル', desc: '鏡面クロム、ヘアライン加工のアルミ、カーボン、ガラス張りのキャブ、真鍮の細部。キャブを傾けるとV型エンジンが現れ、3段伸縮シリンダーで荷台が高く上がる。' },
+};
+// 材質: fill, amb(環境光), dif(拡散), ks/m(つや), op(不透明度), edge(縁の光)
+function M(fill, o = {}) { return Object.assign({ fill, amb: .52, dif: .62, rim: .18, dk: .95, lt: .6, ks: 0, m: 8, edge: 'rgba(255,248,235,.14)' }, o); }
+let MATS = {}, STY = {};
+function makeMats(lv) {
+  const glossy = { ks: .32, m: 7 };
+  const base = {
+    glass: M('url(#g-glass2)', { op: .8, ks: .5, m: 12, edge: 'rgba(0,0,0,.6)', sheen: false }),
+    well: M('#0d0e10', { amb: .9, dif: .1, edge: null, sheen: false }),
+    dark: M('url(#t-rubber)', { edge: 'rgba(255,255,255,.06)' }),
+    rubber: M('url(#t-rubber)', { edge: 'rgba(255,255,255,.05)' }),
+    inner: M('url(#t-inner)', { amb: .62, edge: null }),
+    seat: M('url(#t-seat)', { edge: 'rgba(255,255,255,.08)' }),
+    chrome: M('url(#g-chrome)', { amb: .8, dif: .35, ks: .7, m: 10, edge: 'rgba(255,255,255,.5)', sheen: false }),
+    chromeD: M('url(#g-chromeD)', { amb: .8, dif: .35, ks: .5, m: 10, edge: 'rgba(255,255,255,.35)', sheen: false }),
+    alu: M('url(#t-alu)', { ks: .55, m: 9, edge: 'rgba(255,255,255,.45)' }),
+    cast: M('url(#t-cast)', { ks: .15, m: 6 }),
+    brass: M('url(#t-brass)', { ks: .5, m: 9, edge: 'rgba(255,240,200,.4)' }),
+    red: M('url(#t-red)', { ks: .45, m: 9 }),
+    tarp: M('url(#t-tarp)', { ks: .05, edge: 'rgba(255,255,255,.08)' }),
+    gravel: M('url(#t-gravel)', { amb: .5, dif: .7, edge: null }),
+    gun: M('url(#t-gun)', { ks: .3, m: 8 }),
+    lens: M('#2a2e30', {}),
+  };
+  const L = {
+    1: { body: M('url(#t-rust)', { edge: 'rgba(255,240,225,.16)' }), body2: M('url(#t-rust)'), frame: M('url(#t-rustH)'),
+         bedOut: M('url(#t-wood)', { edge: 'rgba(255,235,210,.12)' }), bedIn: M('url(#t-wood)', { amb: .5 }), floor: M('url(#t-wood)', { amb: .48 }),
+         post: M('url(#t-rustH)', { edge: 'rgba(255,230,210,.2)' }), bumper: M('url(#t-rustH)'), tank: M('url(#t-rustH)'), trim: M('url(#t-rustH)'),
+         glass: M('url(#g-glass1)', { op: .93, edge: 'rgba(0,0,0,.6)', sheen: false }), dash: M('url(#t-rustH)', { amb: .4 }), seat: M('url(#t-seat)', { amb: .4 }), inner: M('url(#t-rustH)', { amb: .35, dif: .3, edge: null }) },
+    2: { body: M('url(#t-yellow)', glossy), body2: M('url(#t-yellow)', glossy), frame: M('url(#t-dsteel)', { ks: .1 }),
+         bedOut: M('url(#t-yellow)', glossy), bedIn: M('url(#t-yellowW)'), floor: M('url(#t-yellowW)', { amb: .5 }), post: M('url(#t-yellow)', glossy),
+         bumper: M('url(#t-resin)', { ks: .12, m: 5 }), tank: M('url(#t-steelP)', { ks: .3 }), trim: M('url(#t-resin)', { ks: .12 }),
+         dash: M('url(#t-resin)'), },
+    4: { body: M('url(#t-deep)', { ks: .4, m: 8 }), body2: M('url(#t-gun)', { ks: .3 }), frame: M('url(#t-gun)', { ks: .25 }),
+         bedOut: M('url(#t-deep)', { ks: .4, m: 8 }), bedIn: M('url(#t-yellowW)'), floor: M('url(#t-yellowW)', { amb: .5 }), post: M('url(#t-gun)', { ks: .3 }),
+         bumper: M('url(#t-gun)', { ks: .3 }), tank: base.chrome, trim: M('url(#t-gun)', { ks: .3 }), dash: M('url(#t-resin)') },
+    5: { body: M('url(#t-carbon)', { ks: .6, m: 12, edge: 'rgba(255,255,255,.22)' }), body2: base.chrome, frame: base.chromeD,
+         bedOut: M('url(#t-brushed)', { ks: .45, m: 9, edge: 'rgba(255,255,255,.35)' }), bedIn: M('url(#t-brushed)', { ks: .3 }), floor: M('url(#t-brushed)', { amb: .55, ks: .2 }),
+         post: base.chrome, bumper: base.chrome, tank: base.chrome, trim: base.chrome,
+         glass: M('url(#g-glass2)', { op: .42, ks: .6, m: 14, edge: 'rgba(255,255,255,.35)', sheen: false }), dash: M('url(#t-carbon)', { ks: .4 }) },
+  };
+  L[3] = Object.assign({}, L[2], { frame: M('url(#t-matte)', { ks: .05 }) });
+  MATS = Object.assign({}, base, L[lv]);
+  // 車輪・ボルト・円柱などの様式
+  STY = {
+    1: { tire: 'url(#t-rubberW)', lug: '#34322f', rim: 'url(#t-rustH)', hub: 'url(#t-rust)', lip: '#5e4a3d', nut: 'rust', bolt: 'rust', cyl: 'rust', rail: 'rust', worn: true },
+    2: { tire: 'url(#t-rubber)', lug: '#2a2b2e', rim: 'url(#t-steelP)', hub: 'url(#t-yellow)', lip: '#8d9296', nut: 'steel', bolt: 'steel', cyl: 'steel', rail: 'black' },
+    3: { tire: 'url(#t-rubber)', lug: '#2a2b2e', rim: 'url(#t-steelP)', hub: 'url(#t-yellow)', lip: '#8d9296', nut: 'steel', bolt: 'steel', cyl: 'chrome', rail: 'black' },
+    4: { tire: 'url(#t-rubber)', lug: '#2b2c2f', rim: 'url(#t-gun)', hub: 'url(#g-chrome)', lip: '#b9c0c6', nut: 'chrome', bolt: 'chrome', cyl: 'chrome', rail: 'chrome' },
+    5: { tire: 'url(#t-rubber)', lug: '#2b2c2f', rim: 'url(#g-chrome)', hub: 'url(#t-brass)', lip: '#e8edf1', nut: 'brass', bolt: 'brass', cyl: 'chrome', rail: 'chrome' },
+  }[lv];
+}
+
+/* ---------- 5. 形の部品(プリミティブ) ---------- */
+// face: 平面多角形。O=原点, U/V=面ローカルの軸(3D), n=外向き法線, poly=面ローカル2D座標
+function F(O, U, V, n, poly, mat, o) { return Object.assign({ k: 'face', O, U, V, n, poly, mat }, o || {}); }
+const rp = (u0, u1, v0, v1) => [[u0, v0], [u1, v0], [u1, v1], [u0, v1]];
+// 直方体。面ローカル座標は「そのままワールド座標」になるよう選ぶ(側面: u=X, v=-Y / 前後面: u=Z, v=-Y / 上下面: u=X, v=Z)
+function box(x0, x1, y0, y1, z0, z1, mat, o = {}) {
+  const out = [], sk = o.skip || '', m = o.mats || {}, d = o.dec || {}, t = o.top || {}, h = o.holes || {}, lit = o.lit || {};
+  const put = (key, f) => { if (sk.includes(key)) return; f.mat = m[key] || mat; f.decal = d[key]; f.topc = t[key]; f.holes = h[key]; f.lit = lit[key]; if (o.tap) f.tap = o.tap; out.push(f); };
+  put('far', F([0, 0, z0], [1, 0, 0], [0, -1, 0], [0, 0, -1], rp(x0, x1, -y1, -y0)));
+  put('back', F([x1, 0, 0], [0, 0, 1], [0, -1, 0], [1, 0, 0], rp(z0, z1, -y1, -y0)));
+  put('bottom', F([0, y0, 0], [1, 0, 0], [0, 0, 1], [0, -1, 0], rp(x0, x1, z0, z1)));
+  put('front', F([x0, 0, 0], [0, 0, 1], [0, -1, 0], [-1, 0, 0], rp(z0, z1, -y1, -y0)));
+  put('top', F([0, y1, 0], [1, 0, 0], [0, 0, 1], [0, 1, 0], rp(x0, x1, z0, z1)));
+  put('near', F([0, 0, z1], [1, 0, 0], [0, -1, 0], [0, 0, 1], rp(x0, x1, -y1, -y0)));
+  return out;
+}
+// 側面形状(XY)を Z 方向に押し出す
+function extrude(pr, z0, z1, mat, o = {}) {
+  let a = 0; for (let i = 0; i < pr.length; i++) { const p = pr[i], q = pr[(i + 1) % pr.length]; a += p[0] * q[1] - q[0] * p[1]; }
+  if (a < 0) pr = pr.slice().reverse();
+  const out = [], n = pr.length;
+  if (!o.noFar) out.push(F([0, 0, z0], [1, 0, 0], [0, -1, 0], [0, 0, -1], pr.map(([x, y]) => [x, -y]), o.farMat || mat));
+  for (let i = 0; i < n; i++) {
+    const A = pr[i], B = pr[(i + 1) % n], ex = B[0] - A[0], ey = B[1] - A[1], len = Math.hypot(ex, ey);
+    if (len < 1e-6) continue;
+    const e = [ex / len, ey / len, 0];
+    const em = o.edgeMat ? o.edgeMat(A, B) : mat; if (em === null) continue;
+    const f = F([A[0], A[1], 0], e, [0, 0, 1], [e[1], -e[0], 0], rp(0, len, z0, z1), em);
+    if (o.edgeOpt) Object.assign(f, o.edgeOpt(A, B, len) || {});
+    out.push(f);
+  }
+  out.push(Object.assign(F([0, 0, z1], [1, 0, 0], [0, -1, 0], [0, 0, 1], pr.map(([x, y]) => [x, -y]), o.nearMat || mat), o.near || {}));
+  return out;
+}
+// 3D の点列から平面多角形を作る(法線は hint 側に向ける)
+function faceP(pts, mat, hint, o) {
+  const p0 = pts[0]; let n = norm(cross(sub(pts[1], p0), sub(pts[2], p0)));
+  if (hint && dot(n, hint) < 0) n = mul(n, -1);
+  const U = norm(sub(pts[1], p0)), V = cross(n, U);
+  return F(p0, U, V, n, pts.map(p => { const d = sub(p, p0); return [dot(d, U), dot(d, V)]; }), mat, o);
+}
+const cyl = (A, B, r, st, o) => Object.assign({ k: 'cyl', A, B, r, st }, o || {});
+const line = (pts, w, col, hi, o) => Object.assign({ k: 'line', pts, w, col, hi }, o || {});
+const sph = (c, r, g, o) => Object.assign({ k: 'sph', c, r, g }, o || {});
+const plane = (O, U, V, n, svg, o) => Object.assign({ k: 'plane', O, U, V, n, svg }, o || {});
+const wheel = (C, r, w, o) => Object.assign({ k: 'wheel', C, r, w }, o || {});
+function xfPrims(list, T) { // 組み立て時に部品をまとめて回転・移動する
+  for (const p of list) {
+    for (const key of ['O', 'A', 'B', 'C', 'c']) if (p[key]) p[key] = xfp(T, p[key]);
+    for (const key of ['U', 'V', 'n']) if (p[key]) p[key] = mv(T.m, p[key]);
+    if (p.pts) p.pts = p.pts.map(q => xfp(T, q));
+  }
+  return list;
+}
+// デカール(面ローカル座標の SVG)。側面・前面は v=-Y なので y を反転して書く
+const rc = (x0, x1, y0, y1, a = '') => `<rect x="${fx(x0)}" y="${fx(-y1)}" width="${fx(x1 - x0)}" height="${fx(y1 - y0)}" ${a}/>`;
+const rcT = (x0, x1, z0, z1, a = '') => `<rect x="${fx(x0)}" y="${fx(z0)}" width="${fx(x1 - x0)}" height="${fx(z1 - z0)}" ${a}/>`;
+const ci = (x, y, r, a = '') => `<circle cx="${fx(x)}" cy="${fx(-y)}" r="${r}" ${a}/>`;
+const bolt = (x, y, r = 2.2, k) => `<circle cx="${fx(x + .5)}" cy="${fx(-y + .7)}" r="${r}" fill="#000" opacity=".45"/><circle cx="${fx(x)}" cy="${fx(-y)}" r="${r}" fill="url(#g-bolt-${k || STY.bolt})"/>`;
+const seam = (d, w = 1.1) => `<path d="${d}" fill="none" stroke="#000" stroke-opacity=".55" stroke-width="${w}"/><path d="${d}" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="${w * .7}" transform="translate(.9 .9)"/>`;
+
+/* ---------- 6. 描画器 ---------- */
+let CYL_ID = 0;
+function makePrimEl(p, part) {
+  const g = el('g');
+  if (p.tap) g.setAttribute('data-tap', p.tap);
+  if (p.cls) g.setAttribute('class', p.cls);
+  if (p.k === 'face') {
+    const m = MATS[p.mat] || MATS.body || M('#888');
+    const d = polyD(p.poly) + (p.holes ? p.holes.map(polyD).join('') : '');
+    const fr = p.holes ? ' fill-rule="evenodd"' : '';
+    let h = `<path d="${d}" fill="${p.fill || m.fill}"${fr}${m.op != null ? ` fill-opacity="${m.op}"` : ''}/>`;
+    if (p.decal) h += p.decal;
+    if (m.sheen !== false) h += `<path d="${d}" fill="url(#g-sheen)"${fr} pointer-events="none"/>`;
+    h += `<path class="sh" d="${d}"${fr} pointer-events="none"/>`;
+    if (m.ks) h += `<path class="sp" d="${d}" fill="url(#g-spec)"${fr} pointer-events="none"/>`;
+    if (p.lit) h += `<path class="bedlit" d="${d}" fill="#d9ecff"${fr} pointer-events="none"/>`;
+    if (p.topc) h += p.topc;
+    if (m.edge) h += `<path d="${d}" fill="none" stroke="${m.edge}" stroke-width=".9" vector-effect="non-scaling-stroke" stroke-linejoin="round"${fr} pointer-events="none"/>`;
+    g.innerHTML = h;
+    p.sh = g.querySelector('.sh'); p.sp = g.querySelector('.sp'); p.m = m;
+  } else if (p.k === 'plane') {
+    g.innerHTML = p.svg + (p.shade ? `<path class="sh" d="${p.shade}"/>` : '');
+    p.sh = g.querySelector('.sh'); p.m = MATS[p.mat] || M('#000');
+  } else if (p.k === 'cyl') {
+    const id = 'cg' + (CYL_ID++);
+    const lg = el('linearGradient', { id, gradientUnits: 'userSpaceOnUse' }, $('#dyn'));
+    for (const [o, c] of CYL_STOPS[p.st] || CYL_STOPS.steel) el('stop', { offset: o, 'stop-color': c }, lg);
+    p.grad = lg;
+    g.innerHTML = `<path class="b" fill="url(#${id})"/>` + (p.tex ? `<path class="t" fill="${p.tex}" opacity="${p.texOp || .35}" style="mix-blend-mode:multiply"/>` : '') + `<path class="c" fill="${p.capFill || CAP_COL[p.st] || '#999'}"/><path class="cs"/>` + (p.ring ? '<path class="r" fill="none"/>' : '');
+    p.eb = g.querySelector('.b'); p.et = g.querySelector('.t'); p.ec = g.querySelector('.c'); p.ecs = g.querySelector('.cs');
+    if (p.filter) g.setAttribute('filter', p.filter);
+  } else if (p.k === 'line') {
+    g.innerHTML = `<path class="a" fill="none" stroke="${p.col}" stroke-width="${p.w}" stroke-linecap="round" stroke-linejoin="round"/>` + (p.hi ? `<path class="h" fill="none" stroke="${p.hi}" stroke-width="${p.w * .35}" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".8"/>` : '');
+    p.ea = g.querySelector('.a'); p.eh = g.querySelector('.h');
+  } else if (p.k === 'sph') {
+    g.innerHTML = `<circle class="s" r="${p.r}" fill="url(#g-sph-${p.g})"/>` + (p.glow ? `<circle class="${p.glow}" r="${p.r * 3.2}" fill="url(#g-glowA)"/>` : '');
+    p.es = g.querySelectorAll('circle');
+  } else if (p.k === 'wheel') makeWheelEl(p, g);
+  p.el = g; p.vis = true; p.lastT = '';
+  return g;
+}
+function makeWheelEl(p, g) {
+  const R = p.r, rr = R * .6, st = STY;
+  let spokes = '';
+  if (!p.far) {
+    for (let k = 0; k < 6; k++) {
+      const a = (k * 60 + 30) * DEG, c = Math.cos(a), s = Math.sin(a), px = -s, py = c;
+      const r0 = rr * .3, r1 = rr * .9, w0 = rr * .13, w1 = rr * .2;
+      const P = [[c * r0 + px * w0, s * r0 + py * w0], [c * r1 + px * w1, s * r1 + py * w1], [c * r1 - px * w1, s * r1 - py * w1], [c * r0 - px * w0, s * r0 - py * w0]];
+      spokes += `<path d="${polyD(P)}" fill="${st.rim}" stroke="rgba(0,0,0,.55)" stroke-width=".8"/><path d="M${fx(P[0][0])} ${fx(P[0][1])}L${fx(P[1][0])} ${fx(P[1][1])}" stroke="rgba(255,255,255,.28)" stroke-width=".9"/>`;
+    }
+    spokes += `<circle r="${rr * .34}" fill="${st.hub}" stroke="rgba(0,0,0,.6)" stroke-width="1"/>`;
+    for (let k = 0; k < 6; k++) { const a = k * 60 * DEG; spokes += `<circle cx="${fx(Math.cos(a) * rr * .23)}" cy="${fx(Math.sin(a) * rr * .23)}" r="${(rr * .055).toFixed(2)}" fill="url(#g-bolt-${st.nut})"/>`; }
+    spokes += `<circle r="${rr * .12}" fill="url(#g-bolt-${st.nut})"/>`;
+    spokes += `<circle r="${rr * .97}" fill="none" stroke="${st.rim}" stroke-width="${rr * .14}"/>`;
+  } else spokes = `<circle r="${rr * .3}" fill="#1a1a1b"/>`;
+  g.innerHTML = `<path class="tr" fill="${st.tire}"/><path class="trs" fill="url(#g-tread)"/><path class="lg" fill="${st.lug}"/>` +
+    `<g class="sd"><circle r="${R}" fill="${st.tire}"/><circle r="${R}" fill="url(#g-sidewall)"/>` +
+    (st.worn ? `<circle r="${R * .9}" fill="none" stroke="#6b6152" stroke-opacity=".25" stroke-width="3" stroke-dasharray="9 5 3 7"/>` : `<circle r="${R * .88}" fill="none" stroke="#fff" stroke-opacity=".05" stroke-width="2.5"/>`) +
+    `<circle r="${rr + 3.5}" fill="#080809"/></g>` +
+    `<g class="rm"><circle r="${rr}" fill="${p.far ? '#141415' : '#0e0e0f'}"/><g class="spn">${spokes}</g><circle r="${rr}" fill="url(#g-rimlight)" pointer-events="none"/></g>` +
+    `<g class="lp"><circle r="${rr + 1}" fill="none" stroke="${st.lip}" stroke-width="2.4" stroke-opacity="${p.far ? .3 : .9}"/></g>`;
+  p.etr = g.querySelector('.tr'); p.etrs = g.querySelector('.trs'); p.elg = g.querySelector('.lg');
+  p.esd = g.querySelector('.sd'); p.erm = g.querySelector('.rm'); p.elp = g.querySelector('.lp'); p.espn = g.querySelector('.spn');
+}
+function lightOf(n, m) {
+  const lam = Math.max(0, dot(n, L_)), rim = Math.max(0, dot(n, LR_));
+  let b = m.amb + m.dif * lam + m.rim * rim; if (n[1] < -0.25) b -= .14 * (-n[1]);
+  return b;
+}
+function applyShade(elm, b, m) {
+  if (!elm) return;
+  if (b < 1) { elm.setAttribute('fill', '#000'); elm.setAttribute('opacity', fx((1 - b) * m.dk)); }
+  else { elm.setAttribute('fill', '#fff'); elm.setAttribute('opacity', fx(Math.min(.45, (b - 1) * m.lt))); }
+}
+const mtx = (a, b, o) => `matrix(${fx(a[0] * 1000) / 1000} ${fx(a[1] * 1000) / 1000} ${fx(b[0] * 1000) / 1000} ${fx(b[1] * 1000) / 1000} ${fx(o[0])} ${fx(o[1])})`;
+function setVis(p, v) { if (p.vis !== v) { p.el.style.display = v ? '' : 'none'; p.vis = v; } }
+function renderPrim(p, T) {
+  if (p.k === 'face' || p.k === 'plane') {
+    let n = p.n ? mv(T.m, p.n) : null;
+    let facing = n ? dot(n, D_) : 1;
+    if (facing <= 0.002 && !p.dbl) { setVis(p, false); return; }
+    setVis(p, true);
+    if (n && facing < 0) n = mul(n, -1);
+    const O = xfp(T, p.O), tr = mtx(pl(mv(T.m, p.U)), pl(mv(T.m, p.V)), pl(O));
+    if (tr !== p.lastT) { p.el.setAttribute('transform', tr); p.lastT = tr; }
+    if (n && p.sh) {
+      const b = lightOf(n, p.m); applyShade(p.sh, b, p.m);
+      if (p.sp) p.sp.setAttribute('opacity', fx(p.m.ks * Math.pow(Math.max(0, dot(n, H_)), p.m.m) + p.m.ks * .15));
+    }
+    p.depth = dot(O, D_);
+  } else if (p.k === 'cyl') renderCyl(p, T);
+  else if (p.k === 'line') {
+    const d = 'M' + p.pts.map(q => { const s = pl(xfp(T, q)); return fx(s[0]) + ' ' + fx(s[1]); }).join('L');
+    p.ea.setAttribute('d', d); if (p.eh) { p.eh.setAttribute('d', d); p.eh.setAttribute('transform', `translate(${-p.w * .18} ${-p.w * .2})`); }
+    p.depth = dot(xfp(T, p.pts[0]), D_);
+  } else if (p.k === 'sph') {
+    const c = xfp(T, p.c), s = pl(c); for (const e of p.es) { e.setAttribute('cx', fx(s[0])); e.setAttribute('cy', fx(s[1])); }
+    p.depth = dot(c, D_);
+  } else if (p.k === 'wheel') renderWheel(p, T);
+}
+function circlePts(C, e1, e2, r, n) { const out = []; for (let i = 0; i < n; i++) { const t = i / n * Math.PI * 2; out.push(pl(add(C, add(mul(e1, Math.cos(t) * r), mul(e2, Math.sin(t) * r))))); } return out; }
+function renderCyl(p, T) {
+  const A = xfp(T, p.A), B = xfp(T, p.B), ax = norm(sub(B, A));
+  let e1 = cross(ax, [0, 1, 0]); if (vlen(e1) < .3) e1 = cross(ax, [1, 0, 0]); e1 = norm(e1); const e2 = cross(ax, e1);
+  const ca = circlePts(A, e1, e2, p.r, 22), cb = circlePts(B, e1, e2, p.r, 22);
+  const hd = polyD(hull(ca.concat(cb)));
+  p.eb.setAttribute('d', hd); if (p.et) p.et.setAttribute('d', hd);
+  const pa = pl(A), pb = pl(B); let dx = pb[0] - pa[0], dy = pb[1] - pa[1], L = Math.hypot(dx, dy);
+  if (L < 1e-3) { dx = 1; dy = 0; L = 1; }
+  let nx = -dy / L, ny = dx / L; if (nx * -0.75 + ny * -0.66 < 0) { nx = -nx; ny = -ny; }
+  const r = p.r;
+  p.grad.setAttribute('x1', fx(pa[0] + nx * r)); p.grad.setAttribute('y1', fx(pa[1] + ny * r));
+  p.grad.setAttribute('x2', fx(pa[0] - nx * r)); p.grad.setAttribute('y2', fx(pa[1] - ny * r));
+  const fB = dot(ax, D_) > 0, capPts = fB ? cb : ca, cn = fB ? ax : mul(ax, -1);
+  if (p.caps === false) { p.ec.setAttribute('d', ''); p.ecs.setAttribute('d', ''); }
+  else {
+    const cd = polyD(capPts); p.ec.setAttribute('d', cd); p.ecs.setAttribute('d', cd);
+    const b = lightOf(cn, { amb: .5, dif: .62, rim: .15 }); applyShade(p.ecs, b, { dk: .9, lt: .5 });
+  }
+  p.depth = dot(add(A, B), D_) / 2;
+  p.capFront = fB;
+}
+function renderWheel(p, T) {
+  const C = xfp(T, p.C), ax = mv(T.m, [0, 0, 1]), Ux = mv(T.m, [1, 0, 0]), Vy = mv(T.m, [0, -1, 0]);
+  const a = pl(Ux), b = pl(Vy), R = p.r;
+  p.esd.setAttribute('transform', mtx(a, b, pl(C)));
+  p.erm.setAttribute('transform', mtx(a, b, pl(sub(C, mul(ax, 5)))));
+  p.elp.setAttribute('transform', mtx(a, b, pl(sub(C, mul(ax, 1.2)))));
+  const Ci = sub(C, mul(ax, p.w));
+  const pts = circlePts(C, Ux, Vy, R * .985, 28).concat(circlePts(Ci, Ux, Vy, R * .985, 28));
+  const hd = polyD(hull(pts)); p.etr.setAttribute('d', hd); p.etrs.setAttribute('d', hd);
+  // トレッド(60°周期の模様)。回転角に合わせて円柱面の上に射影し直す
+  const spin = (p.spinKey ? ST[p.spinKey] || 0 : 0) * (p.spinMul || 1);
+  if (!p.far) p.espn.setAttribute('transform', `rotate(${fx(spin / DEG)})`);
+  const N = 24, d0 = .055, kk = .07; let d = '';
+  const P = (cc, t, rr) => pl(add(cc, add(mul(Ux, Math.cos(t) * rr), mul(Vy, Math.sin(t) * rr))));
+  const Cm = sub(C, mul(ax, p.w * .5)), Co = sub(C, mul(ax, 1.5)), Cn = sub(C, mul(ax, p.w - 1.5));
+  for (let k = 0; k < N; k++) {
+    const t = spin + k * Math.PI * 2 / N, nrm = add(mul(Ux, Math.cos(t)), mul(Vy, Math.sin(t)));
+    if (dot(nrm, D_) < 0.06) continue;
+    const q = [P(Co, t - d0, R), P(Co, t + d0, R), P(Cm, t + d0 + kk, R), P(Cm, t - d0 + kk, R)];
+    const q2 = [P(Cm, t - d0 + kk, R), P(Cm, t + d0 + kk, R), P(Cn, t + d0, R), P(Cn, t - d0, R)];
+    d += polyD(q) + polyD(q2);
+  }
+  p.elg.setAttribute('d', d);
+  p.depth = dot(C, D_);
+}
+
+/* ---------- 7. リグ(パーツの階層・描画順・回転軸) ---------- */
+// docs の rig.json と同じ考え方: z=描画順(小さいほど奥), parent=親, pivot/axis=回転軸(ワールド座標), states=状態値, levels=登場する段階
+const G = {
+  wR: 50, wW: 34, fX: 95, rX: 420, lX: 525, lR: 44, lUp: 22,
+  bed: { x0: 255, x1: 575, y0: 110, fl: 116, top: 188, z: 106, head: 218 },
+  hinge: [568, 106, 0], tg: [578, 188, 0], cabHinge: [12, 58, 0], doorHinge: [162, 0, 102],
+  cylBase: [285, 74, 0], cylAnchor: [400, 103, 0],
+};
+const RIG = {
+  schema_version: 1, character_id: 'dump_truck', units: 'ワールド座標(cm 相当)。画面座標は pivot2d に自動計算',
+  camera: { yaw_deg: CAM.yaw, pitch_deg: CAM.pitch, projection: '正射影', light: '左上前方の主光源+右後方の輪郭光' },
+  ground_y: 0,
+  parts: [
+    { id: 'body', z: 0, parent: null, group: true },
+    { id: 'chassis_far', z: 10, parent: 'body', levels: [1, 5], tap: 'drive' },
+    { id: 'liftaxle', parent: 'body', group: true, levels: [4, 5], pivot: [525, 44, 0], motion: { type: 'translate', axis: [0, 1, 0], state: 'lift', range: [22, 0] } },
+    { id: 'lift_far', z: 11, parent: 'liftaxle', levels: [4, 5], tap: 'lift' },
+    { id: 'bed', parent: 'body', group: true, pivot: G.hinge, axis: [0, 0, 1], motion: { type: 'rotate', state: 'bed', rotate_limits_deg: { 3: [0, 45], 4: [0, 50], 5: [0, 60] } } },
+    { id: 'bed_back', z: 20, parent: 'bed', tap: 'dump' },
+    { id: 'tailgate', z: 21, parent: 'bed', pivot: G.tg, axis: [0, 0, 1], motion: { type: 'rotate', state: 'tailgate', rotate_limits_deg: [0, 100] }, tap: 'tailgate' },
+    { id: 'cargo', z: 22, parent: 'bed', levels: [3, 3], pivot: [0, G.bed.fl, 0], motion: { type: 'scaleY', state: 'fill' }, tap: 'dump' },
+    { id: 'particles', z: 22.5, parent: 'body', levels: [3, 5], tap: 'dump' },
+    { id: 'bed_front', z: 24, parent: 'bed', tap: 'dump' },
+    { id: 'cover', z: 25, parent: 'bed', levels: [4, 5], dynamic: true, motion: { type: 'rollup', state: 'cover' }, tap: 'cover' },
+    { id: 'bed_under', z: 26, parent: 'bed', tap: 'dump' },
+    { id: 'cylinder', z: 28, parent: 'body', levels: [3, 5], motion: { type: 'aim', from: G.cylBase, to: 'bed:' + G.cylAnchor.join(',') }, note: '外筒は根元を中心に荷台の受け金具へ向き、内筒(Lv5は2段)が軸方向に伸びる', tap: 'dump' },
+    { id: 'chassis_near', z: 32, parent: 'body', tap: 'drive' },
+    { id: 'engine', z: 34, parent: 'body', levels: [5, 5], sort: true, tap: 'cabtilt' },
+    { id: 'cab', parent: 'body', group: true, pivot: G.cabHinge, axis: [0, 0, 1], motion: { type: 'rotate', state: 'cab', rotate_limits_deg: [0, 45] } },
+    { id: 'cab_interior', z: 35, parent: 'cab', tap: 'door' },
+    { id: 'cab_shell', z: 36, parent: 'cab', tap: 'cabtilt' },
+    { id: 'door', z: 37, parent: 'cab', pivot: G.doorHinge, axis: [0, 1, 0], motion: { type: 'rotate', state: 'door', rotate_limits_deg: [0, -72] }, tap: 'door' },
+    { id: 'cab_top', z: 38, parent: 'cab', tap: 'beacon' },
+    { id: 'beacon_ref', z: 38.5, parent: 'cab', levels: [4, 5], pivot: [150, 0, 0], axis: [0, 1, 0], motion: { type: 'spin', state: 'beaconAng' }, tap: 'beacon' },
+    { id: 'beacon_dome', z: 38.6, parent: 'cab', levels: [4, 5], tap: 'beacon' },
+    { id: 'canopy', z: 39, parent: 'bed', levels: [1, 4], tap: 'dump' },
+    { id: 'lift_near', z: 40, parent: 'liftaxle', levels: [4, 5], tap: 'lift' },
+    { id: 'wheel_rear', z: 41, parent: 'body', unsprung: true, pivot: [420, 50, 112], axis: [0, 0, 1], motion: { type: 'spin', state: 'spin', frames_note: '6回対称なので60°周期' }, tap: 'drive' },
+    { id: 'fender_rear', z: 42, parent: 'body', tap: 'drive' },
+    { id: 'wheel_front', z: 43, parent: 'body', unsprung: true, pivot: [95, 50, 112], axis: [0, 0, 1], motion: { type: 'spin', state: 'spin' }, tap: 'drive' },
+    { id: 'bumper', z: 44, parent: 'body', tap: 'headlight' },
+  ],
+  actions: [],   // 下の ACTIONS で定義(unlock_level 付き)
+};
+const RIGMAP = Object.fromEntries(RIG.parts.map(p => [p.id, p]));
 </script>
 </body>
 </html>
