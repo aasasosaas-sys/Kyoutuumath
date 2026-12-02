@@ -1,0 +1,3947 @@
+{
+ "schema_version": 1,
+ "exam_id": "黒本2025_IA_第4回",
+ "source": {
+  "type": "kuro",
+  "year": 2025,
+  "subject": "IA",
+  "session": "第4回",
+  "curriculum": "新",
+  "duplicate_of": null,
+  "drive_file_ids": [
+   "1OIX4gr9nJ0NW6vC1U3uZ_-TQw_IioigL"
+  ],
+  "average_score": null,
+  "average_score_note": "不明(黒本にこの回の平均点・設問別正答率の掲載なし)"
+ },
+ "daimon": [
+  {
+   "id": "黒本2025_IA_第4回_D1_1",
+   "no": 1,
+   "sub": "〔1〕",
+   "title": "数と式:x²+y², x²−y² から対称式・交代式の値(符号の決定)",
+   "units": [
+    "IA.numbers_expr"
+   ],
+   "points": 10,
+   "recommended_time_sec": 420,
+   "structure": {
+    "dependencies": [
+     {
+      "from": "Q1",
+      "to": "Q2",
+      "kind": "値",
+      "note": "xy=−1 を (x+y)²=x²+y²+2xy に代入"
+     },
+     {
+      "from": "Q2",
+      "to": "Q3",
+      "kind": "値",
+      "note": "x+y=√6 と xy=−1 を x³+y³=(x²+y²)(x+y)−xy(x+y) に代入"
+     },
+     {
+      "from": "Q3",
+      "to": "Q4",
+      "kind": "値",
+      "note": "x³+y³=9√6 と x²y²=1 を (x³+y³)(x²−y²)=x⁵−y⁵−x²y²(x−y) に使う"
+     },
+     {
+      "from": "Q3",
+      "to": "Q4",
+      "kind": "発想",
+      "note": "『既知の式の積を展開して余分な項を引く』作り方を次数5に拡張する"
+     }
+    ],
+    "independent": [
+     "Q1"
+    ],
+    "solvable_without_prev": [
+     "Q1"
+    ],
+    "recovery": [
+     {
+      "at": "Q2",
+      "how": "Q1の xy を落としても、x²=4−√15, y²=4+√15 から x²y²=1、x<0<y で xy=−1 は10秒で出せる"
+     },
+     {
+      "at": "Q4",
+      "how": "Q3を誤っても別ルート x⁵−y⁵=(x²+y²)(x³−y³)−x²y²(x−y)、x³−y³=(x−y)(x²+xy+y²)=−√10·7 で 8·(−7√10)+√10=−55√10 と Q3 を使わず出せる"
+     }
+    ],
+    "high_value": [
+     "Q2",
+     "Q1"
+    ],
+    "low_efficiency": [
+     "Q4"
+    ],
+    "solve_order": [
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4"
+    ],
+    "chain_risk": "Q1で xy=+1 と符号を落とすと (x+y)²=10 となり Q2(√10 は選択肢になく気づける)・Q3・Q4 が全滅して最大7点の連鎖失点。Q2で x+y=−√6 を選ぶと Q3 は −9√6(欄の形 ク√ケ に負号がなく気づける)・Q4 の x−y の符号も崩れる。Q1〜Q3が正しく Q4 だけ誤るなら x−y の符号または √6·√15 の計算ミスで、連鎖ではなく後続問題自体の問題と区別できる。Q4は2点で計算量が最も多く、得点効率は低い。"
+   },
+   "questions": [
+    {
+     "id": "黒本2025_IA_第4回_D1_1_Q1",
+     "marks": [
+      "ア",
+      "イ",
+      "ウ",
+      "エ",
+      "オ",
+      "カ"
+     ],
+     "answers": {
+      "ア": "4",
+      "イ": "1",
+      "ウ": "5",
+      "エ": "1",
+      "オ": "−",
+      "カ": "1"
+     },
+     "points": 4,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "黒本2025(河合塾 共通テスト総合問題集)数学Ⅰ・数学A 第4回(新課程予想問題) 第1問〔1〕(1) ア〜カ(x²=ア−√イウ、x²y²=エ、xy=オカ)",
+      "unit": "IA.numbers_expr",
+      "related_units": [],
+      "prerequisites": [
+       "連立方程式を和と差で解く",
+       "(a−b)(a+b)=a²−b²",
+       "(xy)²=x²y² と、符号条件からの平方根の選択"
+      ],
+      "formulas": [
+       "x²={(x²+y²)+(x²−y²)}/2",
+       "(4−√15)(4+√15)=16−15"
+      ],
+      "theorems": [],
+      "difficulty": "A基本",
+      "standard_solution": "x²+y²=8 と x²−y²=−2√15 を足して 2x²=8−2√15 → x²=4−√15(ア=4, イウ=15)。引いて y²=4+√15。x²y²=(4−√15)(4+√15)=16−15=1(エ=1)。x<0<y より xy<0 なので xy=−1(オカ=−1)。",
+      "efficient_solution": "和と差で x², y² を出したら、x²y² は和と差の積 16−15=1 と暗算。符号は「x<0<y → 異符号 → xy<0」で即 −1。",
+      "alt_solutions": [
+       "(x²+y²)²−(x²−y²)²=4x²y² を使い 64−60=4 → x²y²=1 と x², y² を出さずに求める"
+      ],
+      "focus_points": [
+       "条件「x<0<y」:xy の符号を決める唯一の情報",
+       "x²+y²=8 と x²−y²=−2√15 が『和と差』の形で与えられている",
+       "欄「オカ」が2桁 → 負号が入ると予想できる"
+      ],
+      "thought_process": "x²+y² と x²−y² の2式 → x², y² の連立1次方程式とみて足し引き → x²=4−√15 → x²y² は (4−√15)(4+√15) で和と差の積 → 1。xy は ±1 のどちらか → 条件 x<0<y を見て異符号 → −1。欄がオカの2桁なのも負号の裏付け。",
+      "why_formula": "x, y 自体は二重根号 √(4−√15) を含み扱いにくい。x², y² の段階で止め、積だけ和と差の公式で出すのが最も短い。x²y²=1 から xy=±1 の符号判定は条件 x<0<y のみで決まるので、x, y の値を求める必要はない。",
+      "formula_triggers": [
+       "x²+y² と x²−y² の両方が与えられている → 足して x²、引いて y²",
+       "4−√15 と 4+√15 のような共役な組 → 積は和と差の公式で整数になる",
+       "x<0<y の符号条件 → 2乗から戻すときの符号選択に使う"
+      ],
+      "guidance_intent": "以降すべての土台になる xy を、符号まで正確に出させる。2乗の値から元の値へ戻る際に符号条件を使う習慣を確認する。",
+      "use_previous": "なし(大問の最初)。ここで得た xy=−1 と x²y²=1 は Q2〜Q4 すべてで使う。",
+      "skippable_calc": [
+       "y²=4+√15 は x²y² のためだけに使うので、(x²+y²)²−(x²−y²)²=4x²y² なら y² を書かずに済む",
+       "x, y 自体(二重根号)は求めない"
+      ],
+      "unnecessary_values": [
+       "x, y の値そのもの(√(4−√15) など)",
+       "x+y や x−y はこの小問では不要"
+      ],
+      "choice_methods": [
+       "欄の形「オカ」が2桁なので負の数(−1)と判断できる"
+      ],
+      "time_tips": [
+       {
+        "tip": "x²y² を (4−√15)(4+√15)=16−15 と和と差の積で一瞬で出す",
+        "conditions": "x², y² が a−√b, a+√b の共役な形になっているとき",
+        "exceptions": "x², y² が共役でない(例 3−√5 と 2+√5)と和と差の公式は使えない",
+        "risk": "共役でないのに a²−b と処理すると誤った値になる"
+       },
+       {
+        "tip": "xy の符号は x, y の符号条件だけで決める",
+        "conditions": "x<0<y のように x, y の符号が分かっているとき",
+        "exceptions": "符号条件がない場合は ±1 の両方を残して後続の条件で絞る",
+        "risk": "条件のない問題で勝手に正を選ぶと後続が全滅する"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "オカ",
+        "wrong": "1(オに符号を入れない)",
+        "thinking": "x²y²=1 から xy=1 とそのまま書き、x<0<y を見落とす"
+       },
+       {
+        "mark": "ア",
+        "wrong": "8(イウ=15 のまま)",
+        "thinking": "足して2で割るのを忘れ 2x²=8−2√15 を x² とする"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "x<0<y の符号条件を読まずに xy=1 とする",
+        "category": "問題文の読解不足"
+       },
+       {
+        "cause": "2x²=8−2√15 を2で割り忘れる",
+        "category": "計算能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "x=−√(4−√15), y=√(4+√15) を二重根号のまま掛けて xy を出す",
+       "二重根号を外そうとして √(4−√15)=(√10−√6)/2 まで計算する"
+      ],
+      "skills_needed": [
+       "IA-NL-S1",
+       "IA-NL-S11"
+      ],
+      "recommended_time": {
+       "sec": 90,
+       "reason": "足し引きと和と差の積だけで4点。符号判定を確実にするため1分半。2分を超えるなら二重根号を外そうとしている。"
+      },
+      "skip_criteria": "飛ばさない(大問〔1〕10点すべての土台で、所要1分半)。",
+      "application": "2乗の条件から元の値を出す問題全般(x+1/x の値、√ の付いた式の値)。符号条件で ± を選ぶ処理は2次方程式の解の選択・三角比の値の符号でも同じ。",
+      "similar_patterns": [
+       "IA_2025_本試_D1_1_Q1",
+       "黒本2025_IA_第4回_D1_1_Q2"
+      ],
+      "diagnosis_method": "(A)「x²=5−2√6, y²=5+2√6 のとき x²y² を求めよ」(計算のみ)と、(B)「x²y²=1, x<0<y のとき xy を求めよ」(符号判断のみ)を別々に出す。A だけ誤るなら『計算能力の不足』、B だけ誤るなら『問題文の読解不足(符号条件の見落とし)』と切り分ける。",
+      "mastery_check_ideas": [
+       "x²+y²=10, x²−y²=−4√6, x<0<y のとき x² と xy を求めよ。答え: x²=5−2√6, xy=−1",
+       "x²+y²=6, x²−y²=2√5, x>0>y のとき xy を求めよ。答え: x²=3+√5, y²=3−√5, x²y²=4 より xy=−2"
+      ]
+     },
+     "strategy_tags": [
+      "計算省略",
+      "条件整理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "黒本の正解表と一次分析の自力解答が一致(照合○)。"
+     }
+    },
+    {
+     "id": "黒本2025_IA_第4回_D1_1_Q2",
+     "marks": [
+      "キ"
+     ],
+     "answers": {
+      "キ": "2"
+     },
+     "points": 2,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "黒本2025(河合塾 共通テスト総合問題集)数学Ⅰ・数学A 第4回(新課程予想問題) 第1問〔1〕(1) キ(x+y の値、選択肢)",
+      "unit": "IA.numbers_expr",
+      "related_units": [],
+      "prerequisites": [
+       "(x+y)²=x²+y²+2xy",
+       "x²−y²=(x+y)(x−y) と符号の積"
+      ],
+      "formulas": [
+       "(x+y)²=x²+y²+2xy=8−2=6",
+       "(x+y)(x−y)=x²−y²"
+      ],
+      "theorems": [],
+      "difficulty": "B標準",
+      "standard_solution": "(x+y)²=x²+y²+2xy=8+2·(−1)=6。x²−y²=(x+y)(x−y)=−2√15<0 で、x<0<y より x−y<0。よって x+y>0 で x+y=√6(キ=②)。",
+      "efficient_solution": "y²>x²(4+√15>4−√15)なので |y|>|x|。y>0 なので x+y>0 と即決し、(x+y)²=6 から √6。",
+      "alt_solutions": [
+       "x≒−0.35, y≒2.8(x²=4−√15≒0.127)と概算して x+y≒2.45≒√6 と確かめる"
+      ],
+      "focus_points": [
+       "問題文の注記「x²−y²<0, x<0<y に注意」",
+       "選択肢に √6 と −√6 の両方がある(符号を問う設問)",
+       "(x+y)²=6 と 6 の取り違えを狙う選択肢"
+      ],
+      "thought_process": "x+y は対称式 → (x+y)² なら x²+y² と xy で出せる → 8−2=6。選択肢に ±√6 があるので符号が問われている → 『x<0 だから負?』と即断せず、問題文の「x²−y²<0 に注意」を使う → x²−y²=(x+y)(x−y) で、x−y は x<0<y から負 → 積が負なので x+y は正 → √6。",
+      "why_formula": "x+y を直接求めるには二重根号が必要で重い。(x+y)² は既知の値だけで出るので2乗してから戻るのが最短。符号の決定に x²−y²=(x+y)(x−y) を使うのは、x²−y²<0 という与えられた情報と x−y の符号から x+y の符号が論理的に1つに決まるから。",
+      "formula_triggers": [
+       "選択肢に ±√6 の両方 → 符号判定が本題",
+       "x²−y² の符号が分かっている → (x+y)(x−y) に因数分解して片方の符号から他方を決める",
+       "x+y の2乗なら既知の x²+y², xy で書ける"
+      ],
+      "guidance_intent": "『x<0 なので x+y<0』という早合点を防ぎ、条件から符号を論理的に決めさせる。注記で方針(x²−y² の符号を使う)を示している。",
+      "use_previous": "Q1の xy=−1 を (x+y)²=8+2xy に代入する。",
+      "skippable_calc": [
+       "x, y の近似値を求めずに符号を決める",
+       "|y|>|x| が y²>x² から分かれば因数分解すら不要"
+      ],
+      "unnecessary_values": [
+       "x−y の値(Q4で初めて必要)",
+       "x, y の値そのもの"
+      ],
+      "choice_methods": [
+       "(x+y)²=6 の時点で候補は ±√6 に絞れ、残りは符号だけ",
+       "③6 は (x+y)²=6 と取り違えた人用の誤答なので除外"
+      ],
+      "time_tips": [
+       {
+        "tip": "y²>x² と y>0 から x+y>0 を即決する",
+        "conditions": "x, y が異符号で、正の方の絶対値が大きいと2乗の比較で分かるとき",
+        "exceptions": "x, y が同符号のときはこの判定は不要(和の符号は共通の符号)",
+        "risk": "x²>y² なのに y>0 だけ見て正と判断すると誤る"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "キ",
+        "wrong": "①(−√6)",
+        "thinking": "x<0 だから x+y も負と思い込む"
+       },
+       {
+        "mark": "キ",
+        "wrong": "③(6)",
+        "thinking": "(x+y)²=6 を x+y=6 と書いてしまう"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "x<0 という一部の条件だけで和の符号を決める",
+        "category": "条件整理能力の不足"
+       },
+       {
+        "cause": "2乗の値と元の値を混同する",
+        "category": "計算能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "二重根号を外して x=−(√10−√6)/2, y=(√10+√6)/2 と求めてから足す"
+      ],
+      "skills_needed": [
+       "IA-NL-S11",
+       "IA-NL-S1"
+      ],
+      "recommended_time": {
+       "sec": 60,
+       "reason": "2乗の計算は1行、符号判定が本題。注記を使えば1分以内で確実。"
+      },
+      "skip_criteria": "飛ばさない(Q3・Q4の前提)。符号で迷ったら概算 x≒−0.36, y≒2.8 で確かめる。",
+      "application": "交代式・対称式の符号判定(x−y, x+y, x−1/x)。2次方程式の2解の和・差の符号、三角関数の sinθ+cosθ の符号判定でも同じ論法。",
+      "similar_patterns": [
+       "IA-NL-S11 の例題(符号条件から xy・x+y の符号を決める)",
+       "黒本2025_IA_第4回_D1_1_Q4"
+      ],
+      "diagnosis_method": "(A)「x²+y²=8, xy=−1 のとき (x+y)² を求めよ」(計算のみ)と、(B)「x²−y²<0, x<0<y のとき x+y の符号を答えよ」(論理のみ)を別々に出す。A ができて B ができないなら『条件整理能力の不足』、A が誤るなら『計算能力の不足』。",
+      "mastery_check_ideas": [
+       "x²+y²=10, x²−y²=−4√6, x<0<y のとき x+y を求めよ。答え: (x+y)²=8, x+y=2√2",
+       "x²+y²=6, x²−y²=2√5, x>0>y のとき x+y を求めよ。答え: (x+y)²=6−4=2、x²>y² かつ x>0 なので x+y=√2"
+      ]
+     },
+     "strategy_tags": [
+      "誘導利用",
+      "条件整理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "黒本の正解表と一次分析の自力解答が一致(照合○)。"
+     }
+    },
+    {
+     "id": "黒本2025_IA_第4回_D1_1_Q3",
+     "marks": [
+      "ク",
+      "ケ"
+     ],
+     "answers": {
+      "ク": "9",
+      "ケ": "6"
+     },
+     "points": 2,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "黒本2025(河合塾 共通テスト総合問題集)数学Ⅰ・数学A 第4回(新課程予想問題) 第1問〔1〕(2) ク√ケ(x³+y³)",
+      "unit": "IA.numbers_expr",
+      "related_units": [],
+      "prerequisites": [
+       "展開",
+       "x³+y³=(x+y)³−3xy(x+y)"
+      ],
+      "formulas": [
+       "(x²+y²)(x+y)=x³+y³+xy(x+y)",
+       "x³+y³=(x+y)³−3xy(x+y)"
+      ],
+      "theorems": [],
+      "difficulty": "A基本",
+      "standard_solution": "誘導の (x²+y²)(x+y)=x³+y³+xy(x+y) より x³+y³=(x²+y²)(x+y)−xy(x+y)=8√6−(−1)√6=9√6(ク=9, ケ=6)。",
+      "efficient_solution": "√6 でくくって (x²+y²−xy)(x+y)=(8+1)√6=9√6。",
+      "alt_solutions": [
+       "(x+y)³−3xy(x+y)=6√6+3√6=9√6"
+      ],
+      "focus_points": [
+       "誘導の恒等式「(x²+y²)(x+y)=x³+y³+xy(x+y)」",
+       "xy=−1 が負なので −xy(x+y) は足し算になる"
+      ],
+      "thought_process": "x³+y³ は対称式 → x+y, xy, x²+y² で表せる → 誘導の恒等式がちょうど既知の積 (x²+y²)(x+y) から余分な xy(x+y) を引く形 → 代入。xy=−1 なので符号に注意して 8√6+√6。",
+      "why_formula": "(x+y)³−3xy(x+y) でもよいが、誘導の形 (x²+y²)(x+y) を使うと次の x⁵−y⁵ で同じ型『既知の積−余分な項』を再現できる。誘導の型に慣れておくことが Q4 の時短につながる。",
+      "formula_triggers": [
+       "3乗の対称式 → x+y と xy(または x²+y²)で表す",
+       "誘導文に恒等式が書かれている → そのまま代入"
+      ],
+      "guidance_intent": "『既知の値の積を展開して余分な項を引く』という恒等式の作り方を示し、次の x⁵−y⁵ の型を教える。",
+      "use_previous": "Q1の xy=−1、Q2の x+y=√6、条件 x²+y²=8 をそのまま代入。",
+      "skippable_calc": [
+       "√6 でくくって係数だけ計算する"
+      ],
+      "unnecessary_values": [
+       "x³, y³ 個別の値",
+       "x−y"
+      ],
+      "choice_methods": [
+       "欄 ク√ケ に負号がない → 結果は正。負になったら x+y か xy の符号ミス"
+      ],
+      "time_tips": [
+       {
+        "tip": "誘導の恒等式に値を入れて √6 でくくる",
+        "conditions": "x+y, xy, x²+y² がすべて求まっているとき",
+        "exceptions": "x+y の符号を誤っていると全体の符号が反転する",
+        "risk": "Q2の符号ミスがそのまま連鎖する"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ク",
+        "wrong": "7",
+        "thinking": "−xy(x+y) の xy=−1 の符号を落として 8√6−√6"
+       },
+       {
+        "mark": "ク",
+        "wrong": "3",
+        "thinking": "(x+y)³ を 6√6 ではなく 6 として計算を崩す"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "負の xy を引くときの符号処理を誤る",
+        "category": "計算能力の不足"
+       },
+       {
+        "cause": "誘導の恒等式を x³+y³ について解き直せない",
+        "category": "誘導への対応力不足"
+       }
+      ],
+      "inefficient_correct": [
+       "x, y を二重根号のまま3乗する"
+      ],
+      "skills_needed": [
+       "IA-NL-S1"
+      ],
+      "recommended_time": {
+       "sec": 60,
+       "reason": "代入1行。2点なので1分以内。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "x⁴+y⁴、x⁵+y⁵ などの高次対称式、2次方程式の2解の累乗和、三角関数の sin³θ+cos³θ。",
+      "similar_patterns": [
+       "IA-NL-S1 の例題",
+       "黒本2025_IA_第4回_D1_1_Q4"
+      ],
+      "diagnosis_method": "(A) 恒等式を与えて代入だけさせる問題と、(B) 恒等式なしで「x+y=√6, xy=−1 のとき x³+y³」を出す問題を比べる。A ができ B ができなければ『公式の暗記不足』、両方で符号を誤るなら『計算能力の不足』。",
+      "mastery_check_ideas": [
+       "x+y=2√2, xy=−1, x²+y²=10 のとき x³+y³ を求めよ。答え: 22√2",
+       "x+y=√2, xy=−2 のとき x³+y³ を求めよ。答え: (√2)³+6√2=8√2"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択",
+      "誘導利用"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "黒本の正解表と一次分析の自力解答が一致(照合○)。"
+     }
+    },
+    {
+     "id": "黒本2025_IA_第4回_D1_1_Q4",
+     "marks": [
+      "コ",
+      "サ",
+      "シ",
+      "ス",
+      "セ"
+     ],
+     "answers": {
+      "コ": "−",
+      "サ": "5",
+      "シ": "5",
+      "ス": "1",
+      "セ": "0"
+     },
+     "points": 2,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "黒本2025(河合塾 共通テスト総合問題集)数学Ⅰ・数学A 第4回(新課程予想問題) 第1問〔1〕(2) コサシ√スセ(x⁵−y⁵)",
+      "unit": "IA.numbers_expr",
+      "related_units": [],
+      "prerequisites": [
+       "展開による恒等式の作成",
+       "x−y の値と符号",
+       "根号の積 √6·√15=3√10"
+      ],
+      "formulas": [
+       "(x³+y³)(x²−y²)=x⁵−y⁵−x²y²(x−y)",
+       "x−y=(x²−y²)/(x+y)"
+      ],
+      "theorems": [],
+      "difficulty": "B標準",
+      "standard_solution": "(x³+y³)(x²−y²)=x⁵−x³y²+x²y³−y⁵=x⁵−y⁵−x²y²(x−y)。よって x⁵−y⁵=(x³+y³)(x²−y²)+x²y²(x−y)。x−y=(x²−y²)/(x+y)=−2√15/√6=−√10。x⁵−y⁵=9√6·(−2√15)+1·(−√10)=−18√90−√10=−54√10−√10=−55√10。",
+      "efficient_solution": "x−y=−2√15/√6=−√10 を先に出し、9√6·(−2√15)=−18·3√10=−54√10 として −55√10。",
+      "alt_solutions": [
+       "(x²+y²)(x³−y³)=x⁵−y⁵+x²y²(x−y) より x⁵−y⁵=8(x³−y³)−(x−y)。x³−y³=(x−y)(x²+xy+y²)=−√10·7 → 8·(−7√10)+√10=−55√10(検算に使える)"
+      ],
+      "focus_points": [
+       "花子さんの「符号に注意」",
+       "x⁵−y⁵ は交代式 → x−y を含む",
+       "欄の形 コサシ√スセ(コに負号、√ の中は2桁)"
+      ],
+      "thought_process": "x⁵−y⁵ を作るには次数の和が5になる既知の積を探す → (x³+y³)(x²−y²) を展開すると x⁵−y⁵ と余分な −x³y²+x²y³=−x²y²(x−y) → x−y が必要 → x²−y²=(x+y)(x−y) から x−y=−2√15/√6=−√10(x<0<y で負と整合)→ 代入して −55√10。欄の √スセ が2桁 → √10 で整合。",
+      "why_formula": "直接計算は不可能に近い。Q3と同じ『既知の積−余分な項』の型にすれば、余分な項は x²y²(x−y) だけで済む。(x³+y³)(x²−y²) を選ぶのは、x³+y³ と x²−y² がどちらも既に値が分かっているから。",
+      "formula_triggers": [
+       "高次の交代式 → 既知の対称式と交代式の積に分解",
+       "前問で x³+y³ が求めてある → それを含む積を作る",
+       "x²−y² の値が条件で与えられている"
+      ],
+      "guidance_intent": "前問の恒等式の作り方を次数5に拡張させる。x−y の符号を正しく扱えるかも問う。",
+      "use_previous": "Q3の x³+y³=9√6、Q1の x²y²=1、条件 x²−y²=−2√15、Q2の x+y=√6(x−y を出すため)。",
+      "skippable_calc": [
+       "√6·√15=√90=3√10 を先にまとめる",
+       "x−y は (x−y)² を経由せず x²−y² を x+y で割る"
+      ],
+      "unnecessary_values": [
+       "x⁵, y⁵ 個別の値",
+       "x³−y³(標準解法では不要。検算用)"
+      ],
+      "choice_methods": [
+       "欄 √スセ が2桁 → √10 になる形の計算と判断できる",
+       "コが負号 → 結果は負(x<y で x⁵<y⁵ と整合)"
+      ],
+      "time_tips": [
+       {
+        "tip": "2通りの分解((x³+y³)(x²−y²) と (x²+y²)(x³−y³))で検算する",
+        "conditions": "時間に余裕があり、前問までの値が確定しているとき",
+        "exceptions": "時間が残り少ないときは検算を省く",
+        "risk": "検算で値が合わないと両方を疑って時間を失う"
+       },
+       {
+        "tip": "x−y の符号は x<0<y から負と先に決めておく",
+        "conditions": "x, y の大小が条件で分かるとき",
+        "exceptions": "大小が不明なら (x−y)² から出した後に別の条件で符号を決める必要がある",
+        "risk": "符号を誤ると −53√10 など近い誤答になり気づきにくい"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "サシ",
+        "wrong": "53(−53√10)",
+        "thinking": "x−y=+√10 として −54√10+√10"
+       },
+       {
+        "mark": "サシ",
+        "wrong": "55(+55√10 でコを空ける)",
+        "thinking": "x²−y²=−2√15 の符号を落とす"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "x−y の符号を正と思い込む",
+        "category": "条件整理能力の不足"
+       },
+       {
+        "cause": "√6·√15 の計算や係数の掛け算を誤る",
+        "category": "計算能力の不足"
+       },
+       {
+        "cause": "x⁵−y⁵ を作る積の組み合わせを思いつかない",
+        "category": "発想力不足"
+       }
+      ],
+      "inefficient_correct": [
+       "(x+y)(x⁴−x³y+x²y²−xy³+y⁴) と因数分解して x⁴+y⁴ などを順に出す"
+      ],
+      "skills_needed": [
+       "IA-NL-S1",
+       "IA-NL-S11"
+      ],
+      "recommended_time": {
+       "sec": 150,
+       "reason": "恒等式作り30秒、x−y 30秒、代入1分。2点なので3分を超えるなら飛ばす。"
+      },
+      "skip_criteria": "2点で計算量が多い。2分半で終わらなければ飛ばして〔2〕(20点)へ。〔2〕を終えてから戻る。",
+      "application": "高次の対称式・交代式の値(x⁴−y⁴、x⁵+y⁵)。数列の漸化式 aₙ₊₂=(x+y)aₙ₊₁−xy aₙ で累乗和を順に出す考え方にもつながる。",
+      "similar_patterns": [
+       "黒本2025_IA_第4回_D1_1_Q3",
+       "IA-NL-S1 の例題"
+      ],
+      "diagnosis_method": "(A)「(x³+y³)(x²−y²) を展開し、x⁵−y⁵ と余りの項に分けよ」(式変形のみ)と、(B) 恒等式と各値を与えて代入だけさせる問題を分けて出す。A ができず B ができるなら『発想力不足』、A ができて B を誤るなら『計算能力の不足』。さらに x−y の値だけを問い、符号を誤るなら『条件整理能力の不足』。",
+      "mastery_check_ideas": [
+       "x²+y²=10, x²−y²=−4√6, x<0<y(x+y=2√2, xy=−1, x³+y³=22√2)のとき x⁵−y⁵ を求めよ。答え: x−y=−2√3 で 22√2·(−4√6)+(−2√3)=−178√3",
+       "x+y=3, xy=1 のとき x⁴+y⁴ を求めよ。答え: x²+y²=7, 49−2=47"
+      ]
+     },
+     "strategy_tags": [
+      "誘導利用",
+      "計算省略",
+      "逆算"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "黒本の正解表と一次分析の自力解答が一致(照合○)。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "黒本2025_IA_第4回_D1_2",
+   "no": 1,
+   "sub": "〔2〕",
+   "title": "図形と計量:円に内接する四角形(面積比・余弦定理・トレミー)と外接円の半径の和",
+   "units": [
+    "IA.geometry_metric"
+   ],
+   "points": 20,
+   "recommended_time_sec": 780,
+   "structure": {
+    "dependencies": [
+     {
+      "from": "Q1",
+      "to": "Q2",
+      "kind": "値",
+      "note": "cos∠BDC=1/7 を △BCD の余弦定理に、sin∠BAC=sin∠BDC を面積比に使う"
+     },
+     {
+      "from": "Q2",
+      "to": "Q3",
+      "kind": "値",
+      "note": "BD=5, CD=7 を △BCD の余弦定理とトレミーの定理に使う"
+     },
+     {
+      "from": "Q2",
+      "to": "Q4",
+      "kind": "値",
+      "note": "BD=5 と AB=3 の比が R₂/R₁ になる"
+     },
+     {
+      "from": "Q1",
+      "to": "Q4",
+      "kind": "値",
+      "note": "sin∠BAC=4√3/7 と外接円の半径 R₀=7/√3 を使う"
+     }
+    ],
+    "independent": [
+     "Q1"
+    ],
+    "solvable_without_prev": [
+     "Q1"
+    ],
+    "recovery": [
+     {
+      "at": "Q2",
+      "how": "Q1で cos∠BDC を誤っても、面積比は sin が共通なので 3·7:xy=3:5 から xy=35 は取れる"
+     },
+     {
+      "at": "Q4",
+      "how": "Q3(∠CBD, AD)は Q4 に不要。Q3を飛ばしても BD=5, AB=3 があれば R₂/R₁=5/3 は取れる。ホは『sin の値が等しい角は θ と 180°−θ の2つ』の原則で②と判断できる"
+     }
+    ],
+    "high_value": [
+     "Q2",
+     "Q1"
+    ],
+    "low_efficiency": [
+     "Q4"
+    ],
+    "solve_order": [
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4"
+    ],
+    "chain_risk": "Q1の cos∠BDC を −1/7 のままにすると Q2のナニ(x²+y²=54)とヌネ(整数解なし)が崩れ、Q3の余弦定理・トレミーまで連鎖して最大11点を失う。テト(xy=35)は sin だけで出るので連鎖しない。Q4は BD の値に依存するが、ホは角の範囲の理解が本題で前問ミスとは独立。Q1〜Q3が正しくホだけ誤るなら『sin の2解』の理解不足と判断できる。"
+   },
+   "questions": [
+    {
+     "id": "黒本2025_IA_第4回_D1_2_Q1",
+     "marks": [
+      "ソ",
+      "タ",
+      "チ",
+      "ツ"
+     ],
+     "answers": {
+      "ソ": "−",
+      "タ": "1",
+      "チ": "7",
+      "ツ": "1"
+     },
+     "points": 4,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "黒本2025(河合塾 共通テスト総合問題集)数学Ⅰ・数学A 第4回(新課程予想問題) 第1問〔2〕(1) ソタ/チ(cos∠BAC)、ツ(cos∠BDC)",
+      "unit": "IA.geometry_metric",
+      "related_units": [
+       "IA.plane_geometry"
+      ],
+      "prerequisites": [
+       "余弦定理",
+       "円に内接する四角形の対角の和は180°",
+       "cos(180°−θ)=−cosθ"
+      ],
+      "formulas": [
+       "cos∠BAC=(AB²+AC²−BC²)/(2·AB·AC)",
+       "cos∠BDC=cos(180°−∠BAC)=−cos∠BAC"
+      ],
+      "theorems": [
+       "余弦定理",
+       "円に内接する四角形の性質"
+      ],
+      "difficulty": "A基本",
+      "standard_solution": "cos∠BAC=(3²+7²−8²)/(2·3·7)=(9+49−64)/42=−6/42=−1/7(ソタ/チ)。D は A を含まない弧 BC 上なので四角形 ABDC は円に内接し、∠BAC+∠BDC=180°。cos∠BDC=1/7(ツ=1)。",
+      "efficient_solution": "分子 9+49−64=−6 だけ先に計算し −6/42=−1/7。対角なので符号を反転して 1/7。",
+      "alt_solutions": [],
+      "focus_points": [
+       "AB=3, BC=8, CA=7:3辺が既知",
+       "「D は弧 BC の A を含まない側」→ ABDC が内接四角形で ∠A と ∠D が対角"
+      ],
+      "thought_process": "3辺既知 → 余弦定理で cos∠BAC → −1/7(鈍角)。D は A の反対側の弧上 → 四角形 ABDC で ∠BAC と ∠BDC は向かい合う → 和180° → cos は符号反転で 1/7。",
+      "why_formula": "3辺が分かって角を求めるのは余弦定理しかない。∠BDC は △BCD の辺がまだ未知なので直接は出せず、対角の関係で ∠BAC から移すのが唯一の方法。",
+      "formula_triggers": [
+       "3辺が既知 → 余弦定理で cos",
+       "円周上の4点で『A を含まない弧』→ 内接四角形の対角",
+       "対角の cos は符号反転、sin は共通"
+      ],
+      "guidance_intent": "内接四角形の対角の関係を使わせ、△BCD の計算(余弦定理)に移る準備をする。",
+      "use_previous": "なし(〔2〕の最初)。",
+      "skippable_calc": [
+       "sin∠BAC=4√3/7 はこの小問では不要(Q2の面積比でも比だけなら不要)"
+      ],
+      "unnecessary_values": [
+       "外接円の半径(Q4まで不要)",
+       "∠BAC の角度そのもの"
+      ],
+      "choice_methods": [
+       "欄 ソタ/チ の ソ が負号 → cos∠BAC は負(鈍角)と分かる"
+      ],
+      "time_tips": [
+       {
+        "tip": "対角の cos は符号を変えるだけで出す",
+        "conditions": "2角が円に内接する四角形の対角であるとき",
+        "exceptions": "同じ弧に対する円周角(同じ側)なら cos は等しい",
+        "risk": "対角か同じ側の円周角かを取り違えると符号が逆になる"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ツ",
+        "wrong": "−1(cos∠BDC=−1/7)",
+        "thinking": "対角の和180°を使わず、∠BDC=∠BAC(円周角が等しい)と取り違える"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "対角と同じ弧の円周角を取り違える",
+        "category": "図形的思考力の不足"
+       },
+       {
+        "cause": "内接四角形の対角の和を知らない",
+        "category": "基礎知識不足"
+       }
+      ],
+      "inefficient_correct": [
+       "座標を置いて D の位置を求めてから ∠BDC を計算する"
+      ],
+      "skills_needed": [
+       "IA-TR-S1",
+       "IA-TR-S10"
+      ],
+      "recommended_time": {
+       "sec": 75,
+       "reason": "余弦定理1回と符号反転。4点を1分強で確実に。"
+      },
+      "skip_criteria": "飛ばさない(〔2〕全体の土台)。",
+      "application": "円に内接する四角形で、一方の三角形の角から他方の三角形の角を出す問題全般。",
+      "similar_patterns": [
+       "IA-TR-S10 の例題",
+       "IA_2025_本試_D1_2_Q1"
+      ],
+      "diagnosis_method": "(A)「3辺 3, 7, 8 の三角形で 8 の対角の cos」(余弦定理の計算のみ)と、(B)「円に内接する四角形 ABDC で cos∠BAC=−1/7 のとき cos∠BDC」(性質のみ)を別に出す。A を誤るなら『計算能力の不足』か『公式の暗記不足』、B を誤るなら『図形的思考力の不足』。",
+      "mastery_check_ideas": [
+       "AB=5, BC=7, CA=8 の △ABC の外接円の、A を含まない弧 BC 上に D をとる。cos∠BAC, cos∠BDC を求めよ。答え: 1/2, −1/2"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "黒本の正解表と一次分析の自力解答が一致(照合○)。"
+     }
+    },
+    {
+     "id": "黒本2025_IA_第4回_D1_2_Q2",
+     "marks": [
+      "テ",
+      "ト",
+      "ナ",
+      "ニ",
+      "ヌ",
+      "ネ"
+     ],
+     "answers": {
+      "テ": "3",
+      "ト": "5",
+      "ナ": "7",
+      "ニ": "4",
+      "ヌ": "7",
+      "ネ": "5"
+     },
+     "points": 7,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "黒本2025(河合塾 共通テスト総合問題集)数学Ⅰ・数学A 第4回(新課程予想問題) 第1問〔2〕(1) テト(BD·CD)、ナニ(BD²+CD²)、ヌ・ネ(CD, BD)",
+      "unit": "IA.geometry_metric",
+      "related_units": [],
+      "prerequisites": [
+       "三角形の面積 ½ab sinθ",
+       "余弦定理",
+       "和と積から2数を求める"
+      ],
+      "formulas": [
+       "△=½·xy·sinθ",
+       "BC²=x²+y²−2xy cos∠BDC"
+      ],
+      "theorems": [
+       "余弦定理"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "CD=x, BD=y とする。sin∠BAC=sin∠BDC=√(1−1/49)=4√3/7。△ABC=½·3·7·4√3/7=6√3、△BCD=(5/3)·6√3=10√3=½xy·4√3/7 → xy=35(テト)。余弦定理 64=x²+y²−2·35·(1/7)=x²+y²−10 → x²+y²=74(ナニ)。(x+y)²=144, (x−y)²=4 で x>y より x=7, y=5(ヌ=7, ネ=5)。",
+      "efficient_solution": "sin が共通なので面積比=2辺の積の比:(3·7):xy=3:5 → xy=35。x²+y²=74 と xy=35 → 35=7×5 を試して 49+25=74 で確定。",
+      "alt_solutions": [
+       "x+y=12, xy=35 から t²−12t+35=0 を解いて t=5, 7"
+      ],
+      "focus_points": [
+       "(△ABC):(△BCD)=3:5 の面積比",
+       "∠BAC と ∠BDC は対角 → sin が等しい",
+       "CD>BD(どちらが7か)"
+      ],
+      "thought_process": "面積比が与えられた → 面積の公式 ½ab sinθ → △ABC と △BCD の角は対角で sin が等しい → 面積比=(AB·AC):(BD·CD) → xy=35。次に BC=8 は △BCD の辺で、cos∠BDC=1/7 は Q1 で既知 → 余弦定理で x²+y² → 74。和と積が分かったので 2数 → 35 の約数 7, 5 で 49+25=74 を確認 → CD>BD から CD=7, BD=5。",
+      "why_formula": "面積比を sin の値まで計算して求めると √3 の計算が入る。sin が共通であることに気づけば比だけで済む。x²+y² は BC と cos∠BDC から余弦定理で出るのが唯一の自然な道。",
+      "formula_triggers": [
+       "面積比が与えられ、2つの三角形の角が等しいか補角 → 面積比=挟む2辺の積の比",
+       "1辺と対角の cos が既知で残り2辺が未知 → 余弦定理で x²+y² と xy の関係",
+       "xy と x²+y² → 和と差、または整数の組を試す"
+      ],
+      "guidance_intent": "面積比と余弦定理を組み合わせて2辺を決めさせる。xy → x²+y² → 個別の値と段階を踏ませている。",
+      "use_previous": "Q1の cos∠BDC=1/7 を余弦定理に、対角の関係(sin が等しい)を面積比に使う。",
+      "skippable_calc": [
+       "sin∠BAC=4√3/7 の計算は面積比だけなら不要",
+       "x, y は 2次方程式を解かず 35=7×5 で即決"
+      ],
+      "unnecessary_values": [
+       "△ABC, △BCD の面積の具体値",
+       "sin∠BDC の値"
+      ],
+      "choice_methods": [
+       "xy=35, x²+y²=74 の整数解を 35=1×35, 5×7 から試す(5×7 で 25+49=74)"
+      ],
+      "time_tips": [
+       {
+        "tip": "面積比を sin を使わず『挟む2辺の積の比』にする",
+        "conditions": "2つの三角形で挟む角が等しいか補角(sin が等しい)のとき",
+        "exceptions": "挟む角の sin が異なる場合は使えない",
+        "risk": "sin が等しくないのに比を取ると誤る"
+       },
+       {
+        "tip": "xy と x²+y² から積の約数を試して2数を決める",
+        "conditions": "答えが整数になる欄(1桁ずつ)のとき",
+        "exceptions": "答えが無理数なら2次方程式を解く必要がある",
+        "risk": "大小条件 CD>BD を確認しないと逆に答える"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ナニ",
+        "wrong": "54",
+        "thinking": "余弦定理で cos∠BDC=−1/7(Q1の取り違え)を使い 64=x²+y²+10"
+       },
+       {
+        "mark": "ヌ",
+        "wrong": "5(ヌ=5, ネ=7)",
+        "thinking": "CD>BD を見落として逆にする"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "cos∠BDC の符号を誤ったまま余弦定理に入れる",
+        "category": "前問の利用不足"
+       },
+       {
+        "cause": "CD>BD の大小条件を見落とす",
+        "category": "問題文の読解不足"
+       },
+       {
+        "cause": "面積比を sin が共通な辺の積の比にできない",
+        "category": "公式選択能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "sin∠BAC=4√3/7 を出して両方の面積を具体的に計算する",
+       "x+y=12 から2次方程式を立てて解の公式で解く"
+      ],
+      "skills_needed": [
+       "IA-TR-S10",
+       "IA-TR-S3",
+       "IA-GE-S15"
+      ],
+      "recommended_time": {
+       "sec": 180,
+       "reason": "面積比1分、余弦定理1分、2数の決定1分。7点で〔2〕の中心。"
+      },
+      "skip_criteria": "飛ばさない。テトは面積比だけで取れる。ナニ以降で詰まったら 35=5×7 から推測してヌネを埋める。",
+      "application": "内接四角形で辺の積と2乗和を出して辺を決める問題、面積比から辺の比を出す問題全般。",
+      "similar_patterns": [
+       "IA-TR-S10 の例題",
+       "IA-GE-S15 の例題(面積比=2辺の比の積)"
+      ],
+      "diagnosis_method": "(A) sin が共通な2三角形の面積比から辺の積を出す問題(比の発想のみ)と、(B)「BC=8, cos∠BDC=1/7, xy=35 のとき x²+y²」(余弦定理の計算のみ)を別に出す。A ができなければ『公式選択能力の不足』、B ができなければ『計算能力の不足』か『公式の暗記不足』。",
+      "mastery_check_ideas": [
+       "AB=5, CA=8, BC=7 の △ABC の外接円の A を含まない弧 BC 上に D をとり、(△ABC):(△BCD)=8:3, CD>BD とする。BD·CD, BD²+CD², CD, BD を求めよ。答え: 15, 34, CD=5, BD=3"
+      ]
+     },
+     "strategy_tags": [
+      "計算省略",
+      "誘導利用",
+      "選択肢活用"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "黒本の正解表と一次分析の自力解答が一致(照合○)。"
+     }
+    },
+    {
+     "id": "黒本2025_IA_第4回_D1_2_Q3",
+     "marks": [
+      "ノ",
+      "ハ",
+      "ヒ"
+     ],
+     "answers": {
+      "ノ": "6",
+      "ハ": "0",
+      "ヒ": "7"
+     },
+     "points": 4,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "黒本2025(河合塾 共通テスト総合問題集)数学Ⅰ・数学A 第4回(新課程予想問題) 第1問〔2〕(2) ノハ(∠CBD)、ヒ(AD)",
+      "unit": "IA.geometry_metric",
+      "related_units": [
+       "IA.plane_geometry"
+      ],
+      "prerequisites": [
+       "余弦定理",
+       "トレミーの定理(円に内接する四角形で対辺の積の和=対角線の積)"
+      ],
+      "formulas": [
+       "cos∠CBD=(BC²+BD²−CD²)/(2·BC·BD)",
+       "AD·BC=AB·CD+AC·BD"
+      ],
+      "theorems": [
+       "余弦定理",
+       "トレミーの定理"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "△BCD で cos∠CBD=(64+25−49)/(2·8·5)=40/80=1/2 → ∠CBD=60°(ノハ)。トレミーの定理 AD·BC=AB·CD+AC·BD → 8AD=3·7+7·5=56 → AD=7(ヒ)。",
+      "efficient_solution": "∠CBD は余弦定理1行。AD はトレミー1行(8AD=21+35)。",
+      "alt_solutions": [
+       "∠ABD=∠ABC+∠CBD。cos∠ABC=(9+64−49)/48=1/2 → ∠ABC=60° → ∠ABD=120°。AD²=9+25+15=49 → AD=7"
+      ],
+      "focus_points": [
+       "△BCD の3辺 BC=8, CD=7, BD=5 がすべて既知",
+       "AD は四角形 ABDC の対角線",
+       "四角形の4辺と一方の対角線 BC が既知"
+      ],
+      "thought_process": "∠CBD:3辺既知 → 余弦定理 → 1/2 → 60°。AD:四角形 ABDC の対角線で、4辺 AB, BD, DC, CA と他方の対角線 BC がすべて既知 → トレミーの定理 AD·BC=AB·CD+AC·BD がそのまま使える → AD=7。",
+      "why_formula": "余弦定理で AD を出すには ∠ABD=∠ABC+∠CBD を経由し2回の余弦定理が要る。トレミーなら1行で済む。対角線を含む式で4辺がすべて既知という条件がトレミーを選ぶ根拠。",
+      "formula_triggers": [
+       "円に内接する四角形で4辺が既知、対角線を求める → トレミー",
+       "3辺既知の三角形の角 → 余弦定理"
+      ],
+      "guidance_intent": "四角形の対角線 AD を求めさせ、Q4(△ABD・△BPD の外接円)の舞台を整える。",
+      "use_previous": "Q2の CD=7, BD=5 を使う。",
+      "skippable_calc": [
+       "余弦定理経由の AD 計算(∠ABD を出す手順)をトレミーで省く"
+      ],
+      "unnecessary_values": [
+       "∠ABC(トレミーなら不要)",
+       "△ABD の面積"
+      ],
+      "choice_methods": [],
+      "time_tips": [
+       {
+        "tip": "内接四角形の対角線はトレミーの定理で1行",
+        "conditions": "4点が同一円周上にあり、4辺と他方の対角線が既知のとき",
+        "exceptions": "4点が円周上にない四角形では使えない(不等式になる)",
+        "risk": "対辺と隣辺の組み合わせを取り違えると誤った値になる"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ヒ",
+        "wrong": "8 など",
+        "thinking": "トレミーを AD·BC=AB·BD+AC·CD と組み合わせを誤り 8AD=15+49=64"
+       },
+       {
+        "mark": "ノハ",
+        "wrong": "120",
+        "thinking": "cos の符号を誤る、または ∠CBD を ∠BDC と取り違える"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "トレミーの定理の辺の組み合わせを誤る",
+        "category": "公式の暗記不足"
+       },
+       {
+        "cause": "トレミーを知らず余弦定理を2回使って時間を失う",
+        "category": "非効率な解法の選択"
+       }
+      ],
+      "inefficient_correct": [
+       "∠ABC を余弦定理で出し、∠ABD=120° として △ABD の余弦定理で AD を出す"
+      ],
+      "skills_needed": [
+       "IA-TR-S1",
+       "NEW:内接四角形の対角線はトレミーの定理で求める"
+      ],
+      "recommended_time": {
+       "sec": 120,
+       "reason": "余弦定理1回とトレミー1回。4点を2分。"
+      },
+      "skip_criteria": "ノハは取る。ヒでトレミーを思い出せなければ余弦定理2回(1分半)に切り替える。",
+      "application": "円に内接する四角形の対角線・辺の長さを求める問題全般。",
+      "similar_patterns": [
+       "IA-TR-S10 の例題"
+      ],
+      "diagnosis_method": "(A) 4辺と1つの対角線を与えて他の対角線を求める問題(トレミー単独)と、(B) 3辺から角を求める問題(余弦定理単独)を出す。A を余弦定理2回で解いて時間超過するなら『公式選択能力の不足』、A を誤るなら『公式の暗記不足』。",
+      "mastery_check_ideas": [
+       "円に内接する四角形 ABDC で AB=5, AC=8, BC=7, BD=3, CD=5 のとき対角線 AD を求めよ。答え: 7AD=5·5+8·3=49 → AD=7"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択",
+      "誘導利用"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "黒本の正解表と一次分析の自力解答が一致(照合○)。"
+     }
+    },
+    {
+     "id": "黒本2025_IA_第4回_D1_2_Q4",
+     "marks": [
+      "フ",
+      "ヘ",
+      "ホ"
+     ],
+     "answers": {
+      "フ": "5",
+      "ヘ": "3",
+      "ホ": "2"
+     },
+     "points": 5,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "黒本2025(河合塾 共通テスト総合問題集)数学Ⅰ・数学A 第4回(新課程予想問題) 第1問〔2〕(3) フ/ヘ(R₂/R₁)、ホ(R₁+R₂=R₀ となる P の個数)",
+      "unit": "IA.geometry_metric",
+      "related_units": [
+       "IA.plane_geometry"
+      ],
+      "prerequisites": [
+       "正弦定理",
+       "sin(180°−θ)=sinθ",
+       "0<k<1 のとき sinθ=k の解は鋭角と鈍角の2つ"
+      ],
+      "formulas": [
+       "AB=2R₁ sin∠APB, BD=2R₂ sin∠BPD",
+       "R₀=BC/(2 sin∠BAC)=7/√3"
+      ],
+      "theorems": [
+       "正弦定理"
+      ],
+      "difficulty": "C難",
+      "standard_solution": "P は AD 上なので ∠APB+∠BPD=180°、sin∠APB=sin∠BPD。正弦定理 AB=2R₁ sin∠APB、BD=2R₂ sin∠BPD より R₂/R₁=BD/AB=5/3(フ/ヘ)。R₁+R₂=R₀ ⇔ (8/3)R₁=R₀ ⇔ R₁=3R₀/8。sin∠APB=AB/(2R₁)=3/(2·3R₀/8)=4/R₀。R₀ は四角形 ABDC の外接円=△ABC の外接円の半径で R₀=8/(2·4√3/7)=7/√3。sin∠APB=4√3/7=sin∠BAC。P が A から D へ動くと ∠APB は 180°−∠BAD(約141.8°)から ∠ADB(約21.8°)まで単調に減る。sin=4√3/7 となる角は約81.8° と約98.2° でともに範囲内 → 2つ(ホ=②)。",
+      "efficient_solution": "R₂/R₁=BD/AB(sin が共通)で 5/3。条件は sin∠APB=sin∠BAC となり、候補は ∠BAC(鈍角≒98.2°)と 180°−∠BAC(鋭角≒81.8°)。∠APB の範囲は (∠ADB, 180°−∠BAD) で、両端は 21.8° と 141.8° → 両方入るので②。",
+      "alt_solutions": [
+       "∠APB=∠BAC(鈍角)は ∠APB の外角の関係 ∠APB=∠ABP+∠BAP… から1点、鋭角側は対称に1点と図で確かめる"
+      ],
+      "focus_points": [
+       "P は線分 AD 上 → ∠APB と ∠BPD は補角",
+       "R₀ は △ABD の外接円=四角形 ABDC の外接円の半径",
+       "「ちょうど一つ / 二つ / 存在しない」の選択肢 → sin の2解と角の範囲"
+      ],
+      "thought_process": "外接円の半径 → 正弦定理。△ABP と △BPD は P で補角を持つ → sin が等しい → 半径の比は対辺の比 AB:BD=3:5 → R₂/R₁=5/3。R₁+R₂=R₀ を R₁ だけで表し sin∠APB=4/R₀ → R₀ は既に △ABC の外接円として 7/√3 → sin∠APB=4√3/7 で sin∠BAC と同じ値 → sinθ=k は θ と 180°−θ の2つ → P の動く範囲で ∠APB がどこからどこまで動くか(約142°→約22°)→ 両方入る → 2つ。",
+      "why_formula": "外接円の半径と角の関係は正弦定理のみ。補角で sin が等しいことを使えば、半径の比が辺の比に直り、R₁+R₂=R₀ が sin∠APB の1つの条件になる。個数判定は『sin の値から角は2通り』を範囲と照合するのが最短で、座標で P を求めるのは非常に重い。",
+      "formula_triggers": [
+       "『外接円の半径』→ 正弦定理",
+       "1直線上の点 P で向かい合う2角 → 補角 → sin が等しい",
+       "sin の値が決まって『個数』を問う → θ と 180°−θ の2候補を範囲と照合"
+      ],
+      "guidance_intent": "正弦定理で半径の比を辺の比に直させ、sin の2解を角の動く範囲と照合させる。単に1つ答えを出すのでなく個数を数える力を問う。",
+      "use_previous": "Q2の BD=5、AB=3、Q1から得る sin∠BAC=4√3/7(R₀=7/√3)を使う。",
+      "skippable_calc": [
+       "sin∠APB=4√3/7 が sin∠BAC と同じ値と気づけば、角の具体値(81.8° など)は計算不要",
+       "R₀ は △ABC の外接円の半径として既知の量から出す(△ABD で計算し直さない)"
+      ],
+      "unnecessary_values": [
+       "R₁, R₂ の具体値",
+       "P の位置(AP の長さ)"
+      ],
+      "choice_methods": [
+       "sin の値を満たす角は一般に2つ → まず②を候補にし、範囲の端(約22°と約142°)の間に両方入るかだけ確認"
+      ],
+      "time_tips": [
+       {
+        "tip": "sin∠APB=k の個数は θ と 180°−θ が角の動く範囲に入るかだけで決める",
+        "conditions": "角が連続かつ単調に動き、その範囲の端の角が分かるとき",
+        "exceptions": "角が単調でない(往復する)場合は個数が増減する",
+        "risk": "範囲の端の確認を省くと、一方が範囲外の問題(答え『一つ』)で誤る"
+       },
+       {
+        "tip": "時間がないときは『sin の解は2つ』の原則で②",
+        "conditions": "第1問の最後で残り時間が少なく、角の範囲が広い(鋭角と鈍角の両方を含む)とき",
+        "exceptions": "範囲が鋭角だけ/鈍角だけなら1つになる",
+        "risk": "原則だけで答えると範囲が狭い問題で外す"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ホ",
+        "wrong": "①(ちょうど一つ)",
+        "thinking": "sin∠APB=sin∠BAC から ∠APB=∠BAC の1つだけを考え、180°−∠BAC を見落とす"
+       },
+       {
+        "mark": "フ/ヘ",
+        "wrong": "3/5",
+        "thinking": "R₂/R₁ を AB/BD と逆にする"
+       },
+       {
+        "mark": "ホ",
+        "wrong": "⓪(存在しない)",
+        "thinking": "sin∠APB=4/R₀ の R₀ を求め損ね、sin>1 と誤算する"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "sinθ=k の解が2つあることを見落とす",
+        "category": "公式の意味の理解不足"
+       },
+       {
+        "cause": "P が動くときの ∠APB の範囲を図で追えない",
+        "category": "図形的思考力の不足"
+       },
+       {
+        "cause": "R₀ が △ABC の外接円と同じだと気づかない",
+        "category": "図形的思考力の不足"
+       },
+       {
+        "cause": "第1問最後で時間を使いすぎる",
+        "category": "時間配分の失敗"
+       }
+      ],
+      "inefficient_correct": [
+       "P の位置を AP=t とおいて余弦定理と正弦定理で R₁, R₂ を t の式にし、方程式を解く"
+      ],
+      "skills_needed": [
+       "IA-TR-S2",
+       "IA-TR-S6",
+       "IA-X7"
+      ],
+      "recommended_time": {
+       "sec": 240,
+       "reason": "フ/ヘは1分、ホは範囲の確認まで3分。5点だが第1問最難所。"
+      },
+      "skip_criteria": "フ/ヘ(2点)は1分で取る。ホは3分を超えたら『sin の解は2つ』の原則で②をマークして第2問へ。",
+      "application": "正弦定理で外接円の半径を比べる問題、sin・cos の値から角の個数を数える問題、点が動くときの角の範囲を調べる問題。",
+      "similar_patterns": [
+       "IA-TR-S6 の例題",
+       "IA-TR-S9 の例題(三角形が2つ存在)"
+      ],
+      "diagnosis_method": "(A)「sinθ=4√3/7(0°<θ<180°)を満たす θ は何個か」(知識のみ)と、(B)「θ が 30° から 120° まで動くとき sinθ=√3/2 となる θ の個数」(範囲との照合)を出す。A を1個と答えるなら『公式の意味の理解不足』、A は正しく B を誤るなら『図形的思考力の不足』(範囲の扱い)。さらに R₂/R₁ だけを問い、比を逆にするなら『公式の暗記不足』。",
+      "mastery_check_ideas": [
+       "θ が 30°<θ<120° の範囲で sinθ=√3/2 となる θ はいくつか。答え: 60° の1つ(120° は範囲外)",
+       "円に内接する四角形 ABDC(AB=5, BD=3)の対角線 AD 上の点 P について、△ABP, △BPD の外接円の半径を R₁, R₂ とするとき R₂/R₁ を求めよ。答え: 3/5"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択",
+      "誘導利用",
+      "図形的処理",
+      "見切り"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "黒本の正解表と一次分析の自力解答が一致(照合○)。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "黒本2025_IA_第4回_D2_1",
+   "no": 2,
+   "sub": "〔1〕",
+   "title": "2次関数:土地の区画と建ぺい率(定義域・重みつき2乗和の最小・パラメータ比較)",
+   "units": [
+    "IA.quadratic"
+   ],
+   "points": 15,
+   "recommended_time_sec": 540,
+   "structure": {
+    "dependencies": [
+     {
+      "from": "Q1",
+      "to": "Q3",
+      "kind": "値",
+      "note": "定義域 20<x<50 が最大側の端点(x=50, 含まない)を決める"
+     },
+     {
+      "from": "Q2",
+      "to": "Q3",
+      "kind": "式",
+      "note": "g(x) と軸 x=30 で最小値 g(30)=1680 を出す"
+     },
+     {
+      "from": "Q3",
+      "to": "Q4",
+      "kind": "値",
+      "note": "g(20)=1820=52%×3500 を使い、対称性で 20<x<40"
+     },
+     {
+      "from": "Q1",
+      "to": "Q5",
+      "kind": "値",
+      "note": "f の軸 35 と最小値 2450 を h=(k/100)f に流用"
+     },
+     {
+      "from": "Q2",
+      "to": "Q5",
+      "kind": "値",
+      "note": "g の最小(x=30, 1680)と比較する"
+     }
+    ],
+    "independent": [
+     "Q1"
+    ],
+    "solvable_without_prev": [
+     "Q1",
+     "Q2"
+    ],
+    "recovery": [
+     {
+      "at": "Q4",
+      "how": "Q3の割合を誤っても、52%×3500=1820 を自分で計算し g(x)<1820 の2次不等式 x²−60x+800<0 を解けば 20<x<40 が出る"
+     },
+     {
+      "at": "Q5",
+      "how": "Q2の軸を誤っても、h の最小の x=35 は対称性(率が同じ)で即決でき、シは g の軸が 35 より小さいかだけ確かめればよい"
+     }
+    ],
+    "high_value": [
+     "Q2",
+     "Q5"
+    ],
+    "low_efficiency": [
+     "Q3"
+    ],
+    "solve_order": [
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4",
+     "Q5"
+    ],
+    "chain_risk": "Q1の定義域を誤る(70−x>0 だけで 0<x<70 とする)と、Q3の最大側の端点(x=50)が変わり割合の範囲が崩れる。Q2で g の係数(建ぺい率 0.8 と 0.6)を逆にすると軸が 40 になり、Q3・Q4・Q5(シ)が連鎖して最大8点を失う。Q5のスは h の最小値 24.5k と 1680 の比較だけで決まるので、Q2の最小値が正しければ独立。Q3は1点×2で計算3回と得点効率が低い。"
+   },
+   "questions": [
+    {
+     "id": "黒本2025_IA_第4回_D2_1_Q1",
+     "marks": [
+      "ア",
+      "イ",
+      "ウ"
+     ],
+     "answers": {
+      "ア": "1",
+      "イ": "3",
+      "ウ": "5"
+     },
+     "points": 3,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "黒本2025(河合塾 共通テスト総合問題集)数学Ⅰ・数学A 第4回(新課程予想問題) 第2問〔1〕(1) ア(x のとりうる範囲、選択肢)、イウ(f(x)=x²+(70−x)² を最小にする x)",
+      "unit": "IA.quadratic",
+      "related_units": [],
+      "prerequisites": [
+       "文章題で図形が成り立つ条件を不等式にする",
+       "平方完成",
+       "x と 70−x の対称性"
+      ],
+      "formulas": [
+       "f(x)=x²+(70−x)²=2(x−35)²+2450"
+      ],
+      "theorems": [],
+      "difficulty": "A基本",
+      "standard_solution": "縦50・横70 の土地で、正方形 A(一辺 x)と B(一辺 70−x)を横に並べ、残りを長方形 C, D とする。C, D が存在する(正方形が縦50に収まり、余りがある)には x<50 かつ 70−x<50 → 20<x<50(ア=①)。f(x)=x²+(70−x)²=2x²−140x+4900=2(x−35)²+2450 → x=35 で最小(イウ)。",
+      "efficient_solution": "f(x) は x と 70−x を入れ替えても変わらない → 軸は中点 x=35。平方完成不要。",
+      "alt_solutions": [
+       "相加平均と2乗平均:x²+(70−x)²≧(70)²/2 で等号は x=70−x"
+      ],
+      "focus_points": [
+       "「長方形 C, D」が存在するという条件(縦の長さ 50 との比較)",
+       "f(x)=x²+(70−x)² の対称な形"
+      ],
+      "thought_process": "定義域は図形の条件から → 正方形 A の一辺 x も B の一辺 70−x も縦の 50 より小さくないと C, D ができない → x<50 かつ x>20 → ①。面積の和 x²+(70−x)² は x↔70−x で不変 → 軸は x=35。",
+      "why_formula": "定義域を先に決めないと後の最大・最小(端点)の判断ができない。f の最小は対称性で軸が中点と分かるので平方完成を省ける。",
+      "formula_triggers": [
+       "文章題で長さを変数にした → まず正の長さ・はみ出さない条件で定義域",
+       "x と (定数−x) の2乗和 → 対称性で中点が軸"
+      ],
+      "guidance_intent": "文章題で定義域を先に決める習慣を確認し、以降の重みつき関数 g, h との比較の基準(軸 35)を作る。",
+      "use_previous": "なし(〔1〕の最初)。定義域 20<x<50 と軸 35 は以降すべてで使う。",
+      "skippable_calc": [
+       "平方完成を対称性で省く",
+       "f の最小値 2450 は Q5 で必要になるので、ここで 35²×2=2450 とメモしておく"
+      ],
+      "unnecessary_values": [
+       "f の最大値(定義域が開区間なので存在しない)"
+      ],
+      "choice_methods": [
+       "選択肢の範囲のうち端点を含むもの・0<x<70 のものは C, D がなくなるので除外"
+      ],
+      "time_tips": [
+       {
+        "tip": "x²+(L−x)² の軸は L/2 と即答",
+        "conditions": "2乗の係数が等しい(重みが同じ)とき",
+        "exceptions": "係数が異なる ax²+b(L−x)² では軸は bL/(a+b) にずれる",
+        "risk": "重みが違うのに L/2 とすると Q2 で誤る"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ア",
+        "wrong": "⓪ や ③(端点を含む・0<x<70)",
+        "thinking": "70−x>0, x>0 だけで範囲を決め、縦 50 の制約を見落とす"
+       },
+       {
+        "mark": "イウ",
+        "wrong": "70",
+        "thinking": "軸を x=70 と取り違える(平方完成の係数ミス)"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "縦の長さ 50 による制約を読み落とす",
+        "category": "問題文の読解不足"
+       },
+       {
+        "cause": "C, D が存在する条件を不等式にできない",
+        "category": "条件整理能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "f(x) を展開して平方完成で軸を出す(対称性で即答できる)"
+      ],
+      "skills_needed": [
+       "IA-QF-S1",
+       "NEW:文章題で図形が成り立つ条件から定義域を先に決める"
+      ],
+      "recommended_time": {
+       "sec": 90,
+       "reason": "範囲の判定1分、軸は対称性で即答。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "長さ・面積・費用の和を2次関数で最小化する文章題全般。定義域の決定は2次関数の文章題で毎回必要。",
+      "similar_patterns": [
+       "IA-QF-S10 の例題",
+       "IA_2025_本試_D2_1_Q1"
+      ],
+      "diagnosis_method": "(A) 図を与えて「x のとりうる範囲」だけを問う問題と、(B)「x²+(70−x)² の最小を与える x」だけを問う問題を別に出す。A だけ誤るなら『問題文の読解不足』か『条件整理能力の不足』、B に平方完成で2分以上かかるなら『非効率な解法の選択』。",
+      "mastery_check_ideas": [
+       "縦40・横60の土地を正方形 A(一辺 x)、B(一辺 60−x)と長方形 C, D に分ける。x の範囲と x²+(60−x)² を最小にする x を求めよ。答え: 20<x<40, x=30"
+      ]
+     },
+     "strategy_tags": [
+      "対称性",
+      "条件整理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "黒本の正解表と一次分析の自力解答が一致(照合○)。"
+     }
+    },
+    {
+     "id": "黒本2025_IA_第4回_D2_1_Q2",
+     "marks": [
+      "エ",
+      "オ",
+      "カ"
+     ],
+     "answers": {
+      "エ": "1",
+      "オ": "3",
+      "カ": "0"
+     },
+     "points": 4,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "黒本2025(河合塾 共通テスト総合問題集)数学Ⅰ・数学A 第4回(新課程予想問題) 第2問〔1〕(2) エ(建築面積 g(x) の式、選択肢)、オカ(g を最小にする x)",
+      "unit": "IA.quadratic",
+      "related_units": [],
+      "prerequisites": [
+       "割合(%)を小数に直す",
+       "展開と平方完成(軸 x=−b/2a)"
+      ],
+      "formulas": [
+       "g(x)=0.8x²+0.6(70−x)²=(7/5)x²−84x+2940",
+       "軸 x=84/(2·7/5)=30",
+       "重みつき2乗和 ax²+b(L−x)² の軸 x=bL/(a+b)"
+      ],
+      "theorems": [],
+      "difficulty": "A基本",
+      "standard_solution": "A の建ぺい率 80%、B は 60% なので g(x)=0.8x²+0.6(70−x)²=0.8x²+0.6(4900−140x+x²)=1.4x²−84x+2940=(7/5)x²−84x+2940(エ=①)。軸 x=84/(2·1.4)=30(オカ)。",
+      "efficient_solution": "x² の係数 0.8+0.6=7/5 と定数項 0.6×4900=2940 だけで選択肢を決める。軸は重みつきの内分 x=0.6×70/(0.8+0.6)=30。",
+      "alt_solutions": [
+       "g′(x)=0 に相当する考え:1.6x−1.2(70−x)=0 → x=30(数Ⅱの微分を使う場合)"
+      ],
+      "focus_points": [
+       "建ぺい率 A=80%、B=60%(どちらがどちらか)",
+       "選択肢の式の x² の係数と定数項の違い"
+      ],
+      "thought_process": "建築面積=土地面積×建ぺい率 → A は x²×0.8、B は (70−x)²×0.6 → 選択肢は係数だけ違う → x² の係数 1.4=7/5、定数項 0.6×4900=2940 で①。軸は −b/2a=84/2.8=30。",
+      "why_formula": "選択肢から選ぶ問題なので全展開しなくても x² の係数と定数項で決まる。軸は平方完成より −b/2a、さらに重みつきの内分の公式が速い。",
+      "formula_triggers": [
+       "『○%』の率を掛けた面積の和 → 係数つき2乗和",
+       "2次関数の最小を与える x → 軸 −b/2a"
+      ],
+      "guidance_intent": "重みつきの和では軸が中点 35 からずれることを確認させる(Q5の比較の伏線)。",
+      "use_previous": "Q1の f(x)=x²+(70−x)² に係数をつけた形。",
+      "skippable_calc": [
+       "全展開せず x² の係数と定数項で選択肢を決める",
+       "軸は内分の公式で 0.6·70/1.4=30"
+      ],
+      "unnecessary_values": [
+       "x の1次の係数 −84 は軸を出すときだけ必要(内分の公式なら不要)"
+      ],
+      "choice_methods": [
+       "定数項 2940(=0.6×4900)と x² の係数 7/5 の両方が合うのは①だけ"
+      ],
+      "time_tips": [
+       {
+        "tip": "重みつき2乗和 ax²+b(L−x)² の軸を bL/(a+b) で直接出す",
+        "conditions": "2つの2乗の和で、一方が x、他方が L−x の形のとき",
+        "exceptions": "(x−p)² と (x−q)² のように両方がずれる形では axis=(ap+bq)/(a+b) に修正が必要",
+        "risk": "a と b を取り違えると軸が L−(正しい値) になる(30 と 40)"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "エ",
+        "wrong": "③",
+        "thinking": "建ぺい率を 80, 60 のまま掛けて係数が100倍の式を選ぶ"
+       },
+       {
+        "mark": "エ",
+        "wrong": "⓪",
+        "thinking": "A と B の率を逆(A=60%, B=80%)にして 0.6x²+0.8(70−x)² の式を選ぶ"
+       },
+       {
+        "mark": "オカ",
+        "wrong": "40",
+        "thinking": "率を逆にした式の軸 0.8·70/1.4=40"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "%を小数にせず掛ける",
+        "category": "計算能力の不足"
+       },
+       {
+        "cause": "A, B の建ぺい率を取り違える",
+        "category": "問題文の読解不足"
+       }
+      ],
+      "inefficient_correct": [
+       "全展開してから平方完成する"
+      ],
+      "skills_needed": [
+       "IA-QF-S1",
+       "NEW:重みつき2乗和 ax²+b(L−x)² の軸は x=bL/(a+b)"
+      ],
+      "recommended_time": {
+       "sec": 90,
+       "reason": "選択肢の照合30秒、軸1分。"
+      },
+      "skip_criteria": "飛ばさない(Q3〜Q5の前提)。",
+      "application": "重みつきの距離の2乗和の最小(費用・誤差の最小化)、データの分析の偏差平方和の最小(平均で最小)。",
+      "similar_patterns": [
+       "IA-QF-S10 の例題"
+      ],
+      "diagnosis_method": "(A)「0.8x²+0.6(70−x)² を展開せよ」(計算のみ)と、(B) 文章から g(x) の式を立てさせる問題(立式のみ)を別に出す。B だけ誤るなら『立式能力の不足』か『問題文の読解不足』、A を誤るなら『計算能力の不足』。",
+      "mastery_check_ideas": [
+       "正方形 A(一辺 x)の建ぺい率 60%、B(一辺 60−x)の建ぺい率 40% のとき、建築面積 g(x) を最小にする x を求めよ。答え: g=0.6x²+0.4(60−x)²、軸 x=0.4·60/1.0=24"
+      ]
+     },
+     "strategy_tags": [
+      "選択肢活用",
+      "計算省略"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "黒本の正解表と一次分析の自力解答が一致(照合○)。"
+     }
+    },
+    {
+     "id": "黒本2025_IA_第4回_D2_1_Q3",
+     "marks": [
+      "キ",
+      "ク",
+      "ケ",
+      "コ"
+     ],
+     "answers": {
+      "キ": "4",
+      "ク": "8",
+      "ケ": "6",
+      "コ": "4"
+     },
+     "points": 2,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "黒本2025(河合塾 共通テスト総合問題集)数学Ⅰ・数学A 第4回(新課程予想問題) 第2問〔1〕(3) キク・ケコ(建築面積の割合 g(x)/S×100 のとりうる範囲)",
+      "unit": "IA.quadratic",
+      "related_units": [],
+      "prerequisites": [
+       "開区間の定義域での値域",
+       "最大は軸から遠い端点"
+      ],
+      "formulas": [
+       "g(30)=1680, g(50)=2240, S=50×70=3500"
+      ],
+      "theorems": [],
+      "difficulty": "B標準",
+      "standard_solution": "定義域 20<x<50、軸 30。最小 g(30)=(7/5)·900−84·30+2940=1260−2520+2940=1680。軸から遠いのは x=50(距離20>10)で g(50)=0.8·2500+0.6·400=2000+240=2240(含まない)。S=3500 で 1680/3500=48%、2240/3500=64%。よって 48≦割合<64(キク=48, ケコ=64)。",
+      "efficient_solution": "g(50)=0.8·50²+0.6·20² と元の形で計算(展開形を使わない)。g(30)=0.8·900+0.6·1600=720+960=1680。",
+      "alt_solutions": [
+       "g(20)=1820 も計算して比べる(軸からの距離を使えば不要)"
+      ],
+      "focus_points": [
+       "定義域 20<x<50 は開区間 → 端の値は含まない",
+       "軸 30 から端点までの距離 10 と 20"
+      ],
+      "thought_process": "範囲を問われた → 最小は軸 x=30 で取る(定義域内)→ 最大側は軸から遠い端 x=50(開区間なので取らない)→ g(30), g(50) を元の形 0.8x²+0.6(70−x)² で計算 → 3500 で割る → 48 以上 64 未満。",
+      "why_formula": "開区間での2次関数の値域は『頂点の値以上、遠い端点の値未満』。g(20) は軸から近いので比べる必要がない。",
+      "formula_triggers": [
+       "定義域つき2次関数の値の範囲 → 頂点と遠い端",
+       "開区間 → 端の値に等号がつかない"
+      ],
+      "guidance_intent": "開区間での値域(等号の有無)を正しく扱わせる。",
+      "use_previous": "Q1の定義域 20<x<50、Q2の g(x) と軸30 を使う。",
+      "skippable_calc": [
+       "g(20) の計算(軸からの距離で 50 側が大きいと判断)",
+       "展開形ではなく 0.8x²+0.6(70−x)² の形で代入すると暗算できる"
+      ],
+      "unnecessary_values": [
+       "g(20)=1820(この小問では不要。ただし Q4 で使うのでついでに出す価値はある)"
+      ],
+      "choice_methods": [],
+      "time_tips": [
+       {
+        "tip": "値域の最大側は軸から遠い端だけ計算する",
+        "conditions": "定義域が区間で、上に凸でない(下に凸)放物線のとき",
+        "exceptions": "上に凸なら最小側が遠い端になる",
+        "risk": "近い端を最大とすると値域を誤る"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ケコ",
+        "wrong": "52",
+        "thinking": "x=20 側を最大と思い込み g(20)/3500=52% とする"
+       },
+       {
+        "mark": "キク",
+        "wrong": "42",
+        "thinking": "g(35)=1715 など軸を誤った値で割る"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "軸から遠い端を確認しない",
+        "category": "条件整理能力の不足"
+       },
+       {
+        "cause": "g(30) や割合の計算ミス",
+        "category": "計算能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "展開形 (7/5)x²−84x+2940 に代入して分数計算する"
+      ],
+      "skills_needed": [
+       "IA-QF-S4",
+       "IA-QF-S11"
+      ],
+      "recommended_time": {
+       "sec": 90,
+       "reason": "代入2回と割り算2回。各1点なので1分半を超えない。"
+      },
+      "skip_criteria": "1点×2で計算が多い。2分で決まらなければ飛ばして Q4(サ)へ。Q4は g(20) の値だけで解ける。",
+      "application": "定義域つき2次関数の値域、割合・利益の範囲を問う文章題。",
+      "similar_patterns": [
+       "IA-QF-S4 の例題"
+      ],
+      "diagnosis_method": "(A)「20<x<50 で 2(x−30)²+1 の値域」(端点判断のみ)と、(B)「g(50)/3500 を%で」(計算のみ)を別に出す。A を誤るなら『条件整理能力の不足』、B を誤るなら『計算能力の不足』。",
+      "mastery_check_ideas": [
+       "g(x)=0.6x²+0.4(60−x)²(20<x<40)、S=2400 のとき g/S×100 の範囲を求めよ。答え: g(24)=864 → 36%以上、g(40)=1120 → 46.66…%未満(36≦割合<140/3)"
+      ]
+     },
+     "strategy_tags": [
+      "計算省略",
+      "図形的処理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "黒本の正解表と一次分析の自力解答が一致(照合○)。"
+     }
+    },
+    {
+     "id": "黒本2025_IA_第4回_D2_1_Q4",
+     "marks": [
+      "サ"
+     ],
+     "answers": {
+      "サ": "2"
+     },
+     "points": 2,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "黒本2025(河合塾 共通テスト総合問題集)数学Ⅰ・数学A 第4回(新課程予想問題) 第2問〔1〕(3) サ(割合が52%未満となる x の範囲と A, B の大小、選択肢)",
+      "unit": "IA.quadratic",
+      "related_units": [],
+      "prerequisites": [
+       "2次不等式",
+       "放物線の軸に関する対称性"
+      ],
+      "formulas": [
+       "52%×3500=1820=g(20)",
+       "g(x)<1820 ⇔ x²−60x+800<0 ⇔ 20<x<40"
+      ],
+      "theorems": [],
+      "difficulty": "B標準",
+      "standard_solution": "割合<52% ⇔ g(x)<1820。g(x)−1820=(7/5)x²−84x+1120=(7/5)(x²−60x+800)=(7/5)(x−20)(x−40)<0 → 20<x<40。A の面積<B の面積 ⇔ x<35。範囲 20<x<40 には x<35 の部分も x>35 の部分もあるので、A が B より大きい場合も小さい場合もある(サ=②)。",
+      "efficient_solution": "1820=g(20) と気づけば、軸 30 に関して 20 と対称な 40 までが g<1820 → 20<x<40。35 をまたぐので②。",
+      "alt_solutions": [],
+      "focus_points": [
+       "52% という数値(3500×0.52=1820 が g(20) と一致)",
+       "A と B の大小 ⇔ x と 35 の大小"
+      ],
+      "thought_process": "52% → 1820 → Q3 のついでに出した g(20)=1820 と同じ → g(x)<g(20) の範囲は軸 30 に関して 20 と 40 の間 → A<B は x<35 → 範囲 20<x<40 は 35 をまたぐ → ②。",
+      "why_formula": "2次不等式を解いてもよいが、g(20)=1820 なら対称性で即座に 40 が出る。A と B の大小は面積 x² と (70−x)² の比較で x と 35 の比較に帰着。",
+      "formula_triggers": [
+       "不等式の境界値が既に計算した端点の値と一致 → 軸に関する対称点",
+       "正方形 A, B の大小 → 一辺 x と 70−x の比較"
+      ],
+      "guidance_intent": "前問の値 g(20)=1820 を再利用させ、2次不等式を対称性で処理させる。",
+      "use_previous": "Q3の g(20)=1820(または 52% の意味)、Q2の軸 30、Q1の 35 を使う。",
+      "skippable_calc": [
+       "2次不等式の因数分解を対称性で省く"
+      ],
+      "unnecessary_values": [
+       "g(40) の値の確認(対称性で 1820 と分かる)"
+      ],
+      "choice_methods": [
+       "選択肢は『A が常に大きい/常に小さい/どちらもある』型 → 範囲が 35 をまたぐかだけ見る"
+      ],
+      "time_tips": [
+       {
+        "tip": "g(a)=k なら g(x)<k の範囲は a と(2×軸−a)の間",
+        "conditions": "下に凸の放物線で、境界値が既知の点の値と一致するとき",
+        "exceptions": "境界値がどの既知点とも一致しなければ2次不等式を解く",
+        "risk": "a が定義域の端で開区間のとき、x=a 自体は不等式を満たさないことに注意"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "サ",
+        "wrong": "⓪(A が常に小さい)",
+        "thinking": "範囲を 20<x<35 などと誤り、35 をまたがないと判断する"
+       },
+       {
+        "mark": "サ",
+        "wrong": "①(A が常に大きい)",
+        "thinking": "A<B ⇔ x>35 と大小を逆にする"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "g(20)=1820 との一致に気づかず不等式を解き損ねる",
+        "category": "前問の利用不足"
+       },
+       {
+        "cause": "A<B を x の条件に直すときに向きを逆にする",
+        "category": "条件整理能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "g(x)<1820 を展開して解の公式で解く"
+      ],
+      "skills_needed": [
+       "IA-QF-S8",
+       "NEW:2次関数の値が等しい点は軸に関して対称(2次不等式を対称性で解く)"
+      ],
+      "recommended_time": {
+       "sec": 90,
+       "reason": "対称性に気づけば1分。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "2次不等式の解を軸の対称性で求める問題、値が等しくなる2点を探す問題。",
+      "similar_patterns": [
+       "IA-QF-S8 の例題"
+      ],
+      "diagnosis_method": "(A)「g(20)=1820, 軸 30 のとき g(x)<1820 の範囲」(対称性のみ)と、(B)「x²−60x+800<0 を解け」(計算のみ)を出す。B はできるのに A に時間がかかるなら『前問の利用不足』、A は分かるが正方形の大小で誤るなら『条件整理能力の不足』。",
+      "mastery_check_ideas": [
+       "g(x)=0.6x²+0.4(60−x)²(20<x<40)で g(x)<880 となる x の範囲を求めよ(g(20)=880, 軸24)。答え: 20<x<28"
+      ]
+     },
+     "strategy_tags": [
+      "対称性",
+      "誘導利用"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "黒本の正解表と一次分析の自力解答が一致(照合○)。"
+     }
+    },
+    {
+     "id": "黒本2025_IA_第4回_D2_1_Q5",
+     "marks": [
+      "シ",
+      "ス"
+     ],
+     "answers": {
+      "シ": "2",
+      "ス": "3"
+     },
+     "points": 4,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "黒本2025(河合塾 共通テスト総合問題集)数学Ⅰ・数学A 第4回(新課程予想問題) 第2問〔1〕(4) シ(最小を与える x の比較)、ス(最小値の比較)、選択肢",
+      "unit": "IA.quadratic",
+      "related_units": [],
+      "prerequisites": [
+       "2次関数の最小",
+       "パラメータの範囲の両端での比較"
+      ],
+      "formulas": [
+       "h(x)=(k/100){x²+(70−x)²}=(k/100)f(x)",
+       "h の最小値=(k/100)·2450=24.5k(x=35)"
+      ],
+      "theorems": [],
+      "difficulty": "B標準",
+      "standard_solution": "A, B の建ぺい率がともに k% のとき h(x)=(k/100)f(x)。最小を与える x は f と同じ 35。g の最小を与える x は 30 なので、g の方が常に小さい(シ=②)。h の最小値 24.5k は k=30〜80 で 735〜1960。g の最小値 1680 と比べると、24.5k=1680 ⇔ k≒68.6 を境に大小が入れ替わる(ス=③)。",
+      "efficient_solution": "h は f の定数倍 → 最小の位置は 35 のまま(シ)。最小値は k の両端 k=30(735<1680)と k=80(1960>1680)だけ比べて入れ替わる(ス)。",
+      "alt_solutions": [],
+      "focus_points": [
+       "建ぺい率が A, B とも k%(同じ率)",
+       "k の範囲(30〜80 など問題文で与えられた範囲)",
+       "選択肢『常に大きい/常に小さい/k による』"
+      ],
+      "thought_process": "h は率が同じ → f(x) の k/100 倍 → グラフは縦に縮むだけで軸は 35 のまま → g の軸 30 より常に右 → ②。最小値は 24.5k(f の最小 2450×k/100)→ k の範囲の両端で 1680 と比較 → 735 と 1960 → 1680 をはさむので k によって変わる → ③。",
+      "why_formula": "h を展開せず f の定数倍とみれば、軸と最小値が f から直接分かる。k のパラメータ比較は1次関数 24.5k なので両端の比較で十分。",
+      "formula_triggers": [
+       "同じ率を掛ける → 元の関数の定数倍 → 軸は不変",
+       "パラメータを含む値と定数の比較 → パラメータの範囲の両端で比べる"
+      ],
+      "guidance_intent": "パラメータを含む関数との比較(最小の位置と最小値)を整理させる。率が等しい場合と異なる場合で軸がどう変わるかを対比させる。",
+      "use_previous": "Q1の f の軸35・最小値2450、Q2の g の軸30、Q3の g の最小値1680 を使う。",
+      "skippable_calc": [
+       "h を展開しない(f の定数倍)",
+       "24.5k=1680 の境界値 k≒68.6 は求めなくても両端比較で③と決まる"
+      ],
+      "unnecessary_values": [
+       "k の境界値 68.57…(選択肢判断には不要)"
+      ],
+      "choice_methods": [
+       "両端 k=30, 80 で大小が逆 → 『k によって異なる』の③を即選択"
+      ],
+      "time_tips": [
+       {
+        "tip": "パラメータの1次式と定数の比較は範囲の両端だけ調べる",
+        "conditions": "比較する量がパラメータの単調関数(1次式など)のとき",
+        "exceptions": "単調でない(2次式など)なら範囲内に極値があり両端だけでは不十分",
+        "risk": "単調でないのに両端だけで判断すると誤る"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "シ",
+        "wrong": "⓪(一致する)",
+        "thinking": "率が同じなら g と同じ位置で最小になると考える"
+       },
+       {
+        "mark": "ス",
+        "wrong": "①または②(常にどちらか)",
+        "thinking": "k の範囲の一方の端だけ調べて結論する"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "率の違いで軸がずれることを理解していない",
+        "category": "公式の意味の理解不足"
+       },
+       {
+        "cause": "パラメータの範囲の一端しか調べない",
+        "category": "条件整理能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "h(x) を展開して平方完成する",
+       "24.5k=1680 を解いて k の境界を出してから範囲と比べる"
+      ],
+      "skills_needed": [
+       "IA-QF-S4",
+       "NEW:パラメータを含む値は範囲の両端で比べて大小が入れ替わるか確かめる"
+      ],
+      "recommended_time": {
+       "sec": 150,
+       "reason": "シは対称性で30秒、スは両端の比較で1分半。"
+      },
+      "skip_criteria": "シは即答。スで2分を超えたら両端比較だけで③と決める。",
+      "application": "パラメータを含む2次関数の最小値の比較、料金プランの比較(どちらが得かはパラメータ次第)。",
+      "similar_patterns": [
+       "IA-QF-S4 の例題"
+      ],
+      "diagnosis_method": "(A)「h(x)=c·{x²+(70−x)²} を最小にする x は c によるか」(定数倍の理解のみ)と、(B)「k が 30〜80 のとき 24.5k と 1680 の大小」(範囲比較のみ)を別に出す。A を誤るなら『公式の意味の理解不足』、B を誤るなら『条件整理能力の不足』。",
+      "mastery_check_ideas": [
+       "土地 40×60(20<x<40)で A, B とも建ぺい率 k%(k=30〜60)のときの最小値 (k/100)·1800=18k と、A:60%, B:40% のときの最小値 864 を比べよ。答え: 18k=864 ⇔ k=48 で、k によって大小が入れ替わる"
+      ]
+     },
+     "strategy_tags": [
+      "誘導利用",
+      "対称性",
+      "条件整理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "黒本の正解表と一次分析の自力解答が一致(照合○)。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "黒本2025_IA_第4回_D2_2",
+   "no": 2,
+   "sub": "〔2〕",
+   "title": "データの分析:猛暑日・真夏日の度数分布・箱ひげ図・外れ値・散布図・相関係数の定義",
+   "units": [
+    "IA.data"
+   ],
+   "points": 13,
+   "recommended_time_sec": 540,
+   "structure": {
+    "dependencies": [
+     {
+      "from": "Q1",
+      "to": "Q2",
+      "kind": "発想",
+      "note": "累積度数で順位の位置を探す方法をそのまま四分位数に使う"
+     }
+    ],
+    "independent": [
+     "Q1",
+     "Q3",
+     "Q4"
+    ],
+    "solvable_without_prev": [
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4"
+    ],
+    "recovery": [
+     {
+      "at": "Q2",
+      "how": "Q1を飛ばしても、B の累積度数 3, 5, 8, 14, 21, 36, 57, 62 を作れば Q1(16番目)・Q3(47番目)の階級が分かる"
+     }
+    ],
+    "high_value": [
+     "Q4",
+     "Q2"
+    ],
+    "low_efficiency": [
+     "Q3"
+    ],
+    "solve_order": [
+     "Q4",
+     "Q1",
+     "Q2",
+     "Q3"
+    ],
+    "chain_risk": "4つの小問はほぼ独立で連鎖失点は小さい。Q2のチ(D の箱ひげ図)は散布図から度数を数え直す必要があり、数え間違いはチだけの失点。Q4は定義の知識だけで解ける4点なので最初に取るのが得。Q3は散布図2枚の読み取りで時間がかかる割に2点と得点効率が低い。"
+   },
+   "questions": [
+    {
+     "id": "黒本2025_IA_第4回_D2_2_Q1",
+     "marks": [
+      "セ",
+      "ソ"
+     ],
+     "answers": {
+      "セ": "1",
+      "ソ": "1"
+     },
+     "points": 2,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "黒本2025(河合塾 共通テスト総合問題集)数学Ⅰ・数学A 第4回(新課程予想問題) 第2問〔2〕(1) セ(データ A の中央値を含む階級)、ソ(データ B の階級値による平均)、選択肢",
+      "unit": "IA.data",
+      "related_units": [],
+      "prerequisites": [
+       "中央値の位置(偶数個なら n/2 番目と n/2+1 番目の平均)",
+       "累積度数",
+       "階級値を使った平均"
+      ],
+      "formulas": [
+       "中央値:62個 → 31番目と32番目",
+       "平均=Σ(階級値×度数)/62"
+      ],
+      "theorems": [],
+      "difficulty": "A基本",
+      "standard_solution": "データ A(2012年の猛暑日地点数の度数分布)は度数 23, 11, 5, 13, 9, 1(計62)。累積 23, 34 → 31・32番目はともに 50以上100未満の階級(セ=①)。データ B の階級値×度数の和は 32100 → 32100/62≒517.7 → 518(ソ=①)。",
+      "efficient_solution": "累積 23 → 34 で31番目を越えるので2番目の階級と即決。平均は 32100/62≒500+(32100−31000)/62≒517.7 と概算し、選択肢の 518 を選ぶ。",
+      "alt_solutions": [],
+      "focus_points": [
+       "データの個数 62(中央値は31・32番目)",
+       "度数最大の階級(0〜50)と中央値の階級は違う"
+      ],
+      "thought_process": "62個 → 中央値は31・32番目 → 累積度数を左から足す 23, 34 → 2つ目の階級(50〜100)に入る → ①。平均は階級値×度数の和を62で割る → 選択肢の間隔を見て概算 → 518。",
+      "why_formula": "中央値の階級は累積度数で位置を数えるのが最短。最頻値(度数最大)と混同しないことが要点。",
+      "formula_triggers": [
+       "『中央値を含む階級』→ 個数の半分の位置を累積度数で探す",
+       "『階級値で平均』→ Σ階級値×度数 ÷ 総数"
+      ],
+      "guidance_intent": "度数分布からの代表値の扱いを確認する(箱ひげ図対応の準備)。",
+      "use_previous": "なし。",
+      "skippable_calc": [
+       "平均の割り算は選択肢の間隔に合わせて概算"
+      ],
+      "unnecessary_values": [
+       "データ A の平均",
+       "データ B の中央値(Q2で必要)"
+      ],
+      "choice_methods": [
+       "平均は選択肢の間隔(数十単位)に合わせて 32100÷62≒518 と概算"
+      ],
+      "time_tips": [
+       {
+        "tip": "中央値・四分位数は累積度数で位置を数える",
+        "conditions": "度数分布表・ヒストグラムが与えられているとき",
+        "exceptions": "階級の中の正確な値は分からない(階級までしか言えない)",
+        "risk": "階級内の値まで推定すると選択肢と食い違う"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "セ",
+        "wrong": "⓪(0以上50未満)",
+        "thinking": "度数が最大の階級を中央値の階級と取り違える"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "最頻値の階級と中央値の階級を混同する",
+        "category": "基礎知識不足"
+       },
+       {
+        "cause": "平均の割り算の概算を誤る",
+        "category": "計算能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "平均を筆算で小数第2位まで出す"
+      ],
+      "skills_needed": [
+       "IA-DA-S1",
+       "IA-DA-S15"
+      ],
+      "recommended_time": {
+       "sec": 90,
+       "reason": "累積度数と概算で各30〜45秒。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "ヒストグラム・度数分布表から中央値・四分位数の階級を答える問題全般。",
+      "similar_patterns": [
+       "IA-DA-S1 の例題"
+      ],
+      "diagnosis_method": "(A)「62個のデータの中央値は何番目と何番目か」(位置のみ)と、(B) 度数分布表から中央値の階級を答える問題を出す。A はできて B を最頻値と取り違えるなら『基礎知識不足』(代表値の区別)。",
+      "mastery_check_ideas": [
+       "度数 12, 9, 8, 6, 5(各階級幅10、0から)の40個のデータの中央値を含む階級を答えよ。答え: 20番目・21番目 → 累積 12, 21 → 10以上20未満"
+      ]
+     },
+     "strategy_tags": [
+      "条件整理",
+      "選択肢活用"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "黒本の正解表と一次分析の自力解答が一致(照合○)。"
+     }
+    },
+    {
+     "id": "黒本2025_IA_第4回_D2_2_Q2",
+     "marks": [
+      "タ",
+      "チ",
+      "ツ",
+      "テ"
+     ],
+     "answers": {
+      "タ": "5",
+      "チ": "0",
+      "ツ": "0",
+      "テ": "1"
+     },
+     "points": 5,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "黒本2025(河合塾 共通テスト総合問題集)数学Ⅰ・数学A 第4回(新課程予想問題) 第2問〔2〕(1)(2) タ・チ(データ B, D の箱ひげ図、選択肢)、ツ・テ(外れ値の有無)",
+      "unit": "IA.data",
+      "related_units": [],
+      "prerequisites": [
+       "四分位数の位置(62個:Q1=16番目、Q3=47番目)",
+       "箱ひげ図の読み方",
+       "外れ値の基準(Q1−1.5×IQR 以下、Q3+1.5×IQR 以上)"
+      ],
+      "formulas": [
+       "外れ値 ⇔ ひげの長さ ≧ 箱の長さ×1.5(箱の端からの距離)"
+      ],
+      "theorems": [],
+      "difficulty": "B標準",
+      "standard_solution": "B(2012年の真夏日地点数): 累積 3, 5, 8, 14, 21, 36, 57, 62 → Q1(16番目)400台、中央値(31・32番目)500台、Q3(47番目)600台 → ⑤(タ)。D(2018年の真夏日、散布図から数える): 度数 3, 9, 5, 5, 5, 13, 14, 8 → Q1 200台、中央値 500台、Q3 600台 → ⓪(チ)。⑤ は左のひげが箱の長さの1.5倍より長い → 外れ値が存在する(ツ=⓪)。⓪ は左右のひげとも箱の1.5倍より短い → 存在しない(テ=①)。",
+      "efficient_solution": "四分位数の階級で選択肢を消去。外れ値は図上で箱の長さを1.5倍してひげの端と比べる(数値計算しない)。",
+      "alt_solutions": [
+       "箱ひげ図の目盛りから Q1, Q3 を読み、Q1−1.5(Q3−Q1) を計算して最小値と比べる"
+      ],
+      "focus_points": [
+       "62個 → Q1 は16番目、Q3 は47番目",
+       "D はヒストグラムがなく散布図から数える必要がある",
+       "外れ値の定義(1.5倍)"
+      ],
+      "thought_process": "箱ひげ図の選択 → Q1・中央値・Q3 の階級を累積度数で決める → 選択肢を消去。外れ値の有無 → 定義『箱の端から箱の長さの1.5倍以上離れた値』→ 図上で箱の長さを測り、ひげの長さと比べる。",
+      "why_formula": "箱ひげ図は四分位数の位置さえ分かれば決まる。外れ値の判定は数値でもできるが、選択肢の図上で比べる方が速く誤差も選択に影響しない。",
+      "formula_triggers": [
+       "『箱ひげ図として適切なもの』→ 四分位数の階級で消去",
+       "『外れ値は存在するか』→ ひげの長さと箱の長さ×1.5 を比較"
+      ],
+      "guidance_intent": "ヒストグラム・散布図と箱ひげ図の対応、外れ値の定義の図上判定を問う。",
+      "use_previous": "Q1と同じ累積度数の方法を使う。",
+      "skippable_calc": [
+       "外れ値の境界値の数値計算(図上で比較)",
+       "D の度数は Q1, 中央値, Q3 の階級が決まる所まで数えれば十分"
+      ],
+      "unnecessary_values": [
+       "四分位数の正確な値(階級だけでよい)",
+       "平均値"
+      ],
+      "choice_methods": [
+       "Q1, Q3 の位置が異なる選択肢から順に消去し、残り2つを中央値で区別"
+      ],
+      "time_tips": [
+       {
+        "tip": "外れ値は『ひげの長さ ≧ 箱の長さ×1.5』を図上で比べる",
+        "conditions": "箱ひげ図が同じ目盛りで描かれているとき",
+        "exceptions": "ひげの端が外れ値を除いた最小・最大で描かれる流儀の図では、外れ値が別の点で示される",
+        "risk": "ひげの端が外れ値を除いて描かれていると比較が逆になる(問題文の定義を確認)"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "タ",
+        "wrong": "③",
+        "thinking": "中央値の位置が似た③と⑤を Q1 の階級を確かめずに取り違える"
+       },
+       {
+        "mark": "チ",
+        "wrong": "①など",
+        "thinking": "散布図から D の度数を数え間違える"
+       },
+       {
+        "mark": "ツ",
+        "wrong": "①(存在しない)",
+        "thinking": "外れ値の基準を『箱の長さ』(1倍)と比べてしまう、または 1.5倍の比較を目分量で誤る"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "四分位数の位置(16番目・47番目)を誤る",
+        "category": "基礎知識不足"
+       },
+       {
+        "cause": "散布図から度数を数え間違える",
+        "category": "計算能力の不足"
+       },
+       {
+        "cause": "外れ値の定義(1.5倍)をあいまいに覚えている",
+        "category": "公式の暗記不足"
+       }
+      ],
+      "inefficient_correct": [
+       "D の全データを散布図から読み取って並べ直す"
+      ],
+      "skills_needed": [
+       "IA-DA-S1",
+       "IA-DA-S4"
+      ],
+      "recommended_time": {
+       "sec": 180,
+       "reason": "タ・ツ1分、チ(散布図から数える)1分半、テ30秒。"
+      },
+      "skip_criteria": "3分を超えたらタ・ツ・テを優先し、チ(D の数え上げ)は後回し。",
+      "application": "ヒストグラム・散布図から箱ひげ図を選ぶ問題、外れ値の判定問題全般。",
+      "similar_patterns": [
+       "IA-DA-S4 の例題",
+       "IA_2025_本試_D2_2_Q2"
+      ],
+      "diagnosis_method": "(A)「Q1=20, Q3=40, 最小値=−15 のとき外れ値はあるか」(定義の数値判定のみ)と、(B) 累積度数から四分位数の階級を答える問題を別に出す。A を誤るなら『公式の暗記不足』、B を誤るなら『基礎知識不足』(位置の決め方)。",
+      "mastery_check_ideas": [
+       "Q1=20, Q3=40, 最大値=75 のデータに外れ値はあるか。答え: 40+1.5×20=70 ≦ 75 なので存在する",
+       "40個のデータの Q1 と Q3 は何番目と何番目の平均か。答え: Q1 は10・11番目、Q3 は30・31番目"
+      ]
+     },
+     "strategy_tags": [
+      "図形的処理",
+      "選択肢活用",
+      "誘導利用"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "黒本の正解表と一次分析の自力解答が一致(照合○)。"
+     }
+    },
+    {
+     "id": "黒本2025_IA_第4回_D2_2_Q3",
+     "marks": [
+      "ト",
+      "ナ"
+     ],
+     "answers": {
+      "ト": "1",
+      "ナ": "3"
+     },
+     "points": 2,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "黒本2025(河合塾 共通テスト総合問題集)数学Ⅰ・数学A 第4回(新課程予想問題) 第2問〔2〕(2) ト・ナ(2012年と2018年の散布図から正しいものを2つ、順不同)",
+      "unit": "IA.data",
+      "related_units": [],
+      "prerequisites": [
+       "散布図の読み取り(縦軸・横軸の対応)"
+      ],
+      "formulas": [],
+      "theorems": [],
+      "difficulty": "B標準",
+      "standard_solution": "① 2012年で猛暑日地点数が最大の日の真夏日地点数(約760)は、2018年で猛暑日地点数が最大の日の真夏日地点数(約640)より多い → 正しい。③ 2012年の猛暑日地点数の最大は約170。2018年で170を超えた日は18〜19日 → 正しい。⓪ 真夏日地点数700以上の日は2012年8日、2018年5日 → 誤り。② 真夏日地点数が500を超えた日は2012年35日、2018年41日でともに31日以上 → 誤り。よって ①, ③(ト・ナ、順不同)。",
+      "efficient_solution": "各選択肢に対応する基準線(縦 700、500 や横 170)を散布図に1本引き、その上下の点だけ数える。",
+      "alt_solutions": [],
+      "focus_points": [
+       "散布図の縦軸・横軸がどちらか(猛暑日 / 真夏日)",
+       "選択肢の基準値(700、500、170)"
+      ],
+      "thought_process": "散布図の選択肢 → まず軸の対応を確認 → 選択肢ごとに基準線を引く → 数える点が少ない側から数える → 反例が見つかれば消去。",
+      "why_formula": "散布図の読み取りに公式はない。基準線を引いて数える手順を決めておくのが唯一の時短。",
+      "formula_triggers": [
+       "『〜を超えた日数』→ 基準線を1本引いて片側の点を数える"
+      ],
+      "guidance_intent": "2つの散布図を比較して読み取る力を問う。",
+      "use_previous": "なし。",
+      "skippable_calc": [
+       "点の少ない側から数える(500超なら多い側ではなく31日以上か判定するだけで十分)"
+      ],
+      "unnecessary_values": [
+       "各日の正確な値"
+      ],
+      "choice_methods": [
+       "確実に判定できる①を先に確定し、残り1つを反例探しで決める"
+      ],
+      "time_tips": [
+       {
+        "tip": "基準線を引いて少ない側の点だけ数える",
+        "conditions": "点が多く、基準値が選択肢で与えられているとき",
+        "exceptions": "基準線付近に点が密集すると目分量で誤る",
+        "risk": "境界上の点の扱い(以上・超える)を誤ると数え違える"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ト・ナ",
+        "wrong": "⓪ を含む",
+        "thinking": "700 以上の日を数え落として両年とも同じ日数と判断する"
+       },
+       {
+        "mark": "ト・ナ",
+        "wrong": "② を含む",
+        "thinking": "縦軸と横軸を取り違えて読み取る"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "散布図の縦軸と横軸を取り違える",
+        "category": "問題文の読解不足"
+       },
+       {
+        "cause": "点を数え落とす",
+        "category": "計算能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "散布図のすべての点を読み取ってから判断する"
+      ],
+      "skills_needed": [
+       "IA-DA-S14",
+       "IA-X7"
+      ],
+      "recommended_time": {
+       "sec": 120,
+       "reason": "選択肢4つを基準線で判定して2分。"
+      },
+      "skip_criteria": "2分で1つしか決まらなければ、確実な①を答えて次へ(各1点)。",
+      "application": "散布図・時系列グラフの読み取り問題全般。",
+      "similar_patterns": [
+       "IA-DA-S14 の例題"
+      ],
+      "diagnosis_method": "(A) 軸の対応だけを問う問題(「この散布図で、横軸が猛暑日のとき、ある点の真夏日は?」)と、(B) 基準線より上の点を数えるだけの問題を出す。A を誤るなら『問題文の読解不足』、B を誤るなら『計算能力の不足』(数え落とし)。",
+      "mastery_check_ideas": [
+       "散布図(横軸 x、縦軸 y)の点 (2,5),(3,7),(5,4),(6,9),(8,8) について『y≧7 の点の x の平均は 5 より大きい』は正しいか。答え: (3,7),(6,9),(8,8) で平均 17/3≒5.67 なので正しい"
+      ]
+     },
+     "strategy_tags": [
+      "図形的処理",
+      "選択肢活用"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "黒本の正解表と一次分析の自力解答が一致(照合○)。"
+     }
+    },
+    {
+     "id": "黒本2025_IA_第4回_D2_2_Q4",
+     "marks": [
+      "ニ",
+      "ヌ"
+     ],
+     "answers": {
+      "ニ": "4",
+      "ヌ": "3"
+     },
+     "points": 4,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "黒本2025(河合塾 共通テスト総合問題集)数学Ⅰ・数学A 第4回(新課程予想問題) 第2問〔2〕(3) ニ(0 となる量の個数)、ヌ(相関係数、選択肢)",
+      "unit": "IA.data",
+      "related_units": [],
+      "prerequisites": [
+       "偏差の総和は常に0",
+       "すべて同じ値のデータの標準偏差は0",
+       "相関係数=共分散/(標準偏差の積)"
+      ],
+      "formulas": [
+       "Σ(xᵢ−x̄)=0",
+       "r=s_xy/(s_x s_y)"
+      ],
+      "theorems": [],
+      "difficulty": "B標準",
+      "standard_solution": "データ A(ある年の猛暑日地点数)がすべて0のとき:A の偏差の総和=0、A の標準偏差=0、A と B の共分散=0(A の偏差がすべて0)。B の偏差の総和も定義から常に0。B の標準偏差は0でない。よって0になるのは4個(ニ=4)。相関係数は分母に A の標準偏差0を含むので定義されない(求めることができない、ヌ=③)。",
+      "efficient_solution": "偏差の総和はどんなデータでも0 → まず2個確定。A が全部0 → 標準偏差・共分散も0 → 計4個。相関係数は分母0 → 定義できない。",
+      "alt_solutions": [],
+      "focus_points": [
+       "データ A がすべて0(同じ値)",
+       "『偏差の総和』はどのデータでも0",
+       "相関係数の分母に標準偏差"
+      ],
+      "thought_process": "すべて同じ値 → 偏差がすべて0 → A の偏差の総和・標準偏差・共分散が0。B の偏差の総和は定義から0(B の値に関係なく)。B の標準偏差は B がばらついているので0でない → 4個。相関係数 r=共分散/(s_A s_B) → s_A=0 で分母0 → 定義できない。",
+      "why_formula": "計算は不要で、各量の定義に戻るのが唯一の方法。特に相関係数は『0/0 だから0』ではなく定義されない点が問われている。",
+      "formula_triggers": [
+       "データがすべて同じ値 → 標準偏差0 → 相関係数は定義されない",
+       "『偏差の総和』→ 常に0"
+      ],
+      "guidance_intent": "統計量の定義(とくに相関係数の分母)を正確に理解しているかを問う。",
+      "use_previous": "なし。",
+      "skippable_calc": [
+       "数値計算はすべて不要"
+      ],
+      "unnecessary_values": [
+       "B の平均・標準偏差の値"
+      ],
+      "choice_methods": [
+       "相関係数の選択肢に『求めることができない』がある → 分母0を疑う"
+      ],
+      "time_tips": [
+       {
+        "tip": "偏差の総和は計算せず常に0とする",
+        "conditions": "どんなデータでも(定義から)",
+        "exceptions": "『偏差の2乗の和』や『偏差の絶対値の和』は0とは限らない",
+        "risk": "偏差の2乗の和と混同すると個数を誤る"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ニ",
+        "wrong": "3",
+        "thinking": "B の偏差の総和が常に0であることを知らず数えない"
+       },
+       {
+        "mark": "ヌ",
+        "wrong": "⓪(0)",
+        "thinking": "共分散が0だから相関係数も0と考える"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "偏差の総和が常に0であることを知らない",
+        "category": "基礎知識不足"
+       },
+       {
+        "cause": "相関係数の定義(分母の標準偏差)を理解していない",
+        "category": "公式の意味の理解不足"
+       }
+      ],
+      "inefficient_correct": [
+       "B のデータで偏差の総和を実際に計算して確かめる"
+      ],
+      "skills_needed": [
+       "IA-DA-S12"
+      ],
+      "recommended_time": {
+       "sec": 90,
+       "reason": "定義の確認だけで4点。1分半。"
+      },
+      "skip_criteria": "飛ばさない(計算不要で4点、〔2〕で最初に解く価値がある)。",
+      "application": "統計量の定義を問う正誤問題、データ変換後の統計量の判定。",
+      "similar_patterns": [
+       "IA-DA-S12 の例題"
+      ],
+      "diagnosis_method": "(A)「データ 2, 5, 8 の偏差の総和」(知識の確認)と、(B)「x がすべて3、y が 1, 2, 3 のとき相関係数」(定義の理解)を出す。A を計算して出すなら知識はあるが遅い、B を0と答えるなら『公式の意味の理解不足』。",
+      "mastery_check_ideas": [
+       "x のデータがすべて5、y のデータが 1, 4, 7 のとき、x の標準偏差・共分散・相関係数を答えよ。答え: 0, 0, 定義されない"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択",
+      "条件整理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "黒本の正解表と一次分析の自力解答が一致(照合○)。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "黒本2025_IA_第4回_D2_3",
+   "no": 2,
+   "sub": "〔3〕",
+   "title": "仮説検定:じゃんけんの勝ちやすさ(5%以上なら判断できない)",
+   "units": [
+    "IA.data"
+   ],
+   "points": 2,
+   "recommended_time_sec": 120,
+   "structure": {
+    "dependencies": [
+     {
+      "from": "Q1",
+      "to": "Q2",
+      "kind": "値",
+      "note": "確率 6.8% と基準 5% の比較で結論を決める"
+     }
+    ],
+    "independent": [],
+    "solvable_without_prev": [
+     "Q1"
+    ],
+    "recovery": [
+     {
+      "at": "Q2",
+      "how": "Q1の分数を誤っても、表から 3勝以下の回数を概算して 5%(1000回中50回)を超えるかだけ見れば結論は出る"
+     }
+    ],
+    "high_value": [
+     "Q2"
+    ],
+    "low_efficiency": [],
+    "solve_order": [
+     "Q1",
+     "Q2"
+    ],
+    "chain_risk": "Q1で数え範囲(3勝以下)を誤り 5% 未満にすると、Q2の結論が『成り立たない』に変わり2点とも失う。Q1が正しく Q2だけ誤るなら、仮説検定の結論の言い方(棄却できない=判断できない)の理解不足で、連鎖ではない。"
+   },
+   "questions": [
+    {
+     "id": "黒本2025_IA_第4回_D2_3_Q1",
+     "marks": [
+      "ネ",
+      "ノ",
+      "ハ",
+      "ヒ",
+      "フ"
+     ],
+     "answers": {
+      "ネ": "1",
+      "ノ": "7",
+      "ハ": "2",
+      "ヒ": "5",
+      "フ": "0"
+     },
+     "points": 1,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "黒本2025(河合塾 共通テスト総合問題集)数学Ⅰ・数学A 第4回(新課程予想問題) 第2問〔3〕ネノ/ハヒフ(3勝以下となる相対度数)",
+      "unit": "IA.data",
+      "related_units": [
+       "IA.probability"
+      ],
+      "prerequisites": [
+       "シミュレーション結果の表から相対度数を求める"
+      ],
+      "formulas": [
+       "相対度数=該当回数/全回数"
+      ],
+      "theorems": [],
+      "difficulty": "A基本",
+      "standard_solution": "1000回の実験結果の表で、勝ち数 0, 1, 2, 3 の回数は 1, 2, 10, 55。合計 68 → 68/1000=17/250(ネノ/ハヒフ)。",
+      "efficient_solution": "1+2+10+55=68、4で約分して 17/250。",
+      "alt_solutions": [],
+      "focus_points": [
+       "『3勝以下』(0〜3勝を含む)",
+       "全回数 1000"
+      ],
+      "thought_process": "『以下』→ 0, 1, 2, 3 勝の回数を合計 → 68 → 1000 で割り約分 → 17/250。",
+      "why_formula": "仮説検定の確率は表の該当部分の合計÷全体。範囲の端(3を含むか)を間違えないことが全て。",
+      "formula_triggers": [
+       "『○以下となる確率』→ 表の端から○まで足す"
+      ],
+      "guidance_intent": "実験結果から仮説のもとでの確率を読み取らせる。",
+      "use_previous": "なし。",
+      "skippable_calc": [
+       "約分は 68=4×17、1000=4×250 で一発"
+      ],
+      "unnecessary_values": [
+       "4勝以上の回数"
+      ],
+      "choice_methods": [
+       "欄 ネノ/ハヒフ の分母が3桁 → 1000 を約分した 250 と分かる"
+      ],
+      "time_tips": [
+       {
+        "tip": "少ない側(端)から足す",
+        "conditions": "『以下』『以上』の範囲が表の片側にあるとき",
+        "exceptions": "範囲が中央にある場合は全体から引く方が速いこともある",
+        "risk": "以下・未満を取り違えると 13/1000 などずれる"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ネノ/ハヒフ",
+        "wrong": "13/1000 系(3勝を含めない)",
+        "thinking": "『3勝以下』を『3勝未満』と読み 1+2+10=13"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "以下と未満を取り違える",
+        "category": "問題文の読解不足"
+       }
+      ],
+      "inefficient_correct": [],
+      "skills_needed": [
+       "IA-DA-S9"
+      ],
+      "recommended_time": {
+       "sec": 45,
+       "reason": "足し算と約分のみ。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "シミュレーションによる仮説検定全般。",
+      "similar_patterns": [
+       "IA-DA-S9 の例題",
+       "IA_2025_本試_D2_2_Q4"
+      ],
+      "diagnosis_method": "(A)『以下』『未満』を区別するだけの問題と、(B) 表から該当回数を合計する問題を出す。A を誤るなら『問題文の読解不足』。",
+      "mastery_check_ideas": [
+       "1000回の実験で勝ち数 0,1,2,3,4 の回数が 2,5,12,30,… のとき 3勝以下の相対度数を求めよ。答え: 49/1000"
+      ]
+     },
+     "strategy_tags": [
+      "条件整理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "黒本の正解表と一次分析の自力解答が一致(照合○)。"
+     }
+    },
+    {
+     "id": "黒本2025_IA_第4回_D2_3_Q2",
+     "marks": [
+      "ヘ",
+      "ホ"
+     ],
+     "answers": {
+      "ヘ": "2",
+      "ホ": "2"
+     },
+     "points": 1,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "黒本2025(河合塾 共通テスト総合問題集)数学Ⅰ・数学A 第4回(新課程予想問題) 第2問〔3〕ヘ・ホ(仮説 B・仮説 A についての判断、選択肢)",
+      "unit": "IA.data",
+      "related_units": [],
+      "prerequisites": [
+       "仮説検定の考え方:基準(5%)未満なら仮説を棄却、以上なら棄却できない"
+      ],
+      "formulas": [
+       "確率<5% → 帰無仮説を棄却し主張を採択、確率≧5% → 判断できない"
+      ],
+      "theorems": [],
+      "difficulty": "B標準",
+      "standard_solution": "相対度数 6.8% は 5% 以上 → 『勝ちやすさは同じ』という仮説を棄却できない → 仮説 B は成り立つとも成り立たないとも判断できない(ヘ=②)、仮説 A も判断できない(ホ=②)。",
+      "efficient_solution": "6.8%≧5% → 両方『判断できない』と即答。",
+      "alt_solutions": [],
+      "focus_points": [
+       "基準となる確率 5%",
+       "選択肢『成り立つ/成り立たない/判断できない』"
+      ],
+      "thought_process": "確率 6.8% と 5% を比べる → 5% 以上 → 偶然でも起こりうる程度 → 仮説を否定できない → しかし『成り立つ』とも言えない → ②。",
+      "why_formula": "仮説検定では、まれでないことは仮説を支持する証拠にはならない。5%以上の場合の正しい結論は『判断できない』。",
+      "formula_triggers": [
+       "確率が 5% 以上 → 『判断できない』",
+       "確率が 5% 未満 → 仮説を棄却し主張が正しいと判断"
+      ],
+      "guidance_intent": "5%以上のときの結論(判断できない)を正しく言えるかを問う。第3回(5%未満)と対になる。",
+      "use_previous": "Q1の 17/250=6.8% を使う。",
+      "skippable_calc": [],
+      "unnecessary_values": [
+       "正確な百分率(5%との大小だけでよい)"
+      ],
+      "choice_methods": [
+       "『成り立つ』を選ぶ選択肢は仮説検定では原則として誤り"
+      ],
+      "time_tips": [
+       {
+        "tip": "5%以上なら機械的に『判断できない』を選ぶ",
+        "conditions": "基準が5%と明示された仮説検定",
+        "exceptions": "基準が1%など別の値なら比較の基準を変える",
+        "risk": "基準値を確認せず5%で判断すると誤る"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ヘ",
+        "wrong": "⓪(成り立つ)",
+        "thinking": "5%以上なので仮説が正しいと考える(棄却できない=成り立つ と誤解)"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "棄却できないことを『成り立つ』と誤解する",
+        "category": "公式の意味の理解不足"
+       }
+      ],
+      "inefficient_correct": [],
+      "skills_needed": [
+       "IA-DA-S9"
+      ],
+      "recommended_time": {
+       "sec": 30,
+       "reason": "判断のみ。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "仮説検定の結論を言葉で選ぶ問題全般(数B 統計的な推測の検定でも同じ考え方)。",
+      "similar_patterns": [
+       "黒本2025_IA_第3回(5%未満で棄却する対の問題)",
+       "IA-DA-S9 の例題"
+      ],
+      "diagnosis_method": "同じ設定で確率 3.2% と 6.8% の2問を出す。3.2% は正しく 6.8% で『成り立つ』を選ぶなら『公式の意味の理解不足』、両方誤るなら『基礎知識不足』。",
+      "mastery_check_ideas": [
+       "仮説のもとでの確率が 4.9% のとき(基準5%)、結論を答えよ。答え: 仮説は棄却され、主張は正しいと判断できる",
+       "確率が 5.8% のとき。答え: 判断できない"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択",
+      "条件整理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "黒本の正解表と一次分析の自力解答が一致(照合○)。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "黒本2025_IA_第4回_D3",
+   "no": 3,
+   "sub": null,
+   "title": "図形の性質:フェルマー点(60°回転で折れ線を線分に、接線と方べき)",
+   "units": [
+    "IA.plane_geometry"
+   ],
+   "points": 20,
+   "recommended_time_sec": 840,
+   "structure": {
+    "dependencies": [
+     {
+      "from": "Q1",
+      "to": "Q2",
+      "kind": "値",
+      "note": "AP+BP+CP の最小値=CB′ を具体的な三角形で計算する"
+     },
+     {
+      "from": "Q1",
+      "to": "Q3",
+      "kind": "値",
+      "note": "等号条件 ∠APB=120° から Q が △ABB′ の外接円上(弧 AB 上)にあると分かる"
+     },
+     {
+      "from": "Q2",
+      "to": "Q3",
+      "kind": "値",
+      "note": "CB′=√7 を方べきの定理 CQ·CB′=CA² に使う"
+     },
+     {
+      "from": "Q3",
+      "to": "Q4",
+      "kind": "値",
+      "note": "CQ=CB′/7 から Q の位置(座標)を決める"
+     }
+    ],
+    "independent": [
+     "Q1"
+    ],
+    "solvable_without_prev": [
+     "Q1",
+     "Q2"
+    ],
+    "recovery": [
+     {
+      "at": "Q2",
+      "how": "Q1の空欄を誤っても、CB′ は座標 C(0,0), A(1,0), B(0,√3), B′(2,√3) で直接 √7 と出せる"
+     },
+     {
+      "at": "Q4",
+      "how": "Q3の方べきに気づかなくても、直線 CB′(t(2,√3))と △ABB′ の外接円(中心 (1, 2√3/3)、半径 2/√3)の交点を 7t²−8t+1=0 で求めれば t=1/7 で Q が出る"
+     }
+    ],
+    "high_value": [
+     "Q1",
+     "Q2"
+    ],
+    "low_efficiency": [
+     "Q4"
+    ],
+    "solve_order": [
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4"
+    ],
+    "chain_risk": "Q1は空欄補充で、エオカ(∠APB=120°)を誤ると Q3の『Q は外接円上』の理解が崩れる。Q2の CB′ を誤る(例:∠CBB′ を 60° とする)と Q3の CQ、Q4の比まで連鎖して最大8点を失う。Q3の接線への気づき(∠OAC=90°)ができなくても座標で回復できるが時間を大きく使う。Q4は3点で座標計算が必要、時間がなければ最後に回す。"
+   },
+   "questions": [
+    {
+     "id": "黒本2025_IA_第4回_D3_Q1",
+     "marks": [
+      "ア",
+      "イ",
+      "ウ",
+      "エ",
+      "オ",
+      "カ"
+     ],
+     "answers": {
+      "ア": "4",
+      "イ": "7",
+      "ウ": "6",
+      "エ": "1",
+      "オ": "2",
+      "カ": "0"
+     },
+     "points": 8,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "黒本2025(河合塾 共通テスト総合問題集)数学Ⅰ・数学A 第4回(新課程予想問題) 第3問(1) ア・イ・ウ(回転で置き換える線分、選択肢)、エオカ(等号成立時の ∠APB)",
+      "unit": "IA.plane_geometry",
+      "related_units": [
+       "IA.geometry_metric"
+      ],
+      "prerequisites": [
+       "回転移動で長さ・角は保たれる",
+       "60°回転で正三角形ができる",
+       "三角不等式(折れ線の長さ ≧ 両端を結ぶ線分)"
+      ],
+      "formulas": [
+       "AP=AP′, ∠PAP′=60° → △APP′ は正三角形",
+       "AP+BP+CP=CP+PP′+P′B′ ≧ CB′"
+      ],
+      "theorems": [
+       "三角形の合同条件(2辺夾角)",
+       "三角不等式"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "A を中心に P を60°回転した P′ について AP=AP′, ∠PAP′=60° → △APP′ は正三角形 → AP=PP′(ア=④)。B, P を同じ回転で B′, P′ に移すので △PAB≡△P′AB′ → BP=B′P′(イ=⑦)。よって AP+BP+CP=CP+PP′+P′B′。これは C から B′ への折れ線なので ≧CB′(ウ=⑥)。等号は C, P, P′, B′ が一直線上のとき。このとき ∠APP′=60° より ∠CPA=180°−60°=120°、また ∠AP′P=60° より ∠AP′B′=120° で、合同から ∠APB=∠AP′B′=120°(エオカ)。",
+      "efficient_solution": "『正三角形 APP′ → AP=PP′』『回転で BP=B′P′』を図に書き込むと折れ線 C→P→P′→B′ が見える。最小は一直線、そのとき P′ での角 180°−60°=120°。",
+      "alt_solutions": [
+       "フェルマー点の知識:3辺を見込む角がすべて120°の点で和が最小"
+      ],
+      "focus_points": [
+       "「構想」の枠:2線分 AP, BP を別の線分に置き換える",
+       "回転角 60°(正三角形を作るため)",
+       "『すべての内角が120°未満』(フェルマー点が内部にある条件)"
+      ],
+      "thought_process": "和 AP+BP+CP の最小 → 3本の線分がバラバラだと比べられない → 1本の折れ線につなげたい → 60°回転で AP を PP′(正三角形の辺)、BP を B′P′ に置き換える → C→P→P′→B′ の折れ線 → 折れ線 ≧ 両端を結ぶ線分 CB′ → 等号は一直線 → P と P′ での角が 180° → 正三角形の60°を引いて ∠APB=120°。",
+      "why_formula": "3線分の和を最小化する一般的な方法は、移動(回転・対称移動)で1本の折れ線にして三角不等式を使うこと。60°回転を選ぶのは、正三角形ができて AP がそのまま PP′ に化けるから。",
+      "formula_triggers": [
+       "『線分の長さの和の最小』→ 移動で折れ線をつなげて一直線",
+       "3点からの距離の和 → 60°回転(フェルマー点)",
+       "回転後の点が問題文に P′, B′ と定義されている"
+      ],
+      "guidance_intent": "フェルマー点の構成(和の最小を一直線にする)を空欄補充でたどらせる。後半の Q の位置(∠AQB=120°)の伏線。",
+      "use_previous": "なし(大問の最初)。",
+      "skippable_calc": [
+       "計算は不要。合同・正三角形の対応を図に書き込むだけ"
+      ],
+      "unnecessary_values": [
+       "P の具体的な位置"
+      ],
+      "choice_methods": [
+       "置き換え先の選択肢は『回転で対応する線分』:P→P′, B→B′ の対応表を作ってから選ぶ"
+      ],
+      "time_tips": [
+       {
+        "tip": "回転の対応表(A→A, B→B′, P→P′)を書いてから線分を選ぶ",
+        "conditions": "回転移動で点が定義されているとき",
+        "exceptions": "回転の向き(時計回り・反時計回り)で B′ の位置が変わるので図の確認が必要",
+        "risk": "対応を取り違えると BP=PB′ のような誤った選択をする"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "イ",
+        "wrong": "②(PB′)",
+        "thinking": "回転の対応を取り違え、BP の移り先を PB′ とする"
+       },
+       {
+        "mark": "エオカ",
+        "wrong": "060",
+        "thinking": "正三角形の角60°と等号成立時の角を混同する"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "回転移動での点の対応を取り違える",
+        "category": "図形的思考力の不足"
+       },
+       {
+        "cause": "等号成立時の角を 180°−60° と計算できない",
+        "category": "図形的思考力の不足"
+       },
+       {
+        "cause": "折れ線と線分の比較(三角不等式)の発想がない",
+        "category": "発想力不足"
+       }
+      ],
+      "inefficient_correct": [
+       "座標を置いて AP+BP+CP を P の座標の関数として最小化しようとする"
+      ],
+      "skills_needed": [
+       "IA-GE-S10",
+       "IA-X1"
+      ],
+      "recommended_time": {
+       "sec": 180,
+       "reason": "空欄4つは対応表で各30秒、エオカは1分。8点で確実に。"
+      },
+      "skip_criteria": "3分で決まらなければ、エオカ=120(フェルマー点の知識)だけ取って次へ。",
+      "application": "折れ線の長さの最小(対称移動・回転移動)、最短経路問題全般、空間の展開図での最短経路。",
+      "similar_patterns": [
+       "IA-GE-S10 の例題"
+      ],
+      "diagnosis_method": "(A) 回転の対応だけを問う問題(「A 中心60°回転で B→B′, P→P′ のとき BP と等しい線分」)と、(B)「折れ線 C→P→P′→B′ の最小は?等号条件は?」(三角不等式のみ)を出す。A を誤るなら『図形的思考力の不足』、B ができないなら『発想力不足』。",
+      "mastery_check_ideas": [
+       "正三角形 ABC の内部の点 P で、AP+BP+CP が最小になるときの ∠APB を答えよ。答え: 120°(P は重心)",
+       "△ABC(∠C=90°, CA=CB=1)で、A を中心に B を△ABC の外側へ60°回転した点を B′ とするとき CB′ を求めよ。答え: ∠CAB′=105° で CB′²=2+√3、CB′=(√6+√2)/2"
+      ]
+     },
+     "strategy_tags": [
+      "図形的処理",
+      "逆算"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "黒本の正解表と一次分析の自力解答が一致(照合○)。"
+     }
+    },
+    {
+     "id": "黒本2025_IA_第4回_D3_Q2",
+     "marks": [
+      "キ",
+      "ク",
+      "ケ"
+     ],
+     "answers": {
+      "キ": "9",
+      "ク": "0",
+      "ケ": "7"
+     },
+     "points": 5,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "黒本2025(河合塾 共通テスト総合問題集)数学Ⅰ・数学A 第4回(新課程予想問題) 第3問(2) キク(∠CBB′)、√ケ(CB′ すなわち AP+BP+CP の最小値)",
+      "unit": "IA.plane_geometry",
+      "related_units": [
+       "IA.geometry_metric"
+      ],
+      "prerequisites": [
+       "三平方の定理とその逆",
+       "30°-60°-90° の直角三角形の辺の比"
+      ],
+      "formulas": [
+       "CA²+BC²=AB² → ∠C=90°",
+       "CB′²=BC²+BB′²"
+      ],
+      "theorems": [
+       "三平方の定理"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "CA=1, BC=√3, AB=2 のとき 1+3=4 より ∠C=90°、∠A=60°、∠B=30°。△ABB′ は正三角形なので ∠ABB′=60°、∠CBB′=30°+60°=90°(キク)。CB′=√(BC²+BB′²)=√(3+4)=√7(ケ=7)。",
+      "efficient_solution": "座標 C(0,0), A(1,0), B(0,√3) とすると、B′ は B を A 中心に△ABC の外側へ60°回転した点で (2,√3)。CB′=√(4+3)=√7。",
+      "alt_solutions": [
+       "△ACB′ で余弦定理:∠CAB′=60°+60°=120°、CB′²=1+4+2=7"
+      ],
+      "focus_points": [
+       "辺 1, √3, 2 → 30°-60°-90° の直角三角形",
+       "正三角形 ABB′ の60°と ∠ABC=30° の和"
+      ],
+      "thought_process": "1, √3, 2 → 直角三角形と即認識 → ∠B=30° → B′ は正三角形 ABB′ の頂点で ∠ABB′=60° → 合わせて90° → 三平方で √7。",
+      "why_formula": "∠CBB′=90° に気づけば三平方の定理1回で済む。余弦定理(∠CAB′=120°)でも同じだが、キクの誘導がまさに直角を指している。",
+      "formula_triggers": [
+       "辺が 1, √3, 2 → 30°-60°-90°",
+       "角の和がちょうど90° → 三平方"
+      ],
+      "guidance_intent": "具体例で最小値 CB′ を求めさせ、後半の座標・方べきの土台を作る。",
+      "use_previous": "Q1の『最小値=CB′』を使う。",
+      "skippable_calc": [
+       "B′ の座標を出すなら回転計算は不要(正三角形 ABB′ を図で描けば (2,√3))"
+      ],
+      "unnecessary_values": [
+       "P(フェルマー点)の位置そのもの"
+      ],
+      "choice_methods": [],
+      "time_tips": [
+       {
+        "tip": "1:√3:2 を見たら座標に置く",
+        "conditions": "直角三角形で辺の比が特別な値のとき",
+        "exceptions": "一般の三角形では座標が無理数だらけになる",
+        "risk": "回転の向きを誤ると B′=(−1,0) になり CB′=1 と誤る"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "キク",
+        "wrong": "60",
+        "thinking": "∠CBB′ を正三角形の角60°だけと読み違える"
+       },
+       {
+        "mark": "ケ",
+        "wrong": "13 など",
+        "thinking": "∠CBB′ を 60° として余弦定理 3+4−2·√3·2·(1/2)=7−2√3 などと誤算"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "B′ が △ABC のどちら側にあるか図で確認しない",
+        "category": "図形的思考力の不足"
+       },
+       {
+        "cause": "1, √3, 2 を直角三角形と認識できない",
+        "category": "基礎知識不足"
+       }
+      ],
+      "inefficient_correct": [
+       "余弦定理で ∠CAB′ から CB′ を出す(誤りではないがキクを使わない)"
+      ],
+      "skills_needed": [
+       "IA-GE-S10",
+       "NEW:辺の比 1:√3:2 から直角三角形を見抜き座標に置く"
+      ],
+      "recommended_time": {
+       "sec": 120,
+       "reason": "直角の確認と三平方で2分。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "フェルマー点の最小値計算、回転を含む図形の長さ計算。",
+      "similar_patterns": [
+       "IA-GE-S10 の例題"
+      ],
+      "diagnosis_method": "(A)「CA=1, BC=√3, AB=2 の三角形の角をすべて答えよ」(知識)と、(B)「∠CBB′=90°, BC=√3, BB′=2 のとき CB′」(計算)を出す。A を誤るなら『基礎知識不足』、両方できて本問を誤るなら『図形的思考力の不足』(B′ の位置)。",
+      "mastery_check_ideas": [
+       "∠C=90°, CA=CB=1 の △ABC で、正三角形 ABB′ を外側に作るとき CB′ を求めよ。答え: ∠CAB′=105°、CB′=(√6+√2)/2"
+      ]
+     },
+     "strategy_tags": [
+      "図形的処理",
+      "誘導利用"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "黒本の正解表と一次分析の自力解答が一致(照合○)。"
+     }
+    },
+    {
+     "id": "黒本2025_IA_第4回_D3_Q3",
+     "marks": [
+      "コ",
+      "サ",
+      "シ",
+      "ス"
+     ],
+     "answers": {
+      "コ": "9",
+      "サ": "0",
+      "シ": "7",
+      "ス": "7"
+     },
+     "points": 4,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "黒本2025(河合塾 共通テスト総合問題集)数学Ⅰ・数学A 第4回(新課程予想問題) 第3問(3) コサ(∠OAC)、√シ/ス(CQ)",
+      "unit": "IA.plane_geometry",
+      "related_units": [
+       "IA.geometry_metric"
+      ],
+      "prerequisites": [
+       "正三角形の外心=重心(中心)",
+       "接線の判定:半径と垂直な直線は接線",
+       "接線と割線の方べきの定理"
+      ],
+      "formulas": [
+       "∠OAB=30°(正三角形の中心)",
+       "CQ·CB′=CA²"
+      ],
+      "theorems": [
+       "方べきの定理(接線と割線)",
+       "円周角の定理の逆"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "O は正三角形 ABB′ の外接円の中心で、∠OAB=30°。∠OAC=∠CAB+∠BAO=60°+30°=90°(コサ)。よって CA⊥OA で、CA は △ABB′ の外接円の点 A における接線。等号成立時の点 Q(フェルマー点)は ∠AQB=120° を満たし、CB′ と外接円の交点(弧 AB 上)。方べきの定理 CQ·CB′=CA² → CQ·√7=1 → CQ=1/√7=√7/7(シ=7, ス=7)。",
+      "efficient_solution": "コサ=90° を見た瞬間に『CA は接線』→ 方べき CQ·CB′=CA²=1 → CQ=1/√7。",
+      "alt_solutions": [
+       "座標:C(0,0), B′(2,√3)、外接円の中心 O(1, 2√3/3)、半径 2/√3。CB′ 上の点 t(2,√3) を円の式に入れて 7t²−8t+1=0 → t=1/7(t=1 は B′)→ CQ=√7/7"
+      ],
+      "focus_points": [
+       "コサで ∠OAC=90° を問われている(接線の伏線)",
+       "Q は直線 CB′ と外接円の交点",
+       "∠AQB=120° → Q は弧 AB(B′ の反対側)上"
+      ],
+      "thought_process": "∠OAC=90° → 半径 OA と CA が垂直 → CA は円の接線 → 外の点 C から接線 CA と割線 CQB′ → 方べきの定理 CQ·CB′=CA² → CA=1, CB′=√7 → CQ=1/√7。",
+      "why_formula": "C から円への接線と割線が両方ある配置では、方べきの定理が最短(1行)。座標で円と直線の交点を出すと2次方程式が必要で数分かかる。コサの90°は接線に気づかせる誘導。",
+      "formula_triggers": [
+       "半径と直線のなす角が90° → 接線",
+       "円外の点から接線と割線 → CQ·CB′=CA²",
+       "前の設問でわざわざ90°を答えさせている → 次で接線を使う"
+      ],
+      "guidance_intent": "コサの ∠OAC=90° で『CA は接線』と気づかせ、方べきの定理で CQ を出させる。",
+      "use_previous": "Q2の CB′=√7、Q1の ∠APB=120°(Q が外接円上にある根拠)を使う。",
+      "skippable_calc": [
+       "座標での円の方程式・2次方程式をすべて省ける"
+      ],
+      "unnecessary_values": [
+       "外接円の半径 2/√3、中心 O の座標"
+      ],
+      "choice_methods": [],
+      "time_tips": [
+       {
+        "tip": "90°を答えさせられたら次は接線と方べきを疑う",
+        "conditions": "中心と円周上の点を結ぶ半径と、円外の点を結ぶ直線の角が問われたとき",
+        "exceptions": "角が90°でなければ接線ではない",
+        "risk": "接線でないのに CA² を使うと誤る"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "シ/ス",
+        "wrong": "√7/7 以外(例:2√7/7)",
+        "thinking": "CA² の代わりに CO² などを使う"
+       },
+       {
+        "mark": "コサ",
+        "wrong": "60",
+        "thinking": "∠OAB=30° を足し忘れる"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "∠OAC=90° を接線と結びつけられない",
+        "category": "発想力不足"
+       },
+       {
+        "cause": "方べきの定理の形(接線の2乗)を誤る",
+        "category": "公式の暗記不足"
+       },
+       {
+        "cause": "接線に気づかず座標計算で時間を失う",
+        "category": "非効率な解法の選択"
+       }
+      ],
+      "inefficient_correct": [
+       "座標で円と直線の交点を求める"
+      ],
+      "skills_needed": [
+       "IA-GE-S1",
+       "NEW:半径と垂直な直線は接線(中心角・中心との角が90°なら接線を疑う)"
+      ],
+      "recommended_time": {
+       "sec": 180,
+       "reason": "コサ1分、接線に気づけばシス1分。気づかなければ座標で3分以上。"
+      },
+      "skip_criteria": "コサは取る。シスで2分考えて接線に気づかなければ座標に切り替えるか、Q4ごと飛ばして第4問へ。",
+      "application": "接線と割線の方べき、接線の判定(半径⊥)、フェルマー点の位置の計算。",
+      "similar_patterns": [
+       "IA-GE-S1 の例題",
+       "IA_2025_本試_D3_Q3"
+      ],
+      "diagnosis_method": "(A)「円外の点 C から接線 CA=1、割線が円と Q, B′ で交わり CB′=√7 のとき CQ」(方べきのみ)と、(B)「∠OAC=90° のとき直線 CA と円の関係は」(接線の判定のみ)を出す。A ができて B ができないなら『発想力不足』、A を誤るなら『公式の暗記不足』。",
+      "mastery_check_ideas": [
+       "円外の点 C から引いた接線の長さが 3、C を通る直線が円と2点 Q, B′ で交わり CB′=6 のとき CQ を求めよ。答え: 3/2"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択",
+      "誘導利用",
+      "計算省略"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "黒本の正解表と一次分析の自力解答が一致(照合○)。"
+     }
+    },
+    {
+     "id": "黒本2025_IA_第4回_D3_Q4",
+     "marks": [
+      "セ",
+      "ソ"
+     ],
+     "answers": {
+      "セ": "1",
+      "ソ": "4"
+     },
+     "points": 3,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "黒本2025(河合塾 共通テスト総合問題集)数学Ⅰ・数学A 第4回(新課程予想問題) 第3問(3) セ/ソ(直線 AQ と BC の交点 D について CD/BD)",
+      "unit": "IA.plane_geometry",
+      "related_units": [
+       "IA.geometry_metric"
+      ],
+      "prerequisites": [
+       "座標による直線の交点",
+       "内分点の座標",
+       "メネラウスの定理"
+      ],
+      "formulas": [
+       "Q=(1/7)B′=(2/7, √3/7)",
+       "直線 AQ:A(1,0) と Q を通る"
+      ],
+      "theorems": [
+       "メネラウスの定理"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "C(0,0), A(1,0), B(0,√3), B′(2,√3)。CQ=CB′/7 なので Q=(2/7, √3/7)。直線 AQ の方向 (2/7−1, √3/7)=(−5/7, √3/7)。x=0 となるのは A から (7/5) 倍進んだとき、y=(√3/7)(7/5)=√3/5 → D=(0, √3/5)。CD=√3/5, BD=√3−√3/5=4√3/5 → CD/BD=1/4(セ/ソ)。",
+      "efficient_solution": "Q は CB′ を 1:6 に内分。△CBB′ で直線 AQ… よりも座標が最短:Q=(2/7, √3/7)、AQ と y 軸の交点 y=√3/5 → 1:4。",
+      "alt_solutions": [
+       "メネラウスの定理を △BCB′ と直線 A, Q, D に使う(A は直線 BB′ の延長上ではないので注意が必要)。面積比 △ACQ:△ABQ…でも出せるが手間がかかる"
+      ],
+      "focus_points": [
+       "CQ=√7/7 は CB′=√7 の 1/7",
+       "D は直線 AQ と辺 BC の交点(BC は y 軸)"
+      ],
+      "thought_process": "CQ:CB′=1:7 → Q は C から B′ への 1/7 の点 → 座標 (2/7, √3/7) → A(1,0) からの直線と BC(x=0)の交点 → y=√3/5 → BC=√3 を 1:4 に分ける → CD/BD=1/4。",
+      "why_formula": "Q2・Q3で座標が自然に置けているので、直線の交点を座標で出すのが最短。メネラウスは三角形と直線の組の選び方を誤りやすい。",
+      "formula_triggers": [
+       "比を問われ、関係する点の座標がすべて簡単 → 座標で交点",
+       "CQ/CB′ が分かっている → Q を内分点として座標化"
+      ],
+      "guidance_intent": "前問の CQ を使って Q の位置を決め、比を出させる。",
+      "use_previous": "Q3の CQ=√7/7(CB′ の 1/7)と Q2の座標設定を使う。",
+      "skippable_calc": [
+       "直線の方程式を一般形で書かず、x=0 になるパラメータだけ求める"
+      ],
+      "unnecessary_values": [
+       "D の座標以外の交点",
+       "∠AQB などの角"
+      ],
+      "choice_methods": [],
+      "time_tips": [
+       {
+        "tip": "Q を内分点として座標化し、y 軸との交点だけ求める",
+        "conditions": "C を原点に、BC を座標軸に置けているとき",
+        "exceptions": "BC が座標軸でない配置だと交点の計算が増える",
+        "risk": "CD/BD を BD/CD と逆に答えやすい(最後に問いを読み直す)"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "セ/ソ",
+        "wrong": "4/1",
+        "thinking": "CD/BD を BD/CD と逆にする"
+       },
+       {
+        "mark": "セ/ソ",
+        "wrong": "1/5",
+        "thinking": "CD/BC を答えてしまう"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "求める比の向きを取り違える",
+        "category": "問題文の読解不足"
+       },
+       {
+        "cause": "直線の交点計算を誤る",
+        "category": "計算能力の不足"
+       },
+       {
+        "cause": "第3問で時間を使い第4問が手薄になる",
+        "category": "時間配分の失敗"
+       }
+      ],
+      "inefficient_correct": [
+       "メネラウスの定理で三角形の選び方を何度も試す"
+      ],
+      "skills_needed": [
+       "IA-GE-S2",
+       "NEW:内分点の座標から直線の交点を求めて比を出す"
+      ],
+      "recommended_time": {
+       "sec": 120,
+       "reason": "座標で2分。"
+      },
+      "skip_criteria": "残り時間が第4問の14分を割り込むなら飛ばして第4問へ(3点)。",
+      "application": "図形問題の後半で座標を使って比を出す問題全般。",
+      "similar_patterns": [
+       "IA-GE-S2 の例題"
+      ],
+      "diagnosis_method": "(A) 座標を与えて「A(1,0), Q(2/7, √3/7) を通る直線と y 軸の交点」(計算のみ)と、(B)「CQ:CB′=1:7, B′(2,√3) のとき Q の座標」(内分の理解)を出す。A を誤るなら『計算能力の不足』、B を誤るなら『図形的思考力の不足』。",
+      "mastery_check_ideas": [
+       "C(0,0), A(2,0), B(0,2) で Q(1/2, 1/4) のとき、直線 AQ と辺 BC の交点を D とする。CD/BD を求めよ。答え: D=(0, 1/3)、CD/BD=(1/3)/(5/3)=1/5"
+      ]
+     },
+     "strategy_tags": [
+      "誘導利用",
+      "図形的処理",
+      "見切り"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "黒本の正解表と一次分析の自力解答が一致(照合○)。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "黒本2025_IA_第4回_D4",
+   "no": 4,
+   "sub": null,
+   "title": "場合の数と確率:北端のある街路図の移動とカード(Stay・期待値・条件付き確率)",
+   "units": [
+    "IA.counting",
+    "IA.probability"
+   ],
+   "points": 20,
+   "recommended_time_sec": 840,
+   "structure": {
+    "dependencies": [
+     {
+      "from": "Q1",
+      "to": "Q3",
+      "kind": "値",
+      "note": "5回で B に着く経路10通り(アイ)×(1/4)⁵"
+     },
+     {
+      "from": "Q1",
+      "to": "Q5",
+      "kind": "値",
+      "note": "7回で Stay なしの経路 105+105=210 通り(オカキ・クケコ)"
+     },
+     {
+      "from": "Q4",
+      "to": "Q5",
+      "kind": "値",
+      "note": "Stay 2回の経路数 D₁:10, D₂:12 を使い、D₃, B を追加して35通り"
+     },
+     {
+      "from": "Q2",
+      "to": "Q4",
+      "kind": "発想",
+      "note": "『Stay は北端で北を引いたときだけ』の把握を、北端到達後の並びの数え上げに使う"
+     }
+    ],
+    "independent": [
+     "Q1",
+     "Q2"
+    ],
+    "solvable_without_prev": [
+     "Q1",
+     "Q2",
+     "Q4"
+    ],
+    "recovery": [
+     {
+      "at": "Q3",
+      "how": "アイを誤っても、5回で B に着くには北2・東3 を Stay なしで行うしかないので ₅C₂=10 を直接数えればよい"
+     },
+     {
+      "at": "Q5",
+      "how": "Q4を誤っても、7回後に B にいる列を Stay 回数で分類(偶奇で Stay 0回か2回のみ)し、Stay 2回の場合を最初に北端に着く点 D₁, D₂, D₃, B で数え直せる"
+     }
+    ],
+    "high_value": [
+     "Q1",
+     "Q2"
+    ],
+    "low_efficiency": [
+     "Q5"
+    ],
+    "solve_order": [
+     "Q1",
+     "Q3",
+     "Q2",
+     "Q4",
+     "Q5"
+    ],
+    "chain_risk": "Q1のクケコ(北3・南1・東3)を北端条件を見落として140とすると、Q5の分子が245(105+140)になり条件付き確率が崩れる(2点)。Q4で D₁, D₂ の数え上げを誤ると Q5に連鎖。Q3は Q1のアイだけに依存し、Q2・Q4は Q1と独立に解ける。Q5は前問の全結果に加え D₃・B の場合を自分で追加する必要があり、2点に対して3分以上かかる得点効率の低い小問。"
+   },
+   "questions": [
+    {
+     "id": "黒本2025_IA_第4回_D4_Q1",
+     "marks": [
+      "ア",
+      "イ",
+      "ウ",
+      "エ",
+      "オ",
+      "カ",
+      "キ",
+      "ク",
+      "ケ",
+      "コ"
+     ],
+     "answers": {
+      "ア": "1",
+      "イ": "0",
+      "ウ": "1",
+      "エ": "0",
+      "オ": "1",
+      "カ": "0",
+      "キ": "5",
+      "ク": "1",
+      "ケ": "0",
+      "コ": "5"
+     },
+     "points": 8,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "黒本2025(河合塾 共通テスト総合問題集)数学Ⅰ・数学A 第4回(新課程予想問題) 第4問(1) アイ(5回で B)、ウエ(7回で C を通って B)、オカキ(北2・西1・東4)、クケコ(北3・南1・東3)",
+      "unit": "IA.counting",
+      "related_units": [
+       "IA.probability"
+      ],
+      "prerequisites": [
+       "同じものを含む順列 n!/(p!q!r!)",
+       "最短経路の数え上げ",
+       "境界(北端)を越える並びの除外"
+      ],
+      "formulas": [
+       "5!/(2!3!)=10",
+       "7!/(2!1!4!)=105",
+       "₇C₃×(南北4回の並び4通り−1)=35×3=105"
+      ],
+      "theorems": [],
+      "difficulty": "B標準",
+      "standard_solution": "B は A から東3・北2(北端の道の上)、C は西1・北1。(i) 5回で B:北2・東3 の並び 5!/(2!3!)=10(アイ)。(ii) 7回で C を通る:A→C(北1・西1)2通り × C→B(北1・東4)5通り=10(ウエ)。(iii) 北2・西1・東4:7!/(2!1!4!)=105(オカキ)。(iv) 北3・南1・東3:東の位置 ₇C₃=35 × 残り4回の南北の並び(北北北南 は3回目の北で北端を越えるので不可、残り 北北南北・北南北北・南北北北 の3通り)=105(クケコ)。",
+      "efficient_solution": "東と南北を分け『東の位置の選び方 × 南北の並び』で積にする。南北の並びは4通りから北端を越える1通りを除く(太郎さんの『3回目の北の前に南が1回』)。",
+      "alt_solutions": [
+       "(iv) を 7!/(3!1!3!)=140 から、北北北南 型の 35 通りを引いて 105"
+      ],
+      "focus_points": [
+       "最北の道が北端(それより北に道がない)",
+       "太郎さんの発言『3回目の北方向への移動までに1回は南方向への移動』",
+       "7回で B へは余分な往復(西東 or 北南)が1組入る"
+      ],
+      "thought_process": "B は東3・北2 → 最短5回 → 10通り。7回 → 余分な往復1組 → 西1東1(北2西1東4)か 北1南1(北3南1東3)。北3南1 は北端を越える並びがある → 南北4回の並び4通りのうち、南が最後(北北北南)だと3回目の北で北端を越える → 除外 → 3通り × 東の位置35 → 105。",
+      "why_formula": "同じものを含む順列が基本。ただし境界条件があるときは、制約のある方向(南北)と制約のない方向(東)を分けて積にすると、除外が4通り中1通りと小さく見える。",
+      "formula_triggers": [
+       "方向の回数が決まった経路 → 同じものを含む順列",
+       "『北端』のような境界 → その方向の並びだけ取り出して除外",
+       "会話文で除外条件が示されている"
+      ],
+      "guidance_intent": "遠回り経路の数え方と境界条件による除外を体験させる。オカキ・クケコは Q5 の条件付き確率で再利用する伏線。",
+      "use_previous": "なし(大問の最初)。",
+      "skippable_calc": [
+       "7!/(2!1!4!) は 7·6·5/2=105 と約分しながら",
+       "クケコは 140 を経由せず 35×3"
+      ],
+      "unnecessary_values": [
+       "(ii) の C を通らない経路数"
+      ],
+      "choice_methods": [],
+      "time_tips": [
+       {
+        "tip": "方向ごとに分けて『位置の選び方×並び』の積で数える",
+        "conditions": "境界条件が1方向(南北)だけにかかるとき",
+        "exceptions": "東西にも境界があると東西の並びにも除外が必要",
+        "risk": "境界のない方向まで除外すると数え足りなくなる"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "クケコ",
+        "wrong": "140",
+        "thinking": "北端の条件を見落とし 7!/(3!1!3!) のまま"
+       },
+       {
+        "mark": "ウエ",
+        "wrong": "20 など",
+        "thinking": "C を通る経路で A→C を 1通りとしたり、C→B を最短でない経路も含めて数える"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "北端を越える並びを除外し忘れる",
+        "category": "条件整理能力の不足"
+       },
+       {
+        "cause": "7回で C を通る経路が最短経路の組合せだと気づかない",
+        "category": "問題文の読解不足"
+       }
+      ],
+      "inefficient_correct": [
+       "7回の全経路を樹形図で書き出す"
+      ],
+      "skills_needed": [
+       "NEW:境界のある経路は制約のある方向の並びだけ取り出して除外する",
+       "IA-X1"
+      ],
+      "recommended_time": {
+       "sec": 240,
+       "reason": "4つで各1分。8点で第4問の土台。"
+      },
+      "skip_criteria": "アイ・ウエ・オカキは確実に。クケコは2分で決まらなければ後回し。",
+      "application": "経路の数え上げ、境界・障害物のある経路、ランダムウォークの数え上げ。",
+      "similar_patterns": [
+       "IA-PR-S13 の例題",
+       "IA-PR-S14 の例題"
+      ],
+      "diagnosis_method": "(A)「北2・東3 の並べ方」(順列の計算のみ)と、(B)「北3南1 の4回の並びのうち、北端(北2回で到達)を越えないもの」(条件の理解のみ)を別に出す。A を誤るなら『公式の暗記不足』、B を誤るなら『条件整理能力の不足』。",
+      "mastery_check_ideas": [
+       "B が東2・北2(北端)にあるとき、4回で B に行く経路と、6回で北3・南1・東2 で行く経路の数を求めよ。答え: 6通り、₆C₂×3=45通り",
+       "同じ設定で北2・西1・東3 の6回の経路数。答え: 6!/(2!1!3!)=60"
+      ]
+     },
+     "strategy_tags": [
+      "条件整理",
+      "誘導利用",
+      "計算省略"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "黒本の正解表と一次分析の自力解答が一致(照合○)。"
+     }
+    },
+    {
+     "id": "黒本2025_IA_第4回_D4_Q2",
+     "marks": [
+      "サ",
+      "シ",
+      "ス",
+      "セ",
+      "ソ",
+      "タ",
+      "チ"
+     ],
+     "answers": {
+      "サ": "1",
+      "シ": "2",
+      "ス": "5",
+      "セ": "6",
+      "ソ": "1",
+      "タ": "1",
+      "チ": "1"
+     },
+     "points": 4,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "黒本2025(河合塾 共通テスト総合問題集)数学Ⅰ・数学A 第4回(新課程予想問題) 第4問(2) サ/シスセ(4回で Stay 2回の確率)、ソ(北3・南1 で Stay 1回の列の数)、タチ/シスセ(4回での Stay 回数の期待値)",
+      "unit": "IA.probability",
+      "related_units": [
+       "IA.counting"
+      ],
+      "prerequisites": [
+       "独立な試行の確率",
+       "期待値の線形性(回数の期待値=各回に起こる確率の和)"
+      ],
+      "formulas": [
+       "E[Stay 回数]=Σ P(k回目に Stay)",
+       "P(3回目に Stay)=P(北北北)=1/64",
+       "P(4回目に Stay)=7/256"
+      ],
+      "theorems": [],
+      "difficulty": "B標準",
+      "standard_solution": "カードは東西南北が各1/4。Stay は北端にいて北を引いたときだけ起こる。4回で Stay 2回:北北北北のみ → 1/256(サ/シスセ)。北3・南1 で Stay 1回:北北北南のみ → 1通り(ソ)。期待値:3回目に Stay は北北北 で 4/256。4回目に Stay は3回後に北端にいて北を引く。3回後に北端にいる列は 北北北, 北北東, 北北西, 東北北, 西北北, 北東北, 北西北 の7通り → 7/256。合計 11/256(タチ=11)。",
+      "efficient_solution": "期待値は分布表を作らず『各回に Stay が起こる確率の和』。1・2回目は北端に届かないので0、3回目 4/256、4回目 7/256。",
+      "alt_solutions": [
+       "Stay 0, 1, 2 回の確率分布を作って期待値を計算:Stay 2回 1/256、Stay 1回 9/256 → 期待値 2/256+9/256=11/256"
+      ],
+      "focus_points": [
+       "Stay の発生条件:北端にいて北を引く",
+       "北端に着くには北2回が必要 → 最短で3回目から Stay 可能",
+       "4回目の Stay は3回後の位置で決まる"
+      ],
+      "thought_process": "Stay は『北端で北』だけ → 北端到達には北2回 → 3回目以降しか起きない。期待値=回数の和の期待値 → 各回の Stay 確率の和 → 3回目:北北北 → 4/256。4回目:3回後に北端(北を2回以上含み、北端を越えた北は Stay になっていても位置は北端)→ 7通り×北 → 7/256 → 11/256。",
+      "why_formula": "分布表を作ると Stay 1回の列を数え上げる必要があり、重複や漏れが起きやすい。線形性を使えば各回の確率を独立に数えるだけでよい。",
+      "formula_triggers": [
+       "『回数の期待値』→ 各回にその事象が起こる確率の和",
+       "特定の状態(北端)でだけ起きる事象 → 直前にその状態にいる確率×条件"
+      ],
+      "guidance_intent": "Stay の発生条件を把握させ、後半(北端到達後の並びの数え上げ)の準備をする。",
+      "use_previous": "北端は A から北2(Q1の設定)。",
+      "skippable_calc": [
+       "Stay 1回の列の全列挙(線形性で不要)"
+      ],
+      "unnecessary_values": [
+       "Stay 0回の確率",
+       "Stay 回数の分布"
+      ],
+      "choice_methods": [
+       "欄の分母シスセ=256=4⁴ → 4回の全列が等確率と確認"
+      ],
+      "time_tips": [
+       {
+        "tip": "回数の期待値は『各回に起こる確率の和』で出す",
+        "conditions": "回数(個数)の期待値を問われているとき(事象の独立性は不要)",
+        "exceptions": "期待値でなく『ちょうど k 回の確率』を問われたら分布が必要",
+        "risk": "各回の確率を出すときに前の回の状態を数え漏らすと誤る(北北北 の3回後も北端)"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "タチ",
+        "wrong": "10",
+        "thinking": "3回後に北端にいる列から北北北(3回目が Stay)を数え忘れて6通り"
+       },
+       {
+        "mark": "ソ",
+        "wrong": "2 以上",
+        "thinking": "北北南北 なども Stay になると誤解する"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "Stay した後も北端にいることを見落とす",
+        "category": "条件整理能力の不足"
+       },
+       {
+        "cause": "期待値を分布表で計算して数え漏らす",
+        "category": "非効率な解法の選択"
+       }
+      ],
+      "inefficient_correct": [
+       "Stay 0, 1, 2 回の確率をすべて数え上げてから期待値を計算する"
+      ],
+      "skills_needed": [
+       "IA-PR-S10"
+      ],
+      "recommended_time": {
+       "sec": 180,
+       "reason": "サ・ソは30秒ずつ、タチは2分。"
+      },
+      "skip_criteria": "サ・ソは取る。タチは2分で決まらなければ後回し。",
+      "application": "個数・回数の期待値(線形性)、ランダムウォークで境界に当たる回数。",
+      "similar_patterns": [
+       "IA-PR-S10 の例題"
+      ],
+      "diagnosis_method": "(A)「3回後に北端(北2で到達)にいる列は何通りか」(数え上げのみ)と、(B)「3回目に Stay の確率 1/64、4回目に Stay の確率 7/256 のとき Stay 回数の期待値」(線形性のみ)を出す。A を誤るなら『条件整理能力の不足』、B を分布表で解こうとするなら『非効率な解法の選択』、B を誤るなら『公式の意味の理解不足』。",
+      "mastery_check_ideas": [
+       "北端が A から北1の位置にあるとき、3回のカードでの Stay 回数の期待値を求めよ。答え: 2回目に Stay 1/16=4/64、3回目に Stay 5/64(2回後に北端:北北, 北東, 北西, 東北, 西北)→ 9/64"
+      ]
+     },
+     "strategy_tags": [
+      "計算省略",
+      "条件整理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "黒本の正解表と一次分析の自力解答が一致(照合○)。"
+     }
+    },
+    {
+     "id": "黒本2025_IA_第4回_D4_Q3",
+     "marks": [
+      "ツ",
+      "テ"
+     ],
+     "answers": {
+      "ツ": "5",
+      "テ": "9"
+     },
+     "points": 2,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "黒本2025(河合塾 共通テスト総合問題集)数学Ⅰ・数学A 第4回(新課程予想問題) 第4問(3) ツ/2^テ(5回目に初めて B にいる確率)",
+      "unit": "IA.probability",
+      "related_units": [
+       "IA.counting"
+      ],
+      "prerequisites": [
+       "等確率な列の個数×1列の確率",
+       "2の累乗の約分"
+      ],
+      "formulas": [
+       "10×(1/4)⁵=10/2¹⁰=5/2⁹"
+      ],
+      "theorems": [],
+      "difficulty": "A基本",
+      "standard_solution": "5回で B に着くには北2・東3 を Stay なしで行う(北2回目で北端に着くが、その後は東だけ)。列はアイの10通り → 10/4⁵=10/2¹⁰=5/2⁹(ツ=5, テ=9)。",
+      "efficient_solution": "アイ=10 を流用、4⁵=2¹⁰ で約分。",
+      "alt_solutions": [],
+      "focus_points": [
+       "5回=最短 → Stay も遠回りも入らない"
+      ],
+      "thought_process": "5回で B → 最短経路しかない → Stay も入らない → アイの10通り → ×(1/4)⁵ → 5/2⁹。",
+      "why_formula": "等確率な列の数×1列の確率。最短経路なら Q1の数がそのまま使える。",
+      "formula_triggers": [
+       "最短回数で到達 → 最短経路の数×(1/4)ⁿ"
+      ],
+      "guidance_intent": "場合の数と確率をつなぐ。",
+      "use_previous": "Q1のアイ=10 を使う。",
+      "skippable_calc": [
+       "4⁵ を 1024 と計算せず 2¹⁰ のまま約分"
+      ],
+      "unnecessary_values": [],
+      "choice_methods": [
+       "欄の形 ツ/2^テ → 2の累乗で約分した形と分かる"
+      ],
+      "time_tips": [
+       {
+        "tip": "4ⁿ=2²ⁿ に直してから約分",
+        "conditions": "分母が2の累乗の欄のとき",
+        "exceptions": "分子が奇数なら約分不要",
+        "risk": "指数の足し引きを誤ると 5/2¹⁰ などになる"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "テ",
+        "wrong": "10",
+        "thinking": "10/2¹⁰ を約分せずテ=10、ツ=10 とする(欄の桁で気づける)"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "2の累乗の約分を誤る",
+        "category": "計算能力の不足"
+       }
+      ],
+      "inefficient_correct": [],
+      "skills_needed": [
+       "NEW:等確率な列の個数×1列の確率で確率を出す"
+      ],
+      "recommended_time": {
+       "sec": 45,
+       "reason": "流用と約分のみ。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "ランダムウォークの到達確率、反復試行の確率。",
+      "similar_patterns": [
+       "IA-PR-S2 の例題"
+      ],
+      "diagnosis_method": "(A)「10×(1/4)⁵ を ツ/2^テ の形に」(計算のみ)と、(B)「5回で B に着く列は何通りか」(数え上げのみ)を出す。A を誤るなら『計算能力の不足』。",
+      "mastery_check_ideas": [
+       "北端が北1の位置で B が東2・北1 にあるとき、3回で B に着く確率を求めよ。答え: 3/64"
+      ]
+     },
+     "strategy_tags": [
+      "誘導利用"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "黒本の正解表と一次分析の自力解答が一致(照合○)。"
+     }
+    },
+    {
+     "id": "黒本2025_IA_第4回_D4_Q4",
+     "marks": [
+      "ト",
+      "ナ",
+      "ニ",
+      "ヌ",
+      "ネ",
+      "ノ"
+     ],
+     "answers": {
+      "ト": "5",
+      "ナ": "1",
+      "ニ": "3",
+      "ヌ": "3",
+      "ネ": "1",
+      "ノ": "2"
+     },
+     "points": 4,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "黒本2025(河合塾 共通テスト総合問題集)数学Ⅰ・数学A 第4回(新課程予想問題) 第4問(4) ト/2^ナニ(7回で Stay 2回、D₁ を通って B)、ヌ/2^ネノ(D₁ を通らず D₂ を通って B)",
+      "unit": "IA.probability",
+      "related_units": [
+       "IA.counting"
+      ],
+      "prerequisites": [
+       "同じものを含む順列",
+       "重複のない場合分け(最初に条件を満たした時点で分ける)"
+      ],
+      "formulas": [
+       "D₁:₅C₂=10 → 10/4⁷=5/2¹³",
+       "D₂:2×₄C₂=12 → 12/4⁷=3/2¹²"
+      ],
+      "theorems": [],
+      "difficulty": "B標準",
+      "standard_solution": "7回後に B で Stay 2回:移動は北2・東3 の5回、残り2回が Stay(北端で北)。最初に北端に着く点で場合分け(D₁=A の真北の北端、D₂=その東隣、…)。D₁ を通る:最初に北北、その後5回は東3・Stay2 の並び ₅C₂=10 → 10/4⁷=10/2¹⁴=5/2¹³(ト=5, ナニ=13)。D₁ を通らず D₂:最初の3回が 東北北 か 北東北 の2通り、その後4回は東2・Stay2 の ₄C₂=6 → 12/4⁷=3/2¹²(ヌ=3, ネノ=12)。",
+      "efficient_solution": "北端に着いた後は『東と Stay(北)の並び』だけを数える。D₁ 到達後は残り5回に東3・北2、D₂ 到達後は残り4回に東2・北2。",
+      "alt_solutions": [],
+      "focus_points": [
+       "花子さんの『最初に北端に着いた点で場合分け』",
+       "Stay は北端に着いた後にしか起きない",
+       "D₁ を通らず D₂:北端に着く直前の移動は北"
+      ],
+      "thought_process": "Stay 2回+移動5回(北2東3)→ Stay は北端到達後 → 到達点で分けると重複しない → D₁:北北が先頭、残り5回は東3・北(Stay)2 → 10通り。D₂:東1回を含む3回で北端に初到達、最後が北 → 東北北・北東北 → 残り4回 東2・北2 → 6 → 12通り。",
+      "why_formula": "Stay の位置は北端到達後に限られるので、到達点で分けると各場合の残りが単純な並びになる。到達点で分けないと D₁ と D₂ の両方を通る経路を二重に数える危険がある。",
+      "formula_triggers": [
+       "『○を通って』『○を通らず△を通って』→ 最初に条件を満たした時点で場合分け",
+       "北端到達後は北が Stay に変わる → 東と北の並び"
+      ],
+      "guidance_intent": "重複のない場合分けの基準(最初の到達点)を与え、Q5の数え上げの準備をする。",
+      "use_previous": "Q2で把握した『Stay は北端で北』の構造を使う。",
+      "skippable_calc": [
+       "4⁷=2¹⁴ で約分"
+      ],
+      "unnecessary_values": [
+       "D₃, B で初到達する場合(Q5で必要)"
+      ],
+      "choice_methods": [
+       "欄 ト/2^ナニ, ヌ/2^ネノ → 分子が奇数になるまで約分"
+      ],
+      "time_tips": [
+       {
+        "tip": "到達点で分けたら、到達後は『東と Stay の並び』だけ数える",
+        "conditions": "境界到達後に Stay が起き、それ以外の動きが東だけのとき",
+        "exceptions": "到達後に南へ戻る経路を許す設定(7回で余裕がある)では並びが複雑になる",
+        "risk": "到達前の経路(東北北 など)の最後が北であることを確認しないと重複する"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ヌ",
+        "wrong": "D₂ を 3通りとして 9/2¹⁴",
+        "thinking": "北北東(D₁ を通る)を D₂ の場合に含めて重複して数える"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "D₁ と D₂ の場合を重複して数える",
+        "category": "場合分け能力の不足"
+       },
+       {
+        "cause": "会話文の場合分けの方針を読み取らない",
+        "category": "誘導への対応力不足"
+       }
+      ],
+      "inefficient_correct": [
+       "7回の列をすべて書き出して数える"
+      ],
+      "skills_needed": [
+       "NEW:最初に条件を満たした時点で場合分けして重複を防ぐ",
+       "IA-X1"
+      ],
+      "recommended_time": {
+       "sec": 180,
+       "reason": "各1分半。"
+      },
+      "skip_criteria": "3分で決まらなければ Q5に進まず見直しへ。",
+      "application": "『初めて○になる』時点での場合分け、境界を含む経路の数え上げ。",
+      "similar_patterns": [
+       "IA-PR-S12 の例題"
+      ],
+      "diagnosis_method": "(A)「北北の後、東3・北2 の並び」(順列のみ)と、(B)「北2東1 の3回で、3回目に初めて北端(北2)に着く列」(場合分けの理解)を出す。A を誤るなら『計算能力の不足』、B に北北東を含めるなら『場合分け能力の不足』。",
+      "mastery_check_ideas": [
+       "北端が北1、B が東2・北1 のとき、5回後に B にいて Stay がちょうど2回である列を、最初に北端に着いた点(A の真北/その東/B)で分けて数えよ。答え: 6, 3, 1(計10)"
+      ]
+     },
+     "strategy_tags": [
+      "条件整理",
+      "誘導利用"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "黒本の正解表と一次分析の自力解答が一致(照合○)。"
+     }
+    },
+    {
+     "id": "黒本2025_IA_第4回_D4_Q5",
+     "marks": [
+      "ハ",
+      "ヒ"
+     ],
+     "answers": {
+      "ハ": "6",
+      "ヒ": "7"
+     },
+     "points": 2,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "黒本2025(河合塾 共通テスト総合問題集)数学Ⅰ・数学A 第4回(新課程予想問題) 第4問(5) ハ/ヒ(7回後に B にいるとき、Stay が1回もない条件付き確率)",
+      "unit": "IA.probability",
+      "related_units": [
+       "IA.counting"
+      ],
+      "prerequisites": [
+       "条件付き確率",
+       "移動回数と距離の偶奇",
+       "等確率な列なら確率の比=個数の比"
+      ],
+      "formulas": [
+       "P(Stay0 | B)=210/(210+35)=6/7"
+      ],
+      "theorems": [],
+      "difficulty": "C難",
+      "standard_solution": "7回後に B にいる列を Stay 回数で分類。Stay 0回:7回移動で B → オカキ+クケコ=105+105=210。Stay 1回:移動6回で東3・北2(距離5)には偶奇が合わず不可。Stay 2回:移動5回(北2・東3)、最初に北端に着く点 D₁:10, D₂:12, D₃:最初の4回が東2・北2で最後が北(東東北・東北東・北東東の後に北)の3通り×残り3回(東1・Stay2)の3通り=9、B:最初の5回が東3・北2で最後が北の4通り×残り2回 Stay Stay の1通り=4 → 計 10+12+9+4=35。Stay 3回以上は移動4回以下で不可。条件付き確率=210/(210+35)=6/7(ハ/ヒ)。",
+      "efficient_solution": "どの列も確率 (1/4)⁷ で同じ → 個数の比。偶奇で Stay 1回・3回を除き、Stay 0回(210)と Stay 2回(35)だけ数える。",
+      "alt_solutions": [
+       "Stay 2回の35通りを『移動5回(北2東3)の並び10通り × Stay2回の挿入位置』から北端前の挿入を除いて数える"
+      ],
+      "focus_points": [
+       "『7回後に B にいる』という条件(分母)",
+       "移動回数と距離の偶奇:距離5で移動回数は奇数",
+       "前問までの 105, 105, 10, 12 が使える"
+      ],
+      "thought_process": "条件付き確率 → 分母は『7回後に B にいる』全体 → Stay 回数で分類 → 移動回数=7−Stay、距離は5なので移動回数は奇数 → Stay 0回か2回 → Stay 0は Q1の 210 → Stay 2 は Q4の D₁:10, D₂:12 に D₃, B を追加 → 35 → 210/245=6/7。",
+      "why_formula": "(1/4)⁷ が共通なので確率を掛けずに個数の比で計算できる。偶奇で不可能な場合を一気に消せるので、数える対象が Stay 0回と2回だけになる。",
+      "formula_triggers": [
+       "『○のとき△である確率』→ 条件付き確率=個数の比(等確率なら)",
+       "格子上の移動で回数が余る → 偶奇で可能な場合を絞る"
+      ],
+      "guidance_intent": "前問までの数え上げを集めて条件付き確率を出させる総合問題。",
+      "use_previous": "Q1のオカキ・クケコ(105+105)、Q4の D₁:10, D₂:12 を使う。",
+      "skippable_calc": [
+       "(1/4)⁷ の掛け算を省く",
+       "Stay 1回・3回の列を探さない(偶奇)"
+      ],
+      "unnecessary_values": [
+       "各場合の確率の値(個数でよい)"
+      ],
+      "choice_methods": [
+       "分子 210 は 7 の倍数 → 答えが 6/7 などきれいになると予想できる"
+      ],
+      "time_tips": [
+       {
+        "tip": "等確率な列の条件付き確率は個数の比",
+        "conditions": "すべての列が同じ確率 (1/4)ⁿ のとき",
+        "exceptions": "列ごとに確率が異なる(カードの枚数が違う)場合は使えない",
+        "risk": "確率の異なる列を個数で比べると誤る"
+       },
+       {
+        "tip": "移動回数と距離の偶奇で不可能な場合を一気に除く",
+        "conditions": "格子上の移動で、各移動が距離1を変えるとき",
+        "exceptions": "Stay のように動かない手は偶奇を変えないので、移動回数で考えること",
+        "risk": "Stay を移動に含めて偶奇を判定すると誤る"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ハ/ヒ",
+        "wrong": "210/232 → 105/116 など",
+        "thinking": "Stay 2回の場合を Q4の D₁, D₂(22通り)だけとし、D₃, B を数え忘れる"
+       },
+       {
+        "mark": "ハ/ヒ",
+        "wrong": "Stay 1回の場合を探して時間切れ",
+        "thinking": "偶奇に気づかず Stay 1回の列を探し続ける"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "D₃・B で北端に着く場合を数え忘れる",
+        "category": "場合分け能力の不足"
+       },
+       {
+        "cause": "偶奇で不可能な場合を除けず時間を使う",
+        "category": "発想力不足"
+       },
+       {
+        "cause": "大問最後で時間がない",
+        "category": "時間配分の失敗"
+       }
+      ],
+      "inefficient_correct": [
+       "Stay 0〜2回の各確率を (1/4)⁷ を掛けて計算してから割る"
+      ],
+      "skills_needed": [
+       "IA-PR-S3",
+       "NEW:移動回数と距離の偶奇でありえない場合を除く"
+      ],
+      "recommended_time": {
+       "sec": 180,
+       "reason": "Stay 2回の D₃・B の追加が本題で3分。2点なので4分を超えない。"
+      },
+      "skip_criteria": "残り3分未満なら飛ばす(2点)。",
+      "application": "条件付き確率(原因の確率)、ランダムウォークの偶奇性、前問の結果を集める総合問題。",
+      "similar_patterns": [
+       "IA-PR-S3 の例題",
+       "IA_2025_本試_D4_Q4"
+      ],
+      "diagnosis_method": "(A)「Stay 0回の列 210、Stay 2回の列 35 のとき、7回後に B にいて Stay なしの条件付き確率」(条件付き確率の計算のみ)と、(B)「Stay 1回で7回後に B にいることは可能か」(偶奇の判断のみ)、(C) D₃・B で初到達する Stay 2回の列の数え上げを分けて出す。A を誤るなら『公式の意味の理解不足』、B ができないなら『発想力不足』、C を誤るなら『場合分け能力の不足』。",
+      "mastery_check_ideas": [
+       "北端が北1、B が東2・北1 のとき、5回後に B にいるという条件のもとで Stay が1回もない条件付き確率を求めよ。答え: Stay0 の列40、Stay2 の列10 → 40/50=4/5"
+      ]
+     },
+     "strategy_tags": [
+      "誘導利用",
+      "計算省略",
+      "条件整理",
+      "見切り"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "黒本の正解表と一次分析の自力解答が一致(照合○)。"
+     }
+    }
+   ]
+  }
+ ]
+}
