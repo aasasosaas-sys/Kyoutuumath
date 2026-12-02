@@ -37,7 +37,8 @@ for f in sorted(glob.glob(os.path.join(R, 'data/exams/*.json'))):
                 if not p or len(p[0]) < 8 or p[0] in seen: continue
                 seen.add(p[0])
                 bank.append({'id': f"m{len(bank)}", 'u': ix.get('unit'), 'sk': sk[:4],
-                             'q': p[0], 'a': p[1], 'src': q['id'], 'sec': 180})
+                             'q': p[0], 'a': p[1], 'src': q['id'], 'sec': 180,
+                             'tg': q.get('strategy_tags') or [], 'ttl': dm.get('title', '')})
 for subj in ('IA', 'IIBC'):
     for u in J(f'analysis/skills_{subj}.json')['units']:
         for s in u['skills']:
@@ -70,9 +71,18 @@ for subj in ('IA', 'IIBC'):
         u = json.load(open(f)); names[u['unit']] = u['name']
 names.update({s['unit']: names.get(s['unit'], s['unit']) for s in skills})
 meta = {'skills': {s['id']: {'n': s['name'], 'd': s['description'], 'imp': s['importance'], 'u': s['unit'],
-                             'x': s.get('cross_skills', []), 'dep': s.get('depends_on', []), 'c': s.get('count_new', 0)} for s in skills},
+                             'x': s.get('cross_skills', []), 'dep': s.get('depends_on', []), 'c': s.get('count_new', 0), 'di': s.get('diagnostic_idea', '')} for s in skills},
         'units': {k: {'name': names.get(k, k), **v} for k, v in units.items()},
         'tips': tips, 'blueprint': J('data/index/blueprint.json')}
+# 旧スキル表の「よくある誤り」「公式」を新しい単元IDに対応づける
+from collections import Counter as _C
+for subj in ('IA', 'IIBC'):
+    for ou in J(f'analysis/skills_{subj}.json')['units']:
+        tu = _C(alias[x['id']].rsplit('.', 1)[0] for x in ou['skills'] if x['id'] in alias).most_common(1)
+        if not tu or tu[0][0] not in meta['units']: continue
+        mu = meta['units'][tu[0][0]]
+        mu.setdefault('mis', []).extend({'n': m['name'], 'type': m.get('cause_type', ''), 'sym': m.get('symptom', ''), 'wrong': m.get('typical_wrong_answer', '')} for m in ou.get('mistakes', []))
+        mu.setdefault('f', []).extend(ou.get('formulas', [])[:15])
 json.dump(bank, open(os.path.join(R, 'app/bank.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 json.dump(meta, open(os.path.join(R, 'app/meta.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 from collections import Counter

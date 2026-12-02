@@ -35,4 +35,7 @@
 - 本体 `app/index.html`、問題データ `app/bank.json`・`app/meta.json`(`python3 tools/build_bank.py` で生成)。
 - 公開先: claude.ai の非公開 Artifact https://claude.ai/artifact/XGgbhXKvPpcTTLXcF4WTHh (更新は同じファイルパスで Artifact publish、files に bank.json と meta.json)。
 - 機能: db(学習記録・本人専用)、user、sample(AI面談・類題。ユーザーのプラン内)、downloads(JSON書き出し)。見た目は「共テ記録」を再現しなくてよい(ユーザー指示)。
-- 自動採点の問題は index.html の GENS(数値を毎回変える型)。それ以外は分析データの確認問題を自己採点。
+- 問題は PDF で印刷して紙で解き、マークだけアプリでつける(2026-12-02 ユーザー決定)。印刷物は本番の問題冊子・マークシートとそっくりにする。
+- 問題づくりはボタン → ページから Claude に依頼(sample)。指示文の原本は docs/AI_PROMPTS.md(`python3 tools/build_prompts.py` で app/prompts.json)。
+- 苦手の原因の診断は最大5回(index.html の conclude)。苦手克服タブ: 単元ボタン → 苦手の確認→例題→知っておくべきスキル→本番レベル演習のプリント。
+- AIなしで作れる問題は index.html の GENS(数値を毎回変える型)。
