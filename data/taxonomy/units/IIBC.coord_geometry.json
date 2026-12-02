@@ -1,0 +1,1050 @@
+{
+ "unit": "IIBC.coord_geometry",
+ "name": "図形と方程式",
+ "skills": [
+  {
+   "id": "IIBC.coord_geometry.S01",
+   "name": "円の方程式を平方完成して中心・半径を出す",
+   "description": "x²+y²+ax+by+c=0 を (x−p)²+(y−q)²=r² に直す。領域の不等式でも同じ。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "geo-s1"
+   ],
+   "diagnostic_idea": "x²+y²−4x−10y+4=0 の中心と半径を答えさせる。"
+  },
+  {
+   "id": "IIBC.coord_geometry.S02",
+   "name": "点と直線の距離公式",
+   "description": "|ax₀+by₀+c|/√(a²+b²) を、直線を整理してから使う。d と r の比較で接する・交わるを判定。",
+   "kind": "知識",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "geo-s4"
+   ],
+   "diagnostic_idea": "点(2,5)と直線3x+4y−1=0の距離を答えさせる。"
+  },
+  {
+   "id": "IIBC.coord_geometry.S03",
+   "name": "円外の点からの接線(対称性・角で捉える)",
+   "description": "接線2本が中心と点を結ぶ直線に関して対称であることを使い、傾きを角(tan)や距離=半径で求める。",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.coord_geometry.S01",
+    "IIBC.coord_geometry.S02"
+   ],
+   "cross_skills": [
+    "X.symmetry"
+   ],
+   "aliases": [
+    "geo-s2",
+    "trig-s1",
+    "trig-s4"
+   ],
+   "diagnostic_idea": "円外の点Aから引いた2本の接線のうち1本がx軸のとき、もう1本の傾きを対称性で求めさせる。"
+  },
+  {
+   "id": "IIBC.coord_geometry.S04",
+   "name": "弦の長さを三平方で出す・交わる条件",
+   "description": "中心から直線への距離 d と半径 r から弦=2√(r²−d²)。異なる2点で交わる条件は d<r。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.coord_geometry.S01",
+    "IIBC.coord_geometry.S02"
+   ],
+   "cross_skills": [
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "geo-s11",
+    "x-lastmark"
+   ],
+   "diagnostic_idea": "x²+y²=9 と直線 y=x+1 の弦の長さを答えさせる。"
+  },
+  {
+   "id": "IIBC.coord_geometry.S05",
+   "name": "内分点・弦の中点・動点の軌跡",
+   "description": "連動する動点を (s,t) と置き x,y で表して消去、弦の中点は垂線の足=円の直径上、軌跡の範囲制限・除外点を忘れない。",
+   "kind": "発想",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.coord_geometry.S01"
+   ],
+   "cross_skills": [
+    "X.check_conditions",
+    "X.reuse_previous"
+   ],
+   "aliases": [
+    "geo-m10",
+    "geo-s5",
+    "NEW:軌跡のつなぎの文字(s, t)を x, y で表して消去する",
+    "geo-s12"
+   ],
+   "diagnostic_idea": "円上を動く P と定点 A の内分点 Q(2:1)の軌跡を求めさせる。"
+  },
+  {
+   "id": "IIBC.coord_geometry.S06",
+   "name": "2円の位置関係(内接・外接・交わる)",
+   "description": "中心間距離 d と r₁±r₂ を比較する。内接と外接の取り違えに注意。",
+   "kind": "知識",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.coord_geometry.S01"
+   ],
+   "cross_skills": [
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "geo-s8",
+    "geo-m5"
+   ],
+   "diagnostic_idea": "中心間距離 5、半径 2 と 3 の2円の位置関係を答えさせる。"
+  },
+  {
+   "id": "IIBC.coord_geometry.S07",
+   "name": "2円の差で共通弦の直線を作る",
+   "description": "2つの円の方程式を引くと2交点を通る直線。定数項・符号に注意。",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.coord_geometry.S01"
+   ],
+   "cross_skills": [
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "geo-s3",
+    "NEW:2 円の方程式の差から作る共通弦の直線"
+   ],
+   "diagnostic_idea": "x²+y²=4 と x²+y²−2x+4y−4=0 の共通弦の直線の式を答えさせる。"
+  },
+  {
+   "id": "IIBC.coord_geometry.S08",
+   "name": "定点を通る直線・直線の位置関係(平行・1点で交わる)",
+   "description": "k でくくって定点を出す、3直線が三角形を作らない条件(平行・共点)を列挙する、直線の回転で x 切片を追う。",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [],
+   "cross_skills": [
+    "X.case_split"
+   ],
+   "aliases": [
+    "geo-s6",
+    "NEW:三角形ができない条件(平行・1点で交わる)を列挙する",
+    "NEW:直線の回転と x 切片の動きを図で追う"
+   ],
+   "diagnostic_idea": "kx−y−5k+12=0 が k によらず通る点を求めさせる。"
+  },
+  {
+   "id": "IIBC.coord_geometry.S09",
+   "name": "距離の絶対値を外す(どちら側か)・等距離の条件",
+   "description": "領域の側を代入で確認して絶対値を外す。内心は3辺から等距離で式を立て、p=√3q のように1文字に落とす。",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.coord_geometry.S02"
+   ],
+   "cross_skills": [
+    "X.case_split"
+   ],
+   "aliases": [
+    "geo-s9",
+    "NEW:p=√3q のように一方が他方の定数倍になる等式を先に作って1文字に落とす"
+   ],
+   "diagnostic_idea": "三角形の頂点が直線 √3x−y=0 のどちら側かを代入で判定させる。"
+  },
+  {
+   "id": "IIBC.coord_geometry.S10",
+   "name": "不等式の領域の図示(境界・周の扱い)",
+   "description": "原点などの代入で側を判定、境界を含むか、連立不等式の領域を交点から特定する。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.coord_geometry.S01"
+   ],
+   "cross_skills": [
+    "X.graph_thinking"
+   ],
+   "aliases": [
+    "NEW:連立1次不等式の領域を交点から特定する",
+    "explog-s9"
+   ],
+   "diagnostic_idea": "2x+y≧3 かつ x≧0, y≧0 の領域を図示させる。"
+  },
+  {
+   "id": "IIBC.coord_geometry.S11",
+   "name": "領域上の1次式の最大・最小(線形計画)",
+   "description": "目的関数を y=−ax+k と見て、頂点を比べる。最小になる頂点が決まる a の範囲(逆算)。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.coord_geometry.S10"
+   ],
+   "cross_skills": [
+    "X.graph_thinking",
+    "X.back_solve"
+   ],
+   "aliases": [
+    "geo-s7",
+    "x-elimination",
+    "x-lastmark"
+   ],
+   "diagnostic_idea": "領域の頂点が(1,2),(3,0),(0,4)のとき x+2y の最大・最小を答えさせる。"
+  },
+  {
+   "id": "IIBC.coord_geometry.S12",
+   "name": "円上の点と直線の最大・最小距離",
+   "description": "中心から直線までの距離±半径で最大・最小距離、面積は底辺×高さ/2。",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.coord_geometry.S02"
+   ],
+   "cross_skills": [
+    "X.graph_thinking"
+   ],
+   "aliases": [
+    "geo-s10"
+   ],
+   "diagnostic_idea": "円上の点と直線の距離の最大値を中心との距離+半径で求めさせる。"
+  },
+  {
+   "id": "IIBC.coord_geometry.S13",
+   "name": "絶対値つき不等式による領域(共通部分と和集合)",
+   "description": "S+|t|<0 は共通部分、S−|t|<0 は和集合のように、t の符号で場合分けして領域を読む。",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.coord_geometry.S10"
+   ],
+   "cross_skills": [
+    "X.case_split"
+   ],
+   "aliases": [
+    "NEW:S+|t|<0 は両方<0(共通部分)、S−|t|<0 はどちらか<0(和集合)",
+    "geo-m8"
+   ],
+   "diagnostic_idea": "x²+y²−7y+|2x−5y+25|<0 の領域を t の符号で場合分けして説明させる。"
+  },
+  {
+   "id": "IIBC.coord_geometry.S14",
+   "name": "条件の論理(必要・十分、①かつ②⇒④)",
+   "description": "点の言葉(曲線上かつ別の曲線上 ⇒ 直線上)に直して命題の向きを判定する。",
+   "kind": "読解",
+   "importance": "C",
+   "depends_on": [
+    "IIBC.coord_geometry.S07"
+   ],
+   "cross_skills": [
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "geo-m7"
+   ],
+   "diagnostic_idea": "「C₁かつC₂ ⇒ ℓ上」が成り立つか、逆はどうかを答えさせる。"
+  },
+  {
+   "id": "IIBC.coord_geometry.S15",
+   "name": "垂直二等分線・垂線の足・内分点の座標処理",
+   "description": "中点と垂直な傾きで垂直二等分線、垂線の足は傾き積−1、内分点は比の向きに注意、直径を見込む角は直角。",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [],
+   "cross_skills": [
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "NEW:中点と垂直な傾きで垂直二等分線を書く",
+    "NEW:内分点・垂線の足・外分比を座標で処理する(比は x 座標の差)",
+    "NEW:直角の頂点は直径の円周上(タレスの定理の逆)で判定する"
+   ],
+   "diagnostic_idea": "A(1,1),B(5,3) の垂直二等分線の式を求めさせる。"
+  },
+  {
+   "id": "IIBC.coord_geometry.S16",
+   "name": "図形の包含を距離で判定",
+   "description": "円が多角形に含まれる ⇔ r≦最近の辺までの距離、凸多角形が円に含まれる ⇔ 頂点が円内。",
+   "kind": "発想",
+   "importance": "C",
+   "depends_on": [
+    "IIBC.coord_geometry.S02"
+   ],
+   "cross_skills": [
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "NEW:凸図形が円に含まれる ⇔ 頂点が円内",
+    "NEW:円と多角形の包含は最近の辺・最遠の頂点までの距離で判定する"
+   ],
+   "diagnostic_idea": "三角形の3頂点が円の内側かどうかで包含を判定させる。"
+  },
+  {
+   "id": "IIBC.coord_geometry.S17",
+   "name": "距離・長さを AM-GM や2次関数で最小・最大",
+   "description": "接線と原点の距離、接する円の半径を文字の式で表し、AM-GM や √(a−k)=u の置換で最大・最小にする。",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.coord_geometry.S02"
+   ],
+   "cross_skills": [
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "NEW:√(a−k) を u とおいて2次関数で最大化する",
+    "eq-s6",
+    "eq-s9"
+   ],
+   "diagnostic_idea": "h=(t+3/t)/4 (t>0) の最小値を AM-GM で求めさせる。"
+  },
+  {
+   "id": "IIBC.coord_geometry.S18",
+   "name": "文章題から線形計画の不等式を立てる",
+   "description": "栄養素・重量などの条件を x,y の1次不等式にし、100g 単位などの換算を正しく行う。",
+   "kind": "読解",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.coord_geometry.S10"
+   ],
+   "cross_skills": [
+    "X.modeling",
+    "X.reading_dialogue"
+   ],
+   "aliases": [
+    "x-dialog",
+    "x-elimination"
+   ],
+   "diagnostic_idea": "A100g中の糖質15g、B100g中10gで、A を100x g、B を100y g 摂るときの糖質量を式にさせる。"
+  }
+ ],
+ "patterns": [
+  {
+   "id": "IIBC.coord_geometry.P01",
+   "name": "円の方程式と中心・半径",
+   "description": "平方完成で円の中心・半径を読み、その後の小問の土台にする。",
+   "typical_flow": "一般形→平方完成→中心・半径→以降の位置関係",
+   "key_skills": [
+    "IIBC.coord_geometry.S01"
+   ],
+   "frequency_note": "ほぼ全大問の冒頭小問。確実に取る。",
+   "question_ids": [
+    "IIBC_2025_追試_D2_Q1",
+    "IIBC_2026_本試_D1_Q1",
+    "IIB_2019_追試_D1_1_Q1",
+    "IIB_2022_本試_D1_1_Q1",
+    "黒本2024_IIB_第3回_D1_1_Q1",
+    "黒本2026_IIBC_第1回_D1_Q2"
+   ]
+  },
+  {
+   "id": "IIBC.coord_geometry.P02",
+   "name": "円と直線(弦の長さ・交わる条件)",
+   "description": "距離公式と三平方で弦の長さ、判別式/距離で交点の条件、格子点や接点(弦の中点)。",
+   "typical_flow": "y を消去または中心から距離→d<r→弦の長さ→三平方",
+   "key_skills": [
+    "IIBC.coord_geometry.S04",
+    "IIBC.coord_geometry.S02",
+    "IIBC.coord_geometry.S01"
+   ],
+   "frequency_note": "黒本2024第3回・2025第4回D7・2026第1回で出題。新課程の中心的な型。",
+   "question_ids": [
+    "IIB_2016_追試_D1_2_Q2",
+    "黒本2024_IIB_第3回_D1_1_Q2",
+    "黒本2024_IIB_第3回_D1_1_Q3",
+    "黒本2025_IIBC_第4回_D7_Q1",
+    "黒本2025_IIBC_第4回_D7_Q2",
+    "黒本2025_IIBC_第4回_D7_Q3",
+    "黒本2026_IIBC_第1回_D1_Q3",
+    "黒本2026_IIBC_第1回_D1_Q4"
+   ]
+  },
+  {
+   "id": "IIBC.coord_geometry.P03",
+   "name": "円外の点からの接線",
+   "description": "接線の本数と傾きを、対称性・距離=半径・tanで求める。接点を結ぶ弦も。",
+   "typical_flow": "中心と点を結ぶ→対称性または d=r→傾き→接点・弦",
+   "key_skills": [
+    "IIBC.coord_geometry.S03",
+    "IIBC.coord_geometry.S02",
+    "IIBC.coord_geometry.S01"
+   ],
+   "frequency_note": "2015追・2019追・2022本で出題。2025年以降は未出だが基本。",
+   "question_ids": [
+    "IIB_2015_追試_D1_2_Q1",
+    "IIB_2015_追試_D1_2_Q2",
+    "IIB_2019_追試_D1_1_Q1",
+    "IIB_2022_本試_D1_1_Q2",
+    "IIB_2022_本試_D1_1_Q3"
+   ]
+  },
+  {
+   "id": "IIBC.coord_geometry.P04",
+   "name": "2円の位置関係(内接・外接)",
+   "description": "中心間距離と半径の和・差で位置関係を判定し、接する条件を式にする。",
+   "typical_flow": "中心と半径→距離→内接/外接の式",
+   "key_skills": [
+    "IIBC.coord_geometry.S06",
+    "IIBC.coord_geometry.S01"
+   ],
+   "frequency_note": "2025追D2・2026本D1。",
+   "question_ids": [
+    "IIBC_2025_追試_D2_Q2",
+    "IIBC_2026_本試_D1_Q1"
+   ]
+  },
+  {
+   "id": "IIBC.coord_geometry.P05",
+   "name": "2円の共通弦",
+   "description": "2円の方程式の差で共通弦の直線を作り、長さや面積を求める。",
+   "typical_flow": "差→直線→距離→弦の長さ・三角形の面積",
+   "key_skills": [
+    "IIBC.coord_geometry.S07",
+    "IIBC.coord_geometry.S04"
+   ],
+   "frequency_note": "2015追・2016追・2026本で出題。",
+   "question_ids": [
+    "IIBC_2026_本試_D1_Q3",
+    "IIB_2015_追試_D1_2_Q2",
+    "IIB_2016_追試_D1_2_Q2"
+   ]
+  },
+  {
+   "id": "IIBC.coord_geometry.P06",
+   "name": "動点の軌跡(内分点・弦の中点・円の中心)",
+   "description": "連動する点を媒介の文字で表して消去する。除外点・範囲制限。",
+   "typical_flow": "連動を式に→文字消去→方程式→範囲確認",
+   "key_skills": [
+    "IIBC.coord_geometry.S05",
+    "IIBC.coord_geometry.S01"
+   ],
+   "frequency_note": "2016追・黒本2024第3回・2025追D2。",
+   "question_ids": [
+    "IIBC_2025_追試_D2_Q1",
+    "IIBC_2025_追試_D2_Q2",
+    "IIB_2016_追試_D1_2_Q1",
+    "黒本2024_IIB_第3回_D1_1_Q4"
+   ]
+  },
+  {
+   "id": "IIBC.coord_geometry.P07",
+   "name": "接する条件から文字の式をつくり最大・最小",
+   "description": "2円・円と直線が接する条件で半径・位置の文字の関係式を作り、置換して最大化。",
+   "typical_flow": "接する条件=距離の式→関係式→置換(u)→2次関数",
+   "key_skills": [
+    "IIBC.coord_geometry.S17",
+    "IIBC.coord_geometry.S02",
+    "IIBC.coord_geometry.S06"
+   ],
+   "frequency_note": "2025追D2 Q3,Q4。",
+   "question_ids": [
+    "IIBC_2025_追試_D2_Q3",
+    "IIBC_2025_追試_D2_Q4"
+   ]
+  },
+  {
+   "id": "IIBC.coord_geometry.P08",
+   "name": "定点を通る直線と直線の位置関係",
+   "description": "k でくくって定点、3直線が三角形をつくらない条件(平行・共点)。",
+   "typical_flow": "定点→平行条件・共点条件→場合を列挙",
+   "key_skills": [
+    "IIBC.coord_geometry.S08",
+    "IIBC.coord_geometry.S02"
+   ],
+   "frequency_note": "2022追。",
+   "question_ids": [
+    "IIB_2022_追試_D1_1_Q1",
+    "IIB_2022_追試_D1_1_Q2"
+   ]
+  },
+  {
+   "id": "IIBC.coord_geometry.P09",
+   "name": "点と直線の距離・内心・等距離",
+   "description": "距離の絶対値を外し、内接円の中心を3辺から等距離で立式、AM-GM で距離最小。",
+   "typical_flow": "側の判定→絶対値を外す→等式→1文字",
+   "key_skills": [
+    "IIBC.coord_geometry.S09",
+    "IIBC.coord_geometry.S02",
+    "IIBC.coord_geometry.S17"
+   ],
+   "frequency_note": "黒本2025第2回・2015追D2・2024第4回。",
+   "question_ids": [
+    "IIB_2015_追試_D2_Q2",
+    "黒本2024_IIB_第4回_D1_1_Q1",
+    "黒本2025_IIBC_第2回_D1_Q1",
+    "黒本2025_IIBC_第2回_D1_Q2"
+   ]
+  },
+  {
+   "id": "IIBC.coord_geometry.P10",
+   "name": "円上の点と直線の距離・面積の最大",
+   "description": "距離の最大=中心の距離+半径、面積=底辺×高さ/2。太郎(三角関数)・花子(図)の2方針。",
+   "typical_flow": "底辺固定→高さ最大→中心から直線の距離+半径",
+   "key_skills": [
+    "IIBC.coord_geometry.S12",
+    "IIBC.coord_geometry.S02",
+    "IIBC.coord_geometry.S04"
+   ],
+   "frequency_note": "黒本2024第4回。",
+   "question_ids": [
+    "黒本2024_IIB_第4回_D1_1_Q1",
+    "黒本2024_IIB_第4回_D1_1_Q3"
+   ]
+  },
+  {
+   "id": "IIBC.coord_geometry.P11",
+   "name": "絶対値・符号を含む領域の図示",
+   "description": "2x−5y+25 などの符号で領域を分け、円の内部の和集合・共通部分を読む。",
+   "typical_flow": "符号で領域を分ける→各側で円を選ぶ→和集合/共通部分",
+   "key_skills": [
+    "IIBC.coord_geometry.S13",
+    "IIBC.coord_geometry.S10",
+    "IIBC.coord_geometry.S01"
+   ],
+   "frequency_note": "2026本D1(新課程)。",
+   "question_ids": [
+    "IIBC_2026_本試_D1_Q2",
+    "IIBC_2026_本試_D1_Q4",
+    "IIBC_2026_本試_D1_Q5"
+   ]
+  },
+  {
+   "id": "IIBC.coord_geometry.P12",
+   "name": "領域と1次式の最大・最小(線形計画)",
+   "description": "頂点を求め目的関数を比べる、最小となる条件からパラメータを逆算。",
+   "typical_flow": "領域の図示→頂点→目的関数→最大・最小→パラメータ逆算",
+   "key_skills": [
+    "IIBC.coord_geometry.S11",
+    "IIBC.coord_geometry.S10",
+    "IIBC.coord_geometry.S18"
+   ],
+   "frequency_note": "2026追・黒本2025第3回で出題。",
+   "question_ids": [
+    "IIBC_2026_追試_D2_Q3",
+    "IIBC_2026_追試_D2_Q4",
+    "黒本2025_IIBC_第3回_D2_Q3",
+    "黒本2025_IIBC_第3回_D2_Q4",
+    "黒本2025_IIBC_第3回_D2_Q5"
+   ]
+  },
+  {
+   "id": "IIBC.coord_geometry.P13",
+   "name": "垂直二等分線・垂線の足・直径の円の座標処理",
+   "description": "中点と垂直な傾き、内分点、直径を見込む角は直角、外心は垂直二等分線の交点。",
+   "typical_flow": "中点・傾き→交点→半径→格子点・接点",
+   "key_skills": [
+    "IIBC.coord_geometry.S15",
+    "IIBC.coord_geometry.S01"
+   ],
+   "frequency_note": "黒本2026第1回・第3回、2015追D2。",
+   "question_ids": [
+    "IIB_2015_追試_D2_Q4",
+    "黒本2026_IIBC_第1回_D1_Q1",
+    "黒本2026_IIBC_第1回_D1_Q2",
+    "黒本2026_IIBC_第3回_D1_Q1",
+    "黒本2026_IIBC_第3回_D1_Q2"
+   ]
+  },
+  {
+   "id": "IIBC.coord_geometry.P14",
+   "name": "図形の包含関係",
+   "description": "円と多角形の包含を最近の辺・最遠の頂点までの距離で判定する。",
+   "typical_flow": "凸性→頂点が円内か/中心から辺の距離≧r",
+   "key_skills": [
+    "IIBC.coord_geometry.S16",
+    "IIBC.coord_geometry.S02"
+   ],
+   "frequency_note": "黒本2026第3回・2022追。",
+   "question_ids": [
+    "IIB_2022_追試_D1_1_Q3",
+    "黒本2026_IIBC_第3回_D1_Q3"
+   ]
+  },
+  {
+   "id": "IIBC.coord_geometry.P15",
+   "name": "条件の論理(必要・十分)と曲線の束",
+   "description": "①かつ② ⇒ ④ のような命題の向きを点の言葉で判定する。",
+   "typical_flow": "点の言葉に翻訳→⇒の向きを判定",
+   "key_skills": [
+    "IIBC.coord_geometry.S14",
+    "IIBC.coord_geometry.S07"
+   ],
+   "frequency_note": "2026本D1。",
+   "question_ids": [
+    "IIBC_2026_本試_D1_Q3"
+   ]
+  },
+  {
+   "id": "IIBC.coord_geometry.P16",
+   "name": "文章題の線形計画の立式",
+   "description": "食材・栄養素などの条件を不等式にして領域に帰着。",
+   "typical_flow": "換算→x,y の不等式→領域→P12へ",
+   "key_skills": [
+    "IIBC.coord_geometry.S18",
+    "IIBC.coord_geometry.S10"
+   ],
+   "frequency_note": "黒本2025第3回D2。",
+   "question_ids": [
+    "黒本2025_IIBC_第3回_D2_Q1",
+    "黒本2025_IIBC_第3回_D2_Q2"
+   ]
+  },
+  {
+   "id": "IIBC.coord_geometry.P17",
+   "name": "円の媒介変数表示と円周上の点の座標(未出)",
+   "description": "円周上の点を (r cosθ, r sinθ) と置き、距離・面積・軌跡に使う。三角関数との融合。",
+   "typical_flow": "媒介変数→式→合成",
+   "key_skills": [
+    "IIBC.coord_geometry.S12",
+    "IIBC.coord_geometry.S05",
+    "IIBC.coord_geometry.S01"
+   ],
+   "frequency_note": "この単元では未出(黒本2024第4回Q2は三角関数単元で出題)。数Ⅱ三角関数との融合として重要なので予備に置く。",
+   "question_ids": []
+  }
+ ],
+ "question_map": {
+  "IIBC_2025_追試_D2_Q1": {
+   "patterns": [
+    "IIBC.coord_geometry.P01",
+    "IIBC.coord_geometry.P06"
+   ],
+   "skills": [
+    "IIBC.coord_geometry.S01",
+    "IIBC.coord_geometry.S02"
+   ]
+  },
+  "IIBC_2025_追試_D2_Q2": {
+   "patterns": [
+    "IIBC.coord_geometry.P04",
+    "IIBC.coord_geometry.P06"
+   ],
+   "skills": [
+    "IIBC.coord_geometry.S06",
+    "IIBC.coord_geometry.S05"
+   ]
+  },
+  "IIBC_2025_追試_D2_Q3": {
+   "patterns": [
+    "IIBC.coord_geometry.P07"
+   ],
+   "skills": [
+    "IIBC.coord_geometry.S02",
+    "IIBC.coord_geometry.S09",
+    "IIBC.coord_geometry.S17"
+   ]
+  },
+  "IIBC_2025_追試_D2_Q4": {
+   "patterns": [
+    "IIBC.coord_geometry.P07"
+   ],
+   "skills": [
+    "IIBC.coord_geometry.S09",
+    "IIBC.coord_geometry.S02",
+    "IIBC.coord_geometry.S17"
+   ]
+  },
+  "IIBC_2026_本試_D1_Q1": {
+   "patterns": [
+    "IIBC.coord_geometry.P01",
+    "IIBC.coord_geometry.P04"
+   ],
+   "skills": [
+    "IIBC.coord_geometry.S01",
+    "IIBC.coord_geometry.S06"
+   ]
+  },
+  "IIBC_2026_本試_D1_Q2": {
+   "patterns": [
+    "IIBC.coord_geometry.P11"
+   ],
+   "skills": [
+    "IIBC.coord_geometry.S09"
+   ]
+  },
+  "IIBC_2026_本試_D1_Q3": {
+   "patterns": [
+    "IIBC.coord_geometry.P05",
+    "IIBC.coord_geometry.P15"
+   ],
+   "skills": [
+    "IIBC.coord_geometry.S07",
+    "IIBC.coord_geometry.S14"
+   ]
+  },
+  "IIBC_2026_本試_D1_Q4": {
+   "patterns": [
+    "IIBC.coord_geometry.P11"
+   ],
+   "skills": [
+    "IIBC.coord_geometry.S13"
+   ]
+  },
+  "IIBC_2026_本試_D1_Q5": {
+   "patterns": [
+    "IIBC.coord_geometry.P11"
+   ],
+   "skills": [
+    "IIBC.coord_geometry.S13"
+   ]
+  },
+  "IIBC_2026_追試_D2_Q3": {
+   "patterns": [
+    "IIBC.coord_geometry.P12"
+   ],
+   "skills": [
+    "IIBC.coord_geometry.S11",
+    "IIBC.coord_geometry.S10"
+   ]
+  },
+  "IIBC_2026_追試_D2_Q4": {
+   "patterns": [
+    "IIBC.coord_geometry.P12"
+   ],
+   "skills": [
+    "IIBC.coord_geometry.S11",
+    "IIBC.coord_geometry.S10"
+   ]
+  },
+  "IIB_2015_追試_D1_2_Q1": {
+   "patterns": [
+    "IIBC.coord_geometry.P03"
+   ],
+   "skills": [
+    "IIBC.coord_geometry.S03",
+    "IIBC.coord_geometry.S01",
+    "IIBC.coord_geometry.S02"
+   ]
+  },
+  "IIB_2015_追試_D1_2_Q2": {
+   "patterns": [
+    "IIBC.coord_geometry.P03",
+    "IIBC.coord_geometry.P05"
+   ],
+   "skills": [
+    "IIBC.coord_geometry.S03",
+    "IIBC.coord_geometry.S07",
+    "IIBC.coord_geometry.S01"
+   ]
+  },
+  "IIB_2015_追試_D2_Q2": {
+   "patterns": [
+    "IIBC.coord_geometry.P09"
+   ],
+   "skills": [
+    "IIBC.coord_geometry.S02",
+    "IIBC.coord_geometry.S17"
+   ]
+  },
+  "IIB_2015_追試_D2_Q4": {
+   "patterns": [
+    "IIBC.coord_geometry.P13"
+   ],
+   "skills": [
+    "IIBC.coord_geometry.S15"
+   ]
+  },
+  "IIB_2016_追試_D1_2_Q1": {
+   "patterns": [
+    "IIBC.coord_geometry.P06"
+   ],
+   "skills": [
+    "IIBC.coord_geometry.S05"
+   ]
+  },
+  "IIB_2016_追試_D1_2_Q2": {
+   "patterns": [
+    "IIBC.coord_geometry.P02",
+    "IIBC.coord_geometry.P05"
+   ],
+   "skills": [
+    "IIBC.coord_geometry.S07",
+    "IIBC.coord_geometry.S02",
+    "IIBC.coord_geometry.S04"
+   ]
+  },
+  "IIB_2019_追試_D1_1_Q1": {
+   "patterns": [
+    "IIBC.coord_geometry.P01",
+    "IIBC.coord_geometry.P03"
+   ],
+   "skills": [
+    "IIBC.coord_geometry.S01",
+    "IIBC.coord_geometry.S03"
+   ]
+  },
+  "IIB_2022_本試_D1_1_Q1": {
+   "patterns": [
+    "IIBC.coord_geometry.P01"
+   ],
+   "skills": [
+    "IIBC.coord_geometry.S01"
+   ]
+  },
+  "IIB_2022_本試_D1_1_Q2": {
+   "patterns": [
+    "IIBC.coord_geometry.P03"
+   ],
+   "skills": [
+    "IIBC.coord_geometry.S02",
+    "IIBC.coord_geometry.S08"
+   ]
+  },
+  "IIB_2022_本試_D1_1_Q3": {
+   "patterns": [
+    "IIBC.coord_geometry.P03"
+   ],
+   "skills": [
+    "IIBC.coord_geometry.S03",
+    "IIBC.coord_geometry.S02"
+   ]
+  },
+  "IIB_2022_追試_D1_1_Q1": {
+   "patterns": [
+    "IIBC.coord_geometry.P08"
+   ],
+   "skills": [
+    "IIBC.coord_geometry.S08"
+   ]
+  },
+  "IIB_2022_追試_D1_1_Q2": {
+   "patterns": [
+    "IIBC.coord_geometry.P08"
+   ],
+   "skills": [
+    "IIBC.coord_geometry.S08"
+   ]
+  },
+  "IIB_2022_追試_D1_1_Q3": {
+   "patterns": [
+    "IIBC.coord_geometry.P14"
+   ],
+   "skills": [
+    "IIBC.coord_geometry.S08",
+    "IIBC.coord_geometry.S16",
+    "IIBC.coord_geometry.S02"
+   ]
+  },
+  "黒本2024_IIB_第3回_D1_1_Q1": {
+   "patterns": [
+    "IIBC.coord_geometry.P01"
+   ],
+   "skills": [
+    "IIBC.coord_geometry.S01",
+    "IIBC.coord_geometry.S02"
+   ]
+  },
+  "黒本2024_IIB_第3回_D1_1_Q2": {
+   "patterns": [
+    "IIBC.coord_geometry.P02"
+   ],
+   "skills": [
+    "IIBC.coord_geometry.S04"
+   ]
+  },
+  "黒本2024_IIB_第3回_D1_1_Q3": {
+   "patterns": [
+    "IIBC.coord_geometry.P02"
+   ],
+   "skills": [
+    "IIBC.coord_geometry.S02",
+    "IIBC.coord_geometry.S04"
+   ]
+  },
+  "黒本2024_IIB_第3回_D1_1_Q4": {
+   "patterns": [
+    "IIBC.coord_geometry.P06"
+   ],
+   "skills": [
+    "IIBC.coord_geometry.S05",
+    "IIBC.coord_geometry.S03"
+   ]
+  },
+  "黒本2024_IIB_第4回_D1_1_Q1": {
+   "patterns": [
+    "IIBC.coord_geometry.P09",
+    "IIBC.coord_geometry.P10"
+   ],
+   "skills": [
+    "IIBC.coord_geometry.S02"
+   ]
+  },
+  "黒本2024_IIB_第4回_D1_1_Q3": {
+   "patterns": [
+    "IIBC.coord_geometry.P10"
+   ],
+   "skills": [
+    "IIBC.coord_geometry.S12",
+    "IIBC.coord_geometry.S04",
+    "IIBC.coord_geometry.S02"
+   ]
+  },
+  "黒本2025_IIBC_第2回_D1_Q1": {
+   "patterns": [
+    "IIBC.coord_geometry.P09"
+   ],
+   "skills": [
+    "IIBC.coord_geometry.S02",
+    "IIBC.coord_geometry.S09"
+   ]
+  },
+  "黒本2025_IIBC_第2回_D1_Q2": {
+   "patterns": [
+    "IIBC.coord_geometry.P09"
+   ],
+   "skills": [
+    "IIBC.coord_geometry.S09",
+    "IIBC.coord_geometry.S02"
+   ]
+  },
+  "黒本2025_IIBC_第3回_D2_Q1": {
+   "patterns": [
+    "IIBC.coord_geometry.P16"
+   ],
+   "skills": [
+    "IIBC.coord_geometry.S18",
+    "X.reading_dialogue"
+   ]
+  },
+  "黒本2025_IIBC_第3回_D2_Q2": {
+   "patterns": [
+    "IIBC.coord_geometry.P16"
+   ],
+   "skills": [
+    "IIBC.coord_geometry.S18",
+    "IIBC.coord_geometry.S10",
+    "X.reading_dialogue",
+    "X.choice_elimination"
+   ]
+  },
+  "黒本2025_IIBC_第3回_D2_Q3": {
+   "patterns": [
+    "IIBC.coord_geometry.P12"
+   ],
+   "skills": [
+    "IIBC.coord_geometry.S11",
+    "X.choice_elimination"
+   ]
+  },
+  "黒本2025_IIBC_第3回_D2_Q4": {
+   "patterns": [
+    "IIBC.coord_geometry.P12"
+   ],
+   "skills": [
+    "IIBC.coord_geometry.S11",
+    "X.choice_elimination"
+   ]
+  },
+  "黒本2025_IIBC_第3回_D2_Q5": {
+   "patterns": [
+    "IIBC.coord_geometry.P12"
+   ],
+   "skills": [
+    "IIBC.coord_geometry.S11",
+    "X.skip_judgment"
+   ]
+  },
+  "黒本2025_IIBC_第4回_D7_Q1": {
+   "patterns": [
+    "IIBC.coord_geometry.P02"
+   ],
+   "skills": [
+    "IIBC.coord_geometry.S02",
+    "IIBC.coord_geometry.S01",
+    "IIBC.coord_geometry.S04"
+   ]
+  },
+  "黒本2025_IIBC_第4回_D7_Q2": {
+   "patterns": [
+    "IIBC.coord_geometry.P02"
+   ],
+   "skills": [
+    "IIBC.coord_geometry.S04",
+    "IIBC.coord_geometry.S01"
+   ]
+  },
+  "黒本2025_IIBC_第4回_D7_Q3": {
+   "patterns": [
+    "IIBC.coord_geometry.P02"
+   ],
+   "skills": [
+    "IIBC.coord_geometry.S04",
+    "IIBC.coord_geometry.S02",
+    "IIBC.coord_geometry.S01",
+    "X.skip_judgment"
+   ]
+  },
+  "黒本2026_IIBC_第1回_D1_Q1": {
+   "patterns": [
+    "IIBC.coord_geometry.P13"
+   ],
+   "skills": [
+    "IIBC.coord_geometry.S15"
+   ]
+  },
+  "黒本2026_IIBC_第1回_D1_Q2": {
+   "patterns": [
+    "IIBC.coord_geometry.P01",
+    "IIBC.coord_geometry.P13"
+   ],
+   "skills": [
+    "IIBC.coord_geometry.S01",
+    "IIBC.coord_geometry.S15"
+   ]
+  },
+  "黒本2026_IIBC_第1回_D1_Q3": {
+   "patterns": [
+    "IIBC.coord_geometry.P02"
+   ],
+   "skills": [
+    "IIBC.coord_geometry.S04",
+    "IIBC.coord_geometry.S02"
+   ]
+  },
+  "黒本2026_IIBC_第1回_D1_Q4": {
+   "patterns": [
+    "IIBC.coord_geometry.P02"
+   ],
+   "skills": [
+    "IIBC.coord_geometry.S04",
+    "IIBC.coord_geometry.S02"
+   ]
+  },
+  "黒本2026_IIBC_第3回_D1_Q1": {
+   "patterns": [
+    "IIBC.coord_geometry.P13"
+   ],
+   "skills": [
+    "IIBC.coord_geometry.S15",
+    "IIBC.coord_geometry.S02"
+   ]
+  },
+  "黒本2026_IIBC_第3回_D1_Q2": {
+   "patterns": [
+    "IIBC.coord_geometry.P13"
+   ],
+   "skills": [
+    "IIBC.coord_geometry.S15",
+    "IIBC.coord_geometry.S01"
+   ]
+  },
+  "黒本2026_IIBC_第3回_D1_Q3": {
+   "patterns": [
+    "IIBC.coord_geometry.P14"
+   ],
+   "skills": [
+    "IIBC.coord_geometry.S02",
+    "IIBC.coord_geometry.S16"
+   ]
+  }
+ }
+}

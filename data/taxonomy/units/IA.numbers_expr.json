@@ -7,7 +7,7 @@
    "name": "因数分解(たすき掛け・文字の整理)",
    "description": "たすき掛けや、複数の文字を含む式を最低次の文字について整理する方法で因数分解する。文字係数の2次式は和と積から組を探す。",
    "kind": "手順",
-   "importance": "B",
+   "importance": "A",
    "depends_on": [],
    "cross_skills": [
     "X.calc_accuracy"
@@ -386,33 +386,19 @@
     "IA.numbers_expr.S03",
     "IA.numbers_expr.S06"
    ],
-   "frequency_note": "小問の計算ごとの誘導が多い。 [集計] 本試4問・追試7問・黒本15問(うち新課程2025年以降 15問)。",
+   "frequency_note": "小問の計算ごとの誘導が多い。 [集計] 本試2問・追試5問・黒本5問(うち新課程2025年以降 6問)。",
    "question_ids": [
     "IA_2016_追試_D1_2_Q1",
     "IA_2016_追試_D1_2_Q2",
-    "IA_2017_追試_D1_1_Q1",
-    "IA_2017_追試_D1_1_Q2",
     "IA_2024_本試_D1_1_Q1",
     "IA_2024_本試_D1_1_Q2",
-    "IA_2024_本試_D1_1_Q3",
-    "IA_2024_本試_D1_1_Q4",
     "IA_2026_追試_D1_1_Q1",
     "IA_2026_追試_D1_1_Q2",
     "IA_2026_追試_D1_1_Q3",
-    "黒本2024_IA_第5回_D1_1_Q1",
     "黒本2024_IA_第5回_D1_1_Q2",
     "黒本2024_IA_第5回_D1_1_Q3",
-    "黒本2025_IA_第1回_D1_1_Q1",
-    "黒本2025_IA_第1回_D1_1_Q2",
-    "黒本2025_IA_第1回_D1_1_Q3",
-    "黒本2025_IA_第2回_D1_1_Q1",
     "黒本2025_IA_第2回_D1_1_Q2",
-    "黒本2026_IA_第1回_D1_1_Q1",
     "黒本2026_IA_第1回_D1_1_Q2",
-    "黒本2026_IA_第1回_D1_1_Q3",
-    "黒本2026_IA_第1回_D1_1_Q4",
-    "黒本2026_IA_第2回_D1_1_Q1",
-    "黒本2026_IA_第2回_D1_1_Q2",
     "黒本2026_IA_第2回_D1_1_Q3"
    ]
   },
@@ -425,17 +411,15 @@
     "IA.numbers_expr.S04",
     "IA.numbers_expr.S12"
    ],
-   "frequency_note": "新課程でも毎年のように数と式の冒頭に出る。 [集計] 本試4問・追試0問・黒本12問(うち新課程2025年以降 9問)。",
+   "frequency_note": "新課程でも毎年のように数と式の冒頭に出る。 [集計] 本試4問・追試0問・黒本10問(うち新課程2025年以降 8問)。",
    "question_ids": [
     "IA_2017_本試_D1_1_Q1",
     "IA_2017_本試_D1_1_Q2",
     "IA_2022_本試_D1_1_Q1",
     "IA_2022_本試_D1_1_Q2",
+    "黒本2024_IA_第1回_D1_1_Q2",
     "黒本2024_IA_第5回_D1_1_Q1",
-    "黒本2024_IA_第5回_D1_1_Q2",
-    "黒本2024_IA_第5回_D1_1_Q3",
     "黒本2025_IA_第2回_D1_1_Q1",
-    "黒本2025_IA_第2回_D1_1_Q2",
     "黒本2025_IA_第4回_D1_1_Q1",
     "黒本2025_IA_第4回_D1_1_Q2",
     "黒本2025_IA_第4回_D1_1_Q3",
@@ -454,10 +438,9 @@
     "IA.numbers_expr.S05",
     "IA.numbers_expr.S06"
    ],
-   "frequency_note": "整数部分の問いと組み合わさることが多い。 [集計] 本試0問・追試2問・黒本12問(うち新課程2025年以降 4問)。",
+   "frequency_note": "整数部分の問いと組み合わさることが多い。 [集計] 本試1問・追試0問・黒本9問(うち新課程2025年以降 1問)。",
    "question_ids": [
-    "IA_2024_追試_D1_1_Q1",
-    "IA_2024_追試_D1_1_Q2",
+    "IA_2021_本試_D1_1_Q2",
     "黒本2024_IA_第1回_D1_1_Q1",
     "黒本2024_IA_第1回_D1_1_Q2",
     "黒本2024_IA_第3回_D1_1_Q1",
@@ -466,10 +449,7 @@
     "黒本2024_IA_第5回_D1_1_Q1",
     "黒本2024_IA_第5回_D1_1_Q2",
     "黒本2024_IA_第5回_D1_1_Q3",
-    "黒本2026_IA_第1回_D1_1_Q1",
-    "黒本2026_IA_第1回_D1_1_Q2",
-    "黒本2026_IA_第1回_D1_1_Q3",
-    "黒本2026_IA_第1回_D1_1_Q4"
+    "黒本2026_IA_第1回_D1_1_Q1"
    ]
   },
   {
@@ -482,9 +462,8 @@
     "IA.numbers_expr.S09",
     "IA.numbers_expr.S11"
    ],
-   "frequency_note": "新課程の1次不等式と絶対値の融合が出る。 [集計] 本試5問・追試6問・黒本12問(うち新課程2025年以降 3問)。",
+   "frequency_note": "新課程の1次不等式と絶対値の融合が出る。 [集計] 本試5問・追試5問・黒本9問(うち新課程2025年以降 3問)。",
    "question_ids": [
-    "IA_2017_追試_D1_1_Q1",
     "IA_2017_追試_D1_1_Q2",
     "IA_2019_本試_D1_1_Q1",
     "IA_2019_本試_D1_1_Q2",
@@ -498,11 +477,8 @@
     "黒本2023_IA_第3回_D1_1_Q1",
     "黒本2023_IA_第4回_D1_1_Q1",
     "黒本2023_IA_第4回_D1_1_Q2",
-    "黒本2024_IA_第2回_D1_1_Q1",
     "黒本2024_IA_第2回_D1_1_Q2",
     "黒本2024_IA_第2回_D1_1_Q3",
-    "黒本2024_IA_第3回_D1_1_Q1",
-    "黒本2024_IA_第3回_D1_1_Q2",
     "黒本2024_IA_第3回_D1_1_Q3",
     "黒本2026_IA_第4回_D1_1_Q1",
     "黒本2026_IA_第4回_D1_1_Q2",
@@ -518,7 +494,7 @@
     "IA.numbers_expr.S07",
     "IA.numbers_expr.S10"
    ],
-   "frequency_note": "整数解の個数が基本設問。 [集計] 本試0問・追試7問・黒本9問(うち新課程2025年以降 4問)。",
+   "frequency_note": "整数解の個数が基本設問。 [集計] 本試0問・追試7問・黒本7問(うち新課程2025年以降 2問)。",
    "question_ids": [
     "IA_2023_追試_D1_1_Q1",
     "IA_2023_追試_D1_1_Q2",
@@ -532,8 +508,6 @@
     "黒本2024_IA_第2回_D1_1_Q1",
     "黒本2024_IA_第2回_D1_1_Q2",
     "黒本2024_IA_第2回_D1_1_Q3",
-    "黒本2026_IA_第1回_D1_1_Q1",
-    "黒本2026_IA_第1回_D1_1_Q2",
     "黒本2026_IA_第1回_D1_1_Q3",
     "黒本2026_IA_第1回_D1_1_Q4"
    ]
@@ -547,13 +521,15 @@
     "IA.numbers_expr.S13",
     "IA.numbers_expr.S14"
    ],
-   "frequency_note": "本試の数と式で時々出る。 [集計] 本試0問・追試4問・黒本3問(うち新課程2025年以降 7問)。",
+   "frequency_note": "本試の数と式で時々出る。 [集計] 本試2問・追試4問・黒本3問(うち新課程2025年以降 6問)。",
    "question_ids": [
+    "IA_2024_本試_D1_1_Q3",
+    "IA_2024_本試_D1_1_Q4",
     "IA_2025_追試_D1_1_Q1",
     "IA_2025_追試_D1_1_Q2",
     "IA_2025_追試_D1_1_Q3",
     "IA_2025_追試_D1_1_Q4",
-    "黒本2025_IA_第1回_D1_1_Q1",
+    "黒本2024_IA_第3回_D1_1_Q2",
     "黒本2025_IA_第1回_D1_1_Q2",
     "黒本2025_IA_第1回_D1_1_Q3"
    ]
@@ -568,8 +544,9 @@
     "IA.numbers_expr.S16",
     "IA.numbers_expr.S01"
    ],
-   "frequency_note": "計算技巧型。 [集計] 本試2問・追試7問・黒本0問(うち新課程2025年以降 0問)。",
+   "frequency_note": "計算技巧型。 [集計] 本試2問・追試8問・黒本1問(うち新課程2025年以降 1問)。",
    "question_ids": [
+    "IA_2017_追試_D1_1_Q1",
     "IA_2018_本試_D1_1_Q1",
     "IA_2018_本試_D1_1_Q2",
     "IA_2018_追試_D1_1_Q1",
@@ -578,7 +555,8 @@
     "IA_2020_追試_D1_1_Q1",
     "IA_2020_追試_D1_1_Q2",
     "IA_2024_追試_D1_1_Q1",
-    "IA_2024_追試_D1_1_Q2"
+    "IA_2024_追試_D1_1_Q2",
+    "黒本2025_IA_第1回_D1_1_Q1"
    ]
   },
   {
@@ -628,11 +606,8 @@
     "IA.numbers_expr.S21",
     "IA.numbers_expr.S19"
    ],
-   "frequency_note": "集合と命題の単元と重なる。 [集計] 本試3問・追試0問・黒本6問(うち新課程2025年以降 6問)。",
+   "frequency_note": "集合と命題の単元と重なる。 [集計] 本試0問・追試0問・黒本6問(うち新課程2025年以降 3問)。",
    "question_ids": [
-    "IA_2025_本試_D1_1_Q1",
-    "IA_2025_本試_D1_1_Q2",
-    "IA_2025_本試_D1_1_Q3",
     "黒本2023_IA_第2回_D1_1_Q1",
     "黒本2023_IA_第2回_D1_1_Q2",
     "黒本2023_IA_第3回_D1_1_Q1",
@@ -684,8 +659,7 @@
   },
   "IA_2017_追試_D1_1_Q1": {
    "patterns": [
-    "IA.numbers_expr.P01",
-    "IA.numbers_expr.P04"
+    "IA.numbers_expr.P07"
    ],
    "skills": [
     "IA.numbers_expr.S03",
@@ -695,7 +669,6 @@
   },
   "IA_2017_追試_D1_1_Q2": {
    "patterns": [
-    "IA.numbers_expr.P01",
     "IA.numbers_expr.P04"
    ],
    "skills": [
@@ -799,7 +772,8 @@
   },
   "IA_2021_本試_D1_1_Q2": {
    "patterns": [
-    "IA.numbers_expr.P08"
+    "IA.numbers_expr.P08",
+    "IA.numbers_expr.P03"
    ],
    "skills": [
     "IA.numbers_expr.S03",
@@ -961,7 +935,7 @@
   },
   "IA_2024_本試_D1_1_Q3": {
    "patterns": [
-    "IA.numbers_expr.P01"
+    "IA.numbers_expr.P06"
    ],
    "skills": [
     "IA.numbers_expr.S13",
@@ -971,7 +945,7 @@
   },
   "IA_2024_本試_D1_1_Q4": {
    "patterns": [
-    "IA.numbers_expr.P01"
+    "IA.numbers_expr.P06"
    ],
    "skills": [
     "IA.numbers_expr.S13",
@@ -982,7 +956,6 @@
   },
   "IA_2024_追試_D1_1_Q1": {
    "patterns": [
-    "IA.numbers_expr.P03",
     "IA.numbers_expr.P07"
    ],
    "skills": [
@@ -993,7 +966,6 @@
   },
   "IA_2024_追試_D1_1_Q2": {
    "patterns": [
-    "IA.numbers_expr.P03",
     "IA.numbers_expr.P07"
    ],
    "skills": [
@@ -1033,8 +1005,7 @@
   },
   "IA_2025_本試_D1_1_Q1": {
    "patterns": [
-    "IA.numbers_expr.P08",
-    "IA.numbers_expr.P10"
+    "IA.numbers_expr.P08"
    ],
    "skills": [
     "IA.numbers_expr.S01",
@@ -1044,8 +1015,7 @@
   },
   "IA_2025_本試_D1_1_Q2": {
    "patterns": [
-    "IA.numbers_expr.P08",
-    "IA.numbers_expr.P10"
+    "IA.numbers_expr.P08"
    ],
    "skills": [
     "IA.numbers_expr.S01",
@@ -1055,8 +1025,7 @@
   },
   "IA_2025_本試_D1_1_Q3": {
    "patterns": [
-    "IA.numbers_expr.P08",
-    "IA.numbers_expr.P10"
+    "IA.numbers_expr.P08"
    ],
    "skills": [
     "IA.numbers_expr.S03",
@@ -1209,6 +1178,7 @@
   },
   "黒本2024_IA_第1回_D1_1_Q2": {
    "patterns": [
+    "IA.numbers_expr.P02",
     "IA.numbers_expr.P03"
    ],
    "skills": [
@@ -1219,12 +1189,11 @@
   },
   "黒本2024_IA_第2回_D1_1_Q1": {
    "patterns": [
-    "IA.numbers_expr.P04",
     "IA.numbers_expr.P05"
    ],
    "skills": [
     "IA.numbers_expr.S08",
-    "IA.numbers_expr.S09"
+    "IA.numbers_expr.S07"
    ]
   },
   "黒本2024_IA_第2回_D1_1_Q2": {
@@ -1253,8 +1222,7 @@
   },
   "黒本2024_IA_第3回_D1_1_Q1": {
    "patterns": [
-    "IA.numbers_expr.P03",
-    "IA.numbers_expr.P04"
+    "IA.numbers_expr.P03"
    ],
    "skills": [
     "IA.numbers_expr.S03",
@@ -1266,7 +1234,7 @@
   "黒本2024_IA_第3回_D1_1_Q2": {
    "patterns": [
     "IA.numbers_expr.P03",
-    "IA.numbers_expr.P04"
+    "IA.numbers_expr.P06"
    ],
    "skills": [
     "IA.numbers_expr.S13",
@@ -1288,9 +1256,8 @@
   },
   "黒本2024_IA_第5回_D1_1_Q1": {
    "patterns": [
-    "IA.numbers_expr.P01",
-    "IA.numbers_expr.P02",
-    "IA.numbers_expr.P03"
+    "IA.numbers_expr.P03",
+    "IA.numbers_expr.P02"
    ],
    "skills": [
     "IA.numbers_expr.S04",
@@ -1302,7 +1269,6 @@
   "黒本2024_IA_第5回_D1_1_Q2": {
    "patterns": [
     "IA.numbers_expr.P01",
-    "IA.numbers_expr.P02",
     "IA.numbers_expr.P03"
    ],
    "skills": [
@@ -1314,9 +1280,8 @@
   },
   "黒本2024_IA_第5回_D1_1_Q3": {
    "patterns": [
-    "IA.numbers_expr.P01",
-    "IA.numbers_expr.P02",
-    "IA.numbers_expr.P03"
+    "IA.numbers_expr.P03",
+    "IA.numbers_expr.P01"
    ],
    "skills": [
     "IA.numbers_expr.S06",
@@ -1328,17 +1293,15 @@
   },
   "黒本2025_IA_第1回_D1_1_Q1": {
    "patterns": [
-    "IA.numbers_expr.P01",
-    "IA.numbers_expr.P06"
+    "IA.numbers_expr.P07"
    ],
    "skills": [
     "IA.numbers_expr.S03",
-    "IA.numbers_expr.S02"
+    "IA.numbers_expr.S15"
    ]
   },
   "黒本2025_IA_第1回_D1_1_Q2": {
    "patterns": [
-    "IA.numbers_expr.P01",
     "IA.numbers_expr.P06"
    ],
    "skills": [
@@ -1348,17 +1311,15 @@
   },
   "黒本2025_IA_第1回_D1_1_Q3": {
    "patterns": [
-    "IA.numbers_expr.P01",
     "IA.numbers_expr.P06"
    ],
    "skills": [
     "IA.numbers_expr.S13",
-    "IA.numbers_expr.S02"
+    "IA.numbers_expr.S14"
    ]
   },
   "黒本2025_IA_第2回_D1_1_Q1": {
    "patterns": [
-    "IA.numbers_expr.P01",
     "IA.numbers_expr.P02"
    ],
    "skills": [
@@ -1369,8 +1330,7 @@
   },
   "黒本2025_IA_第2回_D1_1_Q2": {
    "patterns": [
-    "IA.numbers_expr.P01",
-    "IA.numbers_expr.P02"
+    "IA.numbers_expr.P01"
    ],
    "skills": [
     "IA.numbers_expr.S03",
@@ -1449,9 +1409,7 @@
   },
   "黒本2026_IA_第1回_D1_1_Q1": {
    "patterns": [
-    "IA.numbers_expr.P01",
-    "IA.numbers_expr.P03",
-    "IA.numbers_expr.P05"
+    "IA.numbers_expr.P03"
    ],
    "skills": [
     "IA.numbers_expr.S07",
@@ -1461,9 +1419,7 @@
   },
   "黒本2026_IA_第1回_D1_1_Q2": {
    "patterns": [
-    "IA.numbers_expr.P01",
-    "IA.numbers_expr.P03",
-    "IA.numbers_expr.P05"
+    "IA.numbers_expr.P01"
    ],
    "skills": [
     "IA.numbers_expr.S03",
@@ -1472,8 +1428,6 @@
   },
   "黒本2026_IA_第1回_D1_1_Q3": {
    "patterns": [
-    "IA.numbers_expr.P01",
-    "IA.numbers_expr.P03",
     "IA.numbers_expr.P05"
    ],
    "skills": [
@@ -1484,8 +1438,6 @@
   },
   "黒本2026_IA_第1回_D1_1_Q4": {
    "patterns": [
-    "IA.numbers_expr.P01",
-    "IA.numbers_expr.P03",
     "IA.numbers_expr.P05"
    ],
    "skills": [
@@ -1496,7 +1448,6 @@
   },
   "黒本2026_IA_第2回_D1_1_Q1": {
    "patterns": [
-    "IA.numbers_expr.P01",
     "IA.numbers_expr.P02"
    ],
    "skills": [
@@ -1506,7 +1457,6 @@
   },
   "黒本2026_IA_第2回_D1_1_Q2": {
    "patterns": [
-    "IA.numbers_expr.P01",
     "IA.numbers_expr.P02"
    ],
    "skills": [
