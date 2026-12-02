@@ -2,7 +2,7 @@
 *.pdf
 *.png
 *.jpg
-kuro/
-raw/
+/kuro/
+/raw/
 personal/
 .env*
