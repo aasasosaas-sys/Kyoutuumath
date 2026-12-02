@@ -3399,7 +3399,7 @@
        "角の二等分線の定理"
       ],
       "difficulty": "B標準",
-      "standard_solution": "GF は円 O の直径(AD, BC に接する2点を結ぶ)なので ∠GQF=90°。∠GFQ=90°−60°=30° なので FQ=GF·cos30°=2√3·(√3/2)=3=FB。△FQB は FQ=FB の二等辺三角形で ∠BFQ=120°(∠DFC=60° の補角ではなく図から)、∠QBF=30°=∠OBF。よって O は直線 BQ 上にある((a)は正しい)。BQ は ∠ABF の二等分線なので AF との交点 R は AR:RF=AB:BF=4:3。一方 AP:PF=5:6 であり R≠P なので P は BQ 上にない((b)は誤り)。(a)正・(b)誤(サ=①)。",
+      "standard_solution": "GF は円 O の直径(AD, BC に接する2点を結ぶ)なので ∠GQF=90°。∠GFQ=90°−60°=30° なので FQ=GF·cos30°=2√3·(√3/2)=3=FB。△FQB は FQ=FB の二等辺三角形で ∠BFQ=∠BFG+∠GFQ=90°+30°=120°、∠QBF=30°=∠OBF。よって O は直線 BQ 上にある((a)は正しい)。BQ は ∠ABF の二等分線なので AF との交点 R は AR:RF=AB:BF=4:3。一方 AP:PF=5:6 であり R≠P なので P は BQ 上にない((b)は誤り)。(a)正・(b)誤(サ=①)。",
       "efficient_solution": "(b)は『BQ が角の二等分線なら AF を 4:3 に分けるはず。AP:PF=5:6 とは違う』と比較するだけ。(a)は∠QBF=30°=∠OBF の確認。",
       "alt_solutions": [
        "座標で BQ の方程式と O, P の座標を比べる。"
