@@ -439,11 +439,12 @@ async function make(kind,o){
  let reqId=null;const rqDoc=()=>db.doc(`data/users/${uid}/req_${reqId}`);const rqSet=(st,what)=>{const r=(S.reqs||[]).find(z=>z.id===reqId);if(r){r.status=st;r.what=what||''}renderReqs()};
  if(db){
   const id=Date.now().toString(36),t=Date.now();reqId=id;
-  const doc={kind:'q',t,hb:t,status:sample?'page':'pending',title,N,what:'',meta:{kind,subj,round:o.round??null,unit:o.unit??null,tag:o.tag??null,cause:o.cause??null,diagFor:kind==='follow'?sk:null,ukey:o.ukey||null},prompts:parts.map((_,i)=>promptFor(i)),result:null};
+  const doc={kind:'q',t,hb:t,status:'pending',title,N,what:'',meta:{kind,subj,round:o.round??null,unit:o.unit??null,tag:o.tag??null,cause:o.cause??null,diagFor:kind==='follow'?sk:null,ukey:o.ukey||null},prompts:parts.map((_,i)=>promptFor(i)),result:null};
   try{await db.doc(`data/users/${uid}/req_${id}`).set(doc)}catch(e){note('依頼を保存できませんでした('+(e?.code||'不明')+')。もう一度押してください。');return}
   S.reqs=S.reqs||[];S.reqs.unshift({id,title,t,status:doc.status,N});flush();renderReqs();
-  if(!sample){pollLater();$('#dlg-body').innerHTML=`<h3>作成を依頼しました</h3><p>${esc(title)}(${N}問)</p><p class="muted">Claude の予定タスク「数学問題作成」が、この依頼を読み取って問題を作ります。<b>このページを閉じても大丈夫です。</b>予定タスクは毎時17分ごろ(7時〜23時)に動きます。急ぐときは Claude アプリの予定タスク一覧で「数学問題作成」を開き「今すぐ実行」を押してください。</p><p class="muted">進み具合はホームの「問題作成の依頼」に出ます。できあがると自動で「マーク」の一覧に入ります。</p>`;
-  if(!$('#dlg').open)$('#dlg').showModal();return}}
+  {pollLater(8000);$('#dlg-body').innerHTML=`<h3>作成を依頼しました</h3><p>${esc(title)}(${N}問)</p><p id="fire-st" class="muted">Claude のタスク「数学問題作成」を起動しています…</p>`;if(!$('#dlg').open)$('#dlg').showModal();
+   const st=await fireTask();const el=$('#fire-st');const tx=st==='ok'?'作成を始めました。5〜10分ほどでできます。<b>このページを閉じても大丈夫です。</b>進み具合はホームの「問題作成の依頼」に出て、できあがると「マーク」の一覧に入ります。':fireFail(st);
+   if(el)el.innerHTML=tx;else note(tx.replace(/<[^>]+>/g,''));return}}
  JOB={state:'run',title,what:'依頼を送りました',time:'',pct:2,reports:[],reqId};jobDlg();
  S.jl=(S.jl||[]).slice(-9);const lg={t:Date.now(),kind,title,st:'run',parts:parts.length,ok:0};S.jl.push(lg);flush();
  ctl=new AbortController();let calls=0;
@@ -479,7 +480,17 @@ async function make(kind,o){
  if(kind==='print')Object.assign(set,{summary:r0?.summary||'',examples:r0?.examples||[],kskills:r0?.skills||[]});
  JOB.state='done';const showing=$('#dlg').open&&$('#pgt');finishSet(set,!!showing);JOB.setId=set.id;JOB.n=set.items.length;renderJob();
 }
-/* 予定タスクへの依頼(ページを閉じても作られる) */
+/* 予定タスクへの依頼(ページを閉じても作られる)。ボタンで Claude Code のタスクをすぐ起動する */
+const TRIG='trig_0171pGH2WDrQ9Fw6Y5myJhsV';
+const fireFail=st=>`自動では起動できませんでした(${esc(st)})。Claude アプリの「スケジュール済みタスク」で「数学問題作成」を開き、「今すぐ実行」を押してください。依頼は保存されています。`;
+async function fireTask(){
+ const m=await window.claude?.use?.('mcp');if(!m)return'接続機能が使えません';
+ let names=['Claude Code Remote','Claude_Code_Remote'];
+ try{const L=await m.listTools();const hit=L.servers.find(x=>x.tools?.some(t=>t.name==='fire_trigger'));if(hit)names=[hit.server,...names.filter(n=>n!==hit.server)]}catch(e){}
+ let last='見つかりません';
+ for(const n of names){try{await m.callTool(n,'fire_trigger',{trigger_id:TRIG});return'ok'}catch(e){last=e?.code||'不明';if(!['not_in_manifest','server_not_connected','server_not_found','bad_request'].includes(e?.code))break}}
+ return last;
+}
 let pollT=null;
 const pollLater=(ms=30000)=>{clearTimeout(pollT);pollT=setTimeout(pollReqs,ms)};
 async function pollReqs(){
@@ -505,9 +516,10 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&db)pollRe
 function renderReqs(){
  const box=$('#reqs');if(!box)return;const L=(S.reqs||[]).slice(0,6);
  if(!L.length){box.innerHTML='';return}
- const lab={page:'このページで作成中(閉じた場合は予定タスクが続きを作ります)',pending:'予定タスクの作成待ち',working:'作成中',done:'できあがり・取り込み中',taken:'できました',error:'作れませんでした'};
- box.innerHTML=`<div class="panel job"><div class="row" style="justify-content:space-between"><h3>問題作成の依頼</h3><button class="g" id="rq-re">状態を確かめる</button></div><ul class="list">${L.map(r=>`<li><span><b>${esc(r.title)}</b>${r.n?`(${r.n}問)`:''}<br><small class="muted">${new Date(r.t).toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}に依頼・<b>${lab[r.status]||esc(r.status)}</b>${r.what?'・'+esc(r.what):''}</small></span><span class="row">${r.status==='taken'?`<button class="b" data-see="${r.setId}">問題を見る・PDF</button>`:''}${['taken','error'].includes(r.status)?`<button class="g" data-x="${r.id}">消す</button>`:''}</span></li>`).join('')}</ul>${L.some(r=>['pending','working'].includes(r.status))?'<p class="muted" style="margin:6px 0 0">予定タスク「数学問題作成」が毎時17分ごろ(7時〜23時)に処理します。このページを閉じても大丈夫です。急ぐときは Claude アプリで「今すぐ実行」を押してください。</p>':''}</div>`;
+ const lab={page:'作成待ち',pending:'作成待ち',working:'作成中',done:'できあがり・取り込み中',taken:'できました',error:'作れませんでした'};
+ box.innerHTML=`<div class="panel job"><div class="row" style="justify-content:space-between"><h3>問題作成の依頼</h3><button class="g" id="rq-re">状態を確かめる</button></div><ul class="list">${L.map(r=>`<li><span><b>${esc(r.title)}</b>${r.n?`(${r.n}問)`:''}<br><small class="muted">${new Date(r.t).toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}に依頼・<b>${lab[r.status]||esc(r.status)}</b>${r.what?'・'+esc(r.what):''}</small></span><span class="row">${r.status==='taken'?`<button class="b" data-see="${r.setId}">問題を見る・PDF</button>`:''}${['taken','error'].includes(r.status)?`<button class="g" data-x="${r.id}">消す</button>`:''}</span></li>`).join('')}</ul>${L.some(r=>['pending','working'].includes(r.status))?'<p class="muted" style="margin:6px 0 0">このページを閉じても作成は続きます。「作成待ち」のまま動かないときは、下のボタンを押してください。</p><button class="b" id="rq-fire" style="margin-top:6px">作成を始める</button> <span class="muted" id="rq-fst"></span>':''}</div>`;
  box.onclick=async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='rq-fire'){b.disabled=true;$('#rq-fst').textContent='起動しています…';const st=await fireTask();$('#rq-fst').innerHTML=st==='ok'?'作成を始めました。5〜10分ほどでできます。':fireFail(st);b.disabled=false;pollLater(8000);return}
   if(b.id==='rq-re'){b.textContent='確かめています…';await pollReqs();return}
   if(b.dataset.see){const st=await getSet(b.dataset.see);if(st)showPreview(st,false);return}
   if(b.dataset.x){const r=S.reqs.find(z=>z.id===b.dataset.x);if(r?.status==='error'&&db)try{await db.doc(`data/users/${uid}/req_${r.id}`).delete()}catch(x){}
