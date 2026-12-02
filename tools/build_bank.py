@@ -83,6 +83,15 @@ for subj in ('IA', 'IIBC'):
         mu = meta['units'][tu[0][0]]
         mu.setdefault('mis', []).extend({'n': m['name'], 'type': m.get('cause_type', ''), 'sym': m.get('symptom', ''), 'wrong': m.get('typical_wrong_answer', '')} for m in ou.get('mistakes', []))
         mu.setdefault('f', []).extend(ou.get('formulas', [])[:15])
+# スキルごとに、よく使う時短スキル(攻略スキル9分類)を数える
+_tg = {}
+for r in qi.values():
+    for sid in r.get('skill_ids') or []:
+        for t in r.get('strategy_tags') or []:
+            _tg.setdefault(sid, _C()).update([t])
+for sid, c in _tg.items():
+    if sid in meta['skills']:
+        meta['skills'][sid]['tg'] = [t for t, _ in c.most_common(3)]
 json.dump(bank, open(os.path.join(R, 'app/bank.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 json.dump(meta, open(os.path.join(R, 'app/meta.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 from collections import Counter

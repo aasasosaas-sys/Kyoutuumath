@@ -79,6 +79,10 @@ input[type=text],input[type=date]{font:inherit;font-size:16px;border:1.5px solid
 .res .ans{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:15px;margin:8px 0}.res dt{color:var(--sub)}.res dd{margin:0;overflow-wrap:anywhere}
 .tl{display:grid;gap:3px;margin:10px 0}.tl .r{display:grid;grid-template-columns:3em minmax(0,1fr);gap:6px;align-items:center;font-size:13px}
 .tl .bar{position:relative;height:14px;background:var(--paper);border-radius:4px}.tl .bar span{position:absolute;top:0;bottom:0;background:var(--shu);border-radius:3px;min-width:2px}.tl .bar span.chg{background:var(--ink);width:2px!important}
+.tgrid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px}
+.tips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,22em),1fr));gap:10px}
+.hb{display:grid;grid-template-columns:6.5em minmax(0,1fr) 3.5em;gap:8px;align-items:center;font-size:14px;margin:6px 0;cursor:pointer}.hb .tr{position:relative;height:16px;background:var(--bg);border:1px solid var(--line);border-radius:4px}.hb .tr i{position:absolute;inset:0 auto 0 0;background:var(--mid);border-radius:3px}.hb .tr i.o{background:var(--shu)}.hb .tr b{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}.hb span:last-child{text-align:right;white-space:nowrap}
+select{font:inherit;font-size:16px;border:1.5px solid var(--sub);border-radius:10px;padding:7px 10px;background:var(--bg);color:var(--ink);margin-left:6px}
 .tip{border-left:4px solid var(--shu);background:var(--paper);border-radius:0 10px 10px 0;padding:10px 14px}.tip p{margin:4px 0}.tip small{color:var(--sub)}
 dialog{border:2px solid var(--shu);border-radius:14px;background:var(--bg);color:var(--ink);max-width:min(860px,94vw);width:100%;padding:18px}
 dialog::backdrop{background:rgb(0 0 0/.45)}
@@ -107,7 +111,7 @@ textarea{font:inherit;font-size:15px;width:100%;border:1.5px solid var(--sub);bo
 .card b{font-family:"BIZ UDPGothic",sans-serif}
 .sol{border:1px dashed #555;padding:8px 12px;font-size:14px;line-height:1.75;white-space:pre-wrap}
 .ttl{font:700 24px/1.4 "Noto Serif JP",serif;text-align:center;border-top:3px double #111;border-bottom:3px double #111;padding:10px 0;margin-bottom:18px!important}
-@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}.unit{grid-template-columns:minmax(0,1fr);gap:4px}}
+@media(max-width:860px){.tgrid{grid-template-columns:minmax(0,1fr)}.top{grid-template-columns:minmax(0,1fr)}.unit{grid-template-columns:minmax(0,1fr);gap:4px}}
 @media(max-width:600px){.hd{gap:4px}nav{width:100%;margin-left:0}nav button{padding:6px 8px;font-size:14px}}
 </style>
 
@@ -146,15 +150,17 @@ textarea{font:inherit;font-size:15px;width:100%;border:1.5px solid var(--sub);bo
 </section>
 
 <section id="v-tips" hidden>
- <h2>時短スキル</h2>
- <div class="stack panel">
-  <div class="row"><b>科目</b><div class="seg subj"></div></div>
-  <div><b>時短スキル</b><div class="chips" id="t-tags" style="margin-top:6px"></div></div>
-  <div><b>単元</b><div class="chips" id="t-units" style="margin-top:6px"></div></div>
-  <div class="row"><button class="b" id="t-ai">この時短スキルの特化問題集を作る</button><button class="g" id="t-gen">AIなしで作る</button><span class="muted" id="t-note"></span></div>
-  <div id="t-stat" class="muted"></div>
+ <div class="row" style="justify-content:space-between"><h2>時短スキル</h2><div class="seg subj"></div></div>
+ <p class="muted" style="margin-top:0">診断で記録した解答時間から、目標より時間をかけすぎているところを見つけ、そこだけを速くする問題集を作ります。</p>
+ <div class="tgrid">
+  <div class="panel"><h3>時間をかけすぎているスキル</h3><ul class="list" id="t-slow" style="margin-top:10px"></ul></div>
+  <div class="panel"><h3>時短スキル別の時間超過</h3><p class="muted" style="margin:4px 0 10px">目標時間を100%としたときの、実際にかかった時間</p><div id="t-bars"></div></div>
  </div>
- <h3 style="margin:22px 0 8px">過去問・黒本から集めたコツ</h3><div class="stack" id="tip-list"></div>
+ <details class="panel" style="margin-top:16px"><summary><b>自分で選んで作る</b></summary>
+  <div class="row" style="margin-top:12px"><label>時短スキル <select id="t-tag"></select></label><label>単元 <select id="t-unit"></select></label></div>
+  <div class="row" style="margin-top:12px"><button class="b" id="t-ai">特化問題集を作る</button><button class="g" id="t-gen">AIなしで作る</button><span class="muted" id="t-note"></span></div>
+ </details>
+ <h3 style="margin:22px 0 8px">「<span id="t-tagname"></span>」のコツ <small class="muted" id="t-cnt"></small></h3><div class="tips" id="tip-list"></div><button class="g" id="t-more" style="margin-top:10px">もっと見る</button>
 </section>
 
 <section id="v-mark" hidden>
@@ -388,7 +394,7 @@ async function make(kind,o){
  if(kind==='diag'){title=`${subjName(subj)} 診断テスト`;req=fillT(P.diag,{subject:subjName(subj),skills:sk.map(s=>`  ${s} ${sname(s)}(重要度${META.skills[s].imp})`).join('\n'),count:o.count||sk.length,minutes:o.minutes||30})}
  if(kind==='follow'){const r=Math.max(...sk.map(s=>(S.dg[s]?.r||1)))+1;o.round=r;title=`追加診断 第${r}回(最大5回)`;req=fillT(P.follow,{round:r,skills:sk.map(s=>`  ${s} ${sname(s)}: ${S.dg[s]?S.dg[s].log.map(x=>`第${x.r}回 ${x.ok?'○':'×'}${x.c?'('+x.c+')':''}`).join('、'):'—'}`).join('\n'),candidates:[...new Set(sk.flatMap(candidates))].join('・')})}
  if(kind==='print'){title=`苦手克服プリント ${uname(o.unit)}`;schema=P.schema_print;req=fillT(P.print,{unit:uname(o.unit),example_count:Math.min(3,Math.max(2,sk.length)),item_count:5,skills:sk.map(s=>`  ${s} ${sname(s)}: ${ST[state(s)]}${S.dg[s]?.done?' / '+S.dg[s].res:''}`).join('\n'),causes:o.causes||'—'})}
- if(kind==='time'){title=`時短特化「${o.tag}」`;req=fillT(P.time,{tag:o.tag,count:6,unit:o.unit?uname(o.unit):subjName(subj)+'の全単元',tips:(META.tips[o.tag]||[]).slice(0,8).map(t=>`  - ${t.tip}(条件: ${t.when||'—'} / 危険: ${t.risk||'—'})`).join('\n')})}
+ if(kind==='time'){title=`時短特化「${o.tag}」`;req=fillT(P.time,{tag:o.tag,count:6,slow:o.slow||'  (指定なし)',unit:o.unit?uname(o.unit):subjName(subj)+'の全単元',tips:(META.tips[o.tag]||[]).slice(0,8).map(t=>`  - ${t.tip}(条件: ${t.when||'—'} / 危険: ${t.risk||'—'})`).join('\n')})}
  if(kind==='cause'){title=`誤りの型「${CKL[o.cause]||o.cause}」特化`;req=fillT(P.cause,{cause:CKL[o.cause]||o.cause,count:6,skills:sk.map(s=>`  ${s} ${sname(s)}`).join('\n')})}
  const prompt=fillT(P.common,{subject:subjName(subj),request:req,material:material(sk.length?sk:unitsOf(subj).flatMap(u=>META.units[u].skills.filter(s=>META.skills[s].imp==='A')).slice(0,12)),record:record(sk),schema});
  $('#dlg-body').innerHTML=`<h3>Claude が作っています</h3><p class="muted">${esc(title)}。分析データとあなたの記録をもとに作り、答えを計算ツールで確かめています。数分かかることがあります(あなたの Claude の使用量を使います)。</p><div class="prog"><i id="pg"></i></div><p class="muted" id="pgt">依頼を送りました…</p>`;
@@ -497,7 +503,7 @@ function gradeRun(){
 }
 function commit(){
  const set=cur.set,sid=cur.id,now=Date.now(),touched=new Set();
- set.items.forEach(it=>{const id=it.skill;if(!META.skills[id])return;const o=S.sk[id]=S.sk[id]||{h:[]};o.h.push({t:now,ok:it.ok,sec:it.sec2,c:it.cause||null,sid});if(o.h.length>20)o.h.splice(0,o.h.length-20);
+ set.items.forEach(it=>{const id=it.skill;if(!META.skills[id])return;const o=S.sk[id]=S.sk[id]||{h:[]};o.h.push({t:now,ok:it.ok,sec:it.sec2,tgt:it.sec||120,c:it.cause||null,sid});if(o.h.length>20)o.h.splice(0,o.h.length-20);
   if(set.kind==='time'||it.tg){const tg=set.tag||it.tg;if(tg){const t=S.tt[tg]=S.tt[tg]||[];t.push({ok:it.ok,fast:it.ok&&it.sec2<=(it.sec||90),t:now});if(t.length>40)t.shift()}}
   const d=S.dg[id];
   if(set.kind==='follow'&&d&&!d.done){d.log.push({r:(d.r||1)+1,ok:it.ok,c:it.cause||it.checks||null});touched.add(id)}
@@ -537,23 +543,36 @@ function rWeak(){
  $('#w-causes').onclick=e=>{const b=e.target.closest('button');if(b)make('cause',{cause:b.dataset.c,skills:[...cc[b.dataset.c].s].slice(0,8)})};
 }
 
-/* ===== 時短スキル ===== */
-let tipTag='計算省略',tipU=null;
+/* ===== 時短スキル(診断の時間記録から、時間をかけすぎているところを探す) ===== */
+let tipTag='計算省略',tipU=null,tipN=8;
+function slowList(subj){
+ const out=[];
+ unitsOf(subj).flatMap(u=>META.units[u].skills).forEach(id=>{const h=(S.sk[id]?.h||[]).filter(x=>x.sec!=null).slice(-6);if(!h.length)return;
+  const act=h.reduce((a,x)=>a+x.sec,0),tgt=h.reduce((a,x)=>a+(x.tgt||90),0);if(act<=tgt*1.15)return;
+  out.push({id,act,tgt,over:act-tgt,ratio:act/tgt,n:h.length,okSlow:h.filter(x=>x.ok&&x.sec>(x.tgt||90)).length,ngSlow:h.filter(x=>!x.ok&&x.sec>(x.tgt||90)).length})});
+ return out.sort((a,b)=>b.over-a.over);
+}
+const slowText=L=>L.map(x=>`  - ${x.id}「${sname(x.id)}」: 目標 合計${x.tgt}秒 → 実際 ${x.act}秒(${Math.round(x.ratio*100)}%)。正解したが遅い ${x.okSlow}回、間違えて遅い ${x.ngSlow}回`).join('\n')||'  (まだ時間の記録がありません)';
 function rTips(){
- const us=unitsOf(S.settings.subj);
- $('#t-tags').innerHTML=TAGS.map(t=>`<button class="chip" aria-pressed="${t===tipTag}" data-t="${t}">${t}</button>`).join('');
- $('#t-units').innerHTML=`<button class="chip" aria-pressed="${!tipU}" data-u="">全単元</button>`+us.map(u=>`<button class="chip" aria-pressed="${tipU===u}" data-u="${u}">${esc(uname(u))}</button>`).join('');
- $('#t-tags').onclick=e=>{const b=e.target.closest('.chip');if(b){tipTag=b.dataset.t;rTips()}};
- $('#t-units').onclick=e=>{const b=e.target.closest('.chip');if(b){tipU=b.dataset.u||null;rTips()}};
+ const subj=S.settings.subj,us=unitsOf(subj),L=slowList(subj);
+ $('#t-slow').innerHTML=L.length?L.slice(0,8).map((x,i)=>{const tg=META.skills[x.id].tg||['計算省略'];return`<li class="wk ${x.ratio>=1.6?'hi':''}"><span><b>${esc(sname(x.id))}</b><span class="badge">${Math.round(x.ratio*100)}%</span><br><small class="muted">${esc(uname(META.skills[x.id].u))}・目標 ${x.tgt}秒 → 実際 ${x.act}秒${x.okSlow?`・正解したが遅い ${x.okSlow}回`:''}${x.ngSlow?`・間違えて遅い ${x.ngSlow}回`:''}<br>効きそうな時短スキル: ${esc(tg.join('、'))}</small></span><button class="b" data-i="${i}">ここを時短する問題集を作る</button></li>`}).join(''):'<li>まだ時間をかけすぎているスキルはありません。診断テストを受けると、目標時間より遅かったところがここに並びます。</li>';
+ $('#t-slow').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=L[b.dataset.i];const tag=(META.skills[x.id].tg||['計算省略'])[0];const same=L.filter(y=>y.id===x.id||META.skills[y.id].u===META.skills[x.id].u).slice(0,4);make('time',{tag,unit:META.skills[x.id].u,skills:same.map(y=>y.id),slow:slowText(same)})};
+ const agg={};L.forEach(x=>(META.skills[x.id].tg||[]).forEach((t,k)=>{const a=agg[t]=agg[t]||{act:0,tgt:0,ids:[]};const w=k?0.5:1;a.act+=x.act*w;a.tgt+=x.tgt*w;a.ids.push(x.id)}));
+ const ag=Object.entries(agg).sort((a,b)=>b[1].act/b[1].tgt-a[1].act/a[1].tgt);const mx=Math.max(2,...ag.map(([,a])=>a.act/a.tgt));
+ $('#t-bars').innerHTML=ag.length?ag.map(([t,a])=>{const r=a.act/a.tgt;return`<div class="hb" data-t="${esc(t)}" role="button" tabindex="0"><span>${esc(t)}</span><span class="tr"><i class="${r>=1.6?'o':''}" style="width:${r/mx*100}%"></i><b style="left:${100/mx}%" title="目標"></b></span><span>${Math.round(r*100)}%</span></div>`}).join('')+'<p class="muted">黒い線が目標時間(100%)。行を押すと、その時短スキルの問題集を作ります。</p>':'<p class="muted">記録がたまると、ここに時短スキル別の遅れが出ます。</p>';
+ $('#t-bars').onclick=e=>{const r=e.target.closest('.hb');if(!r)return;const t=r.dataset.t,ids=[...new Set(agg[t].ids)].slice(0,6);make('time',{tag:t,unit:null,skills:ids,slow:slowText(L.filter(x=>ids.includes(x.id)))})};
+ $('#t-tag').innerHTML=TAGS.map(t=>`<option ${t===tipTag?'selected':''}>${t}</option>`).join('');
+ $('#t-unit').innerHTML=`<option value="">全単元</option>`+us.map(u=>`<option value="${u}" ${tipU===u?'selected':''}>${esc(uname(u))}</option>`).join('');
+ $('#t-tag').onchange=e=>{tipTag=e.target.value;tipN=8;rTips()};$('#t-unit').onchange=e=>{tipU=e.target.value||null;rTips()};
  const sk=(tipU?[tipU]:us).flatMap(u=>META.units[u].skills);
- $('#t-ai').onclick=()=>make('time',{tag:tipTag,unit:tipU,skills:sk.filter(s=>META.skills[s].imp==='A').slice(0,10)});
+ $('#t-ai').onclick=()=>{const ids=sk.filter(s=>(META.skills[s].tg||[]).includes(tipTag));make('time',{tag:tipTag,unit:tipU,skills:(ids.length?ids:sk).slice(0,8),slow:slowText(L.filter(x=>sk.includes(x.id)))})};
  const gs=sk.filter(s=>GBY[s]&&GBY[s].some(i=>GENS[i].tg===tipTag));
- $('#t-gen').disabled=!gs.length;$('#t-note').textContent=gs.length?'':'AIなしで作れる型はこの組み合わせにはありません';
+ $('#t-gen').disabled=!gs.length;$('#t-note').textContent=gs.length?'':'この組み合わせは AI なしでは作れません';
  $('#t-gen').onclick=()=>{const items=[];for(let k=0;k<6;k++){const s=gs[k%gs.length];items.push(genItem(pick(GBY[s].filter(i=>GENS[i].tg===tipTag))))}items.forEach(x=>x.sec=60);finishSet({title:`時短特化「${tipTag}」(自動作成)`,kind:'time',tag:tipTag,items})};
- const t=S.tt[tipTag]||[];$('#t-stat').textContent=t.length?`これまで ${t.length} 問・正解 ${t.filter(x=>x.ok).length}・目標時間内に正解 ${t.filter(x=>x.fast).length}`:'';
- const L=META.tips[tipTag]||[];
- $('#tip-list').innerHTML=L.length?L.map((x,i)=>`<div class="tip" data-i="${i}"><p class="t"></p><p><small>使える条件:</small> <span class="w"></span></p><p><small>誤用の危険:</small> <span class="k"></span></p><small class="s"></small></div>`).join(''):'<p class="muted">この分類のコツはまだ集まっていません。</p>';
- $$('#tip-list .tip').forEach(d=>{const x=L[d.dataset.i];d.querySelector('.t').textContent=x.tip;d.querySelector('.w').textContent=x.when||'—';d.querySelector('.k').textContent=x.risk||'—';d.querySelector('.s').textContent='出典: '+x.src.replace(/_/g,' ')});
+ const T=META.tips[tipTag]||[];$('#t-tagname').textContent=tipTag;const t=S.tt[tipTag]||[];$('#t-cnt').textContent=`${T.length}件`+(t.length?`・これまで ${t.length}問、目標時間内に正解 ${t.filter(x=>x.fast).length}`:'');
+ $('#tip-list').innerHTML=T.slice(0,tipN).map((x,i)=>`<div class="tip" data-i="${i}"><p class="t"></p><p><small>使える条件</small><br><span class="w"></span></p><p><small>誤用の危険</small><br><span class="k"></span></p><small class="s"></small></div>`).join('')||'<p class="muted">この分類のコツはまだ集まっていません。</p>';
+ $$('#tip-list .tip').forEach(d=>{const x=T[d.dataset.i];d.querySelector('.t').textContent=x.tip;d.querySelector('.w').textContent=x.when||'—';d.querySelector('.k').textContent=x.risk||'—';d.querySelector('.s').textContent='出典: '+x.src.replace(/_/g,' ')});
+ $('#t-more').hidden=T.length<=tipN;$('#t-more').onclick=()=>{tipN+=12;rTips()};
 }
 
 /* ===== 記録・設定 ===== */
