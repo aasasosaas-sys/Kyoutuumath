@@ -374,12 +374,20 @@ function note(t){$('#dlg-body').innerHTML=`<p>${esc(t)}</p>`;$('#dlg').showModal
 
 /* ===== Claude への依頼(ボタンを押したときだけ) ===== */
 const fillT=(t,o)=>t.replace(/\{\{(\w+)\}\}/g,(m,k)=>o[k]??'');
+let DEEP=null;
+async function loadDeep(){if(!DEEP)try{DEEP=await fetch('deep.json').then(r=>r.json())}catch(e){DEEP={}}return DEEP}
+function deepText(skills){
+ const out=[];skills.filter(s=>DEEP?.[s]).slice(0,8).forEach(s=>DEEP[s].slice(0,2).forEach(e=>{
+  out.push(`- [${s}] ${e.src.replace(/_/g,' ')}(${e.title})\n    思考過程: ${e.thought}${e.trig.length?'\n    どの条件から解き方を疑うか: '+e.trig.join(' / '):''}${e.wrong.length?'\n    想定される誤答と考え方: '+e.wrong.join(' / '):''}${e.causes.length?'\n    誤りの原因: '+e.causes.join(' / '):''}${e.diag?'\n    原因の切り分け方: '+e.diag:''}`)}));
+ return out.join('\n');
+}
 function material(skills){
  const units=[...new Set(skills.map(s=>META.skills[s]?.u).filter(Boolean))];
  const lines=skills.filter(s=>META.skills[s]).map(s=>{const k=META.skills[s];const ex=BANK.filter(b=>b.sk.includes(s)).slice(0,2).map(b=>`    例: ${b.q} → ${b.a}`).join('\n');return`- ${s}「${k.n}」(重要度${k.imp}、新課程で${k.c}問)\n    中身: ${k.d}\n    このスキルの測り方: ${k.di||'—'}${ex?'\n'+ex:''}`});
  const mis=units.flatMap(u=>(META.units[u].mis||[]).slice(0,8).map(m=>`- [${uname(u)}] ${m.n}(${m.type}): ${m.sym} 典型的な誤答: ${m.wrong}`));
  const f=units.flatMap(u=>(META.units[u].f||[]).slice(0,8).map(x=>`- ${x}`));
- return`■ スキル\n${lines.join('\n')}\n\n■ よくある誤り\n${mis.join('\n')||'—'}\n\n■ よく使う公式\n${f.join('\n')||'—'}`;
+ const dp=deepText(skills);
+ return`■ スキル\n${lines.join('\n')}\n\n■ よくある誤り\n${mis.join('\n')||'—'}\n\n■ よく使う公式\n${f.join('\n')||'—'}${dp?'\n\n■ 過去問・黒本の分析(このスキルが出た小問。思考過程・誤答・原因の切り分け方)\n'+dp:''}`;
 }
 function record(skills){
  const r=skills.filter(s=>S.sk[s]||S.dg[s]).map(s=>{const h=S.sk[s]?.h||[],d=S.dg[s];return`- ${sname(s)}: ${h.map(x=>(x.ok?'○':'×')+(x.c?`(${CKL[x.c]||x.c})`:'')+`${x.sec}秒`).join(' ')||'記録なし'}${d?` / 原因の診断: ${d.done?d.res:`第${d.r}回まで。結果 `+d.log.map(x=>`第${x.r}回 ${x.c||'—'}${x.ok?'○':'×'}`).join('、')}`:''}`});
@@ -396,6 +404,7 @@ async function make(kind,o){
  if(kind==='print'){title=`苦手克服プリント ${uname(o.unit)}`;schema=P.schema_print;req=fillT(P.print,{unit:uname(o.unit),example_count:Math.min(3,Math.max(2,sk.length)),item_count:5,skills:sk.map(s=>`  ${s} ${sname(s)}: ${ST[state(s)]}${S.dg[s]?.done?' / '+S.dg[s].res:''}`).join('\n'),causes:o.causes||'—'})}
  if(kind==='time'){title=`時短特化「${o.tag}」`;req=fillT(P.time,{tag:o.tag,count:6,slow:o.slow||'  (指定なし)',unit:o.unit?uname(o.unit):subjName(subj)+'の全単元',tips:(META.tips[o.tag]||[]).slice(0,8).map(t=>`  - ${t.tip}(条件: ${t.when||'—'} / 危険: ${t.risk||'—'})`).join('\n')})}
  if(kind==='cause'){title=`誤りの型「${CKL[o.cause]||o.cause}」特化`;req=fillT(P.cause,{cause:CKL[o.cause]||o.cause,count:6,skills:sk.map(s=>`  ${s} ${sname(s)}`).join('\n')})}
+ await loadDeep();
  const prompt=fillT(P.common,{subject:subjName(subj),request:req,material:material(sk.length?sk:unitsOf(subj).flatMap(u=>META.units[u].skills.filter(s=>META.skills[s].imp==='A')).slice(0,12)),record:record(sk),schema});
  $('#dlg-body').innerHTML=`<h3>Claude が作っています</h3><p class="muted">${esc(title)}。分析データとあなたの記録をもとに作り、答えを計算ツールで確かめています。数分かかることがあります(あなたの Claude の使用量を使います)。</p><div class="prog"><i id="pg"></i></div><p class="muted" id="pgt">依頼を送りました…</p>`;
  $('#dlg').showModal();ctl=new AbortController();let calls=0;
