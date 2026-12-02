@@ -1,0 +1,2597 @@
+{
+ "schema_version": 1,
+ "exam_id": "IIB_2016_本試",
+ "source": {
+  "type": "past",
+  "year": 2016,
+  "subject": "IIB",
+  "session": "本試",
+  "curriculum": "旧",
+  "duplicate_of": null,
+  "drive_file_ids": [
+   "1sHMEc-M3EMhB23VypEPqp2LAERTA00nA",
+   "1iZ2rz9aGPVRyWchhLw_Fzq2xRw6S2JpM"
+  ],
+  "average_score": 47.92,
+  "average_score_note": "公表値(大学入試センター)。旧課程「数学Ⅱ・B」としての数値。"
+ },
+ "daimon": [
+  {
+   "id": "IIB_2016_本試_D1_1",
+   "no": 1,
+   "sub": "〔1〕",
+   "title": "指数・対数関数:値の計算・グラフの対称性・置き換えによる最小値",
+   "units": [
+    "IIBC.exp_log"
+   ],
+   "points": 15,
+   "recommended_time_sec": 360,
+   "structure": {
+    "dependencies": [],
+    "independent": [
+     "Q1",
+     "Q2",
+     "Q3"
+    ],
+    "solvable_without_prev": [
+     "Q1",
+     "Q2",
+     "Q3"
+    ],
+    "recovery": [],
+    "high_value": [
+     "Q3(7点)"
+    ],
+    "low_efficiency": [],
+    "solve_order": [
+     "Q1",
+     "Q2",
+     "Q3"
+    ],
+    "chain_risk": "3つの小問は互いに独立で連鎖しない。Q3 内では コ・サ(t² の式)を誤ると ス〜ソタ まで連鎖する。"
+   },
+   "questions": [
+    {
+     "id": "IIB_2016_本試_D1_1_Q1",
+     "marks": [
+      "ア",
+      "イ",
+      "ウエ",
+      "オ"
+     ],
+     "answers": {
+      "ア": "4",
+      "イ": "2",
+      "ウエ": "−2",
+      "オ": "3"
+     },
+     "points": 4,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2016年度 センター試験 数学Ⅱ・数学B 本試験(旧課程) 第1問〔1〕ア〜オ(8^(5/6) と log₂₇(1/9))",
+      "unit": "IIBC.exp_log",
+      "related_units": [],
+      "prerequisites": [
+       "指数法則 (aᵐ)ⁿ=aᵐⁿ と有理数の指数",
+       "対数の底の変換 log_a b=log_c b/log_c a",
+       "8=2³, 27=3³, 9=3²"
+      ],
+      "formulas": [
+       "8^(5/6)=2^(15/6)=2^(5/2)",
+       "log₂₇(1/9)=log₃3⁻²/log₃3³=−2/3"
+      ],
+      "theorems": [],
+      "difficulty": "A基本",
+      "standard_solution": "8^(5/6)=(2³)^(5/6)=2^(5/2)=2²·2^(1/2)=4√2(ア=4, イ=2)。log₂₇(1/9)=log₃(3⁻²)/log₃(3³)=−2/3(ウエ=−2, オ=3)。",
+      "efficient_solution": "対数は「27ˣ=1/9」と指数方程式に直し 3^(3x)=3⁻² から x=−2/3 と暗算。底と真数がすべて素数 2 または 3 のべきであることに気づけば各20秒。",
+      "alt_solutions": [
+       "log₂₇(1/9)=−log₂₇9=−(log₃9/log₃27)=−2/3(符号を外に出す)",
+       "8^(5/6)=(8^(1/3))^(5/2)=2^(5/2)"
+      ],
+      "focus_points": [
+       "8, 27, 9 はすべて 2 または 3 のべき",
+       "ア√イ の形(整数と平方根の積)で答える",
+       "1/9 が真数(負の指数になる)"
+      ],
+      "thought_process": "8^(5/6) → 8=2³ とみて指数をそろえると 2^(15/6)=2^(5/2) → 2^(5/2)=2²·2^(1/2)=4√2 で「ア√イ」の形に合う。log₂₇(1/9) → 底 27=3³、真数 1/9=3⁻² → 底の変換または指数方程式で −2/3。ウエ/オ の形から分数で負の数。",
+      "why_formula": "電卓を使えない共通テストでは、底・真数を同じ素数のべきにそろえて「指数の比」にするのが唯一の速い方法。",
+      "formula_triggers": [
+       "底・真数が 2, 3 の累乗(8, 27, 9)→ 素数のべきにそろえる",
+       "分数の指数 → 累乗根に直すより指数法則で2のべきにまとめる"
+      ],
+      "guidance_intent": "指数・対数の基本計算のウォーミングアップ。取りこぼしを防ぐ得点源。",
+      "use_previous": "なし(大問の出発点)。",
+      "skippable_calc": [
+       "log の値は x に置いて 27ˣ=1/9 の指数方程式で暗算"
+      ],
+      "unnecessary_values": [
+       "近似値(√2≈1.414 など)"
+      ],
+      "choice_methods": [
+       "選択肢なし(数値マーク)"
+      ],
+      "time_tips": [
+       {
+        "tip": "底と真数を素数のべきにして指数の比で答える",
+        "conditions": "底と真数が同じ素数のべきの形に直せるとき",
+        "exceptions": "底と真数が互いに素な素数の積(例 log₂3)のとき使えない",
+        "risk": "比の向きを逆にして 3/2 と答える"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ウエ",
+        "wrong": "2/3(符号を落とす)",
+        "thinking": "1/9 を 9⁻¹=3⁻² と直すとき負号を落とす"
+       },
+       {
+        "mark": "ア",
+        "wrong": "2",
+        "thinking": "2^(5/2) を 2√2 としてしまう(2^(1/2) の前に 2² が出ることを忘れる)"
+       },
+       {
+        "mark": "オ",
+        "wrong": "9",
+        "thinking": "log₂₇9 と見て 27=3² としてしまう"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "指数法則の計算ミス(5/2=2+1/2)",
+        "category": "計算能力の不足"
+       },
+       {
+        "cause": "負の指数・対数の符号の処理ミス",
+        "category": "計算能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "電卓的に 8^(5/6)≈5.66 と近似してから √ を探す"
+      ],
+      "skills_needed": [
+       "explog-s1"
+      ],
+      "recommended_time": {
+       "sec": 60,
+       "reason": "各20〜30秒、合計1分。取りこぼし厳禁"
+      },
+      "skip_criteria": "飛ばさない。最初に取る。",
+      "application": "底と真数を同じ素数のべきにそろえるのは、対数方程式・不等式・桁数の問題の出発点。",
+      "similar_patterns": [
+       "explog-s1 底の変換を暗算で"
+      ],
+      "diagnosis_method": "(A)「8^(5/6) を計算せよ」(指数のみ)(B)「log₂₇(1/9) を計算せよ」(対数のみ)を別々に出す。Aで誤る→公式の暗記不足。Bで符号や分母を誤る→計算能力の不足。",
+      "mastery_check_ideas": [
+       "【初見】16^(3/4)=8、log₈(1/4)=−2/3。python で 16**0.75=8.0、log(0.25)/log(8)=−0.6667 を確認済み",
+       "【切り分け】32^(3/5)=8(指数だけ)"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択",
+      "計算省略"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表で ア〜オ 一致。問題文はOCRで崩れており、正解表と整合するよう再構成(v2分析による)。"
+     }
+    },
+    {
+     "id": "IIB_2016_本試_D1_1_Q2",
+     "marks": [
+      "カ",
+      "キ",
+      "ク",
+      "ケ"
+     ],
+     "answers": {
+      "カ": "2",
+      "キ": "3",
+      "ク": "1",
+      "ケ": "1"
+     },
+     "points": 4,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2016年度 センター試験 数学Ⅱ・数学B 本試験(旧課程) 第1問〔1〕カ〜ケ(グラフの対称性)",
+      "unit": "IIBC.exp_log",
+      "related_units": [],
+      "prerequisites": [
+       "x→−x は y軸対称、y→−y は x軸対称、x と y の入れ替えは y=x 対称",
+       "a^(−x)=(1/a)^x, log_{1/a}x=−log_a x, log(1/x)=−log x",
+       "指数関数と対数関数は互いに逆関数"
+      ],
+      "formulas": [
+       "(1/2)^x=2^(−x)",
+       "log_(1/2)x=−log₂x",
+       "log₂(1/x)=−log₂x"
+      ],
+      "theorems": [],
+      "difficulty": "A基本",
+      "standard_solution": "y=2ˣ と y=(1/2)ˣ=2⁻ˣ は y軸対称(カ=②)。y=2ˣ と y=log₂x は逆関数で y=x 対称(キ=③)。y=log₂x と y=log_(1/2)x=−log₂x は x軸対称(ク=①)。y=log₂x と y=log₂(1/x)=−log₂x は x軸対称(ケ=①)。",
+      "efficient_solution": "片方を変形して「x→−x」「y→−y」「x と y の入れ替え」のどれかを見るだけ。ク・ケ は両方 −log₂x で同じ結論と一括判定。",
+      "alt_solutions": [
+       "y=2ˣ 上の点 (1,2) の移り先で判定: (−1,2)→y軸、(2,1)→y=x、(1,−2)→x軸"
+      ],
+      "focus_points": [
+       "底が 2 と 1/2、真数が x と 1/x の対",
+       "選択肢は重複して使える対称軸",
+       "4問とも「どの対称か」を聞く"
+      ],
+      "thought_process": "底が逆数(2 と 1/2)の指数関数 → (1/2)ˣ=2⁻ˣ なので x が −x に入れ替わる → y軸対称。指数と対数の対 → 逆関数 → y=x 対称。対数の底が逆数 → log_{1/2}x=−log₂x で y が −y → x軸対称。真数が逆数 → log₂(1/x)=−log₂x で同じく x軸対称。",
+      "why_formula": "式変形で判定するのが確実。具体点の移り先でも確認できるが、変形の方が4問とも一括で処理しやすい。",
+      "formula_triggers": [
+       "底が逆数の指数 → x→−x",
+       "指数と対数の対 → 逆関数 → y=x 対称",
+       "底または真数が逆数の対数 → y→−y"
+      ],
+      "guidance_intent": "指数・対数の関係(逆関数・底と真数の逆数)をグラフの対称移動として理解しているか。",
+      "use_previous": "なし。",
+      "skippable_calc": [
+       "点の座標を調べるのは迷ったときだけ"
+      ],
+      "unnecessary_values": [
+       "グラフの描画"
+      ],
+      "choice_methods": [
+       "ク・ケ が同じ ① でも不安にならず、式変形の結果を信じる"
+      ],
+      "time_tips": [
+       {
+        "tip": "1点の移り先で確認",
+        "conditions": "式変形に自信がないとき",
+        "exceptions": "点が軸上や原点では判定できない",
+        "risk": "(1,2) を使い、(2,1) と (1,−2) を取り違える"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "カ",
+        "wrong": "①(x軸対称)",
+        "thinking": "x→−x と y→−y の混同"
+       },
+       {
+        "mark": "ク",
+        "wrong": "③(y=x対称)",
+        "thinking": "対数の底が逆数を逆関数と混同"
+       },
+       {
+        "mark": "ケ",
+        "wrong": "⓪(同一)",
+        "thinking": "「同じ答えが続くはずがない」と疑って式変形の結果を捨てる"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "x→−x と y→−y の違い",
+        "category": "基礎知識不足"
+       },
+       {
+        "cause": "log_{1/a} の性質の暗記不足",
+        "category": "公式の暗記不足"
+       }
+      ],
+      "inefficient_correct": [
+       "グラフを描いて重ねる"
+      ],
+      "skills_needed": [
+       "explog-s1",
+       "x-elimination"
+      ],
+      "recommended_time": {
+       "sec": 80,
+       "reason": "4問で約80秒"
+      },
+      "skip_criteria": "飛ばさない。迷ったら1点代入で決める。",
+      "application": "グラフの対称移動の判定は、指数・対数・三角関数のグラフ選択問題で毎回使う。",
+      "similar_patterns": [
+       "explog-s1 底の変換を暗算で"
+      ],
+      "diagnosis_method": "(A)「y=3ˣ と y=(1/3)ˣ の関係」(指数だけ)(B)「y=log₃x と y=log_{1/3}x」(対数の底だけ)を別々に出す。Aで誤る→基礎知識不足。Bで誤る→公式の暗記不足。",
+      "mastery_check_ideas": [
+       "【初見】y=3ˣ と y=(1/3)ˣ → y軸、y=log₃x と y=log_{1/3}x → x軸、y=log₃x と y=log₃(1/x) → x軸、y=3ˣ と y=log₃x → y=x。具体点で確認済み(3¹=3 と (1/3)⁻¹=3)"
+      ]
+     },
+     "strategy_tags": [
+      "図形的処理",
+      "選択肢活用"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表で カ=2, キ=3, ク=1, ケ=1 一致。ク・ケ の式はOCR不確実で正解から推定。問題文はOCRで崩れており、正解表と整合するよう再構成(v2分析による)。"
+     }
+    },
+    {
+     "id": "IIB_2016_本試_D1_1_Q3",
+     "marks": [
+      "コ",
+      "サ",
+      "シ",
+      "ス",
+      "セ",
+      "ソ",
+      "タ"
+     ],
+     "answers": {
+      "コ": "6",
+      "サ": "7",
+      "シ": "3",
+      "ス": "3",
+      "セ": "8",
+      "ソタ": "−2"
+     },
+     "points": 7,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2016年度 センター試験 数学Ⅱ・数学B 本試験(旧課程) 第1問〔1〕コ〜ソタ(置き換えによる対数関数の最小値)",
+      "unit": "IIBC.exp_log",
+      "related_units": [
+       "IIBC.expr_proof"
+      ],
+      "prerequisites": [
+       "log₂(x/4)=log₂x−2",
+       "log₄x=(log₂x)/2",
+       "平方完成",
+       "置き換えた変数の範囲(t=log₂x は実数全体)"
+      ],
+      "formulas": [
+       "t=log₂x のとき y=(t−2)²−4(t/2)+3=t²−6t+7"
+      ],
+      "theorems": [],
+      "difficulty": "B標準",
+      "standard_solution": "x>0 で y=(log₂(x/4))²−4log₄x+3。t=log₂x とおくと log₂(x/4)=t−2、log₄x=t/2。y=(t−2)²−2t+3=t²−6t+7(コ=6, サ=7)=(t−3)²−2。x>0 のとき t は実数全体(シ=③)。t=3 のとき最小 −2。t=3 ⇒ x=2³=8(ス=3, セ=8)、最小値 −2(ソタ=−2)。",
+      "efficient_solution": "置き換え→平方完成の一本道。検算は x=8 を元の式に代入: (log₂2)²−4·(3/2)+3=1−6+3=−2。",
+      "alt_solutions": [
+       "底を 4 にそろえる(log₂(x/4)=2log₄x−2 など)でも解けるが係数が増える"
+      ],
+      "focus_points": [
+       "問題文に「t=log₂x とおく」という誘導がある",
+       "底が 2 と 4 で混在",
+       "x>0(真数条件)→ t の範囲は実数全体"
+      ],
+      "thought_process": "底が 2 と 4 で混ざった対数式 → 誘導は t=log₂x → 底を 2 にそろえるため log₄x=log₂x/log₂4=t/2、log₂(x/4)=t−2。y は t の2次式 t²−6t+7 → 平方完成で頂点 t=3。ただし t は x>0 のとき全実数を動く(対数の値域)ので t=3 は範囲内。最小値は −2、そのときの x=2³=8。",
+      "why_formula": "微分(数Ⅲ)は使えないので、置き換えて2次関数にするのが唯一の方法。底の変換は底 2 に統一すると式が最も簡単。",
+      "formula_triggers": [
+       "底が混在する対数式 → 底の変換で1つの底に統一",
+       "「t=…とおく」の誘導 → 置き換え後の t の変域を確認",
+       "2次式 → 平方完成"
+      ],
+      "guidance_intent": "対数関数を置き換えで2次関数に帰着させ、変域の確認(シ)を経て最小値を出させる。",
+      "use_previous": "〔1〕の他の小問と独立。",
+      "skippable_calc": [
+       "検算以外に y を x の式のまま計算しない"
+      ],
+      "unnecessary_values": [
+       "x の値域以外の別の変形"
+      ],
+      "choice_methods": [
+       "シは変域の選択肢(実数全体・t>0 など)から選ぶ。x>0 ⇔ t は実数全体"
+      ],
+      "time_tips": [
+       {
+        "tip": "最小値は平方完成 (t−3)²−2 から直接読み、x=8 の代入で検算",
+        "conditions": "2次式で変域が実数全体のとき",
+        "exceptions": "t に範囲(例 1≦t≦2)があるときは頂点が範囲外なら端点で比べる必要がある",
+        "risk": "変域の確認を省いて範囲外の頂点を採用する"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "コ,サ",
+        "wrong": "12, 7(y=t²−12t+7)",
+        "thinking": "log₄x=2t と逆にして −8t を作る"
+       },
+       {
+        "mark": "シ",
+        "wrong": "⓪(t>0)",
+        "thinking": "x>0 と t>0 を混同(x>0 の対数の値域は実数全体)"
+       },
+       {
+        "mark": "セ",
+        "wrong": "3",
+        "thinking": "x の値を求めるときに t=3 をそのまま x=3 と書く"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "底の変換の暗記不足(log₄x=t/2)",
+        "category": "公式の暗記不足"
+       },
+       {
+        "cause": "置き換え後の変域の見落とし",
+        "category": "条件整理能力の不足"
+       },
+       {
+        "cause": "x と t の混同",
+        "category": "問題文の読解不足"
+       }
+      ],
+      "inefficient_correct": [
+       "微分を使おうとする(数Ⅱでは対数関数の微分は扱わない)"
+      ],
+      "skills_needed": [
+       "explog-s2",
+       "explog-s5"
+      ],
+      "recommended_time": {
+       "sec": 180,
+       "reason": "置き換え1分、平方完成と最小値1分、検算1分"
+      },
+      "skip_criteria": "飛ばさない。〔1〕で最も配点が大きい7点。底の変換で詰まったら公式 log_a b=log_c b/log_c a に戻る。",
+      "application": "「log を t とおいて2次関数」は対数・指数・三角関数の最大最小で共通の型。置き換えたら必ず変域を確認する。",
+      "similar_patterns": [
+       "explog-s2 t=2^x で2次関数",
+       "IA-QF-S1 頂点を即答する"
+      ],
+      "diagnosis_method": "(A)「log₄x を log₂x で表せ」(底の変換だけ)(B)「t²−6t+7 の最小値」(平方完成だけ)(C)「x>0 のとき log₂x のとる値の範囲」(変域だけ)を別々に出す。Aで誤る→公式の暗記不足。Bで誤る→計算能力の不足。Cで誤る→基礎知識不足。",
+      "mastery_check_ideas": [
+       "【初見】x>0 で y=(log₂(x/8))²−2log₄x+5 の最小値。t=log₂x → (t−3)²−t+5=t²−7t+14=(t−7/2)²+7/4 より最小値 7/4(x=2^(7/2))。python で 7/4 を確認済み",
+       "【切り分け】log₄x を log₂x で表せ。(答 t/2)"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択",
+      "誘導利用",
+      "計算省略"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表で コ〜ソタ 一致。問題文はOCRで崩れており、正解表と整合するよう再構成(v2分析による)。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "IIB_2016_本試_D1_2",
+   "no": 1,
+   "sub": "〔2〕",
+   "title": "三角関数:2倍角で因数分解した方程式の解の個数と具体値",
+   "units": [
+    "IIBC.trig"
+   ],
+   "points": 15,
+   "recommended_time_sec": 540,
+   "structure": {
+    "dependencies": [
+     {
+      "from": "Q1",
+      "to": "Q2",
+      "kind": "式",
+      "note": "Q1 の (sin²2x−4k)cos2x=0 と「x≠π/4 なら sin²2x=4k」を Q2 に使う"
+     }
+    ],
+    "independent": [],
+    "solvable_without_prev": [
+     "Q1"
+    ],
+    "recovery": [
+     {
+      "at": "Q2",
+      "how": "Q1 のテ〜ニ(個数)を飛ばしても、チ=4 の変形さえ分かれば k=4/25 を代入して Q2 は独立に解ける"
+     }
+    ],
+    "high_value": [
+     "Q1 のチ・ツ",
+     "Q2"
+    ],
+    "low_efficiency": [
+     "Q1 のナ・ニ(難しく時間がかかる)"
+    ],
+    "solve_order": [
+     "Q1(チ・ツ)",
+     "Q2",
+     "Q1(テ/ト〜ニ)"
+    ],
+    "chain_risk": "Q1 のチ(変形)を誤ると Q2 の sin²2x=4k の式が作れず全滅。ナ・ニ の個数は Q2 に影響しない。"
+   },
+   "questions": [
+    {
+     "id": "IIB_2016_本試_D1_2_Q1",
+     "marks": [
+      "チ",
+      "ツ",
+      "テ",
+      "ト",
+      "ナ",
+      "ニ"
+     ],
+     "answers": {
+      "チ": "4",
+      "ツ": "4",
+      "テ": "1",
+      "ト": "4",
+      "ナ": "3",
+      "ニ": "1"
+     },
+     "points": 10,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2016年度 センター試験 数学Ⅱ・数学B 本試験(旧課程) 第1問〔2〕チ〜ニ(2倍角の公式と解の個数)",
+      "unit": "IIBC.trig",
+      "related_units": [],
+      "prerequisites": [
+       "2倍角の公式 sin2x=2sinx cosx, cos2x=cos²x−sin²x",
+       "積=0 の分解",
+       "sin のグラフと横線の交点数"
+      ],
+      "formulas": [
+       "(sin²2x−4k)cos2x=0",
+       "cos2x=0 ⇒ x=π/4(0<x<π/2)",
+       "sin²2x=4k ⇒ sin2x=2√k"
+      ],
+      "theorems": [],
+      "difficulty": "C難",
+      "standard_solution": "両辺に sinx cosx を掛けて2倍角を使うと (sin²2x−4k)cos2x=0(チ=4)。cos2x=0 から 0<x<π/2 では x=π/4(ツ=4)。0<sin²2x≦1(等号は x=π/4)なので、k>1/4(テ/ト=1/4)では sin²2x=4k>1 で解なし、解は π/4 のみ。0<k<1/4 では sin2x=2√k(0<2√k<1)が2解、π/4 とは別なので計3個(ナ=3)。k=1/4 では sin2x=1 の解も x=π/4 で重なり1個(ニ=1)。",
+      "efficient_solution": "t=2x(0<t<π)として y=sin t の山形と横線 y=2√k をグラフで考える。頂点(t=π/2, 高さ 1)は x=π/4 そのもの。横線が頂点より下なら2交点+π/4 で3個、頂点で接すれば π/4 だけの1個。",
+      "alt_solutions": [
+       "k に具体値(k=1/16 など)を代入して個数を数え、場合分けの境目 k=1/4 だけ確認"
+      ],
+      "focus_points": [
+       "問題文の「両辺に sinx cosx を掛け、2倍角の公式で変形」という誘導",
+       "0<x<π/2 の範囲",
+       "k=1/4 のとき2つの因子の解が重なる"
+      ],
+      "thought_process": "左辺に sinx cosx、cos²x−sin²x が見える → 2倍角の公式(1/2 sin2x と cos2x)を使う指示。(sin²2x−4k)cos2x=0 と因数分解された形 → 積=0 なので cos2x=0 または sin²2x=4k に分ける。cos2x=0 は k によらず x=π/4。sin²2x=4k は 0<2x<π で sin2x>0 なので sin2x=2√k の1本。2√k<1 なら山と交わる2点、=1 なら頂点(π/4)で重なる、>1 なら解なし。個数は「2つの因子の解の重複」に注意して数える。",
+      "why_formula": "場合分けを式だけで行うより、山形グラフと横線の交点で見る方が解の重複(k=1/4 で π/4)を見落としにくい。",
+      "formula_triggers": [
+       "sinx cosx と cos²x−sin²x が見える → 2倍角",
+       "積=0 の形 → 因数ごとに分けて解を出し、重複を確認",
+       "解の個数 → グラフと横線の交点数"
+      ],
+      "guidance_intent": "解の個数を数えるとき「解の重複」に気づかせる(k=1/4 で両方の因子の解が π/4 で一致)。",
+      "use_previous": "〔2〕の出発点。ここで作った (sin²2x−4k)cos2x=0 を 次の ヌ〜ヘ で使う。",
+      "skippable_calc": [
+       "sin2x>0 より符号の議論は sin2x=2√k の1本だけ考える"
+      ],
+      "unnecessary_values": [
+       "解の具体的な値(x=… の形)"
+      ],
+      "choice_methods": [
+       "選択肢なし(数値マーク)。テ/ト=1/4 は k の境目で、sin²2x の最大値 1 から 4k=1 と決まる"
+      ],
+      "time_tips": [
+       {
+        "tip": "図を描いて個数を数える",
+        "conditions": "範囲が 0<x<π/2 のように1つの山(0<2x<π)に収まるとき",
+        "exceptions": "範囲が広く複数の山があるときは周期を考えて数える必要がある",
+        "risk": "k=1/4 で「1+1=2個」と数える"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ニ",
+        "wrong": "2",
+        "thinking": "k=1/4 のとき cos2x=0 と sin²2x=1 を別の解と数える(重複の見落とし)"
+       },
+       {
+        "mark": "ナ",
+        "wrong": "2",
+        "thinking": "0<k<1/4 で π/4 の解を数え忘れ"
+       },
+       {
+        "mark": "チ",
+        "wrong": "1/4 など",
+        "thinking": "sinx cosx=(1/2)sin2x の 1/2 を落とす"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "解の重複の見落とし",
+        "category": "条件整理能力の不足"
+       },
+       {
+        "cause": "2倍角の公式の係数 1/2 の落とし",
+        "category": "計算能力の不足"
+       },
+       {
+        "cause": "グラフを描かず式だけで場合分けして誤る",
+        "category": "非効率な解法の選択"
+       }
+      ],
+      "inefficient_correct": [
+       "sin²2x=4k を sin2x=±2√k として負の解も考える(0<2x<π では sin2x>0)"
+      ],
+      "skills_needed": [
+       "trig-s7",
+       "trig-s2"
+      ],
+      "recommended_time": {
+       "sec": 270,
+       "reason": "変形60秒、因子ごとの解60秒、個数の場合分け150秒"
+      },
+      "skip_criteria": "チ・ツ は取る。テ/ト〜ニ で3分以上迷ったら図を描いて直感でマークし、ヌ〜ヘ へ(ヌ〜ヘ は式の変形さえ合えば独立に解ける)。",
+      "application": "方程式の解の個数→定数分離してグラフと横線の交点。因数分解した各因子の解の重複チェックは、三角方程式・高次方程式で必須。",
+      "similar_patterns": [
+       "trig-s7 解の個数は端点に注意"
+      ],
+      "diagnosis_method": "(A)「sin²2x=4k の 0<x<π/2 での解の個数」(グラフだけ)(B)「cos2x=0 の 0<x<π/2 の解」(単純解)(C)「両者の解の重複」(条件整理)を別々に出す。Aで誤る→図形的思考力の不足。Cで誤る→条件整理能力の不足。",
+      "mastery_check_ideas": [
+       "【初見】k>0、0<x<π/2 で (sin²2x−9k)cos2x=0 の解の個数。k>1/9→1個、0<k<1/9→3個、k=1/9→1個。python で k=0.05→3個、k=1/9→1個(x=π/4 のみ)、k=0.2→1個を数値で確認済み"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択",
+      "図形的処理",
+      "条件整理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表で チ〜ニ 一致。元の式はOCRが崩れて読めず、(sin²2x−4k)cos2x=0 の形は正解表と整合するよう再構成。"
+     }
+    },
+    {
+     "id": "IIB_2016_本試_D1_2_Q2",
+     "marks": [
+      "ヌ",
+      "ネ",
+      "ノハ",
+      "ヒ",
+      "フ",
+      "ヘ"
+     ],
+     "answers": {
+      "ヌ": "4",
+      "ネ": "5",
+      "ノハ": "−3",
+      "ヒ": "5",
+      "フ": "5",
+      "ヘ": "5"
+     },
+     "points": 5,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2016年度 センター試験 数学Ⅱ・数学B 本試験(旧課程) 第1問〔2〕ヌ〜ヘ(k=4/25 のときの sin2x, cos2x, cos x)",
+      "unit": "IIBC.trig",
+      "related_units": [],
+      "prerequisites": [
+       "sin²θ+cos²θ=1",
+       "半角の公式 cos²x=(1+cos2x)/2",
+       "角の範囲による符号の決定",
+       "3:4:5 の直角三角形"
+      ],
+      "formulas": [
+       "sin²2x=4k=16/25",
+       "cos²x=(1+cos2x)/2"
+      ],
+      "theorems": [],
+      "difficulty": "B標準",
+      "standard_solution": "π/4<x<π/2 の解(x≠π/4)なので sin²2x=4k=16/25。0<2x<π で sin2x>0 より sin2x=4/5(ヌ/ネ=4/5)。π/2<2x<π なので cos2x<0 → cos2x=−3/5(ノハ/ヒ=−3/5)。cos²x=(1+cos2x)/2=1/5、cos x>0 より cos x=1/√5=√5/5(フ/ヘ=√5/5 のとき フ=5, ヘ=5)。",
+      "efficient_solution": "3:4:5 を使い、sin2x=4/5 から cos2x=−3/5(第2象限)を暗算。cos x は半角で cos²x=1/5。検算: sin x=2/√5 なら sin2x=2·(2/5)=4/5。",
+      "alt_solutions": [
+       "sin2x=4/5 → cos2x=−3/5 → cos x=√5/5 を、x の値(tan x=2 から)直接求めて確認"
+      ],
+      "focus_points": [
+       "範囲 π/4<x<π/2(2x が第2象限)",
+       "「x≠π/4」→ 因子 sin²2x=4k を使う",
+       "k=4/25 の具体値"
+      ],
+      "thought_process": "(1) の変形 (sin²2x−4k)cos2x=0 で解 x がπ/4 でないなら cos2x≠0 → sin²2x=4k=16/25。0<2x<π で sin>0 → sin2x=4/5。さらに 2x が π/2 を超える(x>π/4)ので cos2x<0 → −3/5。cos x は半角公式 cos²x=(1+cos2x)/2=1/5、x が第1象限なので正。",
+      "why_formula": "cos2x から cos x を出すには半角公式が最短。直接 cos x を未知数にすると4次方程式になり遠回り。",
+      "formula_triggers": [
+       "範囲から符号が決まる → 平方根の正負を範囲で決める",
+       "2x の値から x の値 → 半角公式",
+       "3:4:5 の分数が出る → 直角三角形で暗算"
+      ],
+      "guidance_intent": "具体的な k で (1) の分類を確かめ、半角の公式で値を逆算させる。",
+      "use_previous": "(1)の (sin²2x−4k)cos2x=0 と、x≠π/4 なら sin²2x=4k という結論を使う。",
+      "skippable_calc": [
+       "sin x の値は検算以外に求めない"
+      ],
+      "unnecessary_values": [
+       "x の値そのもの"
+      ],
+      "choice_methods": [
+       "選択肢なし(数値マーク)"
+      ],
+      "time_tips": [
+       {
+        "tip": "3:4:5 の直角三角形で cos2x を暗算",
+        "conditions": "sin2x=4/5 など見慣れた比のとき",
+        "exceptions": "比が見慣れないときは sin²+cos²=1 で計算する",
+        "risk": "符号を範囲で確認せず +3/5 とする"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ヌ/ネ",
+        "wrong": "16/25",
+        "thinking": "sin²2x=16/25 を sin2x と誤読(2乗の見落とし)"
+       },
+       {
+        "mark": "ノハ/ヒ",
+        "wrong": "3/5",
+        "thinking": "2x が第2象限であることを見落として cos2x を正にする(cos x=2√5/5 になる)"
+       },
+       {
+        "mark": "フ/ヘ",
+        "wrong": "1/5",
+        "thinking": "cos²x=1/5 を cos x=1/5 とする"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "範囲の見落とし(符号)",
+        "category": "条件整理能力の不足"
+       },
+       {
+        "cause": "半角公式の暗記不足",
+        "category": "公式の暗記不足"
+       },
+       {
+        "cause": "2乗の見落とし",
+        "category": "計算能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "cos x を未知数にして4次方程式にする"
+      ],
+      "skills_needed": [
+       "trig-s12",
+       "trig-s4"
+      ],
+      "recommended_time": {
+       "sec": 150,
+       "reason": "ヌネ30秒、ノハヒ 40秒、フヘ 80秒"
+      },
+      "skip_criteria": "ヌネは即取る。フヘで詰まったら検算(sin x=2/√5)で確認。",
+      "application": "2倍角・半角を行き来して値を求める型は三角関数の値の計算問題の定番。",
+      "similar_patterns": [
+       "trig-s12 cos の値から角の範囲を挟む"
+      ],
+      "diagnosis_method": "(A)「sin2x=4/5, π/2<2x<π のとき cos2x」(符号だけ)(B)「cos2x=−3/5 のとき cos x(0<x<π/2)」(半角だけ)を別々に出す。Aで +3/5→条件整理能力の不足。Bで誤る→公式の暗記不足。",
+      "mastery_check_ideas": [
+       "【初見】0<x<π/2, x≠π/4, sin²2x=9/25 のとき sin2x=3/5, cos2x=−4/5(x>π/4 のとき)、cos x=√10/10。python で cos²x=(1−0.8)/2=0.1 を確認済み"
+      ]
+     },
+     "strategy_tags": [
+      "誘導利用",
+      "公式選択",
+      "計算省略"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表で ヌ〜ヘ 一致。問題文はOCRで崩れており、正解表と整合するよう再構成(v2分析による)。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "IIB_2016_本試_D2",
+   "no": 2,
+   "sub": null,
+   "title": "微分・積分:2放物線で挟まれた帯状部分の面積と共通部分の最大",
+   "units": [
+    "IIBC.integral",
+    "IIBC.differential"
+   ],
+   "points": 30,
+   "recommended_time_sec": 960,
+   "structure": {
+    "dependencies": [
+     {
+      "from": "Q1",
+      "to": "Q3",
+      "kind": "式",
+      "note": "Q1 の S=a²/4+a/4+7/12 から Q3 の T=S−はみ出し を作る"
+     },
+     {
+      "from": "Q2",
+      "to": "Q3",
+      "kind": "値",
+      "note": "Q2 の交点(x=1, 2)と a の範囲 0≦a≦1 を Q3 の積分区間に使う"
+     }
+    ],
+    "independent": [],
+    "solvable_without_prev": [
+     "Q1",
+     "Q2"
+    ],
+    "recovery": [
+     {
+      "at": "Q3",
+      "how": "Q1 の S が出ていなくても、「右端の高さ−左端の高さ」で T′ を作れば ネノ・ハ・ヒ だけは独立に出せる"
+     }
+    ],
+    "high_value": [
+     "Q1",
+     "Q3 のネノ・ハ・ヒ"
+    ],
+    "low_efficiency": [
+     "Q3 のナニヌ(計算量が多い)"
+    ],
+    "solve_order": [
+     "Q1",
+     "Q2",
+     "Q3(ネノ・ハ・ヒ)",
+     "Q3(ナニヌ)"
+    ],
+    "chain_risk": "Q1 の S の式を誤ると、Q3 の T の式(ナニヌ)に連鎖する。ただし ネノ・ハ・ヒ は T′ を直接作れば影響を受けない。"
+   },
+   "questions": [
+    {
+     "id": "IIB_2016_本試_D2_Q1",
+     "marks": [
+      "ア",
+      "イ",
+      "ウ",
+      "エ",
+      "オ",
+      "カキ",
+      "ク",
+      "ケ",
+      "コ",
+      "サシ",
+      "スセ"
+     ],
+     "answers": {
+      "ア": "4",
+      "イ": "2",
+      "ウ": "4",
+      "エ": "4",
+      "オ": "7",
+      "カキ": "12",
+      "クケ": "−1",
+      "コ": "2",
+      "サシ": "25",
+      "スセ": "48"
+     },
+     "points": 12,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2016年度 センター試験 数学Ⅱ・数学B 本試験(旧課程) 第2問 ア〜スセ(幅1の面積 S とその最小)",
+      "unit": "IIBC.integral",
+      "related_units": [
+       "IIBC.differential"
+      ],
+      "prerequisites": [
+       "2曲線間の面積=∫(上−下)dx",
+       "∫x²dx=x³/3",
+       "(a+1)³−a³=3a²+3a+1",
+       "平方完成"
+      ],
+      "formulas": [
+       "C₁−C₂=x²/4+1/2",
+       "S=∫_a^{a+1}(x²/4+1/2)dx=(3a²+3a+1)/12+1/2=a²/4+a/4+7/12"
+      ],
+      "theorems": [],
+      "difficulty": "B標準",
+      "standard_solution": "C₁−C₂=x²/2+1/2−x²/4=x²/4+1/2(ア/イ=4, 2)>0 なので C₁ が常に上。S=∫_a^{a+1}(x²/4+1/2)dx=(1/12){(a+1)³−a³}+1/2=(3a²+3a+1)/12+1/2=a²/4+a/4+7/12(ウ=4, エ=4, オ/カキ=7/12)。平方完成 S=(1/4)(a+1/2)²+25/48 より a=−1/2(クケ/コ=−1/2)で最小値 25/48(サシ/スセ=25/48)。",
+      "efficient_solution": "最小の a は対称性で即答: 被積分関数は偶関数なので、幅1の窓 [a, a+1] が y軸対称(a=−1/2)のとき最小。最小値は S(−1/2)=2∫_0^{1/2}(x²/4+1/2)dx=2[(1/96)+(1/4)]=25/48。(a+1)³−a³=3a²+3a+1 で展開は1行。",
+      "alt_solutions": [
+       "S′=a/2+1/4=0 から a=−1/2(微分で最小)",
+       "a=−1/2 を代入して最小値を直接計算"
+      ],
+      "focus_points": [
+       "差 C₁−C₂=x²/4+1/2 は常に正(C₁ が常に上)",
+       "窓の幅が 1 で一定",
+       "S を a の2次式で表し最小を問う"
+      ],
+      "thought_process": "「2つの放物線の間の面積」→ 差の関数 x²/4+1/2 を積分。幅1の区間 [a, a+1] → (a+1)³−a³=3a²+3a+1 を使えば原始関数の代入が1行。S は a の2次式なので平方完成で最小。a の最小値は「偶関数を幅1の窓で切る→窓が中央にあるとき最小」の対称性でも一発。",
+      "why_formula": "原始関数の代入で面積を a の式にするのが標準。積分の公式 1/6 公式は使えない(放物線2本が交わらない)。対称性は検算向き。",
+      "formula_triggers": [
+       "2曲線の間・窓が動く → 差を積分して a の関数",
+       "幅一定の区間での積分 → (a+1)³−a³ を展開",
+       "被積分関数が偶関数 → 対称な窓で最小"
+      ],
+      "guidance_intent": "面積をパラメータの関数として表す基本と、(2) で使う S の式を準備させる。",
+      "use_previous": "なし(大問の出発点)。S の式は (2) で T=S−(はみ出し)として再利用する。",
+      "skippable_calc": [
+       "(a+1)³−a³=3a²+3a+1 で展開を一行",
+       "最小値は a=−1/2 の代入で出し、平方完成の定数項を別に計算しない"
+      ],
+      "unnecessary_values": [
+       "C₁, C₂ の交点",
+       "x 軸方向の他の区間"
+      ],
+      "choice_methods": [
+       "選択肢なし(数値マーク)"
+      ],
+      "time_tips": [
+       {
+        "tip": "最小の a は対称性(偶関数・窓が y軸対称)で即決",
+        "conditions": "被積分関数が x の偶関数で幅が一定のとき",
+        "exceptions": "被積分関数が偶関数でないとき(例 x²+x)は使えない",
+        "risk": "a=−1/2 が分かっても最小値の計算でミスする"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "オ,カキ",
+        "wrong": "オ=1, カキ=12 など",
+        "thinking": "1/12 と 1/3 の係数ミス(∫x²=x³/3 で 1/4 を掛けて 1/12)"
+       },
+       {
+        "mark": "サシ/スセ",
+        "wrong": "1/16 を 1/4 にする計算ミス",
+        "thinking": "S(−1/2)=1/16−1/8+7/12 を誤る"
+       },
+       {
+        "mark": "ア/イ",
+        "wrong": "ア=2",
+        "thinking": "C₁−C₂ で x²/2−x²/4=x²/4 を x²/2 としてしまう"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "積分の係数計算ミス",
+        "category": "計算能力の不足"
+       },
+       {
+        "cause": "平方完成の定数項のミス",
+        "category": "計算能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "展開せず (a+1)³ と a³ を別々に原始関数に代入して通分"
+      ],
+      "skills_needed": [
+       "calc-s1",
+       "calc-s8"
+      ],
+      "recommended_time": {
+       "sec": 270,
+       "reason": "差と積分 150秒、平方完成と最小 120秒"
+      },
+      "skip_criteria": "飛ばさない。ここで5分以内に取る。第2問の得点源。",
+      "application": "幅一定の区間の積分は (a+h)³−a³ の展開、最小は対称性。面積・平均値の最適化問題で頻出。",
+      "similar_patterns": [
+       "calc-s8 面積の差を1本の積分にして因数でくくる"
+      ],
+      "diagnosis_method": "(A)「x²/4+1/2 を a から a+1 まで積分せよ」(積分だけ)(B)「a²/4+a/4+7/12 の最小値」(平方完成だけ)を別々に出す。Aで誤る→計算能力の不足。Bで誤る→計算能力の不足。立式(C₁−C₂)でミス→立式能力の不足。",
+      "mastery_check_ideas": [
+       "【初見】C₁: y=x²/2+1, C₂: y=x²/4 の間の幅1の面積 S(a)=∫_a^{a+1}(x²/4+1)dx=a²/4+a/4+13/12。最小 a=−1/2 で 49/48。python で S(−1/2)=49/48 を確認済み"
+      ]
+     },
+     "strategy_tags": [
+      "対称性",
+      "計算省略"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表で ア〜スセ 一致。問題文はOCRで崩れており、C₁: y=x²/2+1/2, C₂: y=x²/4 と再構成(被積分関数 x²/4+1/2、交点 (1,1)(2,1) から確定)。"
+     }
+    },
+    {
+     "id": "IIB_2016_本試_D2_Q2",
+     "marks": [
+      "ソ",
+      "タ",
+      "チ",
+      "ツ"
+     ],
+     "answers": {
+      "ソ": "1",
+      "タ": "2",
+      "チ": "2",
+      "ツ": "1"
+     },
+     "points": 6,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2016年度 センター試験 数学Ⅱ・数学B 本試験(旧課程) 第2問 ソ〜ツ(正方形との共通部分:交点と a の範囲)",
+      "unit": "IIBC.integral",
+      "related_units": [],
+      "prerequisites": [
+       "曲線と直線 y=1 の交点",
+       "図形の共通部分の把握",
+       "面積 T の増減"
+      ],
+      "formulas": [
+       "y=1 と C₁: x²/2+1/2=1 → x=1",
+       "y=1 と C₂: x²/4=1 → x=2"
+      ],
+      "theorems": [],
+      "difficulty": "B標準",
+      "standard_solution": "正方形 R=[a,a+1]×[0,1](a≧0)と図形 D(x=a, x=a+1, C₁, C₂ で囲む)の共通部分 T。y=1 と C₁ の交点は (1,1)(ソ=1)、y=1 と C₂ の交点は (2,1)(タ=2)。a>2 では R が C₂ の下側に入らず共通部分は空 → 0≦a≦2(チ=2)。1≦a≦2 では R は C₁ の下にあり、T は C₂ より上・y=1 以下の部分で、a が増えると T は減少(ツ=①)。",
+      "efficient_solution": "座標平面に C₁, C₂, y=1 の3つを描いて、x=1, 2 を境に形が変わることを確認するだけで ソ・タ・チ・ツ は暗算で取れる。",
+      "alt_solutions": [
+       "式だけで解く(x²/2+1/2=1 → x²=1)。図なしでも ソ・タ は取れるが チ・ツ は図が必要"
+      ],
+      "focus_points": [
+       "正方形の上辺 y=1(高さ 1)",
+       "C₁, C₂ との交点が x=1, 2",
+       "a≧0"
+      ],
+      "thought_process": "正方形の上辺 y=1 が C₁, C₂ とどこで交わるか → 共通部分の形が変わる境目 → x²/2+1/2=1 から x=1、x²/4=1 から x=2。a>2 だと正方形が C₂ の上側(y=1 より下で C₂ の下)にしかならず D と交わらない → a の範囲 0≦a≦2。1≦a≦2 では正方形が曲線 C₁ の下(y≦1<C₁)で、D との共通部分は C₂ と y=1 ではさまれた部分 → a が増えると窓が右に動き C₂ が上がるので T は減少。",
+      "why_formula": "3つの交点・位置関係を図で確認する方が、式で場合分けするより速く確実。",
+      "formula_triggers": [
+       "正方形と曲線の共通部分 → 境界の交点(x=1, 2)で場合分け",
+       "「a の範囲」→ 共通部分が空になる限界"
+      ],
+      "guidance_intent": "図形の共通部分を場合分けして面積を立式する準備。a の範囲を絞り、最大の候補を 0≦a≦1 に限定する。",
+      "use_previous": "(1) の S と独立に交点だけで解ける。",
+      "skippable_calc": [
+       "面積は求めない(ソ〜ツ は交点と増減だけ)"
+      ],
+      "unnecessary_values": [
+       "T の式(ソ〜ツ では不要)"
+      ],
+      "choice_methods": [
+       "ツは「増加・減少・一定」から選ぶ。図の窓の位置で決まる"
+      ],
+      "time_tips": [
+       {
+        "tip": "ソ・タ・チ・ツ は図の概略だけで取る",
+        "conditions": "交点が簡単な値(x=1, 2)のとき",
+        "exceptions": "曲線が複雑なときは図が不正確になる",
+        "risk": "図を描かずに ツ を「変化しない」(②)と答える"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ツ",
+        "wrong": "②(変化しない)",
+        "thinking": "図を描かず、正方形の面積が一定と勘違い"
+       },
+       {
+        "mark": "チ",
+        "wrong": "3 など",
+        "thinking": "共通部分が存在する a の上限を誤る"
+       },
+       {
+        "mark": "ソ",
+        "wrong": "2",
+        "thinking": "y=1 と C₁ の交点を x²/2+1/2=2 などと誤る"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "図を描かない",
+        "category": "図形的思考力の不足"
+       },
+       {
+        "cause": "範囲の限界の判断ミス",
+        "category": "条件整理能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "T の式を先に作る"
+      ],
+      "skills_needed": [
+       "calc-s1",
+       "x-elimination"
+      ],
+      "recommended_time": {
+       "sec": 150,
+       "reason": "図を描いて交点、範囲、増減を2分半"
+      },
+      "skip_criteria": "飛ばさない。1〜2分で取れる。",
+      "application": "「共通部分」問題は境界の交点で場合分けする。",
+      "similar_patterns": [
+       "calc-s8 面積の差を1本の積分にして因数でくくる"
+      ],
+      "diagnosis_method": "(A)「x²/2+1/2=1 の解」(交点だけ)(B)「窓 [a, a+1] が C₂ と y=1 の交点を過ぎると T は…」(図の判断)を別々に出す。Aで誤る→計算能力の不足。Bで誤る→図形的思考力の不足。",
+      "mastery_check_ideas": [
+       "【初見】y=2 と C₁: y=x²/2+1/2 の交点は x=√3、C₂: y=x²/4 の交点は x=2√2。python で √3≈1.732, 2√2≈2.828 を確認済み"
+      ]
+     },
+     "strategy_tags": [
+      "図形的処理",
+      "条件整理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表で ソ=1, タ=2, チ=2, ツ=1 一致。問題文はOCRで崩れており、C₁: y=x²/2+1/2, C₂: y=x²/4 と再構成(被積分関数 x²/4+1/2、交点 (1,1)(2,1) から確定)。"
+     }
+    },
+    {
+     "id": "IIB_2016_本試_D2_Q3",
+     "marks": [
+      "テ",
+      "ト",
+      "ナ",
+      "ニ",
+      "ヌ",
+      "ネノ",
+      "ハ",
+      "ヒ"
+     ],
+     "answers": {
+      "テ": "6",
+      "ト": "2",
+      "ナニヌ": "6, 4, 4",
+      "ネノ": "−1",
+      "ハ": "3",
+      "ヒ": "2"
+     },
+     "points": 12,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2016年度 センター試験 数学Ⅱ・数学B 本試験(旧課程) 第2問 テ〜ヒ(共通部分の面積 T と最大)",
+      "unit": "IIBC.integral",
+      "related_units": [
+       "IIBC.differential"
+      ],
+      "prerequisites": [
+       "面積=上−下の積分",
+       "3次関数の増減(導関数の符号)",
+       "2次方程式の解の公式",
+       "全体−はみ出し部分"
+      ],
+      "formulas": [
+       "T=S−∫_1^{a+1}(x²/2−1/2)dx",
+       "T′=0 ⇒ 2a²+2a−1=0 ⇒ a=(−1+√3)/2"
+      ],
+      "theorems": [],
+      "difficulty": "C難",
+      "standard_solution": "0≦a≦1 のとき、D のうち y>1 にはみ出す部分は ∫_1^{a+1}(x²/2+1/2−1)dx=∫_1^{a+1}(x²/2−1/2)dx=(1/6){(a+1)³−1}−a/2=a³/6+a²/2(テ/ト=6, 2)。T=S−(a³/6+a²/2)=−a³/6−a²/4+a/4+7/12(ナ/ニ/ヌ=6, 4, 4)。T′=−a²/2−a/2+1/4=0 → 2a²+2a−1=0 → a=(−1+√3)/2(ネノ=−1, ハ=3, ヒ=2)。T′ は +→− に変わるので最大。",
+      "efficient_solution": "窓の面積の微分は「右端の高さ−左端の高さ」: T′=h(a+1)−h(a)(h(x)=x での共通部分の縦の長さ)。0≦a≦1 で h(a+1)=1−(a+1)²/4、h(a)=a²/4+1/2 → T′=(1−2a−2a²)/4=0 → a=(−1+√3)/2。T の式を作らなくても ネ〜ヒ が取れる。",
+      "alt_solutions": [
+       "u=x−1 とおいてはみ出し部分を ∫_0^a(u²/2+u)du=a³/6+a²/2 と暗算",
+       "T を先に展開して T′ を求める(標準解法)"
+      ],
+      "focus_points": [
+       "「全体 S −はみ出し」という立式",
+       "0≦a≦1 の範囲",
+       "最大値を与える a を求める"
+      ],
+      "thought_process": "共通部分 T=S−(y>1 のはみ出し)。はみ出しは x>1 側(a+1>1)で C₁ が y=1 を超える部分 → ∫_1^{a+1}(C₁−1)dx。計算は u=x−1 で簡単化。T が a の3次式になったので T′=0 を解き、T′ の符号が +→− の点が最大。範囲 0≦a≦1 に入る解 (−1+√3)/2≈0.366 を選ぶ。",
+      "why_formula": "T′ を「右端−左端の高さ」で作ると T の式を省略でき、時間が半分になる。ただし誘導の ナ/ニ/ヌ(T の式)を聞かれるので標準解法も必要。",
+      "formula_triggers": [
+       "共通部分の面積 → 全体 S −はみ出し",
+       "窓が動く面積の微分 → 右端−左端",
+       "「最大」→ T′=0 と符号の変化"
+      ],
+      "guidance_intent": "場合分けと立式、3次関数の最大を総合的に問う。(1) の S を再利用させる。",
+      "use_previous": "(1) の S=a²/4+a/4+7/12 から、はみ出し部分を引いて T を作る。ソ〜チ の a の範囲を使う。",
+      "skippable_calc": [
+       "はみ出しは u=x−1 で暗算",
+       "T′ は T の式から計算せず「右端−左端」でも出せる"
+      ],
+      "unnecessary_values": [
+       "T の最大値そのもの(問われない)",
+       "1≦a≦2 の T の式"
+      ],
+      "choice_methods": [
+       "選択肢なし(数値マーク)。検算: a=(−1+√3)/2≈0.366 は 0≦a≦1 内"
+      ],
+      "time_tips": [
+       {
+        "tip": "T′ を「右端の高さ−左端の高さ」で作る",
+        "conditions": "窓の幅が一定で曲線が滑らかなとき",
+        "exceptions": "窓の幅が変わるときは使えない",
+        "risk": "h(a+1) と h(a) を取り違える"
+       },
+       {
+        "tip": "u=x−1 の置き換えではみ出し部分を暗算",
+        "conditions": "積分区間の下端が 1 のように中途半端なとき",
+        "exceptions": "置き換えを間違えると定数項がずれる",
+        "risk": "上端の a と a+1 を取り違える"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "テ,ト",
+        "wrong": "はみ出しを ∫_a^1 で計算",
+        "thinking": "y>1 になるのは x>1 側であることを見落とす(誘導読解)"
+       },
+       {
+        "mark": "ナニヌ",
+        "wrong": "T=S+(はみ出し)",
+        "thinking": "符号を誤る"
+       },
+       {
+        "mark": "ネノ,ハ,ヒ",
+        "wrong": "(−1−√3)/2",
+        "thinking": "範囲外の解を選ぶ(0≦a≦1 の確認不足)"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "立式(はみ出しの範囲と符号)のミス",
+        "category": "立式能力の不足"
+       },
+       {
+        "cause": "範囲外の解の見落とし",
+        "category": "条件整理能力の不足"
+       },
+       {
+        "cause": "計算量の多さによる時間不足",
+        "category": "時間配分の失敗"
+       }
+      ],
+      "inefficient_correct": [
+       "T の式を全部展開してから微分"
+      ],
+      "skills_needed": [
+       "calc-s1",
+       "calc-s7"
+      ],
+      "recommended_time": {
+       "sec": 540,
+       "reason": "立式 240秒、微分と解 180秒、検算 120秒"
+      },
+      "skip_criteria": "ソ〜ツ は取れる。テ/ト・ナニヌで4分以上詰まったら、最短解法(右端−左端)で ネノ・ハ・ヒ だけ先に取り、残りは見直しへ。",
+      "application": "「共通部分の面積」→ 境界の交点で場合分け、「全体−はみ出し」。窓が動く面積の微分=右端−左端 は最適化の強力な時短法。",
+      "similar_patterns": [
+       "calc-s7 上下の面積が等しい ⇔ 定積分=0"
+      ],
+      "diagnosis_method": "(A)「∫_1^{a+1}(x²/2−1/2)dx を計算せよ」(積分だけ)(B)「−a³/6−a²/4+a/4+7/12 の増減」(微分だけ)(C)はみ出し部分の立式(図)を別々に出す。Cで誤る→立式能力の不足。Aで誤る→計算能力の不足。",
+      "mastery_check_ideas": [
+       "【初見】f(x)=x(2−x) (0≦x≦2) の下の幅1の窓の面積 F(a)=∫_a^{a+1}f(x)dx (0≦a≦1) の最大。F′=f(a+1)−f(a)=1−2a=0 → a=1/2、最大値 11/12。python で F(1/2)=11/12 を確認済み",
+       "【本問の数値確認】T(a) の最大を a=(−1+√3)/2≈0.366 で python により確認済み"
+      ]
+     },
+     "strategy_tags": [
+      "誘導利用",
+      "計算省略",
+      "図形的処理",
+      "見切り"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表で テ〜ヒ 一致。問題文はOCRで崩れており、C₁: y=x²/2+1/2, C₂: y=x²/4 と再構成(被積分関数 x²/4+1/2、交点 (1,1)(2,1) から確定)。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "IIB_2016_本試_D3",
+   "no": 3,
+   "sub": null,
+   "title": "数列:真分数を並べた群数列(群の位置・群の和)",
+   "units": [
+    "IIBC.sequence"
+   ],
+   "points": 20,
+   "recommended_time_sec": 720,
+   "structure": {
+    "dependencies": [
+     {
+      "from": "Q1",
+      "to": "Q2",
+      "kind": "発想",
+      "note": "Q1 の累積項数の数え方を Q2 の Nₖ に一般化"
+     },
+     {
+      "from": "Q2",
+      "to": "Q3",
+      "kind": "値",
+      "note": "Q2 の N₁₄=91 と a₁₀₄ の位置を Q3 の端数処理に使う"
+     }
+    ],
+    "independent": [
+     "Q1"
+    ],
+    "solvable_without_prev": [
+     "Q1"
+    ],
+    "recovery": [
+     {
+      "at": "Q3",
+      "how": "Q2 を落としても、群の和が平均 1/2 であることから ツ〜ノ は独立に解ける。ハ〜ホ は N₁₄=91 を再計算すればよい"
+     }
+    ],
+    "high_value": [
+     "Q3(ツ〜ノ)"
+    ],
+    "low_efficiency": [
+     "Q3 のハ〜ホ"
+    ],
+    "solve_order": [
+     "Q1",
+     "Q2",
+     "Q3"
+    ],
+    "chain_risk": "Q2 の Nₖ を誤ると、Mₖ・a₁₀₄・Q3 の端数処理まで連鎖する。Q1 の群の項数(k−1)を誤ると全滅。"
+   },
+   "questions": [
+    {
+     "id": "IIB_2016_本試_D3_Q1",
+     "marks": [
+      "ア",
+      "イ",
+      "ウエ"
+     ],
+     "answers": {
+      "ア/イ": "5/6",
+      "ウエ": "22"
+     },
+     "points": 5,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2016年度 センター試験 数学Ⅱ・数学B 本試験(旧課程) 第3問(1)ア〜ウエ(群数列の具体的な項)",
+      "unit": "IIBC.sequence",
+      "related_units": [],
+      "prerequisites": [
+       "分母が k の群は k−1 項",
+       "1+2+…+n=n(n+1)/2"
+      ],
+      "formulas": [
+       "累積項数=1+2+…+(k−2)"
+      ],
+      "theorems": [],
+      "difficulty": "A基本",
+      "standard_solution": "数列を「分母が同じものを1群」と見る。分母2の群は1項、分母3の群は2項、…分母 k の群は k−1 項。分母2〜5 で 1+2+3+4=10 項、分母6 の群は第11〜15項なので a₁₅=5/6(ア/イ=5/6)。分母2〜7 で 1+2+…+6=21 項なので、分母8 の最初は第22項(ウエ=22)。",
+      "efficient_solution": "15項程度なら書き出して数えても1分。累積は 1+2+…+(k−2) の和の暗算。",
+      "alt_solutions": [
+       "項を実際に書き並べる"
+      ],
+      "focus_points": [
+       "分母が同じ数をグループにする",
+       "分母2 のとき分子は1だけ(真分数)",
+       "a₁₅ は何番目の群か"
+      ],
+      "thought_process": "「分母が同じ分数のまとまり」を1群と見る。分母 k の群は分子 1〜k−1 の k−1 項。第15項は、分母2〜5 の累積10項のあと第5項目なので、分母6 の群の5番目=5/6。分母8 の最初は 分母2〜7 の累積 1+…+6=21 の次で第22項。",
+      "why_formula": "項を1つずつ書くより「群の項数」を数える方が一般化(次の Mₖ, Nₖ)につながる。",
+      "formula_triggers": [
+       "分母が同じ数のまとまり → 群数列",
+       "群の項数が等差(1, 2, 3, …)→ 累積は三角数"
+      ],
+      "guidance_intent": "群の構造(群の項数)を把握させ、(2) の一般化につなげる。",
+      "use_previous": "なし(大問の出発点)。",
+      "skippable_calc": [
+       "累積は 1+2+…+(k−2) の公式で一気に"
+      ],
+      "unnecessary_values": [
+       "項の値(分数の約分)"
+      ],
+      "choice_methods": [
+       "選択肢なし"
+      ],
+      "time_tips": [
+       {
+        "tip": "累積項数は三角数で一気に出す",
+        "conditions": "群の項数が 1, 2, 3, … と1ずつ増えるとき",
+        "exceptions": "項数が等差でないとき(2, 4, 6…)は別の和",
+        "risk": "k 項と k−1 項を取り違える"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ウエ",
+        "wrong": "21",
+        "thinking": "分母8 の最初を第21項とする(+1 を忘れる)"
+       },
+       {
+        "mark": "ア/イ",
+        "wrong": "4/6",
+        "thinking": "分母6 の群の4番目と数える"
+       },
+       {
+        "mark": "ア/イ",
+        "wrong": "5/5",
+        "thinking": "分母5 の群と取り違える"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "群の項数(k−1)の取り違え",
+        "category": "基礎知識不足"
+       },
+       {
+        "cause": "+1 の数え漏れ",
+        "category": "計算能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "最初から第15項まで全部書き出す"
+      ],
+      "skills_needed": [
+       "seq-s8"
+      ],
+      "recommended_time": {
+       "sec": 100,
+       "reason": "累積を2回計算して1分40秒"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "群数列は「群の項数」と「累積項数」から始める。",
+      "similar_patterns": [
+       "seq-s8 群数列は群の末尾の番号で位置決め"
+      ],
+      "diagnosis_method": "(A)「分母が k の群は何項か」(群の定義だけ)(B)「1+2+3+4+5+6」(累積だけ)を別々に出す。Aで誤る→基礎知識不足。Bで誤る→計算能力の不足。",
+      "mastery_check_ideas": [
+       "【初見】同じ数列の第50項。N₁₀=45, N₁₁=55 → 分母11 の5番目=5/11。python で全列挙して第50項=5/11 を確認済み"
+      ]
+     },
+     "strategy_tags": [
+      "計算省略"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表で ア/イ=5/6, ウエ=22 一致。数列は 1/2, 1/3, 2/3, 1/4, 2/4, 3/4, 1/5, … (分母の小さい順、同じ分母なら分子の小さい順)として再構成。"
+     }
+    },
+    {
+     "id": "IIB_2016_本試_D3_Q2",
+     "marks": [
+      "オ",
+      "カ",
+      "キ",
+      "ク",
+      "ケ",
+      "コ",
+      "サ",
+      "シ",
+      "ス",
+      "セソ",
+      "タチ"
+     ],
+     "answers": {
+      "オカキクケ": "1,2,3,2,2",
+      "コサシス": "1,2,1,2",
+      "セソ/タチ": "13/15"
+     },
+     "points": 8,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2016年度 センター試験 数学Ⅱ・数学B 本試験(旧課程) 第3問(2)オ〜タチ(群の先頭 Mₖ・末尾 Nₖ と a₁₀₄)",
+      "unit": "IIBC.sequence",
+      "related_units": [],
+      "prerequisites": [
+       "1+2+…+(k−1)=k(k−1)/2",
+       "群の先頭=前の群の末尾+1"
+      ],
+      "formulas": [
+       "Nₖ=k(k−1)/2",
+       "Mₖ=N_{k−1}+1=(k²−3k+4)/2"
+      ],
+      "theorems": [],
+      "difficulty": "B標準",
+      "standard_solution": "分母 k の群の末尾の番号 Nₖ=1+2+…+(k−1)=k(k−1)/2=(1/2)k²−(1/2)k(コ/サ/シ/ス=1/2, 1/2)。先頭の番号 Mₖ=N_{k−1}+1=(k−1)(k−2)/2+1=(1/2)k²−(3/2)k+2(オ/カ, キ/ク, ケ=1/2, 3/2, 2)。N₁₄=91, N₁₅=105 なので第104項は分母15 の群の13番目=13/15(セソ/タチ=13/15)。",
+      "efficient_solution": "N₁₅=105 を出せば、104 はその1つ前(14/15 の1つ前)なので 13/15 と即答。マークの形 (1/2)k²−(3/2)k+2 は k=2, 3 で M₂=1, M₃=2 を代入して係数を逆算・検算できる。",
+      "alt_solutions": [
+       "k=2, 3, 4 の具体値(M₂=1, M₃=2, M₄=4)から2次式の係数を連立して決める"
+      ],
+      "focus_points": [
+       "「初めて現れる項」=群の先頭",
+       "Mₖ, Nₖ を k の2次式で表す",
+       "a₁₀₄ は N₁₄=91 と N₁₅=105 の間"
+      ],
+      "thought_process": "群数列では「各群の末尾の番号 Nₖ」を先に出す → N_k=1+2+…+(k−1)=k(k−1)/2。先頭は前の群の末尾+1 だから Mₖ=N_{k−1}+1 とすれば計算1回。第104項 → N₁₄=91<104≦N₁₅=105 から分母15 の群の 104−91=13 番目 → 13/15。",
+      "why_formula": "先頭 Mₖ を直接数えるより末尾 Nₖ=三角数 → Mₖ=N_{k−1}+1 の方が計算が少ない。",
+      "formula_triggers": [
+       "群の「初めて」「最後」の番号 → 三角数",
+       "第 n 項の位置 → 末尾の番号ではさむ"
+      ],
+      "guidance_intent": "群の先頭・末尾の番号の一般式を作らせ、第104項の位置を特定させる。",
+      "use_previous": "(1) の累積項数の数え方を一般化する。",
+      "skippable_calc": [
+       "Mₖ は N_{k−1}+1 で展開を最小限に",
+       "a₁₀₄ は N₁₅=105 の1つ前と見て位置を数え直さない"
+      ],
+      "unnecessary_values": [
+       "各群の項の値"
+      ],
+      "choice_methods": [
+       "選択肢なし"
+      ],
+      "time_tips": [
+       {
+        "tip": "104 は N₁₅=105 の1つ前と即答",
+        "conditions": "N₁₅ が 104 のすぐ上にあるとき",
+        "exceptions": "近くないときは N₁₄ からの差で数える",
+        "risk": "a₁₀₄ を 14/15(105項目)とする"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "セソ/タチ",
+        "wrong": "14/15",
+        "thinking": "104項目を 105項目(群の末尾)と取り違える"
+       },
+       {
+        "mark": "オ〜ケ",
+        "wrong": "Mₖ=(1/2)k²−(1/2)k+1",
+        "thinking": "N_{k−1} の k を k−1 に置き換えるときに展開を誤る"
+       },
+       {
+        "mark": "コ〜ス",
+        "wrong": "Nₖ=k(k+1)/2",
+        "thinking": "群の項数を k−1 でなく k と数える"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "群の先頭・末尾の定義の取り違え",
+        "category": "公式の意味の理解不足"
+       },
+       {
+        "cause": "2次式の展開ミス",
+        "category": "計算能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "1項ずつ104まで数える"
+      ],
+      "skills_needed": [
+       "seq-s8",
+       "seq-s2"
+      ],
+      "recommended_time": {
+       "sec": 240,
+       "reason": "Nₖ 60秒、Mₖ 90秒、a₁₀₄ 90秒"
+      },
+      "skip_criteria": "Nₖ が出れば連鎖で解ける。Mₖ で詰まったら k=2, 3 の具体値から係数を逆算。",
+      "application": "「第 n 項が第何群の何番目か」は末尾の番号ではさむのが定石。",
+      "similar_patterns": [
+       "seq-s8 群数列は群の末尾の番号で位置決め"
+      ],
+      "diagnosis_method": "(A)「1+2+…+14」(三角数だけ)(B)「N₁₄<104≦N₁₅ のとき第104項は群の何番目か」(位置の特定)を別々に出す。Aで誤る→計算能力の不足。Bで誤る→公式の意味の理解不足。",
+      "mastery_check_ideas": [
+       "【初見】第200項。N₂₀=190, N₂₁=210 → 分母21 の10番目=10/21。python で全列挙して第200項=10/21 を確認済み"
+      ]
+     },
+     "strategy_tags": [
+      "誘導利用",
+      "逆算",
+      "計算省略"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表で オ〜タチ 一致。数列は 1/2, 1/3, 2/3, 1/4, 2/4, 3/4, 1/5, … (分母の小さい順、同じ分母なら分子の小さい順)として再構成。"
+     }
+    },
+    {
+     "id": "IIB_2016_本試_D3_Q3",
+     "marks": [
+      "ツ",
+      "テ",
+      "ト",
+      "ナ",
+      "ニ",
+      "ヌ",
+      "ネ",
+      "ノ",
+      "ハヒフ",
+      "ヘホ"
+     ],
+     "answers": {
+      "ツテトナ": "1,2,1,2",
+      "ニヌネノ": "1,4,1,4",
+      "ハヒフ/ヘホ": "507/10"
+     },
+     "points": 7,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2016年度 センター試験 数学Ⅱ・数学B 本試験(旧課程) 第3問(3)ツ〜ヘホ(群の和と第103項までの和)",
+      "unit": "IIBC.sequence",
+      "related_units": [],
+      "prerequisites": [
+       "群内の平均",
+       "等差数列の和=項数×平均",
+       "Σ の公式"
+      ],
+      "formulas": [
+       "群の和=(1+2+…+(k−1))/k=(k−1)/2",
+       "第 Nₖ 項までの和=k(k−1)/4"
+      ],
+      "theorems": [],
+      "difficulty": "B標準",
+      "standard_solution": "分母 k の群の和=(1+2+…+(k−1))/k=(k−1)/2=(1/2)k−1/2(ツ/テ/ト/ナ=1/2, 1/2)。第 Nₖ 項までの和=Σ_{j=2}^{k}(j−1)/2=k(k−1)/4=(1/4)k²−(1/4)k(ニ/ヌ/ネ/ノ=1/4, 1/4)。第103項まで=N₁₄ 項までの和+分母15 の群の最初の 12 項の和=14·13/4+(1+2+…+12)/15=91/2+78/15=91/2+26/5=507/10(ハヒフ/ヘホ=507/10)。",
+      "efficient_solution": "群内の平均が常に 1/2 なので「群の和=項数×1/2」。第 Nₖ 項までの和=Nₖ×1/2=k(k−1)/4 と Σ を使わずに出せる。端数の12項も平均×項数 78/15。",
+      "alt_solutions": [
+       "Σ の公式で群の和を足し上げる"
+      ],
+      "focus_points": [
+       "群内の分子 1〜k−1 が対称で平均 1/2",
+       "第103項(104 ではなく)までの和",
+       "端数は分母15 の12項"
+      ],
+      "thought_process": "群の和は「分子の和/分母」。分子 1〜k−1 の和は k(k−1)/2、分母 k で割ると (k−1)/2 → つまり平均が 1/2。これを足し上げて Σ_{j=2}^k (j−1)/2=k(k−1)/4(「Nₖ×1/2」とも見える)。第103項までは N₁₄=91 項まで(k=14 を代入)+ 分母15 の12項(103−91=12)。",
+      "why_formula": "平均が 1/2 と気づけば Σ の計算が不要。群数列の和は「平均×項数」が時短の定番。",
+      "formula_triggers": [
+       "群内が等差で対称 → 平均×項数",
+       "端数が出る → 群の途中までの和に分ける"
+      ],
+      "guidance_intent": "群の和の積み上げと端数処理。",
+      "use_previous": "(2) の N₁₄=91 と a₁₀₄=13/15 から、第103項は 12/15 と分かり端数が分母15 の12項と決まる。",
+      "skippable_calc": [
+       "第 Nₖ 項までの和は Nₖ/2 と暗算",
+       "端数は平均×項数で一括"
+      ],
+      "unnecessary_values": [
+       "各項の約分"
+      ],
+      "choice_methods": [
+       "選択肢なし"
+      ],
+      "time_tips": [
+       {
+        "tip": "第 Nₖ 項までの和は Nₖ×(1/2)",
+        "conditions": "各群の平均が 1/2 のとき",
+        "exceptions": "分子が 1 から始まらない・対称でないときは使えない",
+        "risk": "104項まで足して余計な 13/15 を入れる"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ハヒフ/ヘホ",
+        "wrong": "104項までの和",
+        "thinking": "上端(103)を 104 にして 13/15 を余計に足す"
+       },
+       {
+        "mark": "ヘホ",
+        "wrong": "15 など",
+        "thinking": "78/15 の通分ミス(26/5 の約分)"
+       },
+       {
+        "mark": "ニヌネノ",
+        "wrong": "Σ の下端を j=1",
+        "thinking": "群の項数 0 の j=1 を含めて係数がずれる"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "上端(103か104か)の見落とし",
+        "category": "条件整理能力の不足"
+       },
+       {
+        "cause": "通分・約分の計算ミス",
+        "category": "計算能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "各項を足し上げる"
+      ],
+      "skills_needed": [
+       "seq-s10",
+       "seq-s8"
+      ],
+      "recommended_time": {
+       "sec": 240,
+       "reason": "群の和60秒、Σ 90秒、端数90秒"
+      },
+      "skip_criteria": "ツ〜ノ は平均 1/2 に気づけば1分。ハ〜ホ は端数処理で時間がかかるなら最後に回す。",
+      "application": "「群内の平均×項数」は群数列・等差数列の和の時短の定番。",
+      "similar_patterns": [
+       "seq-s10 項数が奇数の和は「項数×中央項」"
+      ],
+      "diagnosis_method": "(A)「分母 k の群の和」(群の和だけ)(B)「第103項までの和の分け方」(端数処理)を別々に出す。Aで誤る→基礎知識不足。Bで誤る→条件整理能力の不足。",
+      "mastery_check_ideas": [
+       "【初見】第50項までの和。N₁₀=45 項までの和=45/2、端数 5 項(1/11〜5/11)=15/11 → 45/2+15/11=525/22。python で Fraction により 525/22 を確認済み"
+      ]
+     },
+     "strategy_tags": [
+      "対称性",
+      "誘導利用",
+      "計算省略"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表で ツ〜ヘホ 一致。数列は 1/2, 1/3, 2/3, 1/4, 2/4, 3/4, 1/5, … (分母の小さい順、同じ分母なら分子の小さい順)として再構成。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "IIB_2016_本試_D4",
+   "no": 4,
+   "sub": null,
+   "title": "空間ベクトル:四面体上の2点間の距離の最小と三角形の面積(新課程では数学C)",
+   "units": [
+    "IIBC.vector"
+   ],
+   "points": 20,
+   "recommended_time_sec": 720,
+   "structure": {
+    "dependencies": [
+     {
+      "from": "Q1",
+      "to": "Q2",
+      "kind": "値",
+      "note": "Q1 の s=1/3, t=1/2, |PQ|=√2 を Q2 の垂直・面積に使う"
+     }
+    ],
+    "independent": [],
+    "solvable_without_prev": [
+     "Q1"
+    ],
+    "recovery": [
+     {
+      "at": "Q2",
+      "how": "Q1 の s=1/3, t=1/2 が出ていなくても、Q が BC の中点・OA⊥PQ(共通垂線)の条件から s=1/3 を内積0から逆算できる"
+     }
+    ],
+    "high_value": [
+     "Q1"
+    ],
+    "low_efficiency": [
+     "Q2 のチ〜ヌ(重心の性質を知らないと時間がかかる)"
+    ],
+    "solve_order": [
+     "Q1(ア・イ)",
+     "Q1",
+     "Q2"
+    ],
+    "chain_risk": "Q1 の s, t を誤ると Q2 の垂直判定・面積が全滅する。Q1 の最小値の検算(ス=0)が自己チェックになる。"
+   },
+   "questions": [
+    {
+     "id": "IIB_2016_本試_D4_Q1",
+     "marks": [
+      "ア",
+      "イ",
+      "ウ",
+      "エ",
+      "オ",
+      "カ",
+      "キ",
+      "ク",
+      "ケ",
+      "コ",
+      "サ",
+      "シ"
+     ],
+     "answers": {
+      "ア": "3",
+      "イ": "2",
+      "ウエ": "3, 1",
+      "オカ": "2, 1",
+      "キ": "2",
+      "クケ": "1, 3",
+      "コサ": "1, 2",
+      "シ": "2"
+     },
+     "points": 10,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2016年度 センター試験 数学Ⅱ・数学B 本試験(旧課程) 第4問 ア〜シ(|PQ| の最小)",
+      "unit": "IIBC.vector",
+      "related_units": [
+       "IIBC.differential"
+      ],
+      "prerequisites": [
+       "内積 a·b=|a||b|cosθ",
+       "|v|²=v·v の展開",
+       "2変数の平方完成"
+      ],
+      "formulas": [
+       "a·b=a·c=3, b·c=2",
+       "|PQ|²=(3s−1)²+(2t−1)²+2"
+      ],
+      "theorems": [],
+      "difficulty": "B標準",
+      "standard_solution": "a·b=3·2·cos60°=3、a·c=3(ア=3)、b·c=2·2·cos60°=2(イ=2)。PQ=OQ−OP=(1−t)b+tc−sa。|PQ|²=|(1−t)b+tc|²−2s a·{(1−t)b+tc}+9s²=4(1−t)²+4t²+4t(1−t)−6s+9s²=4t²−4t+4+9s²−6s=(3s−1)²+(2t−1)²+2(ウエ=3,1、オカ=2,1、キ=2)。s=1/3, t=1/2(ク/ケ=1/3、コ/サ=1/2)で最小、|PQ|=√2(シ=2)。",
+      "efficient_solution": "a·b=a·c なので、−2s a·{(1−t)b+tc} は t が消えて −6s(交差項 st が消える)。s の式と t の式に分離できるので、展開の半分が不要。",
+      "alt_solutions": [
+       "共通垂線の条件: PQ⊥OA かつ PQ⊥BC の2式を連立して s, t を出す(最小値は後から計算)",
+       "成分座標を置く(重い)"
+      ],
+      "focus_points": [
+       "a·b=a·c=3(OA と OB, OC のなす角がともに 60°)",
+       "|OB|=|OC|(だから b·c の項が簡単)",
+       "OP=sa, OQ=(1−t)b+tc で s, t が独立"
+      ],
+      "thought_process": "距離 |PQ| の最小 → |PQ|² を s, t の2変数で表す → 内積の展開。a·b と a·c が同じ値 3 なので、s と t の交差項 st が消える → s だけの式 9s²−6s と t だけの式 4t²−4t+4 に分離できる → それぞれ平方完成して (3s−1)²+(2t−1)²+2。最小は s=1/3, t=1/2 で |PQ|=√2。",
+      "why_formula": "2変数の最小は、独立な2つの平方式の和に分離できれば平方完成で一発。共通垂線の連立でも解けるが、マークの形(3s−1)²+(2t−1)²+2 は平方完成を前提にしている。",
+      "formula_triggers": [
+       "距離の最小 → |PQ|² を内積で展開",
+       "a·b=a·c と対称な内積 → 交差項が消える",
+       "2変数の2次式 → それぞれ平方完成"
+      ],
+      "guidance_intent": "2変数関数の最小を「独立な2つの平方式の和」に分離させる。",
+      "use_previous": "なし(大問の出発点)。s=1/3, t=1/2(Q は BC の中点)が次の問の前提。",
+      "skippable_calc": [
+       "−2s{(1−t)a·b+t a·c}=−2s·3=−6s と一括で処理",
+       "|(1−t)b+tc|² は 4(1−t)²+4t²+2·2t(1−t)(b·c=2 の2倍で 4t(1−t))"
+      ],
+      "unnecessary_values": [
+       "P, Q の座標",
+       "OA, BC の方向ベクトルの垂直性(次の問)"
+      ],
+      "choice_methods": [
+       "選択肢なし(数値マーク)"
+      ],
+      "time_tips": [
+       {
+        "tip": "交差項が消えると見抜いて s と t の式に分離する",
+        "conditions": "a·b=a·c のように係数が等しいとき",
+        "exceptions": "a·b≠a·c のときは st の項が残るので別処理",
+        "risk": "展開を省略して内積の値を取り違える"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ア",
+        "wrong": "6",
+        "thinking": "cos60° を掛け忘れて a·c=6"
+       },
+       {
+        "mark": "シ",
+        "wrong": "2",
+        "thinking": "最小値 2 を |PQ| として √ を付け忘れる(|PQ|²=2)"
+       },
+       {
+        "mark": "ウ,エ",
+        "wrong": "ウ=3, エ=1 でなく 9(s−1/3)²",
+        "thinking": "(3s−1)² を 9(s−1/3)² と書きマーク形式に合わない"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "内積の係数計算ミス(cos60°)",
+        "category": "計算能力の不足"
+       },
+       {
+        "cause": "|PQ|² と |PQ| の混同",
+        "category": "問題文の読解不足"
+       },
+       {
+        "cause": "平方完成の形をマーク形式に合わせない",
+        "category": "誘導への対応力不足"
+       }
+      ],
+      "inefficient_correct": [
+       "成分座標を置いて全展開"
+      ],
+      "skills_needed": [
+       "vec-s2",
+       "vec-s4"
+      ],
+      "recommended_time": {
+       "sec": 330,
+       "reason": "内積60秒、展開120秒、平方完成90秒、検算60秒"
+      },
+      "skip_criteria": "ア・イ は30秒で取る。展開で4分を超えたら (3s−1)²+(2t−1)²+2 を信じて s=1/3, t=1/2 を先にマークし次へ。",
+      "application": "ねじれの位置にある2線分の距離の最小は2変数の平方完成または共通垂線。内積条件が対称なとき交差項が消える。",
+      "similar_patterns": [
+       "vec-s4 直線上の点との最短距離は垂直条件",
+       "vec-s15 ねじれの位置の2直線の距離は共通垂線"
+      ],
+      "diagnosis_method": "(A)「a·b, a·c, b·c の値」(内積だけ)(B)「|(1−t)b+tc|²」(展開だけ)(C)平方完成だけを別々に出す。Aで誤る→公式の暗記不足。Bで誤る→計算能力の不足。Cで誤る→計算能力の不足。",
+      "mastery_check_ideas": [
+       "【初見】|OA|=4, |OB|=|OC|=2, 各辺のなす角 60° で |PQ| の最小。a·b=a·c=4, b·c=2 → |PQ|²=16s²−8s+4t²−4t+4=(4s−1)²+(2t−1)²+2 → 最小 √2(s=1/4, t=1/2)。python で数値最小化して √2 を確認済み"
+      ]
+     },
+     "strategy_tags": [
+      "対称性",
+      "計算省略",
+      "公式選択"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表で ア〜シ 一致。空間ベクトルは新課程では数学C。四面体 OABC、|OA|=3, |OB|=|OC|=2, ∠AOB=∠BOC=∠COA=60°、a=OA, b=OB, c=OC、OP=s·a(P は OA 上)、OQ=(1−t)b+tc(Q は BC 上)"
+     }
+    },
+    {
+     "id": "IIB_2016_本試_D4_Q2",
+     "marks": [
+      "ス",
+      "セ",
+      "ソ",
+      "タ",
+      "チ",
+      "ツ",
+      "テ",
+      "ト",
+      "ナ",
+      "ニ",
+      "ヌ"
+     ],
+     "answers": {
+      "ス": "0",
+      "セソ": "90",
+      "タ": "2",
+      "チツテト": "1,3,2,3",
+      "ナ": "2",
+      "ニヌ": "2, 3"
+     },
+     "points": 10,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2016年度 センター試験 数学Ⅱ・数学B 本試験(旧課程) 第4問 ス〜ヌ(△GPQ の面積)",
+      "unit": "IIBC.vector",
+      "related_units": [],
+      "prerequisites": [
+       "内積0 ⇔ 垂直",
+       "重心 OG=(a+b+c)/3",
+       "中線と重心の 2:1",
+       "頂点を共有し底辺が一直線上の三角形の面積比=底辺の比"
+      ],
+      "formulas": [
+       "OA·PQ=0",
+       "△GPQ=(1/3)△APQ=√2/3"
+      ],
+      "theorems": [
+       "重心は中線を 2:1 に内分"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "s=1/3, t=1/2 のとき PQ=(1/2)b+(1/2)c−(1/3)a。OA·PQ=a·PQ=(1/2)(3)+(1/2)(3)−(1/3)(9)=3−3=0(ス=0)→ ∠APQ=90°(セソ=90)。AP=3−1=2、PQ=√2 → △APQ=(1/2)·2·√2=√2(タ=2)。OG=(a+b+c)/3=(1/3)a+(2/3)OQ(OQ=(b+c)/2)(チ/ツ=1/3、テ/ト=2/3)→ G は AQ を 2:1 に内分(ナ=2)。△GPQ=(1/3)△APQ=√2/3(ニ/ヌ=2/3)。",
+      "efficient_solution": "重心の位置は「中線を頂点側から 2:1」で計算不要。△GPQ は △APQ の 1/3(GQ:AQ=1:3)だけで出す。",
+      "alt_solutions": [
+       "G の座標を求めて △GPQ を直接計算"
+      ],
+      "focus_points": [
+       "OA·PQ=0 (垂直)",
+       "Q が BC の中点(t=1/2)",
+       "G は △ABC の重心で AQ 上"
+      ],
+      "thought_process": "最小のときの PQ が OA に垂直か?(共通垂線なら垂直)→ OA·PQ を内積で計算 → 0 なので ∠APQ=90°、直角三角形 APQ の面積は (1/2)AP·PQ=√2。Q は BC の中点だから AQ は △ABC の中線、重心 G は AQ を 2:1 に内分(GQ=AQ/3)。△GPQ と △APQ は P を共有し底辺 GQ, AQ が一直線上 → 面積比 1:3。",
+      "why_formula": "G の座標を求めて面積を計算するより、重心の性質と面積比の方が計算がほとんど不要。",
+      "formula_triggers": [
+       "最小のときの垂直性 → 内積0",
+       "重心 → 中線を 2:1",
+       "底辺が同一直線上の三角形 → 面積比=底辺比"
+      ],
+      "guidance_intent": "共通垂線であることの確認と、重心の位置から面積比を使わせる。",
+      "use_previous": "(1) の s=1/3, t=1/2 と |PQ|=√2 をそのまま使う。",
+      "skippable_calc": [
+       "G や PG の長さは求めない"
+      ],
+      "unnecessary_values": [
+       "|OG|, |PG|"
+      ],
+      "choice_methods": [
+       "選択肢なし"
+      ],
+      "time_tips": [
+       {
+        "tip": "△GPQ=△APQ の 1/3 と面積比で出す",
+        "conditions": "G が AQ 上で GQ:AQ=1:3 と分かっているとき",
+        "exceptions": "頂点を共有しない三角形では使えない",
+        "risk": "2:1 を 1:2 と逆にして 2/3 倍にする"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "タ",
+        "wrong": "√2/2",
+        "thinking": "AP を OP=1 と取り違えて △APQ=(1/2)·1·√2"
+       },
+       {
+        "mark": "ニ/ヌ",
+        "wrong": "2√2/3",
+        "thinking": "重心を 1:2 に内分と取り違えて 2/3 倍にする"
+       },
+       {
+        "mark": "チ/ツ",
+        "wrong": "2/3, 1/3 など",
+        "thinking": "OG の係数 a の 1/3 と OQ の 2/3 を逆にする"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "重心の内分比の知識不足",
+        "category": "基礎知識不足"
+       },
+       {
+        "cause": "AP を OP と取り違え",
+        "category": "問題文の読解不足"
+       }
+      ],
+      "inefficient_correct": [
+       "成分座標を置いて面積を計算"
+      ],
+      "skills_needed": [
+       "vec-s2",
+       "vec-s8"
+      ],
+      "recommended_time": {
+       "sec": 270,
+       "reason": "垂直 60秒、△APQ 90秒、重心と面積比 120秒"
+      },
+      "skip_criteria": "ス・セソ・タ は (1) の値があれば1分。チ〜ヌ は重心の性質で即答。",
+      "application": "「重心は中線を 2:1」と「頂点共有で底辺が一直線 → 面積比=底辺比」は面積比問題の汎用。",
+      "similar_patterns": [
+       "vec-s8 三角形の面積は内積の公式で"
+      ],
+      "diagnosis_method": "(A)「OA·PQ を計算せよ」(内積だけ)(B)「重心 G は AQ をどう内分するか」(知識だけ)を別々に出す。Aで誤る→計算能力の不足。Bで誤る→基礎知識不足。",
+      "mastery_check_ideas": [
+       "【初見】|OA|=4 の変形(前問の mastery と同条件)で s=1/4, t=1/2。AP=3, PQ=√2 → △APQ=3√2/2、△GPQ=√2/2。python で numpy により G, P, Q を作り面積 0.7071 を確認済み"
+      ]
+     },
+     "strategy_tags": [
+      "誘導利用",
+      "図形的処理",
+      "計算省略"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表で ス〜ヌ 一致。空間ベクトルは新課程では数学C。四面体 OABC、|OA|=3, |OB|=|OC|=2, ∠AOB=∠BOC=∠COA=60°、a=OA, b=OB, c=OC、OP=s·a(P は OA 上)、OQ=(1−t)b+tc(Q は BC 上)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "IIB_2016_本試_D5",
+   "no": 5,
+   "sub": null,
+   "title": "確率分布と統計的な推測:二項分布・1次変換・正規近似・母比率の推定(新課程では数学B)",
+   "units": [
+    "IIBC.statistics"
+   ],
+   "points": 20,
+   "recommended_time_sec": 660,
+   "structure": {
+    "dependencies": [
+     {
+      "from": "Q1",
+      "to": "Q2",
+      "kind": "発想",
+      "note": "Q1 の X=−2, 2, 6(Y=0,1,2)から X=4Y−n を導く"
+     },
+     {
+      "from": "Q2",
+      "to": "Q3",
+      "kind": "式",
+      "note": "Q2 の X=4Y−n と E(Y), V(Y) を Q3 の標準化に使う"
+     },
+     {
+      "from": "Q2",
+      "to": "Q4",
+      "kind": "式",
+      "note": "Q2 の X=4Y−n で X=1440 から Y=960 を出す"
+     }
+    ],
+    "independent": [
+     "Q1"
+    ],
+    "solvable_without_prev": [
+     "Q1"
+    ],
+    "recovery": [
+     {
+      "at": "Q3",
+      "how": "Q2 の X=4Y−n を落としても、X を Y の条件に直す部分は「+3 が Y 回、−1 が n−Y 回」から自力で立式できる"
+     }
+    ],
+    "high_value": [
+     "Q3",
+     "Q4"
+    ],
+    "low_efficiency": [],
+    "solve_order": [
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4"
+    ],
+    "chain_risk": "Q2 の X=4Y−n を誤ると Q3 の Y≧330 と Q4 の Y=960 の両方が連鎖して落ちる。"
+   },
+   "questions": [
+    {
+     "id": "IIB_2016_本試_D5_Q1",
+     "marks": [
+      "アイ",
+      "ウ",
+      "エ",
+      "オ",
+      "カ",
+      "キ"
+     ],
+     "answers": {
+      "X": "−2, 2, 6",
+      "確率": "4/9, 4/9, 1/9"
+     },
+     "points": 4,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2016年度 センター試験 数学Ⅱ・数学B 本試験(旧課程) 第5問(1)ア〜キ(n=2 の X の分布、p=1/3)",
+      "unit": "IIBC.statistics",
+      "related_units": [],
+      "prerequisites": [
+       "反復試行の確率 ₙCᵣ pʳ(1−p)ⁿ⁻ʳ",
+       "確率変数の分布(値と確率の対応表)"
+      ],
+      "formulas": [
+       "P(Y=r)=ₙCᵣ pʳ(1−p)ⁿ⁻ʳ"
+      ],
+      "theorems": [],
+      "difficulty": "A基本",
+      "standard_solution": "n=2, p=1/3。Y=0, 1, 2 のとき X=−1·2=−2、3−1=2、3+3=6(アイ=−2, 2, ウ=6)。確率は (2/3)²=4/9、2·(1/3)(2/3)=4/9、(1/3)²=1/9(エ/オ=4/9, カ=4, キ=1)。",
+      "efficient_solution": "和が 1(4/9+4/9+1/9=1)で検算。",
+      "alt_solutions": [
+       "樹形図(4通り)"
+      ],
+      "focus_points": [
+       "p=1/3 の設定(OCRで脱落、4/9, 4/9, 1/9 と整合するのは p=1/3)",
+       "X が負の値になる(−2)"
+      ],
+      "thought_process": "1回ごとに +3 か −1。2回の結果は(正,正)=6、(正,負)(負,正)=2、(負,負)=−2。正の向きの回数 Y と X の対応表を作る。確率は二項分布 Y~B(2,1/3)。",
+      "why_formula": "Y(正の回数)ごとに X が決まるので、Y の二項分布で確率を出すのが速い。",
+      "formula_triggers": [
+       "回数ごとに確率が決まる → 反復試行(二項分布)"
+      ],
+      "guidance_intent": "X と Y の対応を具体例で確認させ、(2) の X=4Y−n につなげる。",
+      "use_previous": "なし(大問の出発点)。X=−2, 2, 6 の対応が (2) の関係式の伏線。",
+      "skippable_calc": [
+       "確率の和が 1 で検算"
+      ],
+      "unnecessary_values": [
+       "p の値以外の設定"
+      ],
+      "choice_methods": [
+       "選択肢なし"
+      ],
+      "time_tips": [
+       {
+        "tip": "確率の和=1 で検算",
+        "conditions": "確率の表を埋めるとき",
+        "exceptions": "和が1にならなければ必ずどこかが誤り",
+        "risk": "検算せずに進める"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "エ/オ",
+        "wrong": "2/9(2p(1−p) の 2 忘れ)",
+        "thinking": "二項係数 ₂C₁=2 を忘れる"
+       },
+       {
+        "mark": "アイ",
+        "wrong": "−1",
+        "thinking": "2回とも負の座標を −1 とする"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "二項係数の落とし",
+        "category": "計算能力の不足"
+       },
+       {
+        "cause": "X の値の対応(−1を2回)の取り違え",
+        "category": "問題文の読解不足"
+       }
+      ],
+      "inefficient_correct": [
+       "樹形図で4通りを全部書く"
+      ],
+      "skills_needed": [
+       "stat-s2"
+      ],
+      "recommended_time": {
+       "sec": 100,
+       "reason": "対応表と確率で1分40秒"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "反復試行は二項分布の基礎。",
+      "similar_patterns": [
+       "stat-s2 二項分布の平均と標準偏差"
+      ],
+      "diagnosis_method": "(A)「Y=0,1,2 のときの X の値」(対応だけ)(B)「二項分布の確率」(確率だけ)を別々に出す。Aで誤る→問題文の読解不足。Bで誤る→公式の暗記不足。",
+      "mastery_check_ideas": [
+       "【初見】n=3, p=1/3 のとき X=−3, 1, 5, 9 で確率 8/27, 12/27, 6/27, 1/27(和=1)。python で Fraction により和=1 を確認済み"
+      ]
+     },
+     "strategy_tags": [
+      "計算省略"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表で ア〜キ 一致(表のOCRは「2.2.6」で先頭の負号が欠落)。p=1/3 は正解の確率から逆算。"
+     }
+    },
+    {
+     "id": "IIB_2016_本試_D5_Q2",
+     "marks": [
+      "ク",
+      "ケ",
+      "コ",
+      "サ",
+      "シ",
+      "ス"
+     ],
+     "answers": {
+      "ク,ケ": "−, 4",
+      "コ": "0(np)",
+      "サ": "1(np(1−p))",
+      "シ": "9(4np−n)",
+      "ス": "8(16np(1−p))"
+     },
+     "points": 6,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2016年度 センター試験 数学Ⅱ・数学B 本試験(旧課程) 第5問(2)ク〜ス(X=4Y−n と平均・分散)",
+      "unit": "IIBC.statistics",
+      "related_units": [],
+      "prerequisites": [
+       "二項分布 B(n,p) の平均 np、分散 np(1−p)",
+       "E(aY+b)=aE(Y)+b",
+       "V(aY+b)=a²V(Y)"
+      ],
+      "formulas": [
+       "X=3Y−(n−Y)=4Y−n",
+       "E(X)=4np−n",
+       "V(X)=16np(1−p)"
+      ],
+      "theorems": [],
+      "difficulty": "B標準",
+      "standard_solution": "正の向きが Y 回、負の向きが n−Y 回 → X=3Y−(n−Y)=−n+4Y(ク=−, ケ=4)。E(Y)=np(コ=⓪)、V(Y)=np(1−p)(サ=①)。E(X)=4E(Y)−n=4np−n(シ=⑨)、V(X)=16V(Y)=16np(1−p)(ス=⑧)。",
+      "efficient_solution": "選択肢の式を見て、E は 4np−n、V は 16np(1−p) と「a 倍・a² 倍」で選ぶ。(1) で X=−2, 2, 6(Y=0, 1, 2)を X=4Y−2 に代入して検算。",
+      "alt_solutions": [
+       "X の分布を n=2 の表で直接作って確認"
+      ],
+      "focus_points": [
+       "X を Y の1次式で表す",
+       "Y は二項分布",
+       "選択肢が np, np(1−p), 4np−n, 16np(1−p) など"
+      ],
+      "thought_process": "「正の向きの回数 Y」が二項分布 → X を Y で表したい。+3 が Y 回、−1 が n−Y 回 → X=3Y−(n−Y)=4Y−n。1次変換 aY+b なら E(X)=aE(Y)+b、V(X)=a²V(Y)。(1) の n=2 で検算。",
+      "why_formula": "X のまま二項分布ではないので、Y を介して公式にのせるのが最短。",
+      "formula_triggers": [
+       "X が Y の1次式 → 平均は a 倍+b、分散は a² 倍",
+       "Y が二項分布 → np, np(1−p)"
+      ],
+      "guidance_intent": "1次変換による平均・分散の変化(分散は a² 倍、定数は消える)の確認。",
+      "use_previous": "(1) の X=−2, 2, 6(Y=0, 1, 2)で X=4Y−2 を検算できる。",
+      "skippable_calc": [
+       "分散に定数項 −n は関係ない"
+      ],
+      "unnecessary_values": [
+       "確率の具体値"
+      ],
+      "choice_methods": [
+       "選択肢の式から E(X)=4np−n、V(X)=16np(1−p) を「a 倍・a² 倍」だけで選ぶ"
+      ],
+      "time_tips": [
+       {
+        "tip": "分散は a² 倍、定数は無視",
+        "conditions": "X=aY+b の形のとき",
+        "exceptions": "独立でない和のときは共分散が必要",
+        "risk": "V(X)=4np(1−p) と 4 倍にする"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ス",
+        "wrong": "⑦(4np(1−p))",
+        "thinking": "V(aY+b)=a V(Y) と誤る"
+       },
+       {
+        "mark": "ス",
+        "wrong": "V(X) に −n を残す",
+        "thinking": "定数項の影響を分散に残す"
+       },
+       {
+        "mark": "ケ",
+        "wrong": "3",
+        "thinking": "X=3Y−(n−Y) の整理で 3−1=… を 2 としてしまう"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "分散の変換公式の暗記不足",
+        "category": "公式の暗記不足"
+       },
+       {
+        "cause": "X と Y の関係式の立式ミス",
+        "category": "立式能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "X の分布を全部書く"
+      ],
+      "skills_needed": [
+       "stat-s1",
+       "stat-s11"
+      ],
+      "recommended_time": {
+       "sec": 180,
+       "reason": "立式60秒、平均・分散2分"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "確率変数の1次変換は統計分野の定番(標準化 Z=(X−m)/σ もこの応用)。",
+      "similar_patterns": [
+       "stat-s1 aX+b の期待値・分散",
+       "stat-s11 Y=aX+b(n−X) の立式は「全員分+当たりの追加分」"
+      ],
+      "diagnosis_method": "(A)「X を Y と n で表せ」(立式だけ)(B)「V(4Y−n) を V(Y) で」(公式だけ)を別々に出す。Aで誤る→立式能力の不足。Bで誤る→公式の暗記不足。",
+      "mastery_check_ideas": [
+       "【初見】+5/−2 のとき X=5Y−2(n−Y)=7Y−2n、E(X)=7np−2n、V(X)=49np(1−p)。python で n=2 の分布から確認済み"
+      ]
+     },
+     "strategy_tags": [
+      "誘導利用",
+      "公式選択",
+      "選択肢活用"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表で ク〜ス 一致。選択肢番号の対応はOCR崩れだが正解番号と式が整合。"
+     }
+    },
+    {
+     "id": "IIB_2016_本試_D5_Q3",
+     "marks": [
+      "セソタ",
+      "チツ",
+      "テ",
+      "トナ",
+      "ニヌネ"
+     ],
+     "answers": {
+      "セソタ": "300",
+      "チツ": "15",
+      "テ,トナ": "2, 00",
+      "ニヌネ": "023"
+     },
+     "points": 5,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2016年度 センター試験 数学Ⅱ・数学B 本試験(旧課程) 第5問(3)セソタ〜ニヌネ(正規近似)",
+      "unit": "IIBC.statistics",
+      "related_units": [],
+      "prerequisites": [
+       "二項分布の正規近似 N(np, np(1−p))",
+       "標準化 Z=(Y−m)/σ",
+       "正規分布表"
+      ],
+      "formulas": [
+       "m=np=300",
+       "σ=√(np(1−p))=15",
+       "P(Z≧2.00)=0.5−0.4772=0.0228"
+      ],
+      "theorems": [],
+      "difficulty": "B標準",
+      "standard_solution": "n=1200, p=1/4 とする。E(Y)=300(セソタ=300)、σ=√(1200·1/4·3/4)=√225=15(チツ=15)。X≧120 ⇔ 4Y−1200≧120 ⇔ Y≧330 ⇔ (Y−300)/15≧2.00(テ/トナ=2.00)。P(Z≧2.00)=0.5−0.4772=0.0228≒0.023(ニヌネ=023)。",
+      "efficient_solution": "√(1200·3/16) を約分して √225 としてから根号を開く。X の条件は Y の条件に直す。",
+      "alt_solutions": [
+       "X のまま正規近似(平均 4np−n=0, 標準偏差 60)で z=2.00 も同じ"
+      ],
+      "focus_points": [
+       "X≧120 を Y の条件に直す",
+       "n=1200, p=1/4",
+       "正規分布表の読み取り(0〜z の面積)"
+      ],
+      "thought_process": "「X≧120 となる確率」→ 二項分布の正規近似 → X=4Y−n を使って Y≧330 に直す → 平均 300、標準偏差 15 → z=(330−300)/15=2.00 → 上側確率 0.5−0.4772=0.0228。",
+      "why_formula": "Y が二項分布なので Y で標準化するのが標準。X の分散を使ってもよいが係数が増える。",
+      "formula_triggers": [
+       "n が大きく二項分布 → 正規近似",
+       "X の条件を Y に直す"
+      ],
+      "guidance_intent": "二項分布の正規近似による確率計算の手順確認。",
+      "use_previous": "(2) の X=4Y−n と E(Y), V(Y) を使う。",
+      "skippable_calc": [
+       "分散は約分してから平方根"
+      ],
+      "unnecessary_values": [
+       "連続補正(問題が不要としている)"
+      ],
+      "choice_methods": [
+       "選択肢なし"
+      ],
+      "time_tips": [
+       {
+        "tip": "X のまま標準化せず Y に直す",
+        "conditions": "X=4Y−n の1次式で与えられているとき",
+        "exceptions": "X と Y の分布が複雑な関係のときは使えない",
+        "risk": "z の計算で X と Y の平均・標準偏差を混ぜる"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ニヌネ",
+        "wrong": "0.4772",
+        "thinking": "0.5 から引き忘れて表の値をそのまま答える"
+       },
+       {
+        "mark": "テ",
+        "wrong": "2.00 でなく 1.97 など",
+        "thinking": "X のまま標準化して z を誤る"
+       },
+       {
+        "mark": "ニヌネ",
+        "wrong": "022",
+        "thinking": "0.0228 の四捨五入ミス"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "0.5 から引く処理の知識不足",
+        "category": "基礎知識不足"
+       },
+       {
+        "cause": "X と Y の取り違え",
+        "category": "問題文の読解不足"
+       }
+      ],
+      "inefficient_correct": [
+       "二項分布の確率を直接計算"
+      ],
+      "skills_needed": [
+       "stat-s9",
+       "stat-s3"
+      ],
+      "recommended_time": {
+       "sec": 180,
+       "reason": "平均・標準偏差60秒、Z の導出60秒、表の読み60秒"
+      },
+      "skip_criteria": "飛ばさない。表の読み取りだけ慎重に。",
+      "application": "二項分布→正規近似→表は統計分野で毎年出る。",
+      "similar_patterns": [
+       "stat-s9 二項分布の正規近似で確率"
+      ],
+      "diagnosis_method": "(A)「np, √(np(1−p))」(平均と標準偏差だけ)(B)「P(Z≧2.00)」(表だけ)を別々に出す。Aで誤る→計算能力の不足。Bで誤る→基礎知識不足。",
+      "mastery_check_ideas": [
+       "【初見】n=400, p=1/2 で Y~B(n,p) の P(Y≧215)。m=200, σ=10, z=1.5, P=0.5−0.4332=0.0668。python で scipy 相当(math.erf)により 0.0668 を確認済み"
+      ]
+     },
+     "strategy_tags": [
+      "誘導利用",
+      "計算省略"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表で セソタ〜ニヌネ 一致。"
+     }
+    },
+    {
+     "id": "IIB_2016_本試_D5_Q4",
+     "marks": [
+      "ノハヒ",
+      "フヘホ"
+     ],
+     "answers": {
+      "ノハヒ": "380",
+      "フヘホ": "420"
+     },
+     "points": 5,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2016年度 センター試験 数学Ⅱ・数学B 本試験(旧課程) 第5問(4)ノハヒ〜フヘホ(母比率の信頼区間)",
+      "unit": "IIBC.statistics",
+      "related_units": [],
+      "prerequisites": [
+       "母比率の95%信頼区間 r±1.96√(r(1−r)/n)",
+       "標本比率 r=Y/n"
+      ],
+      "formulas": [
+       "r=960/2400=0.4",
+       "区間 0.4±1.96×0.01=[0.3804, 0.4196]"
+      ],
+      "theorems": [],
+      "difficulty": "B標準",
+      "standard_solution": "n=2400 回、X=1440 とする。4Y−2400=1440 → Y=960 → r=960/2400=0.4。√(0.4·0.6/2400)=√0.0001=0.01。0.4±1.96×0.01=0.4±0.0196 → 0.3804≦p≦0.4196 → ノハヒ=380(0.380)、フヘホ=420(0.420)(小数第3位に丸める)。",
+      "efficient_solution": "0.24/2400=0.0001 と即約分して √=0.01。X=1440 → Y=960 の変換だけ注意。",
+      "alt_solutions": [
+       "X のまま扱って p=(X+n)/(4n)=0.4 としても同じ"
+      ],
+      "focus_points": [
+       "X=1440 から Y を逆算(X=4Y−n)",
+       "母比率 p の信頼区間",
+       "1.96(95%)"
+      ],
+      "thought_process": "「p の信頼区間」→ 標本比率 r=Y/n が必要。X=1440 が与えられているので X=4Y−n から Y=(1440+2400)/4=960 → r=0.4。r(1−r)/n=0.24/2400=0.0001 → √=0.01 → 0.4±0.0196。",
+      "why_formula": "母比率の推定の定型公式にあてはめる。X と Y の取り違えを避けることだけが要点。",
+      "formula_triggers": [
+       "「信頼区間」「母比率」→ r±1.96√(r(1−r)/n)",
+       "X=…が与えられる → Y に変換"
+      ],
+      "guidance_intent": "母比率の推定の手順確認と、X から Y への変換の再確認。",
+      "use_previous": "(2) の X=4Y−n で X=1440 から Y=960 を出す。",
+      "skippable_calc": [
+       "0.24/2400=0.0001 を暗算"
+      ],
+      "unnecessary_values": [
+       "n=1200 の前問の値"
+      ],
+      "choice_methods": [
+       "選択肢なし"
+      ],
+      "time_tips": [
+       {
+        "tip": "r(1−r)/n の約分で平方根をきれいにする",
+        "conditions": "設計された数値(0.24/2400=0.0001)のとき",
+        "exceptions": "きれいにならないときは近似値を使う",
+        "risk": "1.96 と 2.58 の取り違え"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ノハヒ,フヘホ",
+        "wrong": "0.580〜0.620",
+        "thinking": "r=1440/2400=0.6 と X と Y を取り違える"
+       },
+       {
+        "mark": "ノハヒ",
+        "wrong": "2 倍で 0.3608",
+        "thinking": "1.96 の代わりに 2 や 2.58 を使う"
+       },
+       {
+        "mark": "フヘホ",
+        "wrong": "0.419",
+        "thinking": "丸めのミス(0.4196 → 0.420)"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "X と Y の取り違え",
+        "category": "問題文の読解不足"
+       },
+       {
+        "cause": "信頼区間の係数 1.96 の暗記不足",
+        "category": "公式の暗記不足"
+       }
+      ],
+      "inefficient_correct": [
+       "r を求めずに X の標準化から出す"
+      ],
+      "skills_needed": [
+       "stat-s6",
+       "stat-s4"
+      ],
+      "recommended_time": {
+       "sec": 150,
+       "reason": "Y の逆算 40秒、公式 80秒、丸め 30秒"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "母比率の推定の定型計算。",
+      "similar_patterns": [
+       "stat-s6 母比率の信頼区間"
+      ],
+      "diagnosis_method": "(A)「X=1440 のとき Y」(変換だけ)(B)「r=0.4, n=2400 の95%信頼区間」(公式だけ)を別々に出す。Aで誤る→立式能力の不足。Bで誤る→公式の暗記不足。",
+      "mastery_check_ideas": [
+       "【初見】n=600, r=0.4 の95%信頼区間。√(0.24/600)=0.02 → 0.4±0.0392=[0.3608, 0.4392]。python で √0.0004=0.02 を確認済み"
+      ]
+     },
+     "strategy_tags": [
+      "誘導利用",
+      "公式選択"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表で ノハヒ=380, フヘホ=420 一致。"
+     }
+    }
+   ]
+  }
+ ]
+}
