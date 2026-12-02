@@ -34,3 +34,4 @@ IA_2015〜2020 本試・追試(12), IIB_2015〜2020 本試・追試(12)
 - IIB_2017_本試 第2問: 問題文前半がOCR欠落。原本PDF(Drive fileId=1pULjMsZ_TAKyz3ERC4pUdZDf_9yD2yhQ)を画像で読めば確定できる。
 - 横断スキルの追加候補: X.read_definitions(定義式・記号の意味の読み取り。S(x)=∫ₐˣf なら S′=f など)。統合時に追加を検討。
 - 横断スキルの追加候補: X.number_conversion(分数・小数・根号の形の変換)、X.definition_reading(定義文・用語の読解)。X.read_definitions と統合を検討。
+- 横断スキルの追加候補: X.time_allocation(大問・小問ごとの時間の目安)、X.self_check(確率の和=1・小さい例での検算)。
