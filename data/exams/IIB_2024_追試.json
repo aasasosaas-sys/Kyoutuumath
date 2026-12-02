@@ -1,0 +1,2873 @@
+{
+ "schema_version": 1,
+ "exam_id": "IIB_2024_追試",
+ "source": {
+  "type": "past",
+  "year": 2024,
+  "subject": "IIB",
+  "session": "追試",
+  "curriculum": "旧",
+  "duplicate_of": null,
+  "drive_file_ids": [],
+  "average_score": null,
+  "average_score_note": "不明(追試験のため平均点は非公表)。選択問題は第3問〜第5問から2問(各20点)。drive_file_ids は既存分析ファイルに記載がなく未設定。"
+ },
+ "daimon": [
+  {
+   "id": "IIB_2024_追試_D1_1",
+   "no": 1,
+   "sub": "〔1〕",
+   "title": "指数・対数:底の変換公式の導出",
+   "units": [
+    "IIBC.exp_log"
+   ],
+   "points": 3,
+   "recommended_time_sec": 90,
+   "structure": {
+    "dependencies": [],
+    "independent": [
+     "Q1"
+    ],
+    "solvable_without_prev": [
+     "Q1"
+    ],
+    "recovery": [
+     {
+      "at": "Q1",
+      "how": "公式を覚えていれば導出(ア・イ)を読まずにウ=④だけを答え、ア・イは定義(x=3ᵗ)と両辺 log₂ の形から選ぶ"
+     }
+    ],
+    "high_value": [
+     "Q1(3点を1分で)"
+    ],
+    "low_efficiency": [],
+    "solve_order": [
+     "Q1"
+    ],
+    "chain_risk": "ここを誤ると〔2〕の底の変換が使えず12点が連鎖失点しやすい。ウの公式(log₃x=log₂x/log₂3)だけは必ず確実にする。"
+   },
+   "questions": [
+    {
+     "id": "IIB_2024_追試_D1_1_Q1",
+     "marks": [
+      "ア",
+      "イ",
+      "ウ"
+     ],
+     "answers": {
+      "ア": "2",
+      "イ": "2",
+      "ウ": "4"
+     },
+     "points": 3,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2024年度(令和6年度)大学入学共通テスト 数学Ⅱ・数学B 追試験(旧課程) 第1問〔1〕 ア〜ウ",
+      "unit": "IIBC.exp_log",
+      "related_units": [
+       "なし(この小問は単元内で完結)"
+      ],
+      "prerequisites": [
+       "対数の定義 log_a x=t ⇔ x=aᵗ",
+       "log_a Mʳ=r log_a M"
+      ],
+      "formulas": [
+       "log_a x=t ⇔ x=aᵗ",
+       "log₂(3ᵗ)=t log₂3",
+       "log₃x=log₂x/log₂3"
+      ],
+      "theorems": [
+       "対数の定義",
+       "底の変換公式"
+      ],
+      "difficulty": "A基本",
+      "standard_solution": "t=log₃x とおくと x=3ᵗ(ア=②)。両辺の log₂ をとり log₂x=t log₂3(イ=②)。t=log₂x/log₂3、すなわち log₃x=log₂x/log₂3(ウ=④)。",
+      "efficient_solution": "底の変換公式を覚えていれば ウ=④ を先に決め、ア・イは『t=log₃x ⇔ x=3ᵗ』『log₂ をとると指数が前に出る』の2つの定義だけ。1分以内。",
+      "alt_solutions": [
+       "最初から log₃x=log x/log 3 を公式として使う(導出不要なら)"
+      ],
+      "focus_points": [
+       "「t=log₃x とおく」→ 対数の定義で指数の形に",
+       "「両辺の log₂ をとる」→ 指数が係数になる",
+       "「log₂3」→ 底 2 への変換が目的"
+      ],
+      "thought_process": "底が3の対数を、底が2の対数で表したい。t=log₃x とおくと、定義より x=3ᵗ。これで x が指数の形になったので、底2の対数を両辺にとれば log₂x=t log₂3 と、t が前に出る。あとは t について解く。",
+      "why_formula": "底の変換公式を『知っているから使う』だけでなく、定義から導けるようにするための誘導。〔2〕で底が2と3の混在する式をそろえるときに使う。",
+      "formula_triggers": [
+       "「底の異なる対数が混在」→ 底の変換で1つの底にそろえる",
+       "「t=log_a x とおく」→ x=aᵗ"
+      ],
+      "guidance_intent": "底の変換公式をその場で導かせ、〔2〕の f(x)=log₂x+log₃x を log₂x と log₂3 だけで書く準備にする。",
+      "use_previous": "なし(第1問の最初)。結論 log₃x=log₂x/log₂3 は〔2〕で使う。",
+      "skippable_calc": [
+       "導出自体は1分以内。公式として覚えていれば読み飛ばす"
+      ],
+      "unnecessary_values": [
+       "x や t の具体値"
+      ],
+      "choice_methods": [
+       "ア: x=3ᵗ(指数の形)を選ぶ",
+       "イ: 両辺の log₂ をとった形 t log₂3 を選ぶ",
+       "ウ: 分子が log₂x、分母が log₂3 の選択肢を選ぶ"
+      ],
+      "time_tips": [
+       {
+        "tip": "導出を省略して公式を直接使う",
+        "conditions": "底の変換公式を暗記しているとき",
+        "exceptions": "公式を覚え間違えたまま使うと分子分母が逆になる",
+        "risk": "log₂3/log₂x の形になり〔2〕以降が全滅する"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ア",
+        "wrong": "⑤",
+        "thinking": "t=3ˣ と対数の定義の向きを逆にする"
+       },
+       {
+        "mark": "ウ",
+        "wrong": "⑤",
+        "thinking": "分子と分母を逆にして log₂3/log₂x とする"
+       },
+       {
+        "mark": "イ",
+        "wrong": "①",
+        "thinking": "t·log₂3 でなく log₂(t·3) としてしまう"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "対数の定義の向き(底と真数)を取り違える",
+        "category": "基礎知識不足"
+       },
+       {
+        "cause": "底の変換公式の分子分母を覚え間違える",
+        "category": "公式の暗記不足"
+       },
+       {
+        "cause": "両辺に log₂ をとる意味が分からない",
+        "category": "公式の意味の理解不足"
+       }
+      ],
+      "inefficient_correct": [
+       "公式を使わず log₃x の値を電卓代わりの近似で計算"
+      ],
+      "skills_needed": [
+       "explog-s1"
+      ],
+      "recommended_time": {
+       "sec": 90,
+       "reason": "3点で導出を問うだけ。第1問〔1〕を1分半。"
+      },
+      "skip_criteria": "飛ばさない。公式を覚えているなら選択肢は即決。",
+      "application": "底の変換公式は、底の異なる対数の和・積・比較の問題(〔2〕)、対数方程式、桁数計算の基礎。",
+      "similar_patterns": [
+       "IIB_2024_追試_D1_2_Q1",
+       "explog-s1 底の変換を暗算で"
+      ],
+      "diagnosis_method": "(A)『log₃x=t とおいたとき x を t で表せ』(定義の向きだけ)、(B)『x=3ᵗ の両辺の log₂ をとれ』(対数の性質だけ)、(C)『log₉27 を求めよ』(公式の運用だけ)を別々に出す。Aを誤れば『基礎知識不足』、Bを誤れば『公式の暗記不足』、Cを誤れば『公式選択能力の不足』。",
+      "mastery_check_ideas": [
+       "log₅x を log₂ で表せ。答え: log₂x/log₂5",
+       "log₉27 を求めよ。答え: 3/2",
+       "log₈32 を求めよ。答え: 5/3"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択",
+      "計算省略"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "公式正解表と一致(ア=②, イ=②, ウ=④)。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "IIB_2024_追試_D1_2",
+   "no": 1,
+   "sub": "〔2〕",
+   "title": "指数・対数:底の異なる対数の和と積の大小(対数不等式)",
+   "units": [
+    "IIBC.exp_log"
+   ],
+   "points": 12,
+   "recommended_time_sec": 540,
+   "structure": {
+    "dependencies": [
+     {
+      "from": "Q1",
+      "to": "Q2",
+      "kind": "式",
+      "note": "Q1 の f>g の範囲(1<x<6)を、Q2 で符号反転・逆数にして 1/6<x<1 とする"
+     }
+    ],
+    "independent": [],
+    "solvable_without_prev": [
+     "Q1"
+    ],
+    "recovery": [
+     {
+      "at": "Q2",
+      "how": "Q1 を落としても、F=−f, G=g の関係と X の符号反転から Q2 は独立に解ける。ただし A, B(Q1 のエ・オ)の形を自分で作る必要がある"
+     }
+    ],
+    "high_value": [
+     "Q1(7点)"
+    ],
+    "low_efficiency": [],
+    "solve_order": [
+     "Q1(ク・ケを自力で先に)",
+     "Q2"
+    ],
+    "chain_risk": "Q1 で A, B を誤ると Q2 の範囲も崩れる(連鎖12点)。Q1 の ク・ケ(1<x<6)は検算(x=2 で f>g か)で確認する。"
+   },
+   "questions": [
+    {
+     "id": "IIB_2024_追試_D1_2_Q1",
+     "marks": [
+      "エ",
+      "オ",
+      "カ",
+      "キ",
+      "ク",
+      "ケ"
+     ],
+     "answers": {
+      "エ": "a",
+      "オ": "5",
+      "カ": "0",
+      "キ": "8",
+      "ク": "1",
+      "ケ": "6"
+     },
+     "points": 7,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2024年度(令和6年度)大学入学共通テスト 数学Ⅱ・数学B 追試験(旧課程) 第1問〔2〕(1) エ〜ケ",
+      "unit": "IIBC.exp_log",
+      "related_units": [
+       "IIBC.expr_proof"
+      ],
+      "prerequisites": [
+       "底の変換 log₃x=log₂x/log₂3",
+       "X=log₂x とおく置き換え",
+       "2次不等式 X(BX−A)<0",
+       "log₂6=1+log₂3"
+      ],
+      "formulas": [
+       "f(x)=log₂x+log₃x=(1+1/log₂3)X",
+       "g(x)=log₂x·log₃x=(1/log₂3)X²"
+      ],
+      "theorems": [
+       "2次不等式の解法(X の符号に注意)"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "X=log₂x とおく。log₃x=X/log₂3 なので f(x)=X+X/log₂3=(1+1/log₂3)X=AX、A=1+1/log₂3(エ=ⓐ)。g(x)=X·X/log₂3=BX²、B=1/log₂3(オ=⑤)。f>g ⇔ AX>BX² ⇔ X(BX−A)<0。B>0 なので 0<X<A/B(カ=⓪)。A/B=(1+1/log₂3)log₂3=log₂3+1(キ=⑧)。X=log₂x より 0<log₂x<1+log₂3=log₂6 → 1<x<6(ク=1, ケ=6)。",
+      "efficient_solution": "A=(log₂3+1)/log₂3=log₂6/log₂3 と見ると A/B=log₂6 が一瞬で出る。選択肢が多いので、自分で A, B を作ってから探す。X=0 と X=A/B が境界、B>0 で上に凸でない2次不等式なので間が解、で十分。",
+      "alt_solutions": [
+       "g(x)−f(x)=BX²−AX の符号を見て、f>g は X が2つの零点 0, A/B の間、と図で確認"
+      ],
+      "focus_points": [
+       "「2 を底とする対数を用いて表す」→ 〔1〕の変換公式を使う",
+       "「f(x)>g(x)」→ f−g>0 を X の2次不等式に",
+       "選択肢が記号(ⓐⓑ)まで多い → 自分で式を作ってから探す"
+      ],
+      "thought_process": "『f(x)=log₂x+log₃x』と『g(x)=log₂x·log₃x』を比べる問題。log₃x が混ざっているので〔1〕で導いた log₃x=log₂x/log₂3 を使って底を2にそろえる。log₂x が共通なので X とおけば f=AX、g=BX² の形。f>g は X の2次不等式 AX>BX²。B>0 なので X(BX−A)<0 と因数分解し 0<X<A/B。A/B=(1+1/log₂3)·log₂3=log₂3+1=log₂6。X=log₂x より 1<x<6。",
+      "why_formula": "底が異なる対数の和・積は、底を1つにそろえて X=log₂x とおくと、2次式の大小比較に落とせる。他の方法(グラフを描く、数値を代入)では範囲の端が正確に出ない。",
+      "formula_triggers": [
+       "「底の異なる対数の和と積」→ 底をそろえて置き換え",
+       "f>g → f−g の符号 → 2次不等式",
+       "X(BX−A)<0 → 解は2つの零点の間(B>0)"
+      ],
+      "guidance_intent": "〔1〕の導出結果(底の変換)を使わせ、2つの式 f, g を共通の X で表させる。A/B=log₂3+1=log₂6 を見抜くと x<6 が一発で出る(キ・クケの選択肢の意味)。",
+      "use_previous": "〔1〕の log₃x=log₂x/log₂3 をそのまま使う。",
+      "skippable_calc": [
+       "f, g を x のまま扱わず X のみで表す",
+       "A/B=log₂6 を見抜けば、x の範囲 1<x<6 は計算不要"
+      ],
+      "unnecessary_values": [
+       "log₂3 の近似値(1.585)は不要。log₂6=1+log₂3 の関係だけ使う"
+      ],
+      "choice_methods": [
+       "エ・オ: 自分で A=1+1/log₂3, B=1/log₂3 を作ってから探す",
+       "カ: 0<X<A/B の形の選択肢",
+       "キ: log₂3+1 の選択肢(⑧)"
+      ],
+      "time_tips": [
+       {
+        "tip": "X(BX−A)<0 を解くとき、B>0 なら2つの零点の間と即決",
+        "conditions": "B=1/log₂3>0 が確認できるとき",
+        "exceptions": "B<0 の場合は不等号が逆になる",
+        "risk": "B の符号を確認せずに間と決めると、底が1より小さい対数のとき範囲が逆になる"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "カ",
+        "wrong": "X<A/B",
+        "thinking": "AX>BX² を X で割ってしまい BX<A としか考えず、X<0 の範囲も含めてしまう"
+       },
+       {
+        "mark": "キ",
+        "wrong": "2",
+        "thinking": "log₂3+1 を log₂4=2 とする"
+       },
+       {
+        "mark": "ケ",
+        "wrong": "5",
+        "thinking": "2^(1+log₂3)=6 を 3+2=5 と計算する"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "X の符号を考えずに両辺を X で割る",
+        "category": "場合分け能力の不足"
+       },
+       {
+        "cause": "log₂3+1 を log₂(3+1) とする対数計算の誤り",
+        "category": "計算能力の不足"
+       },
+       {
+        "cause": "選択肢の多い穴埋めで A, B を先に作れず迷う",
+        "category": "時間配分の失敗"
+       }
+      ],
+      "inefficient_correct": [
+       "f, g をグラフにして交点を数値で求める"
+      ],
+      "skills_needed": [
+       "explog-s1",
+       "explog-s5",
+       "NEW:底の異なる対数は X=log₂x で2次不等式に帰着"
+      ],
+      "recommended_time": {
+       "sec": 300,
+       "reason": "7点で選択肢が多い。5分。"
+      },
+      "skip_criteria": "エ〜キの選択肢が多くて迷うなら、ク・ケ(x の範囲 1<x<6)を先に自力で出して取る。",
+      "application": "『対数の和と積の比較』は、底を変換して X=log x とおき2次不等式にする。式 f, g が変わっても同じ手順で解ける。",
+      "similar_patterns": [
+       "IIB_2024_追試_D1_1_Q1",
+       "IIB_2024_追試_D1_2_Q2",
+       "explog-s7"
+      ],
+      "diagnosis_method": "(A)『f(x)=log₂x+log₃x を X=log₂x で表せ』(底の変換と置き換えだけ)、(B)『X(BX−A)<0 を B>0 として解け』(2次不等式だけ)、(C)『log₂3+1 は log₂ の何か』(対数の和の処理だけ)を別々に出す。Aを誤れば『公式選択能力の不足』、Bを誤れば『場合分け能力の不足』、Cを誤れば『計算能力の不足』。",
+      "mastery_check_ideas": [
+       "f(x)=log₃x+log₉x, g(x)=log₃x·log₉x のとき f>g を満たす x の範囲を求めよ。答え: 1<x<27"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択",
+      "誘導利用",
+      "計算省略"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "公式正解表と一致(エ=a, オ=5, カ=0, キ=8, ク=1, ケ=6)。選択肢は記号ⓐ等を a, b で表記。"
+     }
+    },
+    {
+     "id": "IIB_2024_追試_D1_2_Q2",
+     "marks": [
+      "コ",
+      "サ",
+      "シ",
+      "スセ",
+      "ソ"
+     ],
+     "answers": {
+      "コ": "1",
+      "サ": "1",
+      "シ": "5",
+      "スセ": "1/6",
+      "ソ": "1"
+     },
+     "points": 5,
+     "accuracy_rate": null,
+     "ocr_uncertain": true,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2024年度(令和6年度)大学入学共通テスト 数学Ⅱ・数学B 追試験(旧課程) 第1問〔2〕(2) コ〜ソ",
+      "unit": "IIBC.exp_log",
+      "related_units": [
+       "IIBC.expr_proof"
+      ],
+      "prerequisites": [
+       "log_{1/a}x=−log_a x",
+       "(−X)(−Y)=XY",
+       "(1) の不等式の結果",
+       "真数条件 x>0"
+      ],
+      "formulas": [
+       "log_{1/2}x=−log₂x",
+       "F(x)=−f(x), G(x)=g(x)"
+      ],
+      "theorems": [
+       "底の逆数による符号反転"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "底が 1/2, 1/3 なので log_{1/2}x=−log₂x(コ=①)、log_{1/3}x=−log₃x。F(x)=log_{1/2}x+log_{1/3}x=−f(x)(サ=①)、G(x)=(−log₂x)(−log₃x)=g(x)(シ=⑤)。F>G ⇔ −AX>BX² ⇔ X(BX+A)<0 ⇔ −A/B<X<0 ⇔ −log₂6<log₂x<0 ⇔ 1/6<x<1(スセソ: 1/6, 1)。",
+      "efficient_solution": "x→1/x と置き換えると log₂x→−log₂x になるので、(1) の答え 1<x<6 の逆数をとって 1/6<x<1。不等式を解き直さない。",
+      "alt_solutions": [
+       "x=1/y と置くと F(x)=f(y), G(x)=g(y) になるので、(1) の結果 1<y<6 から 1/6<x<1"
+      ],
+      "focus_points": [
+       "「底が 1/2, 1/3」→ log_{1/a}x=−log_a x",
+       "「(1) と同様に」→ (1) の結果に帰着できる",
+       "F, G が f, g で書ける"
+      ],
+      "thought_process": "底が 1/2, 1/3 で『(1) と同様』と言われたら、1/2=2⁻¹ から log_{1/2}x=−log₂x と分かる。すると F=−f, G=(−)(−)=g。F>G は −f>g、つまり X の符号が逆の不等式になり、X の範囲が (1) の符号反転 −log₂6<X<0。x に戻すと 1/6<x<1(1<x<6 の逆数)。",
+      "why_formula": "(1) の結果を符号反転・逆数で使い回すと、不等式を解き直さずに済む。F=−f, G=g の関係を見抜くのが出題意図。",
+      "formula_triggers": [
+       "「底が逆数」→ 符号反転",
+       "F, G を f, g で表す",
+       "(1) の範囲を反転"
+      ],
+      "guidance_intent": "(1) の結果の再利用を促す。底を逆数に変えると不等式の範囲が x→1/x で対応する。",
+      "use_previous": "(1) の f, g と範囲 1<x<6(または X の範囲 0<X<log₂6)をそのまま使う。",
+      "skippable_calc": [
+       "不等式を解き直さない(符号を反転するだけ)"
+      ],
+      "unnecessary_values": [
+       "F, G の具体的な形(A, B で表した式)"
+      ],
+      "choice_methods": [
+       "コ: −log₂x の選択肢(①)",
+       "サ: −f(x)(①)",
+       "シ: g(x)(⑤)"
+      ],
+      "time_tips": [
+       {
+        "tip": "x→1/x で (1) の範囲の逆数をとる",
+        "conditions": "底を逆数にする問題",
+        "exceptions": "真数条件を満たす範囲(x>0)で成立",
+        "risk": "符号の対応を誤ると範囲が負の領域になる"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "シ",
+        "wrong": "⑥",
+        "thinking": "(−)(−)=+ を忘れ G=−g とする"
+       },
+       {
+        "mark": "スセ",
+        "wrong": "−6<x<−1",
+        "thinking": "真数条件 x>0 を無視して範囲を負にする"
+       },
+       {
+        "mark": "サ",
+        "wrong": "⑤",
+        "thinking": "F=f とし符号反転を見落とす"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "log_{1/a}x=−log_a x を忘れる",
+        "category": "公式の暗記不足"
+       },
+       {
+        "cause": "(−)×(−)=+ の符号処理",
+        "category": "計算能力の不足"
+       },
+       {
+        "cause": "(1) の結果を使うことに気づかず解き直す",
+        "category": "前問の利用不足"
+       }
+      ],
+      "inefficient_correct": [
+       "F, G を A, B で書き直して2次不等式を解き直す"
+      ],
+      "skills_needed": [
+       "explog-s7",
+       "explog-s5"
+      ],
+      "recommended_time": {
+       "sec": 240,
+       "reason": "5点で (1) の結果を使う。4分。"
+      },
+      "skip_criteria": "飛ばさない。(1) が解けていれば符号反転で解ける。",
+      "application": "底の逆数、x→1/x の置き換えを使って、前問の結果を再利用する。",
+      "similar_patterns": [
+       "IIB_2024_追試_D1_2_Q1",
+       "explog-s7 底が1より小さいと不等号が逆"
+      ],
+      "diagnosis_method": "(A)『log_{1/2}x を log₂x で表せ』(公式だけ)と、(B)『F=−f, G=g のとき F>G の X の範囲を (1) の範囲から求めよ』(符号反転の利用だけ)を別々に出す。Aを誤れば『公式の暗記不足』、Bを誤れば『前問の利用不足』。",
+      "mastery_check_ideas": [
+       "f(x)=log₃x+log₉x, g(x)=log₃x·log₉x で f>g の解が 1<x<27 のとき、F(x)=log_{1/3}x+log_{1/9}x, G(x)=log_{1/3}x·log_{1/9}x で F>G の解を求めよ。答え: 1/27<x<1"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択",
+      "誘導利用",
+      "対称性"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "公式正解表と一致(コ=①, サ=①, シ=⑤, スセ=1/6, ソ=1)。問題文の底 1/2, 1/3 は正解コ=①『−log₂x』との整合からの判断(OCR不確実)。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "IIB_2024_追試_D1_3",
+   "no": 1,
+   "sub": "〔3〕",
+   "title": "三角関数:2倍角の公式と tan89.5° の評価",
+   "units": [
+    "IIBC.trig"
+   ],
+   "points": 15,
+   "recommended_time_sec": 600,
+   "structure": {
+    "dependencies": [
+     {
+      "from": "Q1",
+      "to": "Q2",
+      "kind": "式",
+      "note": "Q1 のツ(比=(1−tan²x)/2)を Q2 の評価(テ・ト・ネ)に使う"
+     }
+    ],
+    "independent": [],
+    "solvable_without_prev": [
+     "Q1"
+    ],
+    "recovery": [
+     {
+      "at": "Q2",
+      "how": "ナニヌは Q1 と独立に度とラジアンの換算で取れる。テ・トは tan x の範囲だけで (1−tan²x)/2 の範囲が決まる"
+     }
+    ],
+    "high_value": [
+     "Q1(7点)"
+    ],
+    "low_efficiency": [
+     "Q2のネ(評価の発想が必要)"
+    ],
+    "solve_order": [
+     "Q1",
+     "Q2(ナニヌ→テ→ト→ネ)"
+    ],
+    "chain_risk": "Q1 のツを誤ると、Q2 のテ・ト・ネ(6点)が連鎖的に崩れる。Q1 のツは x=π/6 で検算する。"
+   },
+   "questions": [
+    {
+     "id": "IIB_2024_追試_D1_3_Q1",
+     "marks": [
+      "タ",
+      "チ",
+      "ツ"
+     ],
+     "answers": {
+      "タ": "8",
+      "チ": "b",
+      "ツ": "6"
+     },
+     "points": 7,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2024年度(令和6年度)大学入学共通テスト 数学Ⅱ・数学B 追試験(旧課程) 第1問〔3〕 タ〜ツ",
+      "unit": "IIBC.trig",
+      "related_units": [
+       "なし(この小問は単元内で完結)"
+      ],
+      "prerequisites": [
+       "tan x=sin x/cos x",
+       "2倍角 sin2x=2sin x cos x, cos2x=cos²x−sin²x",
+       "tan(π/2−α)=1/tan α",
+       "分母分子を cos²x で割る"
+      ],
+      "formulas": [
+       "tan2x=2tan x/(1−tan²x)",
+       "tan(π/2−α)=1/tan α"
+      ],
+      "theorems": [
+       "2倍角の公式"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "tan2x=sin2x/cos2x。sin2x=2sin x cos x(タ=⑧)。cos2x=cos²x−sin²x。分母分子を cos²x で割り tan2x=2tan x/(1−tan²x)(チ=b)。tan(π/2−2x)/tan(π/2−x)=tan x/tan2x=(1−tan²x)/2(ツ=⑥)。",
+      "efficient_solution": "tan2x=2tan x/(1−tan²x) を知っていればチは即答。ツは tan(π/2−α)=1/tan α から比 tan x/tan2x を作り、チの式を逆数にして tan x を約分するだけ。",
+      "alt_solutions": [
+       "x=π/6 などの具体値(tan x=1/√3, tan2x=√3)でツを検算: 比 tan x/tan2x=1/3 と (1−tan²x)/2=(1−1/3)/2=1/3 が一致"
+      ],
+      "focus_points": [
+       "「tan2x を tan x で表す」→ 2倍角",
+       "「tan(π/2−α)」→ 余角の公式で 1/tan α",
+       "「比」→ 割り算を逆数の掛け算に"
+      ],
+      "thought_process": "tan2x=sin2x/cos2x が出発点。sin2x=2sin x cos x、cos2x=cos²x−sin²x。分母分子を cos²x で割ると tan x だけの式。次にツは tan(π/2−2x)/tan(π/2−x) を 1/tan2x ÷ 1/tan x=tan x/tan2x と余角公式で直し、チの式を代入して tan x を約分すると (1−tan²x)/2。",
+      "why_formula": "2倍角の公式から tan2x を作るのは、tan x だけで表したいから。余角の公式で tan(π/2−x) を 1/tan x にすることで、90° に近い角の tan を、小さい角の tan で扱える。",
+      "formula_triggers": [
+       "「tan2x を tan x で」→ 分母分子を cos²x で割る",
+       "「π/2−x」の tan → 余角の公式",
+       "「比の形」→ 約分で簡単な形"
+      ],
+      "guidance_intent": "(2) で tan89° と tan89.5° を比べるための準備。余角の公式で比を作る流れを式で確認させる。",
+      "use_previous": "なし(〔3〕の出発点)。チ・ツの結果は (2) で使う。",
+      "skippable_calc": [
+       "タ・チは公式を覚えていれば即答",
+       "ツはチを代入して約分するだけ(展開不要)"
+      ],
+      "unnecessary_values": [
+       "x の具体値、角度の換算"
+      ],
+      "choice_methods": [
+       "タ: 2sin x cos x の選択肢(⑧)",
+       "チ: 2tan x/(1−tan²x) の選択肢(b)",
+       "ツ: (1−tan²x)/2 の選択肢(⑥)"
+      ],
+      "time_tips": [
+       {
+        "tip": "x=π/6 を代入して公式の選択肢を検算",
+        "conditions": "選択肢が複数あり公式が曖昧なとき",
+        "exceptions": "π/6 は tan が簡単だが 2x が 90° に近いと tan2x が発散",
+        "risk": "tan2x が定義されない x(x=π/4)では使えない"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ツ",
+        "wrong": "⑦",
+        "thinking": "比を逆にして 2/(1−tan²x) を選ぶ"
+       },
+       {
+        "mark": "チ",
+        "wrong": "①",
+        "thinking": "2倍角で分母を 1+tan²x としてしまう"
+       },
+       {
+        "mark": "タ",
+        "wrong": "⑥",
+        "thinking": "2sin x(cos x なし)としてしまう"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "tan2x の公式を覚えていない",
+        "category": "公式の暗記不足"
+       },
+       {
+        "cause": "tan(π/2−α)=1/tan α を使うとき比の向きを間違える",
+        "category": "公式の意味の理解不足"
+       },
+       {
+        "cause": "分母分子を cos²x で割る処理でミス",
+        "category": "計算能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "tan2x を sin2x/cos2x のまま扱い続けて tan x に直さない"
+      ],
+      "skills_needed": [
+       "trig-s6"
+      ],
+      "recommended_time": {
+       "sec": 300,
+       "reason": "7点でやや選択肢が多い。5分。"
+      },
+      "skip_criteria": "飛ばさない。公式が曖昧なら x=π/6 を入れて検算する。",
+      "application": "tan2x、tan3x 等の公式、余角の公式は数Ⅱ三角関数の計算の基本。",
+      "similar_patterns": [
+       "IIB_2024_追試_D1_3_Q2",
+       "trig-s6 tan の2倍角"
+      ],
+      "diagnosis_method": "(A)『tan2x を tan x で表せ』(公式だけ)、(B)『tan(π/2−2x)/tan(π/2−x) を tan x と tan2x で表せ』(余角の公式だけ)を別々に出す。Aを誤れば『公式の暗記不足』、Bを誤れば『公式の意味の理解不足』。",
+      "mastery_check_ideas": [
+       "tan x=1/3 のとき tan2x を求めよ。答え: 3/4",
+       "x=π/8 のとき tan x を求めよ。答え: √2−1(tan2x=1 を使う)",
+       "x=π/6 のとき tan(π/2−2x)/tan(π/2−x) を求めよ。答え: 1/3"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択",
+      "誘導利用"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "公式正解表と一致(タ=⑧, チ=b, ツ=⑥)。選択肢記号 b は⑪相当の表記。"
+     }
+    },
+    {
+     "id": "IIB_2024_追試_D1_3_Q2",
+     "marks": [
+      "テ",
+      "ト",
+      "ナニヌ",
+      "ネ"
+     ],
+     "answers": {
+      "テ": "0",
+      "ト": "5",
+      "ナニヌ": "360",
+      "ネ": "9"
+     },
+     "points": 8,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2024年度(令和6年度)大学入学共通テスト 数学Ⅱ・数学B 追試験(旧課程) 第1問〔3〕 テ〜ネ",
+      "unit": "IIBC.trig",
+      "related_units": [
+       "IIBC.exp_log"
+      ],
+      "prerequisites": [
+       "tan x の範囲(0<x<π/4 で 0<tan x<1)",
+       "度とラジアンの換算 180°=π",
+       "不等式による値の評価"
+      ],
+      "formulas": [
+       "tan89.5°=tan(π/2−x)(x=π/360)",
+       "0<(1−tan²x)/2<1/2"
+      ],
+      "theorems": [
+       "tan の単調性"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "テ・ト: 0<x<π/4 では 0<tan x<1 なので 0<(1−tan²x)/2<1/2(テ=⓪, ト=⑤)。ナニヌ: π/2−2x=89°=89π/180 → 2x=π/180 → x=π/360(ナニヌ=360)。ネ: π/2−x=89.5°、tan89°/tan89.5°=(1−tan²x)/2<1/2 なので tan89.5°>2tan89°。tan89°≈57.29 とすると tan89.5°>114.58 → 110 以上(ネ=⑨)。",
+      "efficient_solution": "tan89.5°>2tan89° の1本の不等式で選択肢 ⑨ に決まる。ナニヌは 2x=1°=π/180 から x=π/360。",
+      "alt_solutions": [
+       "x=π/360 では tan x≈π/360≈0.00873 と極めて小さいので、比 (1−tan²x)/2≈0.49996 から tan89.5°≈2tan89°≈114.6 と見積もる"
+      ],
+      "focus_points": [
+       "「90° に近づくときの tan」→ 余角で小さい角に",
+       "「tan89.5°」「tan89°」の比 → (1−tan²x)/2",
+       "「0<tan x<1」→ 比は 0 と 1/2 の間",
+       "ナニヌの分母が 360 → x=π/360"
+      ],
+      "thought_process": "tan89.5° の値を調べたいが、90° に近すぎて直接評価できない。そこで tan89.5°=tan(π/2−x) と tan89°=tan(π/2−2x) の比に着目する(ツの結果)。2x=1° だから x=π/360(ナニヌ)。比が (1−tan²x)/2<1/2 なので tan89°<tan89.5°/2、つまり tan89.5°>2tan89°=2×57.29=114.58。よって 110 以上(ネ=⑨)。",
+      "why_formula": "tan89.5° を直接評価する代わりに、tan89° との比を取って 2倍角公式で評価する。選択肢は下界(以上/未満)を問う形なので、不等式の評価で足りる。",
+      "formula_triggers": [
+       "「tan89.5° の見積もり」→ 既知の tan89° との比",
+       "「比が 1/2 未満」→ tan89.5° は 2倍以上",
+       "度とラジアンの換算 1°=π/180"
+      ],
+      "guidance_intent": "〔3〕の (1) で作った比の式 (1−tan²x)/2 の範囲 0〜1/2 を使って、tan89.5° の下界を出させる。",
+      "use_previous": "Q1(タ〜ツ)で作った比 tan x/tan2x=(1−tan²x)/2 を使う。",
+      "skippable_calc": [
+       "tan89° の値は問題文で与えられている(57.29)ので計算不要",
+       "(1−tan²x)/2 の厳密値は不要で、1/2 未満だけ使う"
+      ],
+      "unnecessary_values": [
+       "tan x の具体値(0.00873)"
+      ],
+      "choice_methods": [
+       "ネ: 110 以上の選択肢は⑨だけ → tan89.5°>114.58 を満たすのは⑨",
+       "テ・ト: 0 と 1/2 の選択肢(⓪, ⑤)"
+      ],
+      "time_tips": [
+       {
+        "tip": "ネは tan89.5°>2tan89° とだけ見て⑨を選ぶ",
+        "conditions": "選択肢が下界(…以上)の形のとき",
+        "exceptions": "上界を問う形(…未満)のときは別の評価(上からの評価)が必要",
+        "risk": "下界と上界を取り違えると選択肢が逆になる"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ネ",
+        "wrong": "⓪",
+        "thinking": "tan89.5° は 89° と 90° の中間だから 50〜60 台と感覚で選ぶ"
+       },
+       {
+        "mark": "ナニヌ",
+        "wrong": "180",
+        "thinking": "2x=1° を x=1° として x=π/180 と答える"
+       },
+       {
+        "mark": "ネ",
+        "wrong": "30未満",
+        "thinking": "比を逆に tan89°×(1/2)≈28 とする"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "度とラジアンの換算(2x=π/180 → x=π/360)の誤り",
+        "category": "計算能力の不足"
+       },
+       {
+        "cause": "比の向きを逆にして不等式の向きを誤る",
+        "category": "誘導への対応力不足"
+       },
+       {
+        "cause": "(1−tan²x)/2 の範囲(0〜1/2)を使うことに気づかない",
+        "category": "前問の利用不足"
+       }
+      ],
+      "inefficient_correct": [
+       "電卓がないので tan89.5° を級数展開で見積もる"
+      ],
+      "skills_needed": [
+       "trig-s6",
+       "NEW:tan の評価(比と 2倍角で下から抑える)"
+      ],
+      "recommended_time": {
+       "sec": 300,
+       "reason": "8点でネは評価の発想が必要。5分。"
+      },
+      "skip_criteria": "ネが分からなくてもテ・ト・ナニヌ(5点)を先に取る。",
+      "application": "『tan89°, tan89.5° のように 90° に近い角の tan の大きさ』を、余角と2倍角の公式で評価する。tan89° の値を与えられて tan89.5° を評価する、という誘導は他にも出る。",
+      "similar_patterns": [
+       "IIB_2024_追試_D1_3_Q1",
+       "trig-s6"
+      ],
+      "diagnosis_method": "(A)『0<x<π/4 のとき tan x の範囲と (1−tan²x)/2 の範囲』(範囲の計算だけ)、(B)『2x=1° のとき x をラジアンで』(換算だけ)、(C)『tan89°>2tan88° を示すには何と何の比を取るか』(発想だけ)を別々に出す。Aを誤れば『基礎知識不足』、Bを誤れば『計算能力の不足』、Cを誤れば『発想力不足』。",
+      "mastery_check_ideas": [
+       "tan88°=28.6363 のとき tan89° が 57.2 より大きいことを示せ。答え: x=1°(x=π/180)で比 tan88°/tan89°<1/2 → tan89°>2·28.6363=57.27",
+       "x=π/360 の2倍は何度か。答え: 1°"
+      ]
+     },
+     "strategy_tags": [
+      "図形的処理",
+      "誘導利用",
+      "見切り"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "公式正解表と一致(テ=⓪, ト=⑤, ナニヌ=360, ネ=⑨)。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "IIB_2024_追試_D2",
+   "no": 2,
+   "sub": null,
+   "title": "微分・積分:3次関数の最大・最小(区間が動く場合)と線分の通過領域の面積",
+   "units": [
+    "IIBC.differential",
+    "IIBC.integral"
+   ],
+   "points": 30,
+   "recommended_time_sec": 1080,
+   "structure": {
+    "dependencies": [
+     {
+      "from": "Q1",
+      "to": "Q2",
+      "kind": "値",
+      "note": "Q1 の増減(増加区間 x≦0, 2≦x、減少区間 0≦x≦2)を Q2 の区間判定に使う"
+     },
+     {
+      "from": "Q2",
+      "to": "Q4",
+      "kind": "式",
+      "note": "Q2 の f(t)−f(t+1)=−3t²+3t+2 を Q4 の S=f(r+1)−f(r)+4 に使う"
+     },
+     {
+      "from": "Q3",
+      "to": "Q4",
+      "kind": "発想",
+      "note": "Q3 の『線分の通過領域=面積』が Q4 の S の立式の下敷き"
+     }
+    ],
+    "independent": [],
+    "solvable_without_prev": [
+     "Q1",
+     "Q3"
+    ],
+    "recovery": [
+     {
+      "at": "Q4",
+      "how": "Q2 を落としても、S(r) を直接 [x³−3x²+4x]ᵣ^{r+1} で計算して 3r²−3r+2 を出せばヌは自力で解ける。ナ・ニは Q2 に依存しない"
+     },
+     {
+      "at": "Q3",
+      "how": "Q1 の f の形が分かっていれば Q3 は独立に解ける"
+     }
+    ],
+    "high_value": [
+     "Q1(10点・基本)",
+     "Q4(10点)"
+    ],
+    "low_efficiency": [
+     "Q3(4点)で設定が分かりにくい場合は後回し"
+    ],
+    "solve_order": [
+     "Q1",
+     "Q2",
+     "Q4(ナ・ニ→ヌ)",
+     "Q3"
+    ],
+    "chain_risk": "Q1 の増減を誤ると Q2 の区間条件が崩れ、さらに Q4 のヌ(4点)まで連鎖する。Q2 のタチ(軸 1/2)は Q4 の根拠なので確実にする。"
+   },
+   "questions": [
+    {
+     "id": "IIB_2024_追試_D2_Q1",
+     "marks": [
+      "ア",
+      "イ",
+      "ウ",
+      "エ",
+      "オ",
+      "カ",
+      "キ",
+      "ク",
+      "ケ",
+      "コ"
+     ],
+     "answers": {
+      "ア": "3",
+      "イ": "6",
+      "ウ": "0",
+      "エ": "6",
+      "オ": "2",
+      "カ": "2",
+      "キ": "5",
+      "ク": "3",
+      "ケ": "3",
+      "コ": "2"
+     },
+     "points": 10,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2024年度(令和6年度)大学入学共通テスト 数学Ⅱ・数学B 追試験(旧課程) 第2問(1) ア〜コ",
+      "unit": "IIBC.differential",
+      "related_units": [
+       "なし(この小問は単元内で完結)"
+      ],
+      "prerequisites": [
+       "導関数 f'(x)=3x²−6x",
+       "増減表",
+       "閉区間での最大・最小(端点と極値の比較)"
+      ],
+      "formulas": [
+       "f'(x)=3x(x−2)"
+      ],
+      "theorems": [
+       "導関数の符号と増減"
+      ],
+      "difficulty": "A基本",
+      "standard_solution": "f(x)=x³−3x²+6(係数はOCRで化け、公式の f'(x)=3x²−6x, 極小値 f(2)=2 から復元)。f'(x)=3x²−6x=3x(x−2)(ア=3, イ=6)。x=0 で極大 f(0)=6(ウ=0, エ=6)、x=2 で極小 f(2)=2(オ=2, カ=2)。3≦x≦5 では f'>0 で増加、最大は x=5、最小は x=3(キ=5, ク=3)。1≦x≦3 では f(1)=4, f(2)=2, f(3)=6 → 最大 x=3、最小 x=2(ケ=3, コ=2)。",
+      "efficient_solution": "増減表を1回書いて全部使い回す。f(3)=f(0)=6 を覚えておくと、(2)(3) でも使える。区間に極値の x が入るかどうかを最初に確認し、入れば端点と極値を比べる。",
+      "alt_solutions": [
+       "区間 3≦x≦5 は単調増加なので端点だけ、1≦x≦3 は f(1), f(2), f(3) の3つを比較"
+      ],
+      "focus_points": [
+       "「3x²−6x」(導関数)の因数分解",
+       "「3≦x≦5」「1≦x≦3」→ 区間に極値の x=2 が入るか",
+       "『最大/最小になる x』を問う"
+      ],
+      "thought_process": "f'(x)=3x(x−2) と因数分解して、x=0 で極大、x=2 で極小。区間が 3≦x≦5 のとき、x=2 は区間外なので単調増加 → 最大は右端、最小は左端。区間 1≦x≦3 では x=2 が内部にあるので f(1), f(2), f(3) を比較。f(1)=4, f(2)=2, f(3)=6 より最小は x=2、最大は x=3。",
+      "why_formula": "閉区間の最大・最小は『端点と極値の比較』が定石。増減表を先に1つ作り、区間ごとに見ると速い。",
+      "formula_triggers": [
+       "「区間における最大・最小」→ 端点と区間内の極値を比較"
+      ],
+      "guidance_intent": "(1) で区間の最大・最小の判定を練習し、(2) の『幅1の区間が動く』場合に一般化する。",
+      "use_previous": "なし(第2問の最初)。極値(x=0, x=2)と f(0)=f(3)=6 は (2)(3)(4) で使う。",
+      "skippable_calc": [
+       "f(1), f(3) は暗算",
+       "増減表を一度書いたら使い回す"
+      ],
+      "unnecessary_values": [
+       "f の x=4 以降の値"
+      ],
+      "choice_methods": [
+       "数値入力なので選択肢なし"
+      ],
+      "time_tips": [
+       {
+        "tip": "増減表を1回書いて全区間で使い回す",
+        "conditions": "3次関数 f で極値の x が確定しているとき",
+        "exceptions": "区間が極値の x を含むかどうかを必ず確認",
+        "risk": "区間が極値を含むのに端点だけを比べると、最大・最小を誤る"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ケ",
+        "wrong": "1",
+        "thinking": "1≦x≦3 の最大を x=1(f(1)=4 を最大)と誤る(f(3)=6 との比較忘れ)"
+       },
+       {
+        "mark": "オ",
+        "wrong": "0",
+        "thinking": "極大・極小を逆にする"
+       },
+       {
+        "mark": "キ",
+        "wrong": "3",
+        "thinking": "3≦x≦5 で増加区間なのに左端を最大とする"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "極値を比べず端点だけで最大・最小を決める",
+        "category": "条件整理能力の不足"
+       },
+       {
+        "cause": "極大・極小を取り違える",
+        "category": "基礎知識不足"
+       },
+       {
+        "cause": "f(3) を計算せず比較しない",
+        "category": "計算能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "f(x) を計算して表にする(増減表を作らない)"
+      ],
+      "skills_needed": [
+       "calc-s4"
+      ],
+      "recommended_time": {
+       "sec": 240,
+       "reason": "10点で基本。〔2〕全体を18分で終えるため4分。"
+      },
+      "skip_criteria": "飛ばさない。確実に取る。",
+      "application": "閉区間の最大・最小は数Ⅱ微分の基本。区間が動く(2)に直結する。",
+      "similar_patterns": [
+       "IIB_2024_追試_D2_Q2"
+      ],
+      "diagnosis_method": "(A)『f'(x)=3x²−6x の符号と増減表』(増減表だけ)、(B)『1≦x≦3 での最大・最小』(端点と極値の比較だけ)を別々に出す。Aを誤れば『基礎知識不足』、Bを誤れば『条件整理能力の不足』。",
+      "mastery_check_ideas": [
+       "f(x)=x³−3x²+6 の −1≦x≦1 での最大値・最小値と、その x を答えよ。答え: x=0 で最大 6、x=−1 で最小 2",
+       "g(x)=x³−6x²+9x+1 の 2≦x≦5 での最大・最小。答え: x=5 で最大 21、x=3 で最小 1"
+      ]
+     },
+     "strategy_tags": [
+      "条件整理",
+      "計算省略"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "公式正解表と一致。f の係数はOCR化けのため公式解答(f'=3x²−6x, 極小値 f(2)=2)から復元。"
+     }
+    },
+    {
+     "id": "IIB_2024_追試_D2_Q2",
+     "marks": [
+      "サシ",
+      "ス",
+      "セ",
+      "ソ",
+      "タ",
+      "チ"
+     ],
+     "answers": {
+      "サシ": "−1",
+      "ス": "2",
+      "セ": "0",
+      "ソ": "1",
+      "タ": "1",
+      "チ": "2"
+     },
+     "points": 6,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2024年度(令和6年度)大学入学共通テスト 数学Ⅱ・数学B 追試験(旧課程) 第2問(2) サ〜チ",
+      "unit": "IIBC.differential",
+      "related_units": [
+       "なし(この小問は単元内で完結)"
+      ],
+      "prerequisites": [
+       "区間 [t, t+1] での増減",
+       "M(t)=f(t+1), m(t)=f(t) ⇔ 区間内で増加",
+       "M−m の2次関数",
+       "2次関数の最大(軸 t=1/2)"
+      ],
+      "formulas": [
+       "f(t)−f(t+1)=−3t²+3t+2"
+      ],
+      "theorems": [
+       "区間が動く最大・最小"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "M(t)=f(t+1), m(t)=f(t) となるのは [t, t+1] で f が増加するとき。増加区間は x≦0, 2≦x なので t+1≦0 または 2≦t → t≦−1, 2≦t(サシ=−1, ス=2)。M(t)=f(t), m(t)=f(t+1) は減少のとき、減少区間は 0≦x≦2 なので 0≦t かつ t+1≦2 → 0≦t≦1(セ=0, ソ=1)。このとき M−m=f(t)−f(t+1)=−3t²+3t+2 は t=1/2 で最大(タ/チ=1/2)。",
+      "efficient_solution": "f(t)−f(t+1) は t³ が消えて2次式。軸 t=3/(2·3)=1/2。別解: f(t)−f(t+1)=−∫_t^{t+1}f'(x)dx で f' の軸 x=1 に関して区間 [t, t+1] が対称(t=1/2)のとき最大。",
+      "alt_solutions": [
+       "区間 [t, t+1] の中点が f' の軸 x=1 になる t=1/2 を図で決める"
+      ],
+      "focus_points": [
+       "「M(t)=f(t+1) かつ m(t)=f(t)」→ 増加区間",
+       "「幅 1 の区間」→ t と t+1 の2点を区間端に",
+       "「M(t)−m(t) の最大」→ 2次関数"
+      ],
+      "thought_process": "最大が右端、最小が左端なら、区間 [t, t+1] で f が単調増加。f の増加区間 x≦0, x≧2 に [t, t+1] が全部入る条件を不等式にする。逆に最大が左端、最小が右端なら減少区間 [0, 2] に入る。このとき差 f(t)−f(t+1) を展開すると t³ が消え、−3t²+3t+2 の2次式。頂点 t=1/2。",
+      "why_formula": "3次関数の差は2次式になるので、展開して2次関数の最大を求める。積分で見る別解もあるが、展開の方が短い。",
+      "formula_triggers": [
+       "「区間が動く」→ 区間全体が増加/減少区間に入るか",
+       "「M−m の最大」→ 差を展開して2次関数"
+      ],
+      "guidance_intent": "(1) で練習した最大・最小の判定を、区間が動く場合に一般化する。(4) で S=f(r+1)−f(r)+4 として再利用される(関係する式)。",
+      "use_previous": "(1) の増減(増加区間 x≦0, 2≦x、減少区間 0≦x≦2)をそのまま使う。",
+      "skippable_calc": [
+       "f(t+1) の展開で t³ が消えることに気づけば、計算は2次式だけ"
+      ],
+      "unnecessary_values": [
+       "t≦−1, 2≦t の範囲での M, m の具体値"
+      ],
+      "choice_methods": [
+       "数値入力なので選択肢なし"
+      ],
+      "time_tips": [
+       {
+        "tip": "f(t)−f(t+1) を展開せず ∫f' の対称性で軸 t=1/2 を出す",
+        "conditions": "区間幅が1、f'(x) の軸が x=1 で中点が軸になる t=1/2",
+        "exceptions": "f' が2次式でないと軸対称が使えない",
+        "risk": "軸の位置を誤ると t=1/2 の根拠が崩れる"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "サシ",
+        "wrong": "0",
+        "thinking": "t≦0 と t+1≦0 を取り違える"
+       },
+       {
+        "mark": "ス",
+        "wrong": "0",
+        "thinking": "2≦x が増加区間なので 2≦t のところを 3 とする(f(3)=f(0)の連想)"
+       },
+       {
+        "mark": "タ",
+        "wrong": "2",
+        "thinking": "軸 t=−b/2a の符号を誤り t=−1/2 や 3/2 とする"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "t≦−1 と t≦0 の条件の取り違え",
+        "category": "条件整理能力の不足"
+       },
+       {
+        "cause": "f(t+1) の展開ミス",
+        "category": "計算能力の不足"
+       },
+       {
+        "cause": "区間が増加区間に入る条件を立式できない",
+        "category": "立式能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "M(t), m(t) を場合分けで全部書き出す"
+      ],
+      "skills_needed": [
+       "calc-s5"
+      ],
+      "recommended_time": {
+       "sec": 300,
+       "reason": "6点。5分。"
+      },
+      "skip_criteria": "サシ・スで迷ったら飛ばし、セ・ソ・タチを先に取る。",
+      "application": "『区間が動く最大・最小』の定番。f'(x) の符号と区間の位置関係を図で確認。",
+      "similar_patterns": [
+       "IIB_2024_追試_D2_Q1",
+       "IIB_2024_追試_D2_Q4"
+      ],
+      "diagnosis_method": "(A)『f の増加区間・減少区間を答えよ』(基礎だけ)、(B)『区間 [t, t+1] が増加区間に入る t の条件を不等式で』(立式だけ)、(C)『f(t)−f(t+1) を展開せよ』(計算だけ)を別々に出す。Aを誤れば『基礎知識不足』、Bを誤れば『立式能力の不足』、Cを誤れば『計算能力の不足』。",
+      "mastery_check_ideas": [
+       "g(x)=x³−6x²+9x のとき、幅1の区間 [t, t+1] で M(t)=g(t), m(t)=g(t+1) となる t の範囲と、そのときの M−m の最大値。答え: 1≦t≦2、最大 11/4(t=3/2)"
+      ]
+     },
+     "strategy_tags": [
+      "条件整理",
+      "計算省略",
+      "図形的処理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "公式正解表と一致(サシ=−1, ス=2, セ=0, ソ=1, タ=1, チ=2)。"
+     }
+    },
+    {
+     "id": "IIB_2024_追試_D2_Q3",
+     "marks": [
+      "ツテ",
+      "ト"
+     ],
+     "answers": {
+      "ツテ": "21",
+      "ト": "4"
+     },
+     "points": 4,
+     "accuracy_rate": null,
+     "ocr_uncertain": true,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2024年度(令和6年度)大学入学共通テスト 数学Ⅱ・数学B 追試験(旧課程) 第2問(3) ツテト",
+      "unit": "IIBC.integral",
+      "related_units": [
+       "IIBC.differential"
+      ],
+      "prerequisites": [
+       "面積=∫(上−下)dx",
+       "定積分の計算",
+       "因数分解 x³−3x²+4=(x+1)(x−2)²"
+      ],
+      "formulas": [
+       "S=∫₀³{f(x)−2}dx"
+      ],
+      "theorems": [
+       "定積分と面積"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "(OCR不確実)0≦t≦3 で2点 (t, f(t)), (t, 2) を結ぶ線分の通過領域は、y=f(x) と y=2 の間(0≦x≦3、f(x)≧2)。面積=∫₀³{f(x)−2}dx=∫₀³(x³−3x²+4)dx=[x⁴/4−x³+4x]₀³=81/4−27+12=21/4(ツテ/ト=21/4)。",
+      "efficient_solution": "被積分関数 f(x)−2=x³−3x²+4=(x+1)(x−2)²≧0 を確認(y=2 は x=2 で y=f(x) に接する)。81/4−27+12=81/4−60/4=21/4。",
+      "alt_solutions": [
+       "∫₀³f(x)dx−∫₀³2dx=45/4−6=21/4 として2つを分けて計算"
+      ],
+      "focus_points": [
+       "「線分が動く」→ 通過領域=2曲線の間",
+       "「(t, f(t)) と (t, 2)」→ 縦線の線分",
+       "「面積」→ ∫(上−下)"
+      ],
+      "thought_process": "縦線分が x=t(0≦t≦3)の位置で動く → 通過領域は『縦線の長さ f(t)−2 を横に積み上げた面積』∫(f−2)dx。f(x)−2=x³−3x²+4 ≧0 なので上が曲線、下が直線。定積分を計算。",
+      "why_formula": "通過領域の面積は、縦に動く線分の長さを横方向に積分するのが最も簡単。領域の形を描かなくても式で分かる。",
+      "formula_triggers": [
+       "「通過領域の面積」→ 縦線の長さを積分",
+       "f(x)−2 を1本にまとめる"
+      ],
+      "guidance_intent": "図で通過領域が曲線と直線ではさまれた部分だと見せ、面積を ∫(f−2)dx と立式させる。(4) の2曲線の間の面積の準備。",
+      "use_previous": "(1) の f と極値(f(2)=2)を使う。f(2)=2 なので y=2 は x=2 で接する。",
+      "skippable_calc": [
+       "f(x)−2 の因数分解は検算用。展開した式をそのまま積分",
+       "81/4−27+12 の通分は 81/4−60/4"
+      ],
+      "unnecessary_values": [
+       "f(x)−2 の零点以外の x の値"
+      ],
+      "choice_methods": [
+       "数値入力なので選択肢なし"
+      ],
+      "time_tips": [
+       {
+        "tip": "f(x)−2 を1本の被積分関数にしてから積分する",
+        "conditions": "面積が『上の曲線−下の直線』の形のとき",
+        "exceptions": "曲線が直線の下に入る区間があれば絶対値や分割が必要",
+        "risk": "上下を取り違えると面積が負になる"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ツテ",
+        "wrong": "45",
+        "thinking": "y=2 を引き忘れて ∫₀³f(x)dx=45/4 とする"
+       },
+       {
+        "mark": "ト",
+        "wrong": "2",
+        "thinking": "81/4 の分母を誤り 27/4 としてトを別の値にする"
+       },
+       {
+        "mark": "ツテ",
+        "wrong": "27",
+        "thinking": "−x³ の積分を x⁴/4 とせず x³/3 などとする"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "y=2(直線)を引き忘れる",
+        "category": "問題文の読解不足"
+       },
+       {
+        "cause": "積分の通分を誤る",
+        "category": "計算能力の不足"
+       },
+       {
+        "cause": "通過領域を面積に読み替えられない",
+        "category": "発想力不足"
+       }
+      ],
+      "inefficient_correct": [
+       "通過領域を x の範囲ごとに分けて図形的に考える"
+      ],
+      "skills_needed": [
+       "calc-s1",
+       "calc-s12"
+      ],
+      "recommended_time": {
+       "sec": 240,
+       "reason": "4点。4分。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "『動く線分の通過領域=面積』は一般の通過領域・軌跡の面積問題に使う。",
+      "similar_patterns": [
+       "IIB_2024_追試_D2_Q4"
+      ],
+      "diagnosis_method": "(A)『(t, f(t)) と (t, 2) の縦線の長さを t で表せ』(立式だけ)、(B)『∫₀³(x³−3x²+4)dx を計算せよ』(積分だけ)を別々に出す。Aを誤れば『立式能力の不足』、Bを誤れば『計算能力の不足』。",
+      "mastery_check_ideas": [
+       "f(x)=x³−3x²+6 と y=2 の間の 0≦x≦2 の面積を求めよ。答え: 4"
+      ]
+     },
+     "strategy_tags": [
+      "図形的処理",
+      "計算省略"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "公式正解表と一致(ツテ=21, ト=4)。問題文の設定(t の範囲と線分の両端)はOCR不確実で、公式解答 21/4 と一致する『0≦t≦3 で (t,f(t)) と (t,2) を結ぶ線分』と判断。"
+     }
+    },
+    {
+     "id": "IIB_2024_追試_D2_Q4",
+     "marks": [
+      "ナ",
+      "ニ",
+      "ヌ"
+     ],
+     "answers": {
+      "ナ": "0",
+      "ニ": "4",
+      "ヌ": "3"
+     },
+     "points": 10,
+     "accuracy_rate": null,
+     "ocr_uncertain": true,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2024年度(令和6年度)大学入学共通テスト 数学Ⅱ・数学B 追試験(旧課程) 第2問(4) ナ〜ヌ",
+      "unit": "IIBC.integral",
+      "related_units": [
+       "IIBC.differential"
+      ],
+      "prerequisites": [
+       "f(x)−g(x) の符号(平方完成・判別式)",
+       "2曲線の間の面積 ∫(上−下)dx",
+       "S(r) の増減(2次関数)",
+       "(2) の f(r+1)−f(r)"
+      ],
+      "formulas": [
+       "S=∫ᵣ^{r+1}{f(x)−g(x)}dx=f(r+1)−f(r)+4",
+       "3r²−3r+2"
+      ],
+      "theorems": [
+       "定積分の公式"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "g(x)=x³−6x²+6x+2(OCR不確実、f−g の符号と S=f(r+1)−f(r)+4 の形から復元)。f(x)−g(x)=3x²−6x+4=3(x−1)²+1>0(ナ=⓪)。よって f が上で S=∫ᵣ^{r+1}{f(x)−g(x)}dx(ニ=④)。∫(3x²−6x+4)dx=x³−3x²+4x=f(x)+4x−6 なので S=f(r+1)−f(r)+4。f(r+1)−f(r)=(r+1)³−r³−3{(r+1)²−r²}=3r²−3r−2 なので S=3r²−3r+2 は r=1/2 で最小 → 0≦r≦1 で減少してから増加(ヌ=③)。",
+      "efficient_solution": "f−g の判別式 36−48<0 で常に正(ナ=⓪)。S=f(r+1)−f(r)+4 は (2) の f(t)−f(t+1)=−3t²+3t+2 の符号反転+4 なので、S=3r²−3r+2。(2) の結果『0≦t≦1 で f(t)−f(t+1) は t=1/2 で最大』より S は t=1/2 で最小 → 『減少してから増加』。",
+      "alt_solutions": [
+       "S(r) を直接 [x³−3x²+4x]ᵣ^{r+1} で計算して 3r²−3r+2 を出す"
+      ],
+      "focus_points": [
+       "「2つの曲線 y=f(x), y=g(x)」→ 上下関係",
+       "「f(x)−g(x)>0」→ f が上",
+       "『S(r) の増減』→ 2次関数",
+       "『(2) の結果を使え』"
+      ],
+      "thought_process": "線分の通過領域は2曲線 y=f(x), y=g(x) の間なので、f−g の符号で上下を決める(3x²−6x+4=3(x−1)²+1>0 → f が上)。面積 S(r)=∫ᵣ^{r+1}(f−g)dx(ニ=④)。被積分関数の原始関数が f(x)+4x−6 になるので S=f(r+1)−f(r)+4。(2) の f(r+1)−f(r) を使えば S=3r²−3r+2。r=1/2 で最小。『0≦r≦1 で減少してから増加』(ヌ=③)。",
+      "why_formula": "S を毎回定積分で計算せず、f(r+1)−f(r) という (2) と同じ形に直すと、(2) の結果が再利用できる。f−g の符号は判別式か平方完成で一瞬。",
+      "formula_triggers": [
+       "「2曲線の間」→ 上下の判定",
+       "S(r)=f(r+1)−f(r)+4 → (2) の結果を使う"
+      ],
+      "guidance_intent": "(2) の f(t)−f(t+1) と (4) の S(r) がつながることに気づかせる。(2) を解いていることが (4) のヌの根拠になる。",
+      "use_previous": "(2) の f(t)−f(t+1)=−3t²+3t+2(t=1/2 で最大)を、符号を反転して S の最小に使う。",
+      "skippable_calc": [
+       "S の式を展開せず、(2) の結果の符号反転だけでヌを答える",
+       "ナは判別式で十分"
+      ],
+      "unnecessary_values": [
+       "g(x) の具体形(係数の細部)、S の最小値の数値"
+      ],
+      "choice_methods": [
+       "ナ: ⓪(常に正)を選ぶ",
+       "ニ: ∫ᵣ^{r+1}{f−g}dx(f が上)の選択肢④",
+       "ヌ: 『減少してから増加』の選択肢③"
+      ],
+      "time_tips": [
+       {
+        "tip": "ヌは (2) の結果の符号反転で答える",
+        "conditions": "S(r)=f(r+1)−f(r)+定数 の形のとき",
+        "exceptions": "定数部分が r に依存するときは使えない",
+        "risk": "(2) の符号を反転せずに『増加してから減少』と答える"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ニ",
+        "wrong": "⑥",
+        "thinking": "上下を逆にして ∫{g−f} を選ぶ"
+       },
+       {
+        "mark": "ヌ",
+        "wrong": "①",
+        "thinking": "(2) の『最大』をそのまま使い『増加してから減少』と答える"
+       },
+       {
+        "mark": "ナ",
+        "wrong": "②",
+        "thinking": "f−g の符号を判別式で確かめず選ぶ"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "f−g の上下判定(符号の確認)を省略する",
+        "category": "条件整理能力の不足"
+       },
+       {
+        "cause": "(2) の結果が S と符号が逆であることに気づかない",
+        "category": "前問の利用不足"
+       },
+       {
+        "cause": "S(r) の原始関数計算で定数項を誤る",
+        "category": "計算能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "S(r) を毎回 [x³−3x²+4x] で計算してから増減を調べる"
+      ],
+      "skills_needed": [
+       "calc-s1",
+       "calc-s8"
+      ],
+      "recommended_time": {
+       "sec": 300,
+       "reason": "10点。ナ・ニを先に確保して5分。"
+      },
+      "skip_criteria": "ナ・ニを先に取り、ヌは (2) とのつながりで答える。",
+      "application": "『2曲線の間の面積 S(r) の増減』は、S を r の関数にして微分(または2次関数の頂点)で調べる。差が3次関数の差 f(r+1)−f(r) になる場面で使う。",
+      "similar_patterns": [
+       "IIB_2024_追試_D2_Q2",
+       "IIB_2024_追試_D2_Q3"
+      ],
+      "diagnosis_method": "(A)『3x²−6x+4 の符号を判別式か平方完成で調べよ』(符号の判定だけ)、(B)『S(r)=∫ᵣ^{r+1}(3x²−6x+4)dx を r の式で表せ』(積分だけ)、(C)『S(r)=3r²−3r+2 の増減』(2次関数だけ)を別々に出す。Aを誤れば『基礎知識不足』、Bを誤れば『計算能力の不足』、Cを誤れば『前問の利用不足』。",
+      "mastery_check_ideas": [
+       "f−g=3x²−12x+13 のとき S(r)=∫ᵣ^{r+1}(f−g)dx を r で表し最小値を求めよ。答え: S(r)=3r²−9r+8、r=3/2 で最小 5/4"
+      ]
+     },
+     "strategy_tags": [
+      "誘導利用",
+      "公式選択",
+      "図形的処理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "公式正解表と一致(ナ=⓪, ニ=④, ヌ=③)。g の定数項はOCR不確実(f−g の形で整合)。『(2) より f(r+1)−f(r)』の係数は −3r²... の記述に誤りがあったため、f(r+1)−f(r)=3r²−3r−2、S=3r²−3r+2 を正とする。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "IIB_2024_追試_D3",
+   "no": 3,
+   "sub": null,
+   "title": "統計的な推測:二項分布と信頼区間(「一人だけ『はい』」の確率)",
+   "units": [
+    "IIBC.statistics"
+   ],
+   "points": 20,
+   "recommended_time_sec": 660,
+   "structure": {
+    "dependencies": [
+     {
+      "from": "Q1",
+      "to": "Q2",
+      "kind": "値",
+      "note": "Q1 の q=2/9 が Q2 の B(100, q) の成功確率"
+     },
+     {
+      "from": "Q2",
+      "to": "Q3",
+      "kind": "発想",
+      "note": "Q2 の『組を試行とする』方法と Q3 の『人数に着目』を比較する流れ"
+     }
+    ],
+    "independent": [
+     "Q3"
+    ],
+    "solvable_without_prev": [
+     "Q1",
+     "Q3"
+    ],
+    "recovery": [
+     {
+      "at": "Q3",
+      "how": "Q3 は標本平均 1.96, 標準偏差 0.90, n=100 が問題文にあれば Q1・Q2 を読まなくても独立に解ける"
+     }
+    ],
+    "high_value": [
+     "Q3(10点)",
+     "Q1(8点)"
+    ],
+    "low_efficiency": [],
+    "solve_order": [
+     "Q1",
+     "Q2",
+     "Q3"
+    ],
+    "chain_risk": "連鎖は弱い。Q3 は独立に解けるので、Q1 の因数分解で詰まったら Q3 を先に解く。"
+   },
+   "questions": [
+    {
+     "id": "IIB_2024_追試_D3_Q1",
+     "marks": [
+      "ア",
+      "イ",
+      "ウ",
+      "エ",
+      "オ"
+     ],
+     "answers": {
+      "ア": "1",
+      "イ": "4",
+      "ウ": "9",
+      "エ": "2",
+      "オ": "3"
+     },
+     "points": 8,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2024年度(令和6年度)大学入学共通テスト 数学Ⅱ・数学B 追試験(旧課程) 第3問(1)(2) ア〜オ",
+      "unit": "IIBC.statistics",
+      "related_units": [
+       "IA.probability",
+       "IIBC.complex_eq"
+      ],
+      "prerequisites": [
+       "反復試行の確率 ₙCᵣpʳ(1−p)ⁿ⁻ʳ",
+       "因数定理・3次方程式の因数分解",
+       "f(p) のグラフ(p=1/3 で最大)"
+      ],
+      "formulas": [
+       "f(p)=₃C₁p(1−p)²=3p(1−p)²",
+       "f(1/3)=4/9"
+      ],
+      "theorems": [
+       "因数定理"
+      ],
+      "difficulty": "A基本",
+      "standard_solution": "3人のうち1人だけ「はい」の確率 f(p)=₃C₁p(1−p)²(ア=1)。f(1/3)=3·(1/3)·(2/3)²=4/9(イ/ウ=4/9)。9組中、一人だけ「はい」はグループ2とグループ9の2組 → q=2/9。f(p)−2/9=0 ⇔ 27p³−54p²+27p−2=0 ⇔ (3p−2)(9p²−12p+1)=0。p=2/3(エ/オ=2/3)。",
+      "efficient_solution": "27p³ と −2 から (3p−2) を予想して p=2/3 を代入し 27·8/27−54·4/9+27·2/3−2=8−24+18−2=0 を確認。因数が与えられている (9p²−12p+1) で割れば1次因数が出る。",
+      "alt_solutions": [
+       "f(p) のグラフ(1/3 で最大 4/9、その後減少)から、2/9<4/9 の解は p>1/3 に1つだけ、と図で p=2/3 を確認"
+      ],
+      "focus_points": [
+       "「一人だけ『はい』」→ ₃C₁p(1−p)²",
+       "「9組中2組」→ q=2/9",
+       "「(9p²−12p+1) を因数にもつ」→ 割り算で1次因数を出す"
+      ],
+      "thought_process": "『一人だけ』と来たら、3人から1人を選んで(₃C₁)、その人が『はい』(p)、残り2人が『いいえ』((1−p)²)。f(p)=3p(1−p)²。p=1/3 を入れて 4/9。9組の中で『一人だけ はい』が2組と数え q=2/9。f(p)=2/9 を展開して27p³−54p²+27p−2=0、(9p²−12p+1) が因数だと言われたので、もう一方を (3p−2) と係数比較で決め p=2/3。",
+      "why_formula": "反復試行の確率は『何人中何人』を選ぶ組合せ数を含むので ₃C₁ が必須。因数定理は3次方程式の1つの解を見つけて下げるための標準手段。",
+      "formula_triggers": [
+       "「ちょうど1人」→ 反復試行",
+       "「因数にもつ」→ 割り算または係数比較"
+      ],
+      "guidance_intent": "(3) で p の推定を2つの方法(グループ数の二項分布と人数の二項分布)で行う準備。q=2/9 から p=2/3 が出ることを確認させる。",
+      "use_previous": "なし(第3問の最初)。f(p) と q=2/9 は (3)(4) で使う。",
+      "skippable_calc": [
+       "f(1/3) は暗算",
+       "因数分解は係数比較で一気に"
+      ],
+      "unnecessary_values": [
+       "f(p) の最大値以外の値"
+      ],
+      "choice_methods": [
+       "数値入力なので選択肢なし"
+      ],
+      "time_tips": [
+       {
+        "tip": "27p³ と −2 から (3p−2) を予想する",
+        "conditions": "定数項と最高次の係数から因数の候補が絞れる",
+        "exceptions": "候補が複数あるとき(係数が合成数)",
+        "risk": "予想が外れると代入で0にならず時間を失う"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "イ",
+        "wrong": "4/27",
+        "thinking": "₃C₁ を忘れて p(1−p)²=4/27 とする"
+       },
+       {
+        "mark": "エ",
+        "wrong": "1/3",
+        "thinking": "f(1/3)=4/9≠2/9 を確認せず p=1/3 と答える"
+       },
+       {
+        "mark": "ア",
+        "wrong": "3",
+        "thinking": "₃C₁=3 の『3』をアに入れる"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "反復試行の ₃C₁ を忘れる",
+        "category": "公式の暗記不足"
+       },
+       {
+        "cause": "因数分解で係数比較を誤る",
+        "category": "計算能力の不足"
+       },
+       {
+        "cause": "q=2/9 をグループ数から数えられない",
+        "category": "問題文の読解不足"
+       }
+      ],
+      "inefficient_correct": [
+       "27p³−54p²+27p−2=0 の解を解の公式で探す"
+      ],
+      "skills_needed": [
+       "NEW:反復試行の確率と因数定理"
+      ],
+      "recommended_time": {
+       "sec": 300,
+       "reason": "8点。5分。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "『ちょうど k 人』の確率 ₙCₖpᵏ(1−p)ⁿ⁻ᵏ は統計の基礎。逆に p を推定する問題にも使う。",
+      "similar_patterns": [
+       "IIB_2024_追試_D3_Q2",
+       "IIB_2024_追試_D3_Q3"
+      ],
+      "diagnosis_method": "(A)『3人中ちょうど1人が「はい」の確率を p で表せ』(立式だけ)、(B)『27p³−54p²+27p−2=0 を解け』(因数分解だけ)を別々に出す。Aを誤れば『公式の暗記不足』、Bを誤れば『計算能力の不足』。",
+      "mastery_check_ideas": [
+       "f(p)=3p(1−p)²=3/8 を解け。答え: p=1/2, (3−√5)/4",
+       "4人中ちょうど1人が「はい」の確率を p=1/4 で求めよ。答え: 27/64"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択",
+      "計算省略"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "公式正解表と一致(ア=1, イウ=4/9, エオ=2/3)。"
+     }
+    },
+    {
+     "id": "IIB_2024_追試_D3_Q2",
+     "marks": [
+      "カ"
+     ],
+     "answers": {
+      "カ": "3"
+     },
+     "points": 2,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2024年度(令和6年度)大学入学共通テスト 数学Ⅱ・数学B 追試験(旧課程) 第3問(3) カ",
+      "unit": "IIBC.statistics",
+      "related_units": [
+       "なし(この小問は単元内で完結)"
+      ],
+      "prerequisites": [
+       "二項分布 B(n, p)",
+       "試行回数の選び方(グループ数)",
+       "母比率の信頼区間"
+      ],
+      "formulas": [
+       "X~B(100, q)"
+      ],
+      "theorems": [
+       "二項分布"
+      ],
+      "difficulty": "A基本",
+      "standard_solution": "100組それぞれで『一人だけ はい』が確率 q → X~B(100, q)(カ=③ 100)。信頼区間 0.25±1.96√(0.25·0.75/100)≈[0.17, 0.33] に 2/9≈0.22 が入る。",
+      "efficient_solution": "『グループの数』を確率変数にしているので n=100(組の数)。人数 300 や該当組数 25 ではない。",
+      "alt_solutions": [
+       "なし(即答)"
+      ],
+      "focus_points": [
+       "「X を『一人だけ はい』の組の数」→ 組が試行",
+       "「100組」→ n=100"
+      ],
+      "thought_process": "『組の数 X』は、各組が独立に『一人だけ はい』になるかどうかを100回試行した回数。成功確率が q、試行数が100 → B(100, q)。人数ベースではない。",
+      "why_formula": "二項分布の n は『独立な試行の数』。この問題では組が試行なので100。",
+      "formula_triggers": [
+       "「組の数」→ n=組の数"
+      ],
+      "guidance_intent": "(4) で人数 Y(1組あたりの『はい』の人数)に着目する方法と対比するための基準。",
+      "use_previous": "(1)(2) の q=2/9 を使う。",
+      "skippable_calc": [
+       "信頼区間の計算は問題文で与えられているので不要"
+      ],
+      "unnecessary_values": [
+       "信頼区間の端点の計算"
+      ],
+      "choice_methods": [
+       "カ: 100(組の数)を選ぶ → ③"
+      ],
+      "time_tips": [
+       {
+        "tip": "n は『独立な試行の数』と即答",
+        "conditions": "組が独立な試行になっている問題",
+        "exceptions": "個人が試行のとき(人数300)",
+        "risk": "試行の単位を取り違えると n が違う"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "カ",
+        "wrong": "④",
+        "thinking": "人数 300 を n にする"
+       },
+       {
+        "mark": "カ",
+        "wrong": "②",
+        "thinking": "該当組数 25 を n にする"
+       },
+       {
+        "mark": "カ",
+        "wrong": "①",
+        "thinking": "3 を n にする(1組あたり3人)"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "二項分布の試行の単位(組か人か)を取り違える",
+        "category": "問題文の読解不足"
+       },
+       {
+        "cause": "成功確率が q か p かを混同する",
+        "category": "公式の意味の理解不足"
+       },
+       {
+        "cause": "n と X の期待値を混同する",
+        "category": "基礎知識不足"
+       }
+      ],
+      "inefficient_correct": [
+       "B(300, p) で考えてしまう"
+      ],
+      "skills_needed": [
+       "stat-s10",
+       "stat-s2"
+      ],
+      "recommended_time": {
+       "sec": 60,
+       "reason": "2点。1分。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "『グループ(組)』を試行と見る二項分布は、検定・推定の標準。",
+      "similar_patterns": [
+       "IIB_2024_追試_D3_Q3"
+      ],
+      "diagnosis_method": "(A)『独立な試行は何か』(試行の単位の判断だけ)を、(B)『B(n, q) の n を選べ』(選択だけ)と分けて出す。Aを誤れば『問題文の読解不足』、Bを誤れば『基礎知識不足』。",
+      "mastery_check_ideas": [
+       "400人を4人ずつ100組に分け、『ちょうど1人だけ はい』の組数 X の分布を B(n, q) で表すとき n を答えよ。答え: 100"
+      ]
+     },
+     "strategy_tags": [
+      "条件整理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "公式正解表と一致(カ=③)。"
+     }
+    },
+    {
+     "id": "IIB_2024_追試_D3_Q3",
+     "marks": [
+      "キ",
+      "ク",
+      "ケ"
+     ],
+     "answers": {
+      "キ": "0",
+      "ク": "0",
+      "ケ": "1"
+     },
+     "points": 10,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2024年度(令和6年度)大学入学共通テスト 数学Ⅱ・数学B 追試験(旧課程) 第3問(4) キ〜ケ",
+      "unit": "IIBC.statistics",
+      "related_units": [
+       "なし(この小問は単元内で完結)"
+      ],
+      "prerequisites": [
+       "二項分布 Y~B(3, p) の期待値 3p",
+       "母平均の95%信頼区間 Ȳ±1.96·S/√n",
+       "不等式の変形(3 で割る)"
+      ],
+      "formulas": [
+       "E(Y)=3p",
+       "Ȳ±1.96S/√n"
+      ],
+      "theorems": [
+       "中心極限定理"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "各組の『はい』の人数 Y~B(3, p)(キ=⓪ 3)、E(Y)=3p(ク=⓪ 3)。標本平均 1.96、標本標準偏差 0.90、n=100 → 3p の95%信頼区間 1.96±1.96×0.90/√100=1.96±0.1764 → 1.7836≦3p≦2.1364 → 0.5945≦p≦0.7121 → 0.59≦p≦0.71(ケ=①)。",
+      "efficient_solution": "0.1764/3≈0.0588、1.96/3≈0.6533 → 0.653±0.059。選択肢は中心 0.65 と幅 0.06 で ① に決まる。3 で割ることを忘れない。",
+      "alt_solutions": [
+       "先に3p の区間を作り、3 で割って p の区間にする(2段階)"
+      ],
+      "focus_points": [
+       "「Y~B(3, p)」「母平均 3p」→ 3 で割る",
+       "「標本平均 1.96, 標本標準偏差 0.90, n=100」",
+       "『p の信頼区間』を問う"
+      ],
+      "thought_process": "『人数』Y の平均が 3p。標本平均 1.96 の信頼区間は 1.96±1.96×0.90/10=1.96±0.176。これは 3p の区間。p の区間にするため 3 で割る。1.7836/3≈0.59、2.1364/3≈0.71。",
+      "why_formula": "p の信頼区間を直接作る公式はないので、E(Y)=3p の信頼区間を作ってから 3 で割る。直接の正規近似では標本標準偏差の扱いが複雑になる。",
+      "formula_triggers": [
+       "「Y の平均が 3p」→ 3p の区間→3 で割る",
+       "「標本平均 ±1.96·S/√n」"
+      ],
+      "guidance_intent": "(3) の組数ベースの方法と比べ、(4) では人数を使う方法で、p の推定の精度がどうなるかを体験させる。",
+      "use_previous": "問題文の与えられた標本平均 1.96・標準偏差 0.90 を使う。(1)(2) の q=2/9 とは独立。",
+      "skippable_calc": [
+       "区間の幅は 0.1764 と小数第4位まで、最後に 3 で割る",
+       "選択肢が近いので3位まで計算"
+      ],
+      "unnecessary_values": [
+       "p の推定に使わない標準偏差の別の計算"
+      ],
+      "choice_methods": [
+       "ケ: 中心 0.65、幅 0.06 の選択肢(①)を選ぶ(中心が同じ選択肢は幅で判断)"
+      ],
+      "time_tips": [
+       {
+        "tip": "ケは 3 で割った区間の中心と幅で選ぶ",
+        "conditions": "3p の区間の中心 1.96 を 3 で割ると 0.653",
+        "exceptions": "3 で割り忘れると p≒1.96 の範囲になる",
+        "risk": "割り算を二重(3 と √3)にすると選択肢が別になる"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ケ",
+        "wrong": "③",
+        "thinking": "標本標準偏差 0.90 をさらに 3 で割る(二重処理)"
+       },
+       {
+        "mark": "ケ",
+        "wrong": "②",
+        "thinking": "√100 で割り忘れ幅が 1.76 になる"
+       },
+       {
+        "mark": "ケ",
+        "wrong": "⓪",
+        "thinking": "3 で割り忘れる"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "√100 で割る処理を忘れる",
+        "category": "計算能力の不足"
+       },
+       {
+        "cause": "3p の区間を p の区間に直し忘れる",
+        "category": "誘導への対応力不足"
+       },
+       {
+        "cause": "標準偏差を二重に補正する",
+        "category": "公式の意味の理解不足"
+       }
+      ],
+      "inefficient_correct": [
+       "B(3, p) の分布から p の信頼区間を直接作ろうとする"
+      ],
+      "skills_needed": [
+       "stat-s4",
+       "stat-s6",
+       "NEW:E(Y)=3p の区間を作って 3 で割る"
+      ],
+      "recommended_time": {
+       "sec": 300,
+       "reason": "10点。5分。"
+      },
+      "skip_criteria": "飛ばさない。ケ(5点)は計算が必要だが、選択肢の中心 0.65 で絞れる。",
+      "application": "『E(Y)=cp』の形の推定は、cp の区間を作って c で割る。人数 Y から p を推定する問題。",
+      "similar_patterns": [
+       "IIB_2024_追試_D3_Q2",
+       "stat-s4 母平均の95%信頼区間"
+      ],
+      "diagnosis_method": "(A)『Y~B(3, p) の平均を p で表せ』(期待値だけ)、(B)『標本平均 1.96, 標準偏差 0.90, n=100 の信頼区間の幅』(計算だけ)、(C)『3p の区間から p の区間を作れ』(割り算だけ)を別々に出す。Aを誤れば『基礎知識不足』、Bを誤れば『計算能力の不足』、Cを誤れば『誘導への対応力不足』。",
+      "mastery_check_ideas": [
+       "Y~B(4, p)、n=225、標本平均 1.2、標本標準偏差 0.9 のとき p の信頼区間を求めよ。答え: 0.27≦p≦0.33(0.2706〜0.3294)"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択",
+      "条件整理",
+      "計算省略"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "公式正解表と一致(キ=⓪, ク=⓪, ケ=①)。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "IIB_2024_追試_D4",
+   "no": 4,
+   "sub": null,
+   "title": "数列:2直線の間を往復する点列と漸化式・折れ線の長さ",
+   "units": [
+    "IIBC.sequence"
+   ],
+   "points": 20,
+   "recommended_time_sec": 720,
+   "structure": {
+    "dependencies": [
+     {
+      "from": "Q1",
+      "to": "Q2",
+      "kind": "発想",
+      "note": "Q1 の Qₙ=(aₙ/2, aₙ) の構造を Q2 の m=−1 に使う"
+     },
+     {
+      "from": "Q2",
+      "to": "Q3",
+      "kind": "式",
+      "note": "Q2 の bₙ の一般項(公比 −1/2)から Q3 の cₙ(公比 1/2)が出る"
+     }
+    ],
+    "independent": [],
+    "solvable_without_prev": [
+     "Q1"
+    ],
+    "recovery": [
+     {
+      "at": "Q3",
+      "how": "Q2 を落としても、Q3 は図形(傾き 2)から dₙ=cₙ/2、S₁=6, S₂=9 の検算で選択肢を決められる"
+     }
+    ],
+    "high_value": [
+     "Q1(8点・基本)"
+    ],
+    "low_efficiency": [],
+    "solve_order": [
+     "Q1",
+     "Q2",
+     "Q3"
+    ],
+    "chain_risk": "Q1 の a_{n+1} の式(カ)を誤ると Q2 の一般項が崩れる。Q2 の一般項は Q3 の cₙ の根拠なので、Q2 は b₂=2 で検算する。"
+   },
+   "questions": [
+    {
+     "id": "IIB_2024_追試_D4_Q1",
+     "marks": [
+      "ア",
+      "イ",
+      "ウ",
+      "エ",
+      "オ",
+      "カ",
+      "キ"
+     ],
+     "answers": {
+      "ア": "2",
+      "イ": "4",
+      "ウ": "2",
+      "エ": "8",
+      "オ": "2",
+      "カ": "7",
+      "キ": "0"
+     },
+     "points": 8,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2024年度(令和6年度)大学入学共通テスト 数学Ⅱ・数学B 追試験(旧課程) 第4問(1) ア〜キ",
+      "unit": "IIBC.sequence",
+      "related_units": [
+       "IIBC.coord_geometry"
+      ],
+      "prerequisites": [
+       "直線 y=2x と y=mx+4 上の点の座標",
+       "x 軸に平行 ⇒ y 座標が等しい、y 軸に平行 ⇒ x 座標が等しい",
+       "等差数列"
+      ],
+      "formulas": [
+       "Qₙ=(aₙ/2, aₙ)",
+       "a_{n+1}=m·aₙ/2+4"
+      ],
+      "theorems": [
+       "等差数列の一般項"
+      ],
+      "difficulty": "A基本",
+      "standard_solution": "P₁=(0,4)。Q₁: 直線 y=4 と y=2x → (2,4)。P₂: x=2 の直線 ② と交わる → y=2·2+4=8 → (2,8)。Qₙ の x 座標は aₙ/2(オ=②)。a_{n+1}=2·(aₙ/2)+4=aₙ+4(カ=⑦)。a₁=4 → aₙ=4n(キ=⓪)。",
+      "efficient_solution": "Q₁→P₂ の具体例で規則をつかみ、一般の n に置き換える。a₂=8 で aₙ=4n を検算。",
+      "alt_solutions": [
+       "図で P₁(0,4)→Q₁(2,4)→P₂(2,8) と描き、y 座標が 4 ずつ増えることを見る"
+      ],
+      "focus_points": [
+       "「x 軸に平行」→ y 座標が同じ",
+       "「y 軸に平行」→ x 座標が同じ",
+       "「直線 ① y=2x」→ x=y/2",
+       "a₁=4(P₁ の y 座標)"
+      ],
+      "thought_process": "P₁(0,4) から x 軸に平行(y=4)に進み、直線 ①(y=2x)にぶつかる点 Q₁ は y=4 → x=2。次に y 軸に平行(x=2)に進み、直線 ②(y=2x+4)にぶつかる点 P₂ は y=8。一般に Qₙ=(aₙ/2, aₙ)、P_{n+1} は x=aₙ/2 で y=2·(aₙ/2)+4=aₙ+4。公差4の等差数列。",
+      "why_formula": "図から具体例を作り、一般化する。①の式を x=y/2 に直すと Qₙ の x 座標が得られる。",
+      "formula_triggers": [
+       "「平行」→ 座標が一致",
+       "「直線上の点」→ 式に代入"
+      ],
+      "guidance_intent": "(1) で m=2 の場合(漸化式が簡単になる特別な場合)を扱い、(2) で m=−1 に一般化する流れ。",
+      "use_previous": "なし(第4問の最初)。(1) の考え方(Qₙ の x 座標=aₙ/2)を (2) で使う。",
+      "skippable_calc": [
+       "a₂ までの具体的計算は暗算",
+       "aₙ=4n の検算は a₂=8"
+      ],
+      "unnecessary_values": [
+       "Qₙ の y 座標以外の値"
+      ],
+      "choice_methods": [
+       "オ: aₙ/2(②)を選ぶ",
+       "カ: aₙ+4(⑦)",
+       "キ: 4n(⓪)"
+      ],
+      "time_tips": [
+       {
+        "tip": "a₂ を計算して aₙ=4n を検算",
+        "conditions": "公差の等差数列のとき",
+        "exceptions": "公比のある等比数列などでは検算で型を判断できない",
+        "risk": "検算なしで公式を使い誤答する"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "オ",
+        "wrong": "⓪",
+        "thinking": "Qₙ の x 座標を 2aₙ とする(x=y/2 でなく x=2y)"
+       },
+       {
+        "mark": "キ",
+        "wrong": "③",
+        "thinking": "4ⁿ を選ぶ(等差を等比と誤認)"
+       },
+       {
+        "mark": "カ",
+        "wrong": "⑥",
+        "thinking": "aₙ+8 などと2倍する"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "直線 y=2x を x について解くときの x=y/2 を逆にする",
+        "category": "計算能力の不足"
+       },
+       {
+        "cause": "平行の意味(座標が等しい)を読み違える",
+        "category": "問題文の読解不足"
+       },
+       {
+        "cause": "等差と等比を取り違える",
+        "category": "基礎知識不足"
+       }
+      ],
+      "inefficient_correct": [
+       "a₂, a₃, a₄ を書き出してから規則を探す"
+      ],
+      "skills_needed": [
+       "seq-s1"
+      ],
+      "recommended_time": {
+       "sec": 240,
+       "reason": "8点。4分。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "『図形から漸化式』は、点列が2直線を往復する問題の基本。",
+      "similar_patterns": [
+       "IIB_2024_追試_D4_Q2"
+      ],
+      "diagnosis_method": "(A)『y=2x 上で y 座標が aₙ の点の x 座標』(式変形だけ)、(B)『a_{n+1}=aₙ+4, a₁=4 の一般項』(等差だけ)を別々に出す。Aを誤れば『計算能力の不足』、Bを誤れば『基礎知識不足』。",
+      "mastery_check_ideas": [
+       "①: y=3x、②: y=3x+6、P₁=(0,6) で同じ手順の a₃ を求めよ。答え: 18(aₙ=6n)"
+      ]
+     },
+     "strategy_tags": [
+      "図形的処理",
+      "計算省略"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "公式正解表と一致(ア=2, イ=4, ウ=2, エ=8, オ=②, カ=⑦, キ=⓪)。"
+     }
+    },
+    {
+     "id": "IIB_2024_追試_D4_Q2",
+     "marks": [
+      "ク",
+      "ケコ",
+      "サ",
+      "シ",
+      "ス",
+      "セ",
+      "ソタ",
+      "チ",
+      "ツ",
+      "テ"
+     ],
+     "answers": {
+      "ク": "4",
+      "ケコ": "−1",
+      "サ": "2",
+      "シ": "4",
+      "ス": "4",
+      "セ": "3",
+      "ソタ": "−1",
+      "チ": "2",
+      "ツ": "8",
+      "テ": "3"
+     },
+     "points": 5,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2024年度(令和6年度)大学入学共通テスト 数学Ⅱ・数学B 追試験(旧課程) 第4問(2) ク〜テ",
+      "unit": "IIBC.sequence",
+      "related_units": [
+       "IIBC.coord_geometry"
+      ],
+      "prerequisites": [
+       "隣接2項間漸化式 b_{n+1}=pbₙ+q",
+       "特性方程式",
+       "直線の交点の座標"
+      ],
+      "formulas": [
+       "b_{n+1}=−(1/2)bₙ+4",
+       "bₙ=(4/3)(−1/2)ⁿ⁻¹+8/3"
+      ],
+      "theorems": [
+       "特性方程式による変形"
+      ],
+      "difficulty": "A基本",
+      "standard_solution": "m=−1: ② y=−x+4。b₁=4(ク=4)。Qₙ=(bₙ/2, bₙ)、P_{n+1} の y 座標は −bₙ/2+4 なので b_{n+1}=−(1/2)bₙ+4(ケコ/サ=−1/2、シ=4)。特性方程式 α=−α/2+4 → α=8/3。b_{n+1}−8/3=−(1/2)(bₙ−8/3) → bₙ=(4−8/3)(−1/2)ⁿ⁻¹+8/3=(4/3)(−1/2)ⁿ⁻¹+8/3(ス/セ=4/3, ソタ/チ=−1/2, ツ/テ=8/3)。",
+      "efficient_solution": "α=8/3 は2直線 y=2x と y=−x+4 の交点の y 座標(x=4/3, y=8/3)。b₂=−2+4=2 を一般項に代入して検算((4/3)(−1/2)+8/3=2)。",
+      "alt_solutions": [
+       "交点 (4/3, 8/3) を図形的に見て α=8/3 を先に決める"
+      ],
+      "focus_points": [
+       "「y=−x+4」→ ② の式が変わる",
+       "「b_{n+1}=pbₙ+q」",
+       "8/3=2直線の交点 y 座標"
+      ],
+      "thought_process": "(1) と同じ手順で b₁=4、Qₙ=(bₙ/2, bₙ)、P_{n+1} の y 座標=−bₙ/2+4 なので漸化式 b_{n+1}=−(1/2)bₙ+4。固定点 α=8/3(交点の y 座標)。bₙ−8/3 が公比 −1/2 の等比数列。",
+      "why_formula": "p≠1 の b_{n+1}=pbₙ+q は固定点を引いて等比にする。固定点は2直線の交点という図形的意味がある。",
+      "formula_triggers": [
+       "「b_{n+1}=pbₙ+q」→ 特性方程式",
+       "固定点=2直線の交点"
+      ],
+      "guidance_intent": "(1) の手順を m=−1 に変え、特性方程式の使用を促す。(3) で折れ線の長さを求めるための準備(公比 −1/2 の絶対値 1/2)。",
+      "use_previous": "(1) の Qₙ=(bₙ/2, bₙ) の構造を使う。",
+      "skippable_calc": [
+       "bₙ の一般項は α=8/3 と公比 −1/2 から即答",
+       "b₂=2 で検算"
+      ],
+      "unnecessary_values": [
+       "Qₙ の個別の座標"
+      ],
+      "choice_methods": [
+       "数値入力なので選択肢なし"
+      ],
+      "time_tips": [
+       {
+        "tip": "α=2直線の交点の y 座標として即答",
+        "conditions": "2直線の交点が存在し、点列が収束するとき(|公比|<1)",
+        "exceptions": "傾きの絶対値が1以上だと収束せず発散",
+        "risk": "交点を α にしても公式が成立しない場合がある"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ソタ",
+        "wrong": "1",
+        "thinking": "公比の符号を落として (1/2)ⁿ⁻¹ にする"
+       },
+       {
+        "mark": "ス",
+        "wrong": "1",
+        "thinking": "b₁ の代わりに 4−8/3 を計算せず 4 をそのまま係数にする"
+       },
+       {
+        "mark": "ケコ",
+        "wrong": "1",
+        "thinking": "b_{n+1} の係数を +1/2 とする"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "公比の符号の処理を誤る",
+        "category": "計算能力の不足"
+       },
+       {
+        "cause": "特性方程式の解を誤る",
+        "category": "計算能力の不足"
+       },
+       {
+        "cause": "漸化式の立式で y 座標の式を誤る",
+        "category": "立式能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "b₂, b₃, b₄ を計算して一般項を推測する"
+      ],
+      "skills_needed": [
+       "seq-s1"
+      ],
+      "recommended_time": {
+       "sec": 240,
+       "reason": "5点。4分。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "『点列が交点に収束する』図形的意味を知っていれば検算になる。",
+      "similar_patterns": [
+       "IIB_2024_追試_D4_Q1",
+       "IIB_2024_追試_D4_Q3"
+      ],
+      "diagnosis_method": "(A)『b_{n+1}=−(1/2)bₙ+4 の特性方程式の解』(特性方程式だけ)、(B)『bₙ−α が何数列か』(型の理解だけ)を別々に出す。Aを誤れば『計算能力の不足』、Bを誤れば『公式の意味の理解不足』。",
+      "mastery_check_ideas": [
+       "①y=2x、②y=−x+6、P₁=(0,6)。bₙ を求めよ。答え: bₙ=2(−1/2)ⁿ⁻¹+4"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択",
+      "計算省略",
+      "図形的処理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "公式正解表と一致(ク=4, ケコ=−1, サ=2, シ=4, ス=4, セ=3, ソタ=−1, チ=2, ツ=8, テ=3)。『ケコ/サ』を −1/2 の −1 と 2 に分けて表記。"
+     }
+    },
+    {
+     "id": "IIB_2024_追試_D4_Q3",
+     "marks": [
+      "ト",
+      "ナ",
+      "ニ"
+     ],
+     "answers": {
+      "ト": "0",
+      "ナ": "0",
+      "ニ": "7"
+     },
+     "points": 7,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2024年度(令和6年度)大学入学共通テスト 数学Ⅱ・数学B 追試験(旧課程) 第4問(3) ト〜ニ",
+      "unit": "IIBC.sequence",
+      "related_units": [
+       "IIBC.coord_geometry"
+      ],
+      "prerequisites": [
+       "等比数列の和",
+       "直線の傾きと縦横の比",
+       "折れ線の長さ"
+      ],
+      "formulas": [
+       "Sₙ=(3/2)Σcₖ=12{1−(1/2)ⁿ}"
+      ],
+      "theorems": [
+       "等比数列の和の公式"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "縦の移動 cₙ と横の移動 dₙ。直線 ① の傾き 2 より、横の移動は縦の差の 1/2 → dₙ=(1/2)cₙ(ト=⓪)。縦の差 cₙ₊₁=|bₙ−bₙ₊₁|=(3/2)|bₙ−8/3|=2(1/2)ⁿ⁻¹(c₁=4)、c_{n+1}=(1/2)cₙ(ナ=⓪)。Sₙ=Σ(cₖ+dₖ)=(3/2)Σcₖ=(3/2)·4·{1−(1/2)ⁿ}/(1/2)=12{1−(1/2)ⁿ}(ニ=⑦)。",
+      "efficient_solution": "c₁=4, d₁=2, c₂=2, d₂=1 と書き出し、S₁=6, S₂=9 を選択肢に代入して検算(12(1−1/2)=6, 12(1−1/4)=9)。",
+      "alt_solutions": [
+       "小さい n の代入で選択肢を絞る(S₁=6 なら ⑦ 12{1−(1/2)ⁿ})"
+      ],
+      "focus_points": [
+       "「dₙ を cₙ で表す」→ 傾きの逆数",
+       "「折れ線の長さ」→ 縦と横を足す",
+       "「等比数列の和」"
+      ],
+      "thought_process": "縦に動く長さが cₙ、横に動く長さが dₙ。直線 ① が y=2x なので、縦が cₙ 動くと横は cₙ/2(傾き 2)。cₙ は公比 1/2 の等比数列。長さの和は(縦+横)=(3/2)cₙ。等比数列の和の公式で Sₙ を求め、n=1,2 で選択肢を検算。",
+      "why_formula": "小さい n(n=1,2)で選択肢を絞るのが最速。公式の暗記や展開より、具体値の検算が確実。",
+      "formula_triggers": [
+       "「折れ線の長さ」→ 縦+横",
+       "「傾き 2」→ 横=縦/2"
+      ],
+      "guidance_intent": "(2) の公比(−1/2)の絶対値が cₙ の公比 1/2 になることを使わせる。",
+      "use_previous": "(2) の bₙ の一般項(公比 −1/2)を使って cₙ の公比 1/2 を出す。",
+      "skippable_calc": [
+       "Sₙ の一般項は S₁=6, S₂=9 の2つの検算だけで選べる",
+       "c₁=4, d₁=2 の値は暗算"
+      ],
+      "unnecessary_values": [
+       "cₙ の一般項の具体形"
+      ],
+      "choice_methods": [
+       "ニ: S₁=6, S₂=9 を満たす選択肢(⑦)",
+       "ト: dₙ=cₙ/2 の選択肢(⓪)"
+      ],
+      "time_tips": [
+       {
+        "tip": "n=1,2 の検算で選択肢を絞る",
+        "conditions": "選択肢が n の式で、小さい n が計算しやすいとき",
+        "exceptions": "n=1 だけだと複数の選択肢が一致することがある",
+        "risk": "n=1 だけで決めて n=2 を確認しないと誤答する"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ト",
+        "wrong": "②",
+        "thinking": "傾きの逆数を取り違え dₙ=2cₙ とする"
+       },
+       {
+        "mark": "ニ",
+        "wrong": "⑥",
+        "thinking": "横の移動を足さず 8{1−(1/2)ⁿ}(縦の和だけ)を選ぶ"
+       },
+       {
+        "mark": "ナ",
+        "wrong": "①",
+        "thinking": "cₙ₊₁=2cₙ と公比を2とする"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "傾きの逆数の取り違え",
+        "category": "公式の意味の理解不足"
+       },
+       {
+        "cause": "縦と横の足し忘れ",
+        "category": "問題文の読解不足"
+       },
+       {
+        "cause": "等比数列の和の初項・公比を誤る",
+        "category": "計算能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "cₙ, dₙ を一般項で全部求めてから足し算する"
+      ],
+      "skills_needed": [
+       "seq-s3",
+       "NEW:図形の折れ線の長さを等比数列で"
+      ],
+      "recommended_time": {
+       "sec": 240,
+       "reason": "7点。4分。"
+      },
+      "skip_criteria": "ニは選択肢の検算で十分。時間がなければ n=1,2 で選ぶ。",
+      "application": "『折れ線の長さ=縦+横の等比数列の和』は図形と数列の融合問題の定番。",
+      "similar_patterns": [
+       "IIB_2024_追試_D4_Q2"
+      ],
+      "diagnosis_method": "(A)『y=2x 上で縦に c 動くとき横にいくつ動くか』(傾きだけ)、(B)『初項4、公比1/2 の等比数列の初項から第n項までの和』(和の公式だけ)を別々に出す。Aを誤れば『公式の意味の理解不足』、Bを誤れば『計算能力の不足』。",
+      "mastery_check_ideas": [
+       "縦 4, 2, 1,…(公比1/2)で横はその半分のとき、最初の5回分の折れ線の長さの和を求めよ。答え: 93/8(11.625)"
+      ]
+     },
+     "strategy_tags": [
+      "計算省略",
+      "見切り"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "公式正解表と一致(ト=⓪, ナ=⓪, ニ=⑦)。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "IIB_2024_追試_D5",
+   "no": 5,
+   "sub": null,
+   "title": "平面ベクトル:内分点の繰り返しと垂直な2ベクトルによる分解・距離の最小",
+   "units": [
+    "IIBC.vector"
+   ],
+   "points": 20,
+   "recommended_time_sec": 660,
+   "structure": {
+    "dependencies": [
+     {
+      "from": "Q1",
+      "to": "Q2",
+      "kind": "式",
+      "note": "Q1 の OR=(1−t)²a+t²b を Q2 で c, d に書き直す"
+     },
+     {
+      "from": "Q2",
+      "to": "Q3",
+      "kind": "式",
+      "note": "Q2 の OR の c の係数((k+1)t²−2t+1)/(k+1) を Q3 で最小化する"
+     }
+    ],
+    "independent": [],
+    "solvable_without_prev": [
+     "Q1"
+    ],
+    "recovery": [
+     {
+      "at": "Q3",
+      "how": "Q2 のコ〜セを落としても、『l との距離は垂直な成分』と『c の係数が t の2次式』を自力で出せば ソ は解ける"
+     }
+    ],
+    "high_value": [
+     "Q2(11点)"
+    ],
+    "low_efficiency": [
+     "Q3(2点)は検算込みで時間が余れば"
+    ],
+    "solve_order": [
+     "Q1",
+     "Q2(カ→キ→ク・ケ→コ〜セ)",
+     "Q3"
+    ],
+    "chain_risk": "Q1 のウ・エ(OR の式)を誤ると、Q2 のコ〜セと Q3 のソ(計7点)が連鎖的に崩れる。Q2 のキ(k の式)を誤ってもコ〜セには影響しない(k は記号のまま使う)。"
+   },
+   "questions": [
+    {
+     "id": "IIB_2024_追試_D5_Q1",
+     "marks": [
+      "ア",
+      "イ",
+      "ウ",
+      "エ",
+      "オ"
+     ],
+     "answers": {
+      "ア": "2",
+      "イ": "0",
+      "ウ": "7",
+      "エ": "4",
+      "オ": "1"
+     },
+     "points": 7,
+     "accuracy_rate": null,
+     "ocr_uncertain": true,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2024年度(令和6年度)大学入学共通テスト 数学Ⅱ・数学B 追試験(旧課程) 第5問(1)(2) ア〜オ",
+      "unit": "IIBC.vector",
+      "related_units": [
+       "なし(この小問は単元内で完結)"
+      ],
+      "prerequisites": [
+       "内分点の位置ベクトル",
+       "OP=(1−t)OA, OQ=t OB(t:(1−t) の内分)",
+       "内分の繰り返し:OR=(1−t)OP+tOQ"
+      ],
+      "formulas": [
+       "OR=(1−t)OP+tOQ=(1−t)²a+t²b"
+      ],
+      "theorems": [
+       "内分点の公式"
+      ],
+      "difficulty": "A基本",
+      "standard_solution": "OP=(1−t)a(ア=②)、OQ=tb(イ=⓪)。R は PQ を t:(1−t) に内分する点で OR=(1−t)OP+tOQ=(1−t)²a+t²b(ウ=⑦ (1−t)², エ=④ t²)。t=1/2 のとき OR=(1/4)a+(1/4)b、図の格子点 R₁(オ=①。図はOCR不可で t=1/2 と等分数は推定)。",
+      "efficient_solution": "端点で検算: t=0 で P=A, Q=O, R=A → OR=a(式 (1−0)²a+0=a ✓)、t=1 で R=B → OR=b ✓。OR の係数は (1−t)·(1−t)=(1−t)²、t·t=t²。オは係数 1/4, 1/4 を格子の目盛りに読む。",
+      "alt_solutions": [
+       "OR を OP, OQ の1次結合で書いてから a, b に直す(2段階)"
+      ],
+      "focus_points": [
+       "「PQ を t:(1−t) に内分」→ OR=(1−t)OP+tOQ",
+       "OP=(1−t)a, OQ=tb",
+       "オの図(格子)"
+      ],
+      "thought_process": "P は OA を t:(1−t) に内分する点、と読むと OP=(1−t)a ではなく ta…と迷うが、問題文の『OP=ア』の選択肢と t=0 で P=A を使って(1−t)a と決める。同様に OQ=tb。R は PQ を t:(1−t) に内分する点なので OR=(1−t)OP+tOQ=(1−t)²a+t²b。オは t=1/2 を代入して OR=(1/4)a+(1/4)b、格子点に当てはめる。",
+      "why_formula": "内分点の公式(始点の係数が (1−t)、終点の係数が t)を2回使う。端点 t=0, 1 の検算で内分の向きの間違いを防げる。",
+      "formula_triggers": [
+       "「内分」→ 係数の和1",
+       "『内分点の内分点』→ 2回適用"
+      ],
+      "guidance_intent": "(3) で OR=(1−t)²a+t²b を c, d で書き直すための準備。",
+      "use_previous": "なし(第5問の最初)。OR の式を (3) の出発点にする。",
+      "skippable_calc": [
+       "R の式は展開せず (1−t)²a+t²b のまま使う"
+      ],
+      "unnecessary_values": [
+       "R の具体的な座標、t の値以外の点"
+      ],
+      "choice_methods": [
+       "ア: (1−t)a の選択肢②",
+       "イ: tb の選択肢⓪",
+       "ウ・エ: (1−t)², t² の選択肢"
+      ],
+      "time_tips": [
+       {
+        "tip": "端点 t=0, 1 で内分の向きを検算",
+        "conditions": "内分比が t:(1−t) と与えられたとき",
+        "exceptions": "t を m:n の形で与えられると係数が n/(m+n) になる",
+        "risk": "検算を忘れて係数を逆にする"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ア",
+        "wrong": "⓪",
+        "thinking": "OP=ta と内分の比を逆にする"
+       },
+       {
+        "mark": "ウ",
+        "wrong": "⑤",
+        "thinking": "(1−t)t と混同する"
+       },
+       {
+        "mark": "オ",
+        "wrong": "⓪",
+        "thinking": "格子の1目盛りを数え誤る"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "内分点の係数(1−t) と t の向きを取り違える",
+        "category": "公式の暗記不足"
+       },
+       {
+        "cause": "(1−t)²a の展開で係数の積を誤る",
+        "category": "計算能力の不足"
+       },
+       {
+        "cause": "図の読み取りを誤る",
+        "category": "図形的思考力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "R の座標を成分(a=(1,0), b=(0,1) など)で求める"
+      ],
+      "skills_needed": [
+       "vec-s1"
+      ],
+      "recommended_time": {
+       "sec": 240,
+       "reason": "7点。4分。"
+      },
+      "skip_criteria": "飛ばさない。オは図が必要なので、時間がなければウ・エを先に。",
+      "application": "内分点の2回適用は、ベジェ曲線(2次)の形で、他の問題でも出る。",
+      "similar_patterns": [
+       "IIB_2024_追試_D5_Q2"
+      ],
+      "diagnosis_method": "(A)『OA を t:(1−t) に内分する点 P の OP』(内分公式だけ)、(B)『PQ を t:(1−t) に内分する点 R の OR』(2回目の内分だけ)を別々に出す。Aを誤れば『公式の暗記不足』、Bを誤れば『前問の利用不足』。",
+      "mastery_check_ideas": [
+       "t=1/3 のとき OR=(4/9)a+(1/9)b であることを確認せよ。答え: (1−t)²=4/9, t²=1/9",
+       "t=1/2 のとき OR の係数を答えよ。答え: 1/4, 1/4"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択",
+      "計算省略"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "公式正解表と一致(ア=②, イ=⓪, ウ=⑦, エ=④, オ=①)。オの図・t の値はOCR不可で、OR=(1/4)a+(1/4)b から R₁(格子)と推定(OCR不確実)。"
+     }
+    },
+    {
+     "id": "IIB_2024_追試_D5_Q2",
+     "marks": [
+      "カ",
+      "キ",
+      "ク",
+      "ケ",
+      "コ",
+      "サ",
+      "シ",
+      "ス",
+      "セ"
+     ],
+     "answers": {
+      "カ": "2",
+      "キ": "4",
+      "ク": "1",
+      "ケ": "3",
+      "コ": "5",
+      "サ": "2",
+      "シ": "1",
+      "ス": "2",
+      "セ": "1"
+     },
+     "points": 11,
+     "accuracy_rate": null,
+     "ocr_uncertain": true,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2024年度(令和6年度)大学入学共通テスト 数学Ⅱ・数学B 追試験(旧課程) 第5問(3) カ〜セ",
+      "unit": "IIBC.vector",
+      "related_units": [
+       "なし(この小問は単元内で完結)"
+      ],
+      "prerequisites": [
+       "内積=0 ⇔ 垂直",
+       "a·b を含む式の計算",
+       "連立方程式 c=a+b, d=−ka+b を解く",
+       "基底の取り替え"
+      ],
+      "formulas": [
+       "OD=b−ka",
+       "k=(|b|²+a·b)/(|a|²+a·b)",
+       "a=(c−d)/(k+1), b=(kc+d)/(k+1)"
+      ],
+      "theorems": [
+       "垂直条件と基底変換"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "OC=a+b。BC=a なので D は直線 BC 上で C と反対側、BD=−ka → OD=b−ka(カ=②)。OC⊥OD より (a+b)·(b−ka)=a·b+|b|²−k|a|²−k a·b=0 → k=(|b|²+a·b)/(|a|²+a·b)(キ=④)。c=a+b, d=−ka+b を a, b について解く: c−d=(1+k)a → a=(c−d)/(k+1)(ク=①)、kc+d=(k+1)b → b=(kc+d)/(k+1)(ケ=③)。OR=(1−t)²a+t²b={(1−t)²(c−d)+t²(kc+d)}/(k+1)={((k+1)t²−2t+1)c+(2t−1)d}/(k+1)(コ=⑤ k+1, サ=② 2, シ=① 1, ス=② 2, セ=① 1)。",
+      "efficient_solution": "ク・ケは c−d=(1+k)a、kc+d=(k+1)b を見れば一発。コ〜セは t=0 で OR=a=(c−d)/(k+1) と一致するか検算(c の係数 1/(k+1)·1、d の係数 −1/(k+1))。",
+      "alt_solutions": [
+       "c, d を連立で解く代わりに、c−d と kc+d を作る(a, b の係数をそろえる)"
+      ],
+      "focus_points": [
+       "「OA:BD=1:k」→ BD∥OA、OD=b−ka",
+       "「OC⊥OD」→ 内積0",
+       "「垂直な c, d で表す」→ 基底の取り替え",
+       "式の穴埋め(コ〜セ)"
+      ],
+      "thought_process": "OC=a+b と OA:BD=1:k から OC は BC∥OA で、D は B から OA と反対向きに k 倍 → OD=b−ka。OC⊥OD は内積 0。展開して k を解く(キ)。c=a+b, d=−ka+b を a, b について解くと c−d=(1+k)a と kc+d=(k+1)b から出る。OR=(1−t)²a+t²b に代入し、c, d の係数を整理する。",
+      "why_formula": "垂直な c, d を基底にするのは、R と直線 l(OC に垂直)との距離を c の成分だけで測るため。基底変換は a, b を c, d で表す連立方程式。",
+      "formula_triggers": [
+       "「垂直」→ 内積0",
+       "「c, d で表す」→ 基底の取り替え(連立)"
+      ],
+      "guidance_intent": "(3) で垂直な基底 c, d を作らせ、(4) の距離の最小で c の係数だけを見ればよい構造にする。",
+      "use_previous": "(1)(2) の OR=(1−t)²a+t²b を c, d で書き直す。",
+      "skippable_calc": [
+       "c, d の連立は『c−d』と『kc+d』を作るだけ",
+       "コ〜セは t=0, 1 の検算"
+      ],
+      "unnecessary_values": [
+       "a·b の具体値、|a|, |b| の具体値"
+      ],
+      "choice_methods": [
+       "キ: 分子が |b|²+a·b、分母が |a|²+a·b の選択肢④",
+       "ク・ケ: c−d, kc+d の選択肢",
+       "コ〜セ: t=0 で係数が (1, −1) になる選択肢"
+      ],
+      "time_tips": [
+       {
+        "tip": "コ〜セは t=0, 1 の2点で検算",
+        "conditions": "OR の c, d の係数が t の2次式のとき",
+        "exceptions": "t の次数が高い式では2点の検算では足りない",
+        "risk": "検算だけで選ぶと係数の形を誤る"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "カ",
+        "wrong": "⓪",
+        "thinking": "D を C と同じ側に取り ka+b とする"
+       },
+       {
+        "mark": "キ",
+        "wrong": "③",
+        "thinking": "分子分母を逆にする"
+       },
+       {
+        "mark": "コ",
+        "wrong": "③",
+        "thinking": "k を選ぶ(1 の分を忘れる)"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "D の位置(C と反対側)を図から読み違える",
+        "category": "図形的思考力の不足"
+       },
+       {
+        "cause": "内積の展開で a·b の項を落とす",
+        "category": "計算能力の不足"
+       },
+       {
+        "cause": "c, d で a, b を表す連立の処理を誤る",
+        "category": "立式能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "c=a+b, d=−ka+b を行列・成分で解く"
+      ],
+      "skills_needed": [
+       "vec-s3",
+       "vec-s7"
+      ],
+      "recommended_time": {
+       "sec": 330,
+       "reason": "11点。5〜6分。"
+      },
+      "skip_criteria": "カ→キ→ク・ケと順に進み、詰まったら飛ばさず次へ。コ〜セは t=0 検算で選ぶ。",
+      "application": "『垂直な基底に取り替える』は、距離・射影・最小値の問題で有効。",
+      "similar_patterns": [
+       "IIB_2024_追試_D5_Q1",
+       "IIB_2024_追試_D5_Q3"
+      ],
+      "diagnosis_method": "(A)『OC⊥OD の内積を a, b で展開せよ』(内積の展開だけ)、(B)『c=a+b, d=−ka+b を a, b について解け』(連立だけ)、(C)『t=0 で OR=a となる c, d の係数を答えよ』(検算だけ)を別々に出す。Aを誤れば『計算能力の不足』、Bを誤れば『立式能力の不足』、Cを誤れば『誘導への対応力不足』。",
+      "mastery_check_ideas": [
+       "|a|=2, |b|=1, a⊥b のとき c=a+b, d=b−ka が垂直となる k を求めよ。答え: k=1/4",
+       "このとき a, b を c, d で表せ。答え: a=(c−d)/(5/4)=(4/5)(c−d), b=(c/4+d)/(5/4)=(c+4d)/5"
+      ]
+     },
+     "strategy_tags": [
+      "誘導利用",
+      "条件整理",
+      "公式選択"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "公式正解表と一致(カ=②, キ=④, ク=①, ケ=③, コ=⑤, サ=②, シ=①, ス=②, セ=①)。OC=a+b は公式解答と整合する復元(OCR不確実)。"
+     }
+    },
+    {
+     "id": "IIB_2024_追試_D5_Q3",
+     "marks": [
+      "ソ"
+     ],
+     "answers": {
+      "ソ": "6"
+     },
+     "points": 2,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2024年度(令和6年度)大学入学共通テスト 数学Ⅱ・数学B 追試験(旧課程) 第5問(4) ソ",
+      "unit": "IIBC.vector",
+      "related_units": [
+       "IIBC.differential"
+      ],
+      "prerequisites": [
+       "2次関数の最小(頂点)",
+       "直線との距離を成分で見る",
+       "正射影"
+      ],
+      "formulas": [
+       "距離=|OR の c 方向成分|=|c|((k+1)t²−2t+1)/(k+1)"
+      ],
+      "theorems": [
+       "2次関数の平方完成"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "l は d 方向の直線(OC に垂直で O を通る)。R と l の距離は OR の c 成分の大きさ=|c|((k+1)t²−2t+1)/(k+1)。(k+1)t²−2t+1 は t=1/(k+1) で最小(判別式 4−4(k+1)<0 より常に正)。0<1/(k+1)<1 なので範囲内。ソ=⑥ 1/(k+1)。",
+      "efficient_solution": "頂点 t=−(−2)/(2(k+1))=1/(k+1)。c の係数のみ見ればよい(d の係数 2t−1 は l に平行な成分で距離に関係しない)。",
+      "alt_solutions": [
+       "平方完成 (k+1)(t−1/(k+1))²+1−1/(k+1)"
+      ],
+      "focus_points": [
+       "「l との距離」→ l に垂直な成分(c の成分)",
+       "「(k+1)t²−2t+1」の最小"
+      ],
+      "thought_process": "l が d に平行(c に垂直)なので、R から l への距離は OR の『c 方向の成分』の大きさ。(3) で c の係数が ((k+1)t²−2t+1)/(k+1)。分母は正の定数。分子の2次関数を平方完成するか頂点公式で t=1/(k+1)。",
+      "why_formula": "c, d が垂直なので、距離は c の係数だけ。d の係数を最小にしても距離は最小にならない(l に平行な成分)。",
+      "formula_triggers": [
+       "「距離」→ 垂直な成分",
+       "2次関数の最小"
+      ],
+      "guidance_intent": "(3) の基底変換の意味を最終的に使う。『距離は c の成分』が (3) のねらい。",
+      "use_previous": "(3) の OR の c の係数を使う。",
+      "skippable_calc": [
+       "最小値自体は求めない(t の値だけ)"
+      ],
+      "unnecessary_values": [
+       "d の係数 2t−1"
+      ],
+      "choice_methods": [
+       "ソ: 頂点の t=1/(k+1) の選択肢⑥"
+      ],
+      "time_tips": [
+       {
+        "tip": "頂点公式 t=−b/2a で即答",
+        "conditions": "2次関数の係数が (k+1), −2 のとき",
+        "exceptions": "a=k+1>0 が条件",
+        "risk": "範囲 0<t<1 に頂点が入らない場合は端点で最小"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ソ",
+        "wrong": "⓪",
+        "thinking": "d の係数 2t−1=0 から t=1/2 を選ぶ"
+       },
+       {
+        "mark": "ソ",
+        "wrong": "⑦",
+        "thinking": "頂点を 2/(k+1) と計算ミスする"
+       },
+       {
+        "mark": "ソ",
+        "wrong": "①",
+        "thinking": "t=1/k と書く"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "距離が c の成分だけで決まることを理解しない",
+        "category": "図形的思考力の不足"
+       },
+       {
+        "cause": "頂点公式の計算ミス",
+        "category": "計算能力の不足"
+       },
+       {
+        "cause": "t の範囲の確認を忘れる",
+        "category": "条件整理能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "R の座標を成分で書いて距離の2乗を最小化する"
+      ],
+      "skills_needed": [
+       "vec-s9",
+       "NEW:垂直基底での距離"
+      ],
+      "recommended_time": {
+       "sec": 90,
+       "reason": "2点。1.5分。"
+      },
+      "skip_criteria": "飛ばさない。分からなければ 1/(k+1) を直感で選ぶ(頂点公式)。",
+      "application": "『基底の取り替え→成分の2次関数→距離の最小』は、直線との距離問題の型。",
+      "similar_patterns": [
+       "IIB_2024_追試_D5_Q2"
+      ],
+      "diagnosis_method": "(A)『(k+1)t²−2t+1 の頂点』(2次関数だけ)、(B)『直線 l との距離は OR のどの成分か』(幾何的理解だけ)を別々に出す。Aを誤れば『計算能力の不足』、Bを誤れば『図形的思考力の不足』。",
+      "mastery_check_ideas": [
+       "k=3 のとき (k+1)t²−2t+1 の最小の t と最小値を求めよ。答え: t=1/4、最小値 3/4"
+      ]
+     },
+     "strategy_tags": [
+      "図形的処理",
+      "計算省略"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "公式正解表と一致(ソ=⑥)。"
+     }
+    }
+   ]
+  }
+ ]
+}
