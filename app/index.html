@@ -406,18 +406,40 @@ async function make(kind,o){
  if(kind==='cause'){title=`誤りの型「${CKL[o.cause]||o.cause}」特化`;req=fillT(P.cause,{cause:CKL[o.cause]||o.cause,count:6,skills:sk.map(s=>`  ${s} ${sname(s)}`).join('\n')})}
  await loadDeep();
  const prompt=fillT(P.common,{subject:subjName(subj),request:req,material:material(sk.length?sk:unitsOf(subj).flatMap(u=>META.units[u].skills.filter(s=>META.skills[s].imp==='A')).slice(0,12)),record:record(sk),schema});
- $('#dlg-body').innerHTML=`<h3>Claude が作っています</h3><p class="muted">${esc(title)}。分析データとあなたの記録をもとに作り、答えを計算ツールで確かめています。数分かかることがあります(あなたの Claude の使用量を使います)。</p><div class="prog"><i id="pg"></i></div><p class="muted" id="pgt">依頼を送りました…</p>`;
+ $('#dlg-body').innerHTML=`<h3>Claude が作っています</h3><p class="muted">${esc(title)}。分析データとあなたの記録をもとに作り、答えを計算ツールで確かめています。数分かかることがあります(あなたの Claude の使用量を使います)。この画面を閉じると作成が止まります。</p><div class="prog"><i id="pg"></i></div><p id="pgt" style="font-weight:700;margin:10px 0 4px">依頼を送りました…</p><p class="muted" id="pge"></p><h3 style="font-size:15px;margin-top:12px">1分ごとの報告</h3><ul class="muted" id="pgl" style="margin:6px 0 0;padding-left:1.2em"></ul>`;
  $('#dlg').showModal();ctl=new AbortController();let calls=0;
- const tools=[{name:'calc',description:'数式を計算して数値を返す。使えるもの: 数字、+ - * / ^ ( )、sqrt abs sin cos tan(ラジアン) log(自然対数) log10 log2 exp pi comb(n,r) perm(n,r) fact(n)。',inputSchema:{type:'object',properties:{expr:{type:'string',description:'計算する式'}},required:['expr']},execute:({expr})=>{calls++;$('#pgt').textContent=`答えを確かめています(計算 ${calls} 回)…`;try{return{value:calc(expr)}}catch(e){return{error:e.message}}}}];
+ const N=kind==='print'?Math.min(3,Math.max(2,sk.length))+5:kind==='follow'?Math.min(12,sk.length*3):kind==='diag'?(o.count||sk.length):6;
+ const t0=Date.now(),PG=prog(N,kind,t0);let txt='';const upd=()=>PG.show(txt,calls);let tk=0;const timer=setInterval(()=>{tk++;if(tk%12===0)PG.report(txt,calls);else upd()},5000);upd();
+ const tools=[{name:'calc',description:'数式を計算して数値を返す。使えるもの: 数字、+ - * / ^ ( )、sqrt abs sin cos tan(ラジアン) log(自然対数) log10 log2 exp pi comb(n,r) perm(n,r) fact(n)。',inputSchema:{type:'object',properties:{expr:{type:'string',description:'計算する式'}},required:['expr']},execute:({expr})=>{calls++;upd();try{return{value:calc(expr)}}catch(e){return{error:e.message}}}}];
  try{
-  const r=await sample.json(prompt,{modelTier:'complex',tools,signal:ctl.signal,cache:false,onText:({text})=>{$('#pg').style.width=Math.min(95,text.length/60)+'%';$('#pgt').textContent=`作成中…(${text.length} 文字)`}});
+  const r=await sample.json(prompt,{modelTier:'complex',tools,signal:ctl.signal,cache:false,onText:({text})=>{txt=text;upd()}});
+  clearInterval(timer);{const per=(Date.now()-t0)/1000/N;S.gs={per:Math.round(S.gs?.per?(S.gs.per+per)/2:per)}}
   const items=(r.items||[]).map(x=>({...x,choices:x.choices?.length?x.choices:null}));
   const good=items.filter(checkItem),bad=items.length-good.length;
   if(!good.length)throw{code:'empty'};
   const set={title:r.title||title,kind,items:good,dropped:bad,round:o.round,unit:o.unit,tag:o.tag,cause:o.cause,diagFor:kind==='follow'?sk:null};
   if(kind==='print')Object.assign(set,{summary:r.summary||'',examples:r.examples||[],kskills:r.skills||[]});
   finishSet(set);
- }catch(e){if(e?.name==='AbortError'||e?.code==='aborted')return;$('#dlg-body').innerHTML=`<p>${esc({rate_limited:'混み合っています。少し時間をおいてもう一度押してください。',not_granted:'Claude の利用が許可されていません。',invalid_json:'返ってきた内容を読み取れませんでした。もう一度押してください。',empty:'正しく確かめられた問題がありませんでした。もう一度押してください。',prompt_too_large:'依頼が長すぎました。範囲を狭めてください。'}[e?.code]||'うまく作れませんでした。もう一度押してください。')}</p>`}
+ }catch(e){clearInterval(timer);if(e?.name==='AbortError'||e?.code==='aborted')return;$('#dlg-body').innerHTML=`<p>${esc({rate_limited:'混み合っています。少し時間をおいてもう一度押してください。',not_granted:'Claude の利用が許可されていません。',invalid_json:'返ってきた内容を読み取れませんでした。もう一度押してください。',empty:'正しく確かめられた問題がありませんでした。もう一度押してください。',prompt_too_large:'依頼が長すぎました。範囲を狭めてください。'}[e?.code]||'うまく作れませんでした。もう一度押してください。')}</p>`}
+}
+/* 作成の進み具合(画面の表示と1分ごとの報告) */
+function prog(N,kind,t0){
+ const mmss=sec=>sec<60?`${Math.max(10,Math.round(sec/10)*10)}秒`:`${Math.round(sec/60)}分`;
+ const st=(txt,calls)=>{
+  const done=(txt.match(/"q"\s*:/g)||[]).length,el=(Date.now()-t0)/1000;
+  const pur=[...txt.matchAll(/"(?:purpose|name)"\s*:\s*"([^"]{1,60})/g)].pop()?.[1];
+  let what;
+  if(!txt&&!calls)what='Claude が依頼を読み、問題の設計を考えています';
+  else if(!done&&calls)what=`問題の数値を決めて、答えを計算で確かめています(計算 ${calls} 回)`;
+  else if(!done)what=kind==='print'?'苦手のまとめを書いています':'問題の設計を考えています';
+  else{const sec=kind==='print'?(/"items"/.test(txt)?'演習問題':/"skills"\s*:\s*\[/.test(txt)?'知っておくべきスキル':'例題'):'問題';what=`${sec}を書いています(${Math.min(done,N)}/${N}問目${pur?':'+pur:''})`;if(calls)what+=`。答えの確認 ${calls} 回`}
+  const per=S.gs?.per||50;let rest=done>=1?el/done*Math.max(0,N-done)+20:Math.max(30,per*N+30-el);
+  return{done,el,what,rest};
+ };
+ return{
+  show(txt,calls){const x=st(txt,calls);const w=$('#pg'),t=$('#pgt'),e=$('#pge');if(!w)return;w.style.width=Math.min(95,(x.el/(x.el+x.rest))*100)+'%';t.textContent=x.what;e.textContent=`経過 ${Math.floor(x.el/60)}分${Math.round(x.el%60)}秒・あと約${mmss(x.rest)}(目安)`},
+  report(txt,calls){const x=st(txt,calls),l=$('#pgl');if(!l)return;const li=document.createElement('li');li.textContent=`${Math.round(x.el/60)}分経過: ${x.what}。あと約${mmss(x.rest)}`;l.append(li);this.show(txt,calls)}
+ };
 }
 function checkItem(it){
  if(typeof it.q!=='string')return false;const p=parseQ(it.q);if(!p.ok||!p.keys.length||p.keys.length>20)return false;
