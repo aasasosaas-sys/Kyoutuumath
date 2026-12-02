@@ -92,6 +92,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;p
 textarea{font:inherit;font-size:15px;width:100%;border:1.5px solid var(--sub);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink)}
 .pv{background:#9a9390;border-radius:10px;padding:12px;max-height:62vh;overflow:auto;display:grid;gap:12px;justify-items:center}
 .pvp{background:#fff;box-shadow:0 1px 4px rgb(0 0 0/.3);overflow:hidden}
+.job{margin-bottom:18px;border-left:5px solid var(--shu)}.job ul{margin:6px 0 0;padding-left:1.2em}
 .prog{height:8px;background:var(--paper);border-radius:4px;overflow:hidden}.prog i{display:block;height:100%;background:var(--shu);width:0;transition:width .3s}
 /* 印刷用ページ(A4、本番の問題冊子に合わせる) */
 #pages{position:absolute;left:-20000px;top:0}
@@ -122,6 +123,7 @@ textarea{font:inherit;font-size:15px;width:100%;border:1.5px solid var(--sub);bo
 <p id="loading" class="muted">データを読み込んでいます…</p>
 
 <section id="v-home" hidden>
+ <div id="job"></div>
  <div class="top">
   <div class="count"><div>本番まで</div><div><b id="days">—</b> 日</div><div id="examdate" style="font-size:14px;opacity:.9"></div></div>
   <div class="panel"><div class="row" style="justify-content:space-between"><h3>今日やること</h3><div class="row"><button class="g" id="ai-open">AI面談</button><button class="g" id="weak-text">弱点を Claude に送る文章</button></div></div><ul class="list" id="todo" style="margin-top:10px"></ul></div>
@@ -325,6 +327,7 @@ function segs(){$$('.seg.subj').forEach(el=>{el.innerHTML=['IA','IIBC'].map(s=>`
 function render(){if(!META)return;segs();({home:rHome,make:rMake,weak:rWeak,tips:rTips,mark:rMark,log:rLog,set:rSet}[view]||(()=>{}))()}
 
 function rHome(){
+ renderJob();
  const d=new Date(S.settings.date+'T00:00:00'),n=Math.ceil((d-new Date().setHours(0,0,0,0))/864e5);
  $('#days').textContent=isFinite(n)?Math.max(n,0):'—';$('#examdate').textContent=S.settings.date.replace(/-/g,'/')+'(設定で変更できます)';
  $('#legend').innerHTML=[0,7,1,2,3,4,5,6].map(i=>`<span><i class="st${i}"></i>${ST[i]}</span>`).join('');
@@ -349,7 +352,7 @@ function skillDlg(id){
  $('#d-ai').onclick=()=>{$('#dlg').close();d&&!d.done?make('follow',{skills:[id]}):make('diag',{skills:[id],count:3,minutes:10})};
  if(GBY[id])$('#d-gen').onclick=()=>{$('#dlg').close();genSet('スキル診断',[id],4)};
 }
-$('#dlg-close').onclick=()=>{ctl?.abort();$('#dlg').close()};
+$('#dlg-close').onclick=()=>$('#dlg').close();
 
 /* ===== 診断テストを作る ===== */
 let selU=new Set();
@@ -395,6 +398,7 @@ function record(skills){
 }
 let ctl=null;
 async function make(kind,o){
+ if(JOB?.state==='run'){note('いま別の問題を作っています。ホームで進み具合を確かめられます。');return}
  const sample=await window.claude?.use?.('sample');
  if(!sample){note('この画面では Claude を呼び出せません(claude.ai で開いてください)。AIなしで作る方法は使えます。');return}
  const subj=S.settings.subj;let req,schema=P.schema_items,title;
@@ -406,10 +410,10 @@ async function make(kind,o){
  if(kind==='cause'){title=`誤りの型「${CKL[o.cause]||o.cause}」特化`;req=fillT(P.cause,{cause:CKL[o.cause]||o.cause,count:6,skills:sk.map(s=>`  ${s} ${sname(s)}`).join('\n')})}
  await loadDeep();
  const prompt=fillT(P.common,{subject:subjName(subj),request:req,material:material(sk.length?sk:unitsOf(subj).flatMap(u=>META.units[u].skills.filter(s=>META.skills[s].imp==='A')).slice(0,12)),record:record(sk),schema});
- $('#dlg-body').innerHTML=`<h3>Claude が作っています</h3><p class="muted">${esc(title)}。分析データとあなたの記録をもとに作り、答えを計算ツールで確かめています。数分かかることがあります(あなたの Claude の使用量を使います)。この画面を閉じると作成が止まります。</p><div class="prog"><i id="pg"></i></div><p id="pgt" style="font-weight:700;margin:10px 0 4px">依頼を送りました…</p><p class="muted" id="pge"></p><h3 style="font-size:15px;margin-top:12px">1分ごとの報告</h3><ul class="muted" id="pgl" style="margin:6px 0 0;padding-left:1.2em"></ul>`;
- $('#dlg').showModal();ctl=new AbortController();let calls=0;
+ JOB={state:'run',title,what:'依頼を送りました',time:'',pct:2,reports:[]};jobDlg();
+ ctl=new AbortController();let calls=0;
  const N=kind==='print'?Math.min(3,Math.max(2,sk.length))+5:kind==='follow'?Math.min(12,sk.length*3):kind==='diag'?(o.count||sk.length):6;
- const t0=Date.now(),PG=prog(N,kind,t0);let txt='';const upd=()=>PG.show(txt,calls);let tk=0;const timer=setInterval(()=>{tk++;if(tk%12===0)PG.report(txt,calls);else upd()},5000);upd();
+ const t0=Date.now(),PG=prog(N,kind,t0);let txt='';const upd=()=>PG.show(txt,calls);JOB.abort=()=>ctl.abort();let tk=0;const timer=setInterval(()=>{tk++;if(tk%12===0)PG.report(txt,calls);else upd()},5000);upd();
  const tools=[{name:'calc',description:'数式を計算して数値を返す。使えるもの: 数字、+ - * / ^ ( )、sqrt abs sin cos tan(ラジアン) log(自然対数) log10 log2 exp pi comb(n,r) perm(n,r) fact(n)。',inputSchema:{type:'object',properties:{expr:{type:'string',description:'計算する式'}},required:['expr']},execute:({expr})=>{calls++;upd();try{return{value:calc(expr)}}catch(e){return{error:e.message}}}}];
  try{
   const r=await sample.json(prompt,{modelTier:'complex',tools,signal:ctl.signal,cache:false,onText:({text})=>{txt=text;upd()}});
@@ -419,10 +423,34 @@ async function make(kind,o){
   if(!good.length)throw{code:'empty'};
   const set={title:r.title||title,kind,items:good,dropped:bad,round:o.round,unit:o.unit,tag:o.tag,cause:o.cause,diagFor:kind==='follow'?sk:null};
   if(kind==='print')Object.assign(set,{summary:r.summary||'',examples:r.examples||[],kskills:r.skills||[]});
-  finishSet(set);
- }catch(e){clearInterval(timer);if(e?.name==='AbortError'||e?.code==='aborted')return;$('#dlg-body').innerHTML=`<p>${esc({rate_limited:'混み合っています。少し時間をおいてもう一度押してください。',not_granted:'Claude の利用が許可されていません。',invalid_json:'返ってきた内容を読み取れませんでした。もう一度押してください。',empty:'正しく確かめられた問題がありませんでした。もう一度押してください。',prompt_too_large:'依頼が長すぎました。範囲を狭めてください。'}[e?.code]||'うまく作れませんでした。もう一度押してください。')}</p>`}
+  JOB.state='done';const showing=$('#dlg').open&&$('#pgt');finishSet(set,!!showing);JOB.setId=set.id;JOB.n=set.items.length;renderJob();
+ }catch(e){clearInterval(timer);if(e?.name==='AbortError'||e?.code==='aborted'){JOB=null;renderJob();return}
+  const msg={rate_limited:'混み合っています。少し時間をおいてもう一度押してください。',not_granted:'Claude の利用が許可されていません。',invalid_json:'返ってきた内容を読み取れませんでした。もう一度押してください。',empty:'正しく確かめられた問題がありませんでした。もう一度押してください。',prompt_too_large:'依頼が長すぎました。範囲を狭めてください。'}[e?.code]||'うまく作れませんでした。もう一度押してください。';
+  JOB.state='err';JOB.msg=msg;renderJob();if($('#dlg').open&&$('#pgt'))$('#dlg-body').innerHTML=`<p>${esc(msg)}</p>`}
 }
-/* 作成の進み具合(画面の表示と1分ごとの報告) */
+/* 作成の進み具合(作成画面とホームに表示。1分ごとに報告) */
+let JOB=null;
+function jobDlg(keep){
+ const h=`<h3>Claude が作っています</h3><p class="muted">${esc(JOB.title)}。分析データとあなたの記録をもとに作り、答えを計算ツールで確かめています。数分かかります(あなたの Claude の使用量を使います)。この画面を閉じても作成は続き、ホームで進み具合を見られます。</p><div class="prog"><i id="pg"></i></div><p id="pgt" style="font-weight:700;margin:10px 0 4px"></p><p class="muted" id="pge"></p><h3 style="font-size:15px;margin-top:12px">1分ごとの報告</h3><ul class="muted" id="pgl" style="margin:6px 0 0;padding-left:1.2em"></ul><div class="row" style="margin-top:10px"><button class="g" id="pg-stop">作成を中止する</button></div>`;
+ if(!keep||!$('#pgt'))$('#dlg-body').innerHTML=h;
+ $('#pgl').innerHTML=JOB.reports.map(r=>`<li>${esc(r)}</li>`).join('');
+ $('#pg-stop').onclick=()=>{JOB?.abort?.();$('#dlg').close()};
+ if(!keep&&!$('#dlg').open)$('#dlg').showModal();paintJob();
+}
+function paintJob(){
+ if(!JOB)return;
+ [['#pg','#pgt','#pge'],['#jpg','#jt','#je']].forEach(([a,b,c])=>{const w=$(a);if(!w)return;w.style.width=JOB.pct+'%';$(b).textContent=JOB.what;$(c).textContent=JOB.time});
+}
+function renderJob(){
+ const box=$('#job');if(!box)return;
+ if(!JOB){box.innerHTML='';return}
+ if(JOB.state==='run'){box.innerHTML=`<div class="panel job"><div class="row" style="justify-content:space-between"><h3>問題を作成中: ${esc(JOB.title)}</h3><div class="row"><button class="g" id="j-open">くわしく見る</button><button class="g" id="j-stop">中止</button></div></div><div class="prog" style="margin-top:10px"><i id="jpg"></i></div><p id="jt" style="font-weight:700;margin:8px 0 2px"></p><p class="muted" id="je" style="margin:0"></p>${JOB.reports.length?`<ul class="muted">${JOB.reports.slice(-3).map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`:''}</div>`;
+  $('#j-open').onclick=()=>jobDlg();$('#j-stop').onclick=()=>JOB?.abort?.();paintJob();return}
+ if(JOB.state==='done'){box.innerHTML=`<div class="panel job" style="border-left-color:var(--ok)"><div class="row" style="justify-content:space-between"><span><b>問題ができました: ${esc(JOB.title)}</b>(${JOB.n}問)</span><div class="row"><button class="b" id="j-see">問題を見る・PDF</button><button class="g" id="j-x">閉じる</button></div></div></div>`;
+  $('#j-see').onclick=async()=>{const st=await getSet(JOB.setId);JOB=null;renderJob();if(st)showPreview(st,false)};$('#j-x').onclick=()=>{JOB=null;renderJob()};return}
+ box.innerHTML=`<div class="panel job"><div class="row" style="justify-content:space-between"><span><b>問題を作れませんでした: ${esc(JOB.title)}</b><br><span class="muted">${esc(JOB.msg)}</span></span><button class="g" id="j-x">閉じる</button></div></div>`;$('#j-x').onclick=()=>{JOB=null;renderJob()};
+}
+
 function prog(N,kind,t0){
  const mmss=sec=>sec<60?`${Math.max(10,Math.round(sec/10)*10)}秒`:`${Math.round(sec/60)}分`;
  const st=(txt,calls)=>{
@@ -437,8 +465,8 @@ function prog(N,kind,t0){
   return{done,el,what,rest};
  };
  return{
-  show(txt,calls){const x=st(txt,calls);const w=$('#pg'),t=$('#pgt'),e=$('#pge');if(!w)return;w.style.width=Math.min(95,(x.el/(x.el+x.rest))*100)+'%';t.textContent=x.what;e.textContent=`経過 ${Math.floor(x.el/60)}分${Math.round(x.el%60)}秒・あと約${mmss(x.rest)}(目安)`},
-  report(txt,calls){const x=st(txt,calls),l=$('#pgl');if(!l)return;const li=document.createElement('li');li.textContent=`${Math.round(x.el/60)}分経過: ${x.what}。あと約${mmss(x.rest)}`;l.append(li);this.show(txt,calls)}
+  show(txt,calls){if(!JOB||JOB.state!=='run')return;const x=st(txt,calls);JOB.what=x.what;JOB.time=`経過 ${Math.floor(x.el/60)}分${Math.round(x.el%60)}秒・あと約${mmss(x.rest)}(目安)`;JOB.pct=Math.min(95,(x.el/(x.el+x.rest))*100);paintJob()},
+  report(txt,calls){if(!JOB)return;const x=st(txt,calls);JOB.reports.push(`${Math.round(x.el/60)}分経過: ${x.what}。あと約${mmss(x.rest)}`);this.show(txt,calls);renderJob();if($('#dlg').open&&$('#pgl'))jobDlg(true)}
  };
 }
 function checkItem(it){
@@ -449,11 +477,11 @@ function checkItem(it){
 }
 
 /* ===== 問題セット → 印刷用ページ(本番の問題冊子の形)→ PDF ===== */
-async function finishSet(set){
+async function finishSet(set,open=true){
  set.id=Date.now().toString(36);set.t=Date.now();set.subj=S.settings.subj;set.done=false;
  S.sets.unshift({id:set.id,t:set.t,title:set.title,kind:set.kind,subj:set.subj,n:set.items.length,done:false});
  SETS[set.id]=set;putDoc('set_'+set.id,set);flush();
- await showPreview(set,false);
+ if(open)await showPreview(set,false);
 }
 function qBlock(it,i,subj){const p=parseQ(it.q);return`<div class="qh"><span class="n">第${i+1}問</span><small>(${esc(it.level||'標準')}・目安 ${Math.round((it.sec||120)/60)}分)</small></div><p class="qt">${p.html}</p>${it.choices?`<div class="chs">${it.choices.map((c,j)=>`<div>${'⓪①②③④⑤⑥⑦⑧⑨'[j]} ${esc(c)}</div>`).join('')}</div>`:''}`}
 function blocks(set,withAns){
