@@ -1,0 +1,123 @@
+{
+ "IA": {
+  "source_exams": [
+   "IA_2025_本試",
+   "IA_2025_追試",
+   "IA_2026_本試",
+   "IA_2026_追試"
+  ],
+  "daimon": {
+   "1": {
+    "points": 30.0,
+    "unit_points": {
+     "IA.geometry_metric": 18.5,
+     "IA.numbers_expr": 6.75,
+     "IA.sets_logic": 3.25,
+     "IA.plane_geometry": 1.5
+    }
+   },
+   "2": {
+    "points": 30.0,
+    "unit_points": {
+     "IA.quadratic": 15.0,
+     "IA.data": 15.0
+    }
+   },
+   "3": {
+    "points": 20.0,
+    "unit_points": {
+     "IA.plane_geometry": 20.0
+    }
+   },
+   "4": {
+    "points": 20.0,
+    "unit_points": {
+     "IA.probability": 20.0
+    }
+   }
+  },
+  "selection": {
+   "required": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "choose": 0,
+   "from": []
+  }
+ },
+ "IIBC": {
+  "source_exams": [
+   "IIBC_2025_本試",
+   "IIBC_2025_追試",
+   "IIBC_2026_本試",
+   "IIBC_2026_追試"
+  ],
+  "daimon": {
+   "1": {
+    "points": 15.0,
+    "unit_points": {
+     "IIBC.trig": 3.75,
+     "IIBC.expr_proof": 3.75,
+     "IIBC.coord_geometry": 3.75,
+     "IIBC.complex_eq": 3.75
+    }
+   },
+   "2": {
+    "points": 15.0,
+    "unit_points": {
+     "IIBC.exp_log": 5.75,
+     "IIBC.coord_geometry": 5.5,
+     "IIBC.trig": 3.75
+    }
+   },
+   "3": {
+    "points": 22.0,
+    "unit_points": {
+     "IIBC.integral": 13.25,
+     "IIBC.differential": 8.75
+    }
+   },
+   "4": {
+    "points": 16.0,
+    "unit_points": {
+     "IIBC.sequence": 16.0
+    }
+   },
+   "5": {
+    "points": 16.0,
+    "unit_points": {
+     "IIBC.statistics": 16.0
+    }
+   },
+   "6": {
+    "points": 16.0,
+    "unit_points": {
+     "IIBC.vector": 16.0
+    }
+   },
+   "7": {
+    "points": 16.0,
+    "unit_points": {
+     "IIBC.complex_plane": 9.5,
+     "IIBC.curves": 6.5
+    }
+   }
+  },
+  "selection": {
+   "required": [
+    "1",
+    "2",
+    "3"
+   ],
+   "choose": 3,
+   "from": [
+    "4",
+    "5",
+    "6",
+    "7"
+   ]
+  }
+ }
+}

@@ -457,8 +457,8 @@
       ]
      },
      "strategy_tags": [
-      "条件整理",
-      "図形的処理"
+      "図形的処理",
+      "条件整理"
      ],
      "verification": {
       "status": "unverified",
@@ -869,7 +869,7 @@
        },
        {
         "cause": "q>0 を使わず負の解も残す",
-        "category": "条件の見落とし"
+        "category": "条件整理能力の不足"
        }
       ],
       "inefficient_correct": [],
@@ -1099,7 +1099,7 @@
      },
      "strategy_tags": [
       "公式選択",
-      "場合分け"
+      "条件整理"
      ],
      "verification": {
       "status": "unverified",
@@ -1215,7 +1215,7 @@
        },
        {
         "cause": "範囲 0<a<1 を使わず a=0 を最大候補とする",
-        "category": "条件の見落とし"
+        "category": "条件整理能力の不足"
        }
       ],
       "inefficient_correct": [
@@ -1679,7 +1679,6 @@
       ]
      },
      "strategy_tags": [
-      "立式",
       "逆算"
      ],
      "verification": {
@@ -1771,7 +1770,7 @@
       "wrong_causes": [
        {
         "cause": "条件 r>1 の見落とし",
-        "category": "条件の見落とし"
+        "category": "条件整理能力の不足"
        },
        {
         "cause": "指数のずれ(16=4² の処理)",
@@ -1799,8 +1798,8 @@
       ]
      },
      "strategy_tags": [
-      "誘導利用",
-      "公式選択"
+      "公式選択",
+      "誘導利用"
      ],
      "verification": {
       "status": "unverified",
@@ -2236,8 +2235,8 @@
       ]
      },
      "strategy_tags": [
-      "図形的処理",
-      "公式選択"
+      "公式選択",
+      "図形的処理"
      ],
      "verification": {
       "status": "unverified",
@@ -2359,8 +2358,8 @@
       ]
      },
      "strategy_tags": [
-      "図形的処理",
-      "公式選択"
+      "公式選択",
+      "図形的処理"
      ],
      "verification": {
       "status": "unverified",
@@ -2651,8 +2650,8 @@
       ]
      },
      "strategy_tags": [
-      "逆算",
-      "公式選択"
+      "公式選択",
+      "逆算"
      ],
      "verification": {
       "status": "unverified",

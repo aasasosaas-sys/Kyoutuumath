@@ -380,9 +380,9 @@
       ]
      },
      "strategy_tags": [
+      "公式選択",
       "誘導利用",
-      "計算省略",
-      "公式選択"
+      "計算省略"
      ],
      "verification": {
       "status": "unverified",
@@ -1163,8 +1163,8 @@
      },
      "strategy_tags": [
       "誘導利用",
-      "逆算",
-      "選択肢活用"
+      "選択肢活用",
+      "逆算"
      ],
      "verification": {
       "status": "unverified",
@@ -1690,8 +1690,8 @@
       ]
      },
      "strategy_tags": [
-      "対称性",
-      "計算省略"
+      "計算省略",
+      "対称性"
      ],
      "verification": {
       "status": "unverified",
@@ -1825,8 +1825,8 @@
       ]
      },
      "strategy_tags": [
-      "誘導利用",
       "公式選択",
+      "誘導利用",
       "計算省略"
      ],
      "verification": {
@@ -1949,8 +1949,8 @@
       ]
      },
      "strategy_tags": [
-      "対称性",
-      "計算省略"
+      "計算省略",
+      "対称性"
      ],
      "verification": {
       "status": "unverified",
@@ -2223,8 +2223,8 @@
       ]
      },
      "strategy_tags": [
-      "条件整理",
       "計算省略",
+      "条件整理",
       "見切り"
      ],
      "verification": {
@@ -2554,9 +2554,9 @@
       ]
      },
      "strategy_tags": [
+      "公式選択",
       "誘導利用",
-      "選択肢活用",
-      "公式選択"
+      "選択肢活用"
      ],
      "verification": {
       "status": "unverified",
@@ -3336,9 +3336,9 @@
       ]
      },
      "strategy_tags": [
-      "条件整理",
       "誘導利用",
-      "計算省略"
+      "計算省略",
+      "条件整理"
      ],
      "verification": {
       "status": "unverified",
@@ -3484,9 +3484,9 @@
       ]
      },
      "strategy_tags": [
+      "計算省略",
       "図形的処理",
       "逆算",
-      "計算省略",
       "見切り"
      ],
      "verification": {

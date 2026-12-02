@@ -351,8 +351,8 @@
      },
      "strategy_tags": [
       "誘導利用",
-      "図形的処理",
-      "計算省略"
+      "計算省略",
+      "図形的処理"
      ],
      "verification": {
       "status": "unverified",
@@ -489,8 +489,8 @@
       ]
      },
      "strategy_tags": [
-      "図形的処理",
       "選択肢活用",
+      "図形的処理",
       "条件整理"
      ],
      "verification": {
@@ -937,8 +937,8 @@
       ]
      },
      "strategy_tags": [
-      "条件整理",
-      "選択肢活用"
+      "選択肢活用",
+      "条件整理"
      ],
      "verification": {
       "status": "unverified",
@@ -1061,8 +1061,8 @@
      },
      "strategy_tags": [
       "誘導利用",
-      "条件整理",
-      "選択肢活用"
+      "選択肢活用",
+      "条件整理"
      ],
      "verification": {
       "status": "unverified",
@@ -1368,8 +1368,8 @@
       ]
      },
      "strategy_tags": [
-      "図形的処理",
-      "計算省略"
+      "計算省略",
+      "図形的処理"
      ],
      "verification": {
       "status": "unverified",
@@ -1904,8 +1904,8 @@
      },
      "strategy_tags": [
       "公式選択",
-      "条件整理",
-      "選択肢活用"
+      "選択肢活用",
+      "条件整理"
      ],
      "verification": {
       "status": "unverified",
@@ -3160,8 +3160,8 @@
       ]
      },
      "strategy_tags": [
-      "図形的処理",
-      "計算省略"
+      "計算省略",
+      "図形的処理"
      ],
      "verification": {
       "status": "unverified",
@@ -3309,8 +3309,8 @@
       ]
      },
      "strategy_tags": [
-      "図形的処理",
       "計算省略",
+      "図形的処理",
       "見切り"
      ],
      "verification": {
@@ -3632,8 +3632,8 @@
      },
      "strategy_tags": [
       "誘導利用",
-      "図形的処理",
-      "計算省略"
+      "計算省略",
+      "図形的処理"
      ],
      "verification": {
       "status": "unverified",
@@ -3950,9 +3950,6 @@
      },
      "points": 2,
      "accuracy_rate": 3.4,
-     "accuracy_by_mark": {
-      "ニヌ": 3.4
-     },
      "ocr_uncertain": false,
      "old_curriculum_only": false,
      "a": {
@@ -4072,7 +4069,10 @@
       "status": "unverified",
       "by": "",
       "date": "",
-      "notes": "原本の正解表と一致(解答照合表○)。小問別の模試正答率は記載なし(〔2〕最後の QR のみ 3.4%)。"
+      "notes": "原本の正解表と一致(解答照合表○)。小問別の模試正答率は記載なし(〔2〕最後の QR のみ 3.4%)。",
+      "accuracy_by_mark": {
+       "ニヌ": 3.4
+      }
      }
     }
    ]

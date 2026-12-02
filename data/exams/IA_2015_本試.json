@@ -316,7 +316,6 @@
       ]
      },
      "strategy_tags": [
-      "場合分け",
       "図形的処理",
       "条件整理"
      ],
@@ -461,8 +460,8 @@
      },
      "strategy_tags": [
       "公式選択",
-      "計算省略",
-      "誘導利用"
+      "誘導利用",
+      "計算省略"
      ],
      "verification": {
       "status": "unverified",
@@ -1469,7 +1468,7 @@
        },
        {
         "cause": "5 数のうち一部だけで判定する",
-        "category": "条件の見落とし"
+        "category": "条件整理能力の不足"
        }
       ],
       "inefficient_correct": [
@@ -1839,8 +1838,8 @@
       ]
      },
      "strategy_tags": [
-      "条件整理",
-      "対称性"
+      "対称性",
+      "条件整理"
      ],
      "verification": {
       "status": "unverified",
@@ -1933,7 +1932,7 @@
       "wrong_causes": [
        {
         "cause": "隣接条件の見落とし",
-        "category": "条件の見落とし"
+        "category": "条件整理能力の不足"
        },
        {
         "cause": "残りのマスの数え忘れ",
@@ -2097,7 +2096,6 @@
       ]
      },
      "strategy_tags": [
-      "場合分け",
       "条件整理"
      ],
      "verification": {
@@ -2188,7 +2186,7 @@
       "wrong_causes": [
        {
         "cause": "場合の分類の漏れ(赤 0 枚)",
-        "category": "条件の見落とし"
+        "category": "条件整理能力の不足"
        },
        {
         "cause": "前問の利用不足(直接数えて時間を失う)",
@@ -2217,9 +2215,9 @@
       ]
      },
      "strategy_tags": [
-      "見切り",
+      "公式選択",
       "誘導利用",
-      "公式選択"
+      "見切り"
      ],
      "verification": {
       "status": "unverified",
@@ -2751,8 +2749,8 @@
      },
      "strategy_tags": [
       "公式選択",
-      "図形的処理",
-      "誘導利用"
+      "誘導利用",
+      "図形的処理"
      ],
      "verification": {
       "status": "unverified",
@@ -2843,7 +2841,7 @@
       "wrong_causes": [
        {
         "cause": "比の割り当ての誤り(DP と EP の取り違え)",
-        "category": "誘導の読み違い"
+        "category": "誘導への対応力不足"
        },
        {
         "cause": "前問の利用不足",

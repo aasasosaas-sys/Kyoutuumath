@@ -725,8 +725,8 @@
       ]
      },
      "strategy_tags": [
-      "図形的処理",
-      "計算省略"
+      "計算省略",
+      "図形的処理"
      ],
      "verification": {
       "status": "unverified",
@@ -1127,8 +1127,8 @@
       ]
      },
      "strategy_tags": [
-      "図形的処理",
       "計算省略",
+      "図形的処理",
       "見切り"
      ],
      "verification": {
@@ -1324,8 +1324,8 @@
      },
      "strategy_tags": [
       "公式選択",
-      "選択肢活用",
-      "計算省略"
+      "計算省略",
+      "選択肢活用"
      ],
      "verification": {
       "status": "unverified",
@@ -2230,8 +2230,8 @@
       ]
      },
      "strategy_tags": [
-      "条件整理",
-      "計算省略"
+      "計算省略",
+      "条件整理"
      ],
      "verification": {
       "status": "unverified",
@@ -2353,8 +2353,8 @@
       ]
      },
      "strategy_tags": [
-      "選択肢活用",
-      "計算省略"
+      "計算省略",
+      "選択肢活用"
      ],
      "verification": {
       "status": "unverified",
@@ -2779,8 +2779,8 @@
       ]
      },
      "strategy_tags": [
-      "条件整理",
-      "図形的処理"
+      "図形的処理",
+      "条件整理"
      ],
      "verification": {
       "status": "unverified",
@@ -2899,8 +2899,8 @@
       ]
      },
      "strategy_tags": [
-      "条件整理",
-      "図形的処理"
+      "図形的処理",
+      "条件整理"
      ],
      "verification": {
       "status": "unverified",
@@ -3028,9 +3028,9 @@
       ]
      },
      "strategy_tags": [
+      "公式選択",
       "誘導利用",
-      "対称性",
-      "公式選択"
+      "対称性"
      ],
      "verification": {
       "status": "unverified",
@@ -3660,8 +3660,8 @@
       ]
      },
      "strategy_tags": [
-      "図形的処理",
-      "誘導利用"
+      "誘導利用",
+      "図形的処理"
      ],
      "verification": {
       "status": "unverified",
@@ -3772,8 +3772,8 @@
       ]
      },
      "strategy_tags": [
-      "図形的処理",
-      "誘導利用"
+      "誘導利用",
+      "図形的処理"
      ],
      "verification": {
       "status": "unverified",
@@ -3998,8 +3998,8 @@
       ]
      },
      "strategy_tags": [
-      "図形的処理",
-      "計算省略"
+      "計算省略",
+      "図形的処理"
      ],
      "verification": {
       "status": "unverified",

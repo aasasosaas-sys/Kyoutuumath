@@ -95,11 +95,6 @@
      },
      "points": 3,
      "accuracy_rate": 55.2,
-     "accuracy_by_mark": {
-      "ア": 71.2,
-      "イ": 57.6,
-      "ウ": 36.9
-     },
      "ocr_uncertain": false,
      "old_curriculum_only": false,
      "a": {
@@ -220,7 +215,12 @@
       "status": "unverified",
       "by": "",
       "date": "",
-      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。正答率は黒本記載の模試正答率。"
+      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。正答率は黒本記載の模試正答率。",
+      "accuracy_by_mark": {
+       "ア": 71.2,
+       "イ": 57.6,
+       "ウ": 36.9
+      }
      }
     },
     {
@@ -251,13 +251,6 @@
      },
      "points": 6,
      "accuracy_rate": 65.0,
-     "accuracy_by_mark": {
-      "エ": 34.7,
-      "オカ": 84.8,
-      "キクケ": 68.4,
-      "コサ": 72.9,
-      "シス": 64.2
-     },
      "ocr_uncertain": false,
      "old_curriculum_only": false,
      "a": {
@@ -387,7 +380,14 @@
       "status": "unverified",
       "by": "",
       "date": "",
-      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。正答率は黒本記載の模試正答率。 配点は解答照合表のマーク別配点の合計(エ2+オカ1+キクケ1+コサ1+シス1=6)。12項目版の『配点7』は誤記と判断。"
+      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。正答率は黒本記載の模試正答率。 配点は解答照合表のマーク別配点の合計(エ2+オカ1+キクケ1+コサ1+シス1=6)。12項目版の『配点7』は誤記と判断。",
+      "accuracy_by_mark": {
+       "エ": 34.7,
+       "オカ": 84.8,
+       "キクケ": 68.4,
+       "コサ": 72.9,
+       "シス": 64.2
+      }
      }
     },
     {
@@ -402,9 +402,6 @@
      },
      "points": 1,
      "accuracy_rate": 52.0,
-     "accuracy_by_mark": {
-      "セソ": 52.0
-     },
      "ocr_uncertain": false,
      "old_curriculum_only": false,
      "a": {
@@ -509,7 +506,10 @@
       "status": "unverified",
       "by": "",
       "date": "",
-      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。正答率は黒本記載の模試正答率。"
+      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。正答率は黒本記載の模試正答率。",
+      "accuracy_by_mark": {
+       "セソ": 52.0
+      }
      }
     },
     {
@@ -524,10 +524,6 @@
      },
      "points": 3,
      "accuracy_rate": 38.2,
-     "accuracy_by_mark": {
-      "タ": 57.9,
-      "チ": 18.6
-     },
      "ocr_uncertain": false,
      "old_curriculum_only": false,
      "a": {
@@ -655,7 +651,11 @@
       "status": "unverified",
       "by": "",
       "date": "",
-      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。正答率は黒本記載の模試正答率。"
+      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。正答率は黒本記載の模試正答率。",
+      "accuracy_by_mark": {
+       "タ": 57.9,
+       "チ": 18.6
+      }
      }
     },
     {
@@ -668,9 +668,6 @@
      },
      "points": 2,
      "accuracy_rate": 11.4,
-     "accuracy_by_mark": {
-      "ツ": 11.4
-     },
      "ocr_uncertain": false,
      "old_curriculum_only": false,
      "a": {
@@ -786,7 +783,10 @@
       "status": "unverified",
       "by": "",
       "date": "",
-      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。正答率は黒本記載の模試正答率。"
+      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。正答率は黒本記載の模試正答率。",
+      "accuracy_by_mark": {
+       "ツ": 11.4
+      }
      }
     }
    ]
@@ -869,11 +869,6 @@
      },
      "points": 3,
      "accuracy_rate": 91.5,
-     "accuracy_by_mark": {
-      "ア": 95.4,
-      "イ": 93.7,
-      "ウ": 85.4
-     },
      "ocr_uncertain": false,
      "old_curriculum_only": false,
      "a": {
@@ -980,7 +975,12 @@
       "status": "unverified",
       "by": "",
       "date": "",
-      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。常用対数表は問題冊子(PDF p.5〜6)の値を使用。"
+      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。常用対数表は問題冊子(PDF p.5〜6)の値を使用。",
+      "accuracy_by_mark": {
+       "ア": 95.4,
+       "イ": 93.7,
+       "ウ": 85.4
+      }
      }
     },
     {
@@ -997,11 +997,6 @@
      },
      "points": 5,
      "accuracy_rate": 26.7,
-     "accuracy_by_mark": {
-      "エ": 34.6,
-      "オ": 22.6,
-      "カ": 22.9
-     },
      "ocr_uncertain": false,
      "old_curriculum_only": false,
      "a": {
@@ -1124,14 +1119,19 @@
      },
      "strategy_tags": [
       "誘導利用",
-      "逆算",
-      "選択肢活用"
+      "選択肢活用",
+      "逆算"
      ],
      "verification": {
       "status": "unverified",
       "by": "",
       "date": "",
-      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。常用対数表は問題冊子(PDF p.5〜6)の値を使用。"
+      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。常用対数表は問題冊子(PDF p.5〜6)の値を使用。",
+      "accuracy_by_mark": {
+       "エ": 34.6,
+       "オ": 22.6,
+       "カ": 22.9
+      }
      }
     },
     {
@@ -1148,10 +1148,6 @@
      },
      "points": 3,
      "accuracy_rate": 71.1,
-     "accuracy_by_mark": {
-      "キク": 80.4,
-      "ケ": 61.8
-     },
      "ocr_uncertain": false,
      "old_curriculum_only": false,
      "a": {
@@ -1256,7 +1252,11 @@
       "status": "unverified",
       "by": "",
       "date": "",
-      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。常用対数表は問題冊子(PDF p.5〜6)の値を使用。"
+      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。常用対数表は問題冊子(PDF p.5〜6)の値を使用。",
+      "accuracy_by_mark": {
+       "キク": 80.4,
+       "ケ": 61.8
+      }
      }
     },
     {
@@ -1273,10 +1273,6 @@
      },
      "points": 4,
      "accuracy_rate": 27.4,
-     "accuracy_by_mark": {
-      "コ": 50.6,
-      "サシ": 4.2
-     },
      "ocr_uncertain": false,
      "old_curriculum_only": false,
      "a": {
@@ -1404,15 +1400,19 @@
      },
      "strategy_tags": [
       "公式選択",
-      "逆算",
       "選択肢活用",
+      "逆算",
       "見切り"
      ],
      "verification": {
       "status": "unverified",
       "by": "",
       "date": "",
-      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。常用対数表は問題冊子(PDF p.5〜6)の値を使用。"
+      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。常用対数表は問題冊子(PDF p.5〜6)の値を使用。",
+      "accuracy_by_mark": {
+       "コ": 50.6,
+       "サシ": 4.2
+      }
      }
     }
    ]
@@ -1483,11 +1483,6 @@
      },
      "points": 6,
      "accuracy_rate": 74.2,
-     "accuracy_by_mark": {
-      "アイ": 89.8,
-      "ウエ": 74.3,
-      "オカキク": 58.6
-     },
      "ocr_uncertain": false,
      "old_curriculum_only": false,
      "a": {
@@ -1602,7 +1597,12 @@
       "status": "unverified",
       "by": "",
       "date": "",
-      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。負の数の欄は符号を「−」として1マークに記録。"
+      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。負の数の欄は符号を「−」として1マークに記録。",
+      "accuracy_by_mark": {
+       "アイ": 89.8,
+       "ウエ": 74.3,
+       "オカキク": 58.6
+      }
      }
     },
     {
@@ -1621,9 +1621,6 @@
      },
      "points": 3,
      "accuracy_rate": 28.4,
-     "accuracy_by_mark": {
-      "ケコサシ": 28.4
-     },
      "ocr_uncertain": false,
      "old_curriculum_only": false,
      "a": {
@@ -1735,14 +1732,17 @@
       ]
      },
      "strategy_tags": [
-      "図形的処理",
-      "計算省略"
+      "計算省略",
+      "図形的処理"
      ],
      "verification": {
       "status": "unverified",
       "by": "",
       "date": "",
-      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。負の数の欄は符号を「−」として1マークに記録。"
+      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。負の数の欄は符号を「−」として1マークに記録。",
+      "accuracy_by_mark": {
+       "ケコサシ": 28.4
+      }
      }
     }
    ]
@@ -1821,11 +1821,6 @@
      },
      "points": 6,
      "accuracy_rate": 81.6,
-     "accuracy_by_mark": {
-      "スセ": 86.6,
-      "ソ": 78.1,
-      "タ": 80.1
-     },
      "ocr_uncertain": false,
      "old_curriculum_only": false,
      "a": {
@@ -1930,7 +1925,12 @@
       "status": "unverified",
       "by": "",
       "date": "",
-      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。負の数の欄は符号を「−」として1マークに記録。"
+      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。負の数の欄は符号を「−」として1マークに記録。",
+      "accuracy_by_mark": {
+       "スセ": 86.6,
+       "ソ": 78.1,
+       "タ": 80.1
+      }
      }
     },
     {
@@ -1943,9 +1943,6 @@
      },
      "points": 2,
      "accuracy_rate": 56.1,
-     "accuracy_by_mark": {
-      "チ": 56.1
-     },
      "ocr_uncertain": false,
      "old_curriculum_only": false,
      "a": {
@@ -2050,7 +2047,10 @@
       "status": "unverified",
       "by": "",
       "date": "",
-      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。負の数の欄は符号を「−」として1マークに記録。"
+      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。負の数の欄は符号を「−」として1マークに記録。",
+      "accuracy_by_mark": {
+       "チ": 56.1
+      }
      }
     },
     {
@@ -2071,11 +2071,6 @@
      },
      "points": 5,
      "accuracy_rate": 34.6,
-     "accuracy_by_mark": {
-      "ツ": 53.9,
-      "テトナ": 22.1,
-      "ニ": 27.7
-     },
      "ocr_uncertain": false,
      "old_curriculum_only": false,
      "a": {
@@ -2195,14 +2190,19 @@
      },
      "strategy_tags": [
       "誘導利用",
-      "条件整理",
-      "計算省略"
+      "計算省略",
+      "条件整理"
      ],
      "verification": {
       "status": "unverified",
       "by": "",
       "date": "",
-      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。負の数の欄は符号を「−」として1マークに記録。"
+      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。負の数の欄は符号を「−」として1マークに記録。",
+      "accuracy_by_mark": {
+       "ツ": 53.9,
+       "テトナ": 22.1,
+       "ニ": 27.7
+      }
      }
     }
    ]
@@ -2298,13 +2298,6 @@
      },
      "points": 6,
      "accuracy_rate": 77.8,
-     "accuracy_by_mark": {
-      "ア": 88.2,
-      "イウ": 85.6,
-      "エ": 76.3,
-      "オ": 61.2,
-      "カ": 77.9
-     },
      "ocr_uncertain": false,
      "old_curriculum_only": false,
      "a": {
@@ -2417,7 +2410,14 @@
       "status": "unverified",
       "by": "",
       "date": "",
-      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。負の数の欄は符号を「−」として1マークに記録。"
+      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。負の数の欄は符号を「−」として1マークに記録。",
+      "accuracy_by_mark": {
+       "ア": 88.2,
+       "イウ": 85.6,
+       "エ": 76.3,
+       "オ": 61.2,
+       "カ": 77.9
+      }
      }
     },
     {
@@ -2434,10 +2434,6 @@
      },
      "points": 2,
      "accuracy_rate": 52.0,
-     "accuracy_by_mark": {
-      "キ": 54.9,
-      "クケ": 49.0
-     },
      "ocr_uncertain": false,
      "old_curriculum_only": false,
      "a": {
@@ -2543,14 +2539,18 @@
       ]
      },
      "strategy_tags": [
-      "誘導利用",
-      "公式選択"
+      "公式選択",
+      "誘導利用"
      ],
      "verification": {
       "status": "unverified",
       "by": "",
       "date": "",
-      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。負の数の欄は符号を「−」として1マークに記録。"
+      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。負の数の欄は符号を「−」として1マークに記録。",
+      "accuracy_by_mark": {
+       "キ": 54.9,
+       "クケ": 49.0
+      }
      }
     },
     {
@@ -2579,12 +2579,6 @@
      },
      "points": 5,
      "accuracy_rate": 47.5,
-     "accuracy_by_mark": {
-      "コ": 62.5,
-      "サシ": 56.3,
-      "スセ": 51.2,
-      "ソタチツ": 20.0
-     },
      "ocr_uncertain": false,
      "old_curriculum_only": false,
      "a": {
@@ -2702,7 +2696,13 @@
       "status": "unverified",
       "by": "",
       "date": "",
-      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。負の数の欄は符号を「−」として1マークに記録。"
+      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。負の数の欄は符号を「−」として1マークに記録。",
+      "accuracy_by_mark": {
+       "コ": 62.5,
+       "サシ": 56.3,
+       "スセ": 51.2,
+       "ソタチツ": 20.0
+      }
      }
     },
     {
@@ -2721,10 +2721,6 @@
      },
      "points": 3,
      "accuracy_rate": 10.9,
-     "accuracy_by_mark": {
-      "テ": 17.3,
-      "トナニ": 4.4
-     },
      "ocr_uncertain": false,
      "old_curriculum_only": false,
      "a": {
@@ -2838,15 +2834,19 @@
      },
      "strategy_tags": [
       "誘導利用",
-      "選択肢活用",
       "計算省略",
+      "選択肢活用",
       "見切り"
      ],
      "verification": {
       "status": "unverified",
       "by": "",
       "date": "",
-      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。負の数の欄は符号を「−」として1マークに記録。"
+      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。負の数の欄は符号を「−」として1マークに記録。",
+      "accuracy_by_mark": {
+       "テ": 17.3,
+       "トナニ": 4.4
+      }
      }
     }
    ]
@@ -2936,11 +2936,6 @@
      },
      "points": 4,
      "accuracy_rate": 50.6,
-     "accuracy_by_mark": {
-      "アイ": 73.5,
-      "ウエ": 49.4,
-      "オカキ": 28.9
-     },
      "ocr_uncertain": false,
      "old_curriculum_only": false,
      "a": {
@@ -3058,7 +3053,12 @@
       "status": "unverified",
       "by": "",
       "date": "",
-      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。問題文の設定(調査の題材・表の区分)は一次分析の要約から再構成しており、細部の文言は原本未照合。正規分布表は PDF p.12。"
+      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。問題文の設定(調査の題材・表の区分)は一次分析の要約から再構成しており、細部の文言は原本未照合。正規分布表は PDF p.12。",
+      "accuracy_by_mark": {
+       "アイ": 73.5,
+       "ウエ": 49.4,
+       "オカキ": 28.9
+      }
      }
     },
     {
@@ -3079,11 +3079,6 @@
      },
      "points": 3,
      "accuracy_rate": 40.3,
-     "accuracy_by_mark": {
-      "ク": 76.6,
-      "ケ": 34.6,
-      "コサシ": 9.7
-     },
      "ocr_uncertain": false,
      "old_curriculum_only": false,
      "a": {
@@ -3209,7 +3204,12 @@
       "status": "unverified",
       "by": "",
       "date": "",
-      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。問題文の設定(調査の題材・表の区分)は一次分析の要約から再構成しており、細部の文言は原本未照合。正規分布表は PDF p.12。"
+      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。問題文の設定(調査の題材・表の区分)は一次分析の要約から再構成しており、細部の文言は原本未照合。正規分布表は PDF p.12。",
+      "accuracy_by_mark": {
+       "ク": 76.6,
+       "ケ": 34.6,
+       "コサシ": 9.7
+      }
      }
     },
     {
@@ -3222,9 +3222,6 @@
      },
      "points": 2,
      "accuracy_rate": 18.3,
-     "accuracy_by_mark": {
-      "ス": 18.3
-     },
      "ocr_uncertain": false,
      "old_curriculum_only": false,
      "a": {
@@ -3340,7 +3337,10 @@
       "status": "unverified",
       "by": "",
       "date": "",
-      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。問題文の設定(調査の題材・表の区分)は一次分析の要約から再構成しており、細部の文言は原本未照合。正規分布表は PDF p.12。"
+      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。問題文の設定(調査の題材・表の区分)は一次分析の要約から再構成しており、細部の文言は原本未照合。正規分布表は PDF p.12。",
+      "accuracy_by_mark": {
+       "ス": 18.3
+      }
      }
     },
     {
@@ -3357,11 +3357,6 @@
      },
      "points": 4,
      "accuracy_rate": 25.9,
-     "accuracy_by_mark": {
-      "セ": 35.1,
-      "ソ": 16.9,
-      "タ": 25.7
-     },
      "ocr_uncertain": false,
      "old_curriculum_only": false,
      "a": {
@@ -3488,7 +3483,12 @@
       "status": "unverified",
       "by": "",
       "date": "",
-      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。問題文の設定(調査の題材・表の区分)は一次分析の要約から再構成しており、細部の文言は原本未照合。正規分布表は PDF p.12。"
+      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。問題文の設定(調査の題材・表の区分)は一次分析の要約から再構成しており、細部の文言は原本未照合。正規分布表は PDF p.12。",
+      "accuracy_by_mark": {
+       "セ": 35.1,
+       "ソ": 16.9,
+       "タ": 25.7
+      }
      }
     },
     {
@@ -3505,10 +3505,6 @@
      },
      "points": 3,
      "accuracy_rate": 14.8,
-     "accuracy_by_mark": {
-      "チツ": 3.7,
-      "テ": 25.8
-     },
      "ocr_uncertain": false,
      "old_curriculum_only": false,
      "a": {
@@ -3627,7 +3623,11 @@
       "status": "unverified",
       "by": "",
       "date": "",
-      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。問題文の設定(調査の題材・表の区分)は一次分析の要約から再構成しており、細部の文言は原本未照合。正規分布表は PDF p.12。"
+      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。問題文の設定(調査の題材・表の区分)は一次分析の要約から再構成しており、細部の文言は原本未照合。正規分布表は PDF p.12。",
+      "accuracy_by_mark": {
+       "チツ": 3.7,
+       "テ": 25.8
+      }
      }
     }
    ]
@@ -3722,11 +3722,6 @@
      },
      "points": 4,
      "accuracy_rate": 84.9,
-     "accuracy_by_mark": {
-      "ア": 86.8,
-      "イ": 84.1,
-      "ウ": 83.8
-     },
      "ocr_uncertain": false,
      "old_curriculum_only": false,
      "a": {
@@ -3831,7 +3826,12 @@
       "status": "unverified",
       "by": "",
       "date": "",
-      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。負の数の欄は符号を「−」として1マークに記録。"
+      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。負の数の欄は符号を「−」として1マークに記録。",
+      "accuracy_by_mark": {
+       "ア": 86.8,
+       "イ": 84.1,
+       "ウ": 83.8
+      }
      }
     },
     {
@@ -3854,10 +3854,6 @@
      },
      "points": 4,
      "accuracy_rate": 34.8,
-     "accuracy_by_mark": {
-      "エオ": 39.8,
-      "カキクケ": 29.8
-     },
      "ocr_uncertain": false,
      "old_curriculum_only": false,
      "a": {
@@ -3969,14 +3965,18 @@
       ]
      },
      "strategy_tags": [
-      "誘導利用",
-      "公式選択"
+      "公式選択",
+      "誘導利用"
      ],
      "verification": {
       "status": "unverified",
       "by": "",
       "date": "",
-      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。負の数の欄は符号を「−」として1マークに記録。"
+      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。負の数の欄は符号を「−」として1マークに記録。",
+      "accuracy_by_mark": {
+       "エオ": 39.8,
+       "カキクケ": 29.8
+      }
      }
     },
     {
@@ -3991,9 +3991,6 @@
      },
      "points": 2,
      "accuracy_rate": 15.9,
-     "accuracy_by_mark": {
-      "コサ": 15.9
-     },
      "ocr_uncertain": false,
      "old_curriculum_only": false,
      "a": {
@@ -4107,14 +4104,17 @@
      },
      "strategy_tags": [
       "誘導利用",
-      "図形的処理",
-      "計算省略"
+      "計算省略",
+      "図形的処理"
      ],
      "verification": {
       "status": "unverified",
       "by": "",
       "date": "",
-      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。負の数の欄は符号を「−」として1マークに記録。"
+      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。負の数の欄は符号を「−」として1マークに記録。",
+      "accuracy_by_mark": {
+       "コサ": 15.9
+      }
      }
     },
     {
@@ -4131,10 +4131,6 @@
      },
      "points": 4,
      "accuracy_rate": 35.4,
-     "accuracy_by_mark": {
-      "シス": 43.9,
-      "セ": 26.8
-     },
      "ocr_uncertain": false,
      "old_curriculum_only": false,
      "a": {
@@ -4246,14 +4242,18 @@
      },
      "strategy_tags": [
       "公式選択",
-      "図形的処理",
-      "選択肢活用"
+      "選択肢活用",
+      "図形的処理"
      ],
      "verification": {
       "status": "unverified",
       "by": "",
       "date": "",
-      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。負の数の欄は符号を「−」として1マークに記録。"
+      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。負の数の欄は符号を「−」として1マークに記録。",
+      "accuracy_by_mark": {
+       "シス": 43.9,
+       "セ": 26.8
+      }
      }
     },
     {
@@ -4274,9 +4274,6 @@
      },
      "points": 2,
      "accuracy_rate": 3.4,
-     "accuracy_by_mark": {
-      "ソタチツテ": 3.4
-     },
      "ocr_uncertain": false,
      "old_curriculum_only": false,
      "a": {
@@ -4404,7 +4401,10 @@
       "status": "unverified",
       "by": "",
       "date": "",
-      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。負の数の欄は符号を「−」として1マークに記録。"
+      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。負の数の欄は符号を「−」として1マークに記録。",
+      "accuracy_by_mark": {
+       "ソタチツテ": 3.4
+      }
      }
     }
    ]
@@ -4472,10 +4472,6 @@
      },
      "points": 2,
      "accuracy_rate": 73.3,
-     "accuracy_by_mark": {
-      "アイ": 90.8,
-      "ウ": 55.9
-     },
      "ocr_uncertain": false,
      "old_curriculum_only": false,
      "a": {
@@ -4575,7 +4571,11 @@
       "status": "unverified",
       "by": "",
       "date": "",
-      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。"
+      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。",
+      "accuracy_by_mark": {
+       "アイ": 90.8,
+       "ウ": 55.9
+      }
      }
     },
     {
@@ -4602,11 +4602,6 @@
      },
      "points": 6,
      "accuracy_rate": 32.9,
-     "accuracy_by_mark": {
-      "エオカキ": 39.5,
-      "クケコ": 33.9,
-      "サ": 25.4
-     },
      "ocr_uncertain": false,
      "old_curriculum_only": false,
      "a": {
@@ -4730,7 +4725,12 @@
       "status": "unverified",
       "by": "",
       "date": "",
-      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。"
+      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。",
+      "accuracy_by_mark": {
+       "エオカキ": 39.5,
+       "クケコ": 33.9,
+       "サ": 25.4
+      }
      }
     },
     {
@@ -4745,9 +4745,6 @@
      },
      "points": 1,
      "accuracy_rate": 15.2,
-     "accuracy_by_mark": {
-      "シス": 15.2
-     },
      "ocr_uncertain": false,
      "old_curriculum_only": false,
      "a": {
@@ -4859,7 +4856,10 @@
       "status": "unverified",
       "by": "",
       "date": "",
-      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。"
+      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。",
+      "accuracy_by_mark": {
+       "シス": 15.2
+      }
      }
     }
    ]
@@ -4926,11 +4926,6 @@
      },
      "points": 3,
      "accuracy_rate": 29.1,
-     "accuracy_by_mark": {
-      "セソ": 28.2,
-      "タ": 23.6,
-      "チ": 35.6
-     },
      "ocr_uncertain": false,
      "old_curriculum_only": false,
      "a": {
@@ -5048,7 +5043,12 @@
       "status": "unverified",
       "by": "",
       "date": "",
-      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。"
+      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。",
+      "accuracy_by_mark": {
+       "セソ": 28.2,
+       "タ": 23.6,
+       "チ": 35.6
+      }
      }
     },
     {
@@ -5075,10 +5075,6 @@
      },
      "points": 4,
      "accuracy_rate": 6.3,
-     "accuracy_by_mark": {
-      "ツテ": 8.2,
-      "トナニヌネノ": 4.4
-     },
      "ocr_uncertain": false,
      "old_curriculum_only": false,
      "a": {
@@ -5192,8 +5188,8 @@
       ]
      },
      "strategy_tags": [
-      "誘導利用",
       "公式選択",
+      "誘導利用",
       "計算省略",
       "対称性",
       "見切り"
@@ -5202,7 +5198,11 @@
       "status": "unverified",
       "by": "",
       "date": "",
-      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。"
+      "notes": "黒本の正解と自分で解いた答えが一致(解答照合表○)。",
+      "accuracy_by_mark": {
+       "ツテ": 8.2,
+       "トナニヌネノ": 4.4
+      }
      }
     }
    ]

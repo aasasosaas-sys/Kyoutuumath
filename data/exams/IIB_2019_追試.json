@@ -258,12 +258,7 @@
         "thinking": "問題文なし(解答表のみ)"
        }
       ],
-      "wrong_causes": [
-       {
-        "cause": "問題文なし(解答表のみ)",
-        "category": "問題文なし(解答表のみ)"
-       }
-      ],
+      "wrong_causes": [],
       "inefficient_correct": [
        "問題文なし(解答表のみ)"
       ],
@@ -403,12 +398,7 @@
         "thinking": "問題文なし(解答表のみ)"
        }
       ],
-      "wrong_causes": [
-       {
-        "cause": "問題文なし(解答表のみ)",
-        "category": "問題文なし(解答表のみ)"
-       }
-      ],
+      "wrong_causes": [],
       "inefficient_correct": [
        "問題文なし(解答表のみ)"
       ],
@@ -543,12 +533,7 @@
         "thinking": "問題文なし(解答表のみ)"
        }
       ],
-      "wrong_causes": [
-       {
-        "cause": "問題文なし(解答表のみ)",
-        "category": "問題文なし(解答表のみ)"
-       }
-      ],
+      "wrong_causes": [],
       "inefficient_correct": [
        "問題文なし(解答表のみ)"
       ],
@@ -683,12 +668,7 @@
         "thinking": "問題文なし(解答表のみ)"
        }
       ],
-      "wrong_causes": [
-       {
-        "cause": "問題文なし(解答表のみ)",
-        "category": "問題文なし(解答表のみ)"
-       }
-      ],
+      "wrong_causes": [],
       "inefficient_correct": [
        "問題文なし(解答表のみ)"
       ],
@@ -829,12 +809,7 @@
         "thinking": "問題文なし(解答表のみ)"
        }
       ],
-      "wrong_causes": [
-       {
-        "cause": "問題文なし(解答表のみ)",
-        "category": "問題文なし(解答表のみ)"
-       }
-      ],
+      "wrong_causes": [],
       "inefficient_correct": [
        "問題文なし(解答表のみ)"
       ],

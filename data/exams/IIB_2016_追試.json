@@ -203,8 +203,8 @@
      },
      "strategy_tags": [
       "公式選択",
-      "条件整理",
-      "誘導利用"
+      "誘導利用",
+      "条件整理"
      ],
      "verification": {
       "status": "unverified",
@@ -545,8 +545,8 @@
       ]
      },
      "strategy_tags": [
-      "図形的処理",
-      "公式選択"
+      "公式選択",
+      "図形的処理"
      ],
      "verification": {
       "status": "unverified",
@@ -699,8 +699,8 @@
      },
      "strategy_tags": [
       "公式選択",
-      "計算省略",
       "誘導利用",
+      "計算省略",
       "図形的処理"
      ],
      "verification": {
@@ -788,7 +788,7 @@
      "old_curriculum_only": false,
      "a": {
       "source": "2016 センター試験 数学II・B 追試験 第2問 (1) ア〜オ(周 4・BC=2a の二等辺三角形の辺と面積。マーク割当は再構成:AB=ア−イ、面積=ウ a√(エ−オa))",
-      "unit": "IIBC.calc",
+      "unit": "IIBC.differential",
       "related_units": [
        "IA.geometry_metric"
       ],
@@ -943,7 +943,7 @@
      "old_curriculum_only": false,
      "a": {
       "source": "2016 センター試験 数学II・B 追試験 第2問 (2) カ〜チ(折り返しの共通部分の面積 f(x) と最大。x は AP:AB の比。マーク割当は再構成)",
-      "unit": "IIBC.calc",
+      "unit": "IIBC.differential",
       "related_units": [
        "IA.quadratic",
        "IA.plane_geometry"
@@ -1068,9 +1068,9 @@
       ]
      },
      "strategy_tags": [
-      "図形的処理",
       "誘導利用",
       "計算省略",
+      "図形的処理",
       "条件整理",
       "見切り"
      ],
@@ -1117,7 +1117,7 @@
      "old_curriculum_only": false,
      "a": {
       "source": "2016 センター試験 数学II・B 追試験 第2問 (3) ツ〜ホ(S=∫f(x)dx と S の最大。マーク割当は再構成)",
-      "unit": "IIBC.calc",
+      "unit": "IIBC.differential",
       "related_units": [
        "なし(単一単元で完結)"
       ],
@@ -1234,8 +1234,8 @@
      },
      "strategy_tags": [
       "公式選択",
-      "計算省略",
-      "誘導利用"
+      "誘導利用",
+      "計算省略"
      ],
      "verification": {
       "status": "unverified",
@@ -1440,8 +1440,8 @@
       ]
      },
      "strategy_tags": [
-      "対称性",
       "計算省略",
+      "対称性",
       "逆算"
      ],
      "verification": {
@@ -1902,8 +1902,8 @@
       ]
      },
      "strategy_tags": [
-      "対称性",
       "選択肢活用",
+      "対称性",
       "図形的処理"
      ],
      "verification": {
@@ -2051,10 +2051,10 @@
       ]
      },
      "strategy_tags": [
-      "図形的処理",
       "公式選択",
+      "誘導利用",
       "計算省略",
-      "誘導利用"
+      "図形的処理"
      ],
      "verification": {
       "status": "unverified",

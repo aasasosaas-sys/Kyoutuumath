@@ -357,8 +357,8 @@
      },
      "strategy_tags": [
       "公式選択",
-      "計算省略",
-      "誘導利用"
+      "誘導利用",
+      "計算省略"
      ],
      "verification": {
       "status": "unverified",
@@ -711,8 +711,8 @@
      },
      "strategy_tags": [
       "公式選択",
-      "図形的処理",
-      "計算省略"
+      "計算省略",
+      "図形的処理"
      ],
      "verification": {
       "status": "unverified",
@@ -2079,8 +2079,8 @@
       ]
      },
      "strategy_tags": [
-      "図形的処理",
-      "計算省略"
+      "計算省略",
+      "図形的処理"
      ],
      "verification": {
       "status": "unverified",
@@ -2790,8 +2790,8 @@
      },
      "strategy_tags": [
       "誘導利用",
-      "選択肢活用",
-      "計算省略"
+      "計算省略",
+      "選択肢活用"
      ],
      "verification": {
       "status": "unverified",
@@ -3095,8 +3095,8 @@
      },
      "strategy_tags": [
       "公式選択",
-      "図形的処理",
-      "計算省略"
+      "計算省略",
+      "図形的処理"
      ],
      "verification": {
       "status": "unverified",
