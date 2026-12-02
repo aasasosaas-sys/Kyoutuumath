@@ -1,0 +1,2358 @@
+{
+ "unit": "IIBC.vector",
+ "name": "ベクトル(平面・空間)",
+ "skills": [
+  {
+   "id": "IIBC.vector.S01",
+   "name": "内分点・中点・重心の位置ベクトルを立てる",
+   "description": "m:n の内分は (nOA+mOB)/(m+n)。中点は足して2で割る、重心は3つ足して3で割る。係数の入れ替わり(1:2 と 2:1)に注意。(出題:新課程5問(本試0・追試1・黒本4)/全6問)",
+   "kind": "知識",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "vec-m1",
+    "NEW:中点の位置ベクトルは足して2で割る(始点が O なら半分)",
+    "NEW:内分点・重心の位置ベクトル"
+   ],
+   "diagnostic_idea": "OA=a, OB=b で AB を 1:2 に内分する点の位置ベクトルだけを答えさせる(係数の逆転を測る)。"
+  },
+  {
+   "id": "IIBC.vector.S02",
+   "name": "始点をそろえてベクトルの差で表す",
+   "description": "AB=OB−OA のように終点−始点で、始点を O などにそろえる。始点が違う内積・ベクトルは始点変更してから扱う。(出題:新課程3問(本試1・追試1・黒本1)/全6問)",
+   "kind": "知識",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.vector.S01"
+   ],
+   "cross_skills": [
+    "X.modeling"
+   ],
+   "aliases": [
+    "vec-m3",
+    "NEW:前小問で作った内積の式に値を代入して再利用する"
+   ],
+   "diagnostic_idea": "PA·PB を O 始点の a, b, p で書き直させる。"
+  },
+  {
+   "id": "IIBC.vector.S03",
+   "name": "平行四辺形・ひし形の頂点を足し引きで表す",
+   "description": "平行四辺形 OACB では OC=OA+OB、D=A+C−B。対角線の中点が一致する。(出題:新課程3問(本試1・追試0・黒本2)/全11問)",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.vector.S02"
+   ],
+   "cross_skills": [
+    "X.symmetry"
+   ],
+   "aliases": [
+    "vec-s6",
+    "NEW:ひし形を積み重ねた立体の頂点座標を足し引きで作る"
+   ],
+   "diagnostic_idea": "3点の座標から平行四辺形の4つ目の頂点を求めさせる。"
+  },
+  {
+   "id": "IIBC.vector.S04",
+   "name": "交点を2通りに表して係数を比較する",
+   "description": "交点を2本の直線上の点として2通りに表し、一次独立なベクトルの係数を比べる(交わる条件=余りの係数0)。(出題:新課程13問(本試0・追試4・黒本9)/全36問)",
+   "kind": "発想",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.vector.S01",
+    "IIBC.vector.S02"
+   ],
+   "cross_skills": [
+    "X.reuse_previous",
+    "X.back_solve"
+   ],
+   "aliases": [
+    "vec-s1",
+    "NEW:交わる条件を一次独立なベクトルの係数(γ=0)に集約する",
+    "NEW:循環する内分条件を位置ベクトルの連立方程式で解く",
+    "NEW:直線を1パラメータ k で表し、別の直線上の条件(係数の和や 0)で k を決める",
+    "NEW:メネラウスの定理で交点の比を検算する"
+   ],
+   "diagnostic_idea": "△OAB で AQ と BP の交点 R の OR を a, b で表させる。"
+  },
+  {
+   "id": "IIBC.vector.S05",
+   "name": "共線・共面の条件(係数の和=1)で点を決める",
+   "description": "OP=sOA+tOB で s+t=1 なら直線 AB 上。空間では3点で張る平面上は係数和 1。点が直線上なら係数和・平行から k を決め、始点によらない。(出題:新課程1問(本試1・追試0・黒本0)/全3問)",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.vector.S01",
+    "IIBC.vector.S02"
+   ],
+   "cross_skills": [
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "NEW:係数の和が1の一次結合は始点(基準点)によらない",
+    "NEW:共線条件 PR=kPQ(係数比の一致)",
+    "NEW:直線と平面の交点は係数和=1 の条件で1行で出す"
+   ],
+   "diagnostic_idea": "OP=(1/3)OA+kOB が直線 AB 上となる k を求めさせる。"
+  },
+  {
+   "id": "IIBC.vector.S06",
+   "name": "点の存在範囲を係数の符号と和で読む",
+   "description": "OP=sOA+tOB で s,t>0 かつ s+t<1 なら△OAB内部、s+t=1 なら線分 AB。範囲を図で確認する。(出題:新課程8問(本試3・追試0・黒本5)/全16問)",
+   "kind": "発想",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.vector.S05"
+   ],
+   "cross_skills": [
+    "X.graph_thinking",
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "vec-s5",
+    "vec-m5",
+    "NEW:パラメータ k/t がとれない値から軌跡の除外点を特定し、その幾何的意味(平行の極限)を読む"
+   ],
+   "diagnostic_idea": "与えられた係数から点が三角形の内部・外部のどちらかを判定させる。"
+  },
+  {
+   "id": "IIBC.vector.S07",
+   "name": "内積の計算(定義・成分・辺の長さからの内積)",
+   "description": "a·b=|a||b|cosθ、成分の積の和、3辺既知なら |AB|²=|b−a|² の展開で a·b を出す。cos120° の符号に注意。(出題:新課程0問(本試0・追試0・黒本0)/全4問)",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.vector.S02"
+   ],
+   "cross_skills": [
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "vec-m2",
+    "NEW:3辺既知の三角形では |AB|² の展開で内積を出す",
+    "NEW:内積の差を共通ベクトルでくくる"
+   ],
+   "diagnostic_idea": "|a|=2, |b|=3, なす角 120° のとき a·b だけを求めさせる。"
+  },
+  {
+   "id": "IIBC.vector.S08",
+   "name": "大きさは2乗して内積で展開する",
+   "description": "|a+tb|² を展開して内積に直す。共通因数はくくってから2乗する。(出題:新課程13問(本試1・追試1・黒本11)/全63問)",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.vector.S07"
+   ],
+   "cross_skills": [
+    "X.calc_speed"
+   ],
+   "aliases": [
+    "vec-s2",
+    "NEW:共通因数をくくり出してから大きさを2乗する",
+    "NEW:平行なベクトルを kAB と置いて大きさの計算を軽くする"
+   ],
+   "diagnostic_idea": "|a−2b| を a·b を先に出してから求めさせる。"
+  },
+  {
+   "id": "IIBC.vector.S09",
+   "name": "垂直は内積0の方程式",
+   "description": "垂直な2ベクトルの内積=0 を立てて未知数の1次方程式を解く。(出題:新課程7問(本試1・追試2・黒本4)/全39問)",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.vector.S07"
+   ],
+   "cross_skills": [
+    "X.reuse_previous"
+   ],
+   "aliases": [
+    "vec-s3"
+   ],
+   "diagnostic_idea": "a=(1,2), b=(3,−1) で a+tb⊥b となる t を求めさせる。"
+  },
+  {
+   "id": "IIBC.vector.S10",
+   "name": "内積は正射影で読む",
+   "description": "a·p=|a|×(p の a 方向の射影)。垂線の足が同じ点は同じ内積。二等辺三角形の対称軸は底辺に垂直。(出題:新課程0問(本試0・追試0・黒本0)/全11問)",
+   "kind": "発想",
+   "importance": "C",
+   "depends_on": [
+    "IIBC.vector.S07"
+   ],
+   "cross_skills": [
+    "X.graph_thinking",
+    "X.skip_judgment"
+   ],
+   "aliases": [
+    "vec-s9",
+    "NEW:二等辺三角形の対称軸が底辺に垂直なことを正射影に使う"
+   ],
+   "diagnostic_idea": "図形上の BM⊥OA を使って OA·OD を計算せずに値を決めさせる。"
+  },
+  {
+   "id": "IIBC.vector.S11",
+   "name": "直交基底の係数を内積で取り出す",
+   "description": "n,p,q が互いに垂直なら OA=rn+sp+tq の r=OA·n/|n|²。連立不要。(出題:新課程3問(本試2・追試0・黒本1)/全14問)",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.vector.S09"
+   ],
+   "cross_skills": [
+    "X.calc_speed"
+   ],
+   "aliases": [
+    "vec-s7",
+    "NEW:垂直基底での距離"
+   ],
+   "diagnostic_idea": "互いに垂直な3ベクトルで与えられたベクトルを分解させる。"
+  },
+  {
+   "id": "IIBC.vector.S12",
+   "name": "三角形の面積を内積で出す",
+   "description": "S=(1/2)√(|a|²|b|²−(a·b)²)。成分なら (1/2)|x₁y₂−x₂y₁|。1/2 の付け忘れに注意。(出題:新課程4問(本試0・追試0・黒本4)/全22問)",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.vector.S07"
+   ],
+   "cross_skills": [
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "vec-s8",
+    "vec-m4",
+    "NEW:座標の面積公式 (1/2)|x₁y₂−x₂y₁|"
+   ],
+   "diagnostic_idea": "|a|=3,|b|=4,a·b=6 の三角形の面積を求めさせる。"
+  },
+  {
+   "id": "IIBC.vector.S13",
+   "name": "面積比・体積比を辺の比の積で出す",
+   "description": "角を共有する三角形の面積比は2辺の比の積。高さ共通なら底辺比。等積変形、同じ頂点から出る3辺の比で四面体の体積比。(出題:新課程2問(本試0・追試0・黒本2)/全8問)",
+   "kind": "発想",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.vector.S01"
+   ],
+   "cross_skills": [
+    "X.back_solve",
+    "X.estimation"
+   ],
+   "aliases": [
+    "IA-GE-S15",
+    "NEW:平行四辺形での等積変形と面積比の連鎖",
+    "NEW:同じ頂点から出る3辺の係数で四面体の体積比を出す",
+    "NEW:面積比を辺の比の積で出し、基準の図形(平行四辺形)に換算する",
+    "NEW:位置ベクトルの係数を長さの比→面積比に変換する"
+   ],
+   "diagnostic_idea": "△OAB の辺上の点 C, D を与え △OCD/△OAB を比だけで答えさせる。"
+  },
+  {
+   "id": "IIBC.vector.S14",
+   "name": "垂線の長さ・高さ・体積を三平方で出す",
+   "description": "垂線の足 H が分かれば |DH|²=|OD|²−|OH|²。体積は (1/3)×底面積×高さ。傾いた点は三角比で表す。(出題:新課程5問(本試0・追試0・黒本5)/全11問)",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.vector.S08",
+    "IIBC.vector.S15"
+   ],
+   "cross_skills": [
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "vec-s14",
+    "trig-s12"
+   ],
+   "diagnostic_idea": "垂線の足が与えられたとき、展開せず三平方で高さを求めさせる。"
+  },
+  {
+   "id": "IIBC.vector.S15",
+   "name": "垂線の足を内積0の連立で求める",
+   "description": "H が平面 OAB 上なら OH=sOA+tOB と置き、HD⊥OA, HD⊥OB の2式で s,t を決める。直線への垂線は1式。(出題:新課程0問(本試0・追試0・黒本0)/全1問)",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.vector.S09"
+   ],
+   "cross_skills": [
+    "X.modeling"
+   ],
+   "aliases": [
+    "NEW:平面への垂線の足は平面上の2ベクトルとの内積0で連立する"
+   ],
+   "diagnostic_idea": "平面 OAB への点 C の垂線の足を求めさせる(連立を測る)。"
+  },
+  {
+   "id": "IIBC.vector.S16",
+   "name": "点と直線の最短距離は垂直条件",
+   "description": "OP=OA+sd 上で |OP| 最小は OP·d=0。2次関数の平方完成より速い。(出題:新課程0問(本試0・追試0・黒本0)/全4問)",
+   "kind": "発想",
+   "importance": "C",
+   "depends_on": [
+    "IIBC.vector.S09"
+   ],
+   "cross_skills": [
+    "X.skip_judgment"
+   ],
+   "aliases": [
+    "vec-s4"
+   ],
+   "diagnostic_idea": "直線上の動点と原点の距離の最小を内積0で求めさせる。"
+  },
+  {
+   "id": "IIBC.vector.S17",
+   "name": "ねじれの位置の2直線の共通垂線・最短距離",
+   "description": "PQ⊥u かつ PQ⊥v の2式、または u⊥v なら s,t を別々に平方完成する。(出題:新課程0問(本試0・追試0・黒本0)/全3問)",
+   "kind": "発想",
+   "importance": "C",
+   "depends_on": [
+    "IIBC.vector.S16"
+   ],
+   "cross_skills": [
+    "X.reuse_previous"
+   ],
+   "aliases": [
+    "vec-s15"
+   ],
+   "diagnostic_idea": "2直線上の点 P,Q を s,t で表し、距離最小の s,t を求めさせる。"
+  },
+  {
+   "id": "IIBC.vector.S18",
+   "name": "円・球のベクトル方程式と内積の最大最小",
+   "description": "|p|²−2c·p=0 は中心 c の円。円周上の点との内積の最大は中心+半径の射影。(出題:新課程1問(本試0・追試0・黒本1)/全9問)",
+   "kind": "発想",
+   "importance": "C",
+   "depends_on": [
+    "IIBC.vector.S07",
+    "IIBC.vector.S10"
+   ],
+   "cross_skills": [
+    "X.graph_thinking"
+   ],
+   "aliases": [
+    "vec-s10",
+    "vec-m9",
+    "geo-s10"
+   ],
+   "diagnostic_idea": "|OP|²−(OA+OB)·OP=0 の表す図形と OA·OP の最大を答えさせる。"
+  },
+  {
+   "id": "IIBC.vector.S19",
+   "name": "「Pによらず一定」はパラメータの係数=0",
+   "description": "P=B+uBC とし EF·EP=(定数)+u(EF·BC)。u の係数=0 を条件にし、値は端点で出す。(出題:新課程0問(本試0・追試0・黒本0)/全6問)",
+   "kind": "発想",
+   "importance": "C",
+   "depends_on": [
+    "IIBC.vector.S07",
+    "IIBC.vector.S09"
+   ],
+   "cross_skills": [
+    "X.back_solve"
+   ],
+   "aliases": [
+    "vec-s13",
+    "NEW:「すべての点で一定」→ パラメータの係数=0、一定値は特別な点(端点)で出す"
+   ],
+   "diagnostic_idea": "動点の内積が一定となる条件を係数=0 から求めさせる。"
+  },
+  {
+   "id": "IIBC.vector.S20",
+   "name": "球面と直線が接する条件と接線",
+   "description": "直線を球面に代入し重解(判別式=0)。接点と中心を結ぶ線は接線に垂直で直角三角形を作る。(出題:新課程5問(本試2・追試0・黒本3)/全5問)",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.vector.S09"
+   ],
+   "cross_skills": [
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "vec-s16",
+    "geo-s1",
+    "NEW:球外の点から引いた接線は中心・接点と直角三角形をつくる"
+   ],
+   "diagnostic_idea": "球面と直線が接する p を判別式で求めさせる。"
+  },
+  {
+   "id": "IIBC.vector.S21",
+   "name": "平面の方程式(法線との内積一定)と断面",
+   "description": "平面 ax+by+cz=d を出し各辺の両端の符号変化で交点を判定。延長上は頂点に数えない。(出題:新課程0問(本試0・追試0・黒本0)/全3問)",
+   "kind": "発想",
+   "importance": "C",
+   "depends_on": [
+    "IIBC.vector.S09"
+   ],
+   "cross_skills": [
+    "X.graph_thinking",
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "vec-s12",
+    "NEW:平面を『法線との内積が一定の点の集合』として扱う"
+   ],
+   "diagnostic_idea": "立方体を平面で切った断面の頂点数を、符号で数えさせる。"
+  },
+  {
+   "id": "IIBC.vector.S22",
+   "name": "平面に関する対称点と折れ線の最短経路",
+   "description": "法線成分の符号反転で対称点を作り、同じ側かを確認して結ぶ線分の長さにする。(出題:新課程0問(本試0・追試0・黒本0)/全2問)",
+   "kind": "発想",
+   "importance": "C",
+   "depends_on": [
+    "IIBC.vector.S11"
+   ],
+   "cross_skills": [
+    "X.symmetry",
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "NEW:平面に関する対称点(法線成分の符号反転)",
+    "NEW:折れ線の最短経路は対称点を結ぶ線分(同じ側か確認)",
+    "vec-m8"
+   ],
+   "diagnostic_idea": "平面に関する点の対称点と、折れ線最短の長さを求めさせる。"
+  },
+  {
+   "id": "IIBC.vector.S23",
+   "name": "外心・垂心を内積の条件で決める",
+   "description": "外心 O は AO·AB=|AB|²/2。垂心は2本の垂直条件から。(出題:新課程1問(本試0・追試0・黒本1)/全4問)",
+   "kind": "発想",
+   "importance": "C",
+   "depends_on": [
+    "IIBC.vector.S09",
+    "IIBC.vector.S10"
+   ],
+   "cross_skills": [
+    "X.reuse_previous"
+   ],
+   "aliases": [
+    "vec-s11",
+    "NEW:2本の垂直条件から垂心を見抜く"
+   ],
+   "diagnostic_idea": "△ABC の外心 AO=sAB+tAC の s,t を求めさせる。"
+  },
+  {
+   "id": "IIBC.vector.S24",
+   "name": "正多角形・正多面体の対称性で内積・座標を決める",
+   "description": "辺の長さ・内積がすべて同じ。正六角形の座標、黄金比 a²=a+1 の次数下げ、重心・高さ・体積の公式。(出題:新課程0問(本試0・追試0・黒本0)/全10問)",
+   "kind": "発想",
+   "importance": "C",
+   "depends_on": [
+    "IIBC.vector.S07",
+    "IIBC.vector.S03"
+   ],
+   "cross_skills": [
+    "X.symmetry"
+   ],
+   "aliases": [
+    "IA-GE-S11",
+    "NEW:正多角形の対角線ベクトルを座標と対称性で a, b の一次結合に分解する",
+    "NEW:正多角形の対角線の交点がつくる相似な正多角形の面積比",
+    "NEW:正四面体の頂点を内積と長さの条件で決める",
+    "NEW:正四面体の重心・高さ・体積の公式",
+    "NEW:黄金比 a²=a+1 による次数下げ",
+    "NEW:対称性で内積をすべて同じ文字でおく",
+    "NEW:ひし形の合同は対角線の組で数式化する",
+    "NEW:正三角形の高さと辺の比から点を決める"
+   ],
+   "diagnostic_idea": "正四面体の頂点から出る3辺の内積を対称性から決めさせる。"
+  },
+  {
+   "id": "IIBC.vector.S25",
+   "name": "角度条件・解の吟味(2乗後の符号・除外点・解の配置)",
+   "description": "2乗して解いたら内積の符号で 60°/120° を吟味。パラメータの取れない値は平行の極限。2次方程式の解の配置は f(k) と積で判断。(出題:新課程2問(本試0・追試1・黒本1)/全3問)",
+   "kind": "読解",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.vector.S07"
+   ],
+   "cross_skills": [
+    "X.check_conditions",
+    "X.case_split"
+   ],
+   "aliases": [
+    "vec-m6",
+    "NEW:2次方程式の解の配置を解の積と f(k) の符号で判定する",
+    "NEW:2乗して解いた角度条件は内積の符号で吟味する(60°と120°の区別)"
+   ],
+   "diagnostic_idea": "|AB|=|AC| を2乗して解いた後、角が鈍角かを符号で判定させる。"
+  },
+  {
+   "id": "IIBC.vector.S26",
+   "name": "直線のパラメータ表示と座標平面との交点",
+   "description": "P=A+tAB。z=0 で t を決める。t の差が内分・外分比を表す。(出題:新課程0問(本試0・追試0・黒本0)/全2問)",
+   "kind": "手順",
+   "importance": "C",
+   "depends_on": [
+    "IIBC.vector.S02"
+   ],
+   "cross_skills": [
+    "X.modeling"
+   ],
+   "aliases": [
+    "NEW:平面と直線の交点は底面上の成分(z=0)から先に式を立てる",
+    "NEW:直線のパラメータ t の差で内分・外分比を読む"
+   ],
+   "diagnostic_idea": "空間の2点を通る直線と xy 平面の交点を求めさせる。"
+  },
+  {
+   "id": "IIBC.vector.S27",
+   "name": "具体値代入での検算・最終マークの見切り",
+   "description": "一般式は具体値で検算し、大問最後の重い小問は前半を取ってから戻る。(出題:新課程5問(本試1・追試0・黒本4)/全8問)",
+   "kind": "速度",
+   "importance": "B",
+   "depends_on": [],
+   "cross_skills": [
+    "X.choice_elimination",
+    "X.skip_judgment"
+   ],
+   "aliases": [
+    "x-elimination",
+    "x-lastmark",
+    "x-time"
+   ],
+   "diagnostic_idea": "一般式の答えに a=0 を代入して検算させる。"
+  }
+ ],
+ "patterns": [
+  {
+   "id": "IIBC.vector.P01",
+   "name": "平面:2直線の交点を基底で表す(係数比較)",
+   "description": "OA, OB を基底に、2直線の交点・循環する内分点を2通りの表示の係数比較で求める。",
+   "typical_flow": "内分点表示 → 交点を2通りに → 係数比較 → s,t → 位置ベクトル → 比の確認(メネラウス)",
+   "key_skills": [
+    "IIBC.vector.S04",
+    "IIBC.vector.S01"
+   ],
+   "question_ids": [
+    "IIBC_2025_追試_D6_Q1",
+    "IIBC_2025_追試_D6_Q2",
+    "IIBC_2025_追試_D6_Q3",
+    "IIBC_2026_追試_D6_Q1",
+    "IIB_2015_本試_D4_Q3",
+    "IIB_2016_追試_D4_Q3",
+    "IIB_2017_本試_D4_Q2",
+    "IIB_2018_本試_D4_Q2",
+    "黒本2023_IIB_第1回_D5_Q1",
+    "黒本2023_IIB_第5回_D4_Q4",
+    "黒本2023_IIB_第5回_D4_Q5",
+    "黒本2024_IIB_第5回_D5_Q2",
+    "黒本2025_IIBC_第1回_D6_Q2",
+    "黒本2025_IIBC_第1回_D6_Q3",
+    "黒本2025_IIBC_第4回_D6_Q1",
+    "黒本2026_IIBC_第1回_D6_Q2",
+    "黒本2026_IIBC_第2回_D6_Q2"
+   ],
+   "frequency_note": "17問(うち新課程9問)。"
+  },
+  {
+   "id": "IIBC.vector.P02",
+   "name": "平面:内分点・中点・始点変更による位置ベクトルの基本表示",
+   "description": "与えられた点を a, b の一次結合に直す。始点の変更、平行四辺形・ひし形上の点。",
+   "typical_flow": "点の位置を図に描く → 内分比 → 始点をそろえる → a,b の係数",
+   "key_skills": [
+    "IIBC.vector.S01",
+    "IIBC.vector.S02",
+    "IIBC.vector.S03"
+   ],
+   "question_ids": [
+    "IIBC_2026_本試_D6_Q1",
+    "IIB_2018_本試_D4_Q1",
+    "IIB_2022_本試_D5_Q1",
+    "IIB_2024_追試_D5_Q1",
+    "黒本2023_IIB_第4回_D5_Q1",
+    "黒本2024_IIB_第1回_D5_Q1",
+    "黒本2024_IIB_第2回_D5_Q1",
+    "黒本2024_IIB_第5回_D5_Q1",
+    "黒本2025_IIBC_第1回_D6_Q1",
+    "黒本2025_IIBC_第4回_D6_Q2",
+    "黒本2026_IIBC_第1回_D6_Q1",
+    "黒本2026_IIBC_第2回_D6_Q1",
+    "黒本2026_IIBC_第4回_D6_Q1"
+   ],
+   "frequency_note": "13問(うち新課程6問)。"
+  },
+  {
+   "id": "IIBC.vector.P03",
+   "name": "内積・大きさ・なす角の計算",
+   "description": "辺の長さと角から内積を作り、大きさ・cos を求める。",
+   "typical_flow": "与えられた長さ・角 → 内積 → 展開 → cos",
+   "key_skills": [
+    "IIBC.vector.S07",
+    "IIBC.vector.S08"
+   ],
+   "question_ids": [
+    "IIBC_2025_本試_D6_Q1",
+    "IIB_2015_本試_D4_Q1",
+    "IIB_2016_本試_D4_Q2",
+    "IIB_2017_本試_D4_Q4",
+    "IIB_2017_追試_D4_Q1",
+    "IIB_2017_追試_D4_Q2",
+    "IIB_2018_追試_D4_Q1",
+    "IIB_2019_本試_D4_Q1",
+    "IIB_2019_本試_D4_Q2",
+    "IIB_2020_本試_D4_Q5",
+    "IIB_2020_追試_D4_Q1",
+    "IIB_2022_本試_D5_Q1",
+    "IIB_2022_本試_D5_Q4",
+    "IIB_2023_追試_D5_Q2",
+    "黒本2023_IIB_第1回_D5_Q3",
+    "黒本2023_IIB_第2回_D5_Q1",
+    "黒本2023_IIB_第5回_D4_Q1",
+    "黒本2024_IIB_第1回_D5_Q2",
+    "黒本2024_IIB_第5回_D5_Q4",
+    "黒本2025_IIBC_第2回_D6_Q1",
+    "黒本2025_IIBC_第2回_D6_Q2",
+    "黒本2025_IIBC_第2回_D6_Q3",
+    "黒本2025_IIBC_第4回_D6_Q3",
+    "黒本2026_IIBC_第2回_D6_Q5"
+   ],
+   "frequency_note": "24問(うち新課程6問)。"
+  },
+  {
+   "id": "IIBC.vector.P04",
+   "name": "垂直条件(内積0)で未知数を決める",
+   "description": "垂直を内積0にして t や k を決める。",
+   "typical_flow": "垂直を読む → 内積0 → 展開 → 1次方程式",
+   "key_skills": [
+    "IIBC.vector.S09",
+    "IIBC.vector.S07"
+   ],
+   "question_ids": [
+    "IIBC_2026_追試_D6_Q2",
+    "IIB_2015_本試_D4_Q2",
+    "IIB_2018_本試_D4_Q3",
+    "IIB_2020_追試_D4_Q2",
+    "IIB_2021_本試_D5_Q3",
+    "IIB_2022_本試_D5_Q2",
+    "IIB_2024_追試_D5_Q2",
+    "黒本2024_IIB_第1回_D5_Q3",
+    "黒本2026_IIBC_第1回_D6_Q3"
+   ],
+   "frequency_note": "9問(うち新課程2問)。"
+  },
+  {
+   "id": "IIBC.vector.P05",
+   "name": "点の存在範囲・領域・三角形の内外判定",
+   "description": "係数の符号・和から点が動く範囲、内部・外部を判定する。",
+   "typical_flow": "係数の範囲 → s+t と符号 → 図形(三角形・平行四辺形)",
+   "key_skills": [
+    "IIBC.vector.S06",
+    "IIBC.vector.S05"
+   ],
+   "question_ids": [
+    "IIBC_2026_本試_D6_Q4",
+    "IIB_2022_本試_D5_Q3",
+    "黒本2024_IIB_第4回_D5_Q1",
+    "黒本2026_IIBC_第2回_D6_Q4"
+   ],
+   "frequency_note": "4問(うち新課程2問)。"
+  },
+  {
+   "id": "IIBC.vector.P06",
+   "name": "共線・係数和1・Mによらない点・パラメータの軌跡",
+   "description": "点が動いても一定の位置の点、共線・始点によらない条件、パラメータの軌跡と除外点。",
+   "typical_flow": "始点をそろえる → 動く項の係数=0 → 一次結合 → 範囲",
+   "key_skills": [
+    "IIBC.vector.S05",
+    "IIBC.vector.S04",
+    "IIBC.vector.S25"
+   ],
+   "question_ids": [
+    "IIBC_2026_本試_D6_Q2",
+    "IIBC_2026_本試_D6_Q3",
+    "IIB_2023_追試_D5_Q4",
+    "黒本2023_IIB_第1回_D5_Q2"
+   ],
+   "frequency_note": "4問(うち新課程2問)。"
+  },
+  {
+   "id": "IIBC.vector.P07",
+   "name": "面積・面積比・等積変形",
+   "description": "三角形の面積、面積比を辺の比の積や等積変形で求める。",
+   "typical_flow": "共通の角・高さ → 比の積 → 基準図形に換算",
+   "key_skills": [
+    "IIBC.vector.S12",
+    "IIBC.vector.S13"
+   ],
+   "question_ids": [
+    "IIB_2015_本試_D4_Q4",
+    "IIB_2019_本試_D4_Q4",
+    "黒本2023_IIB_第1回_D5_Q3",
+    "黒本2023_IIB_第5回_D4_Q6",
+    "黒本2024_IIB_第1回_D5_Q4",
+    "黒本2024_IIB_第5回_D5_Q3",
+    "黒本2026_IIBC_第2回_D6_Q3"
+   ],
+   "frequency_note": "7問(うち新課程1問)。"
+  },
+  {
+   "id": "IIBC.vector.P08",
+   "name": "円のベクトル方程式・内積の最大最小・平面上の距離最小",
+   "description": "|p|²−…·p=0 を円と読み、円周上の点の内積・面積の最大最小を求める。",
+   "typical_flow": "始点 O に直す → 平方完成 → 中心・半径 → 射影",
+   "key_skills": [
+    "IIBC.vector.S18",
+    "IIBC.vector.S10",
+    "IIBC.vector.S02"
+   ],
+   "question_ids": [
+    "IIB_2015_追試_D4_Q1",
+    "IIB_2015_追試_D4_Q2",
+    "IIB_2015_追試_D4_Q4",
+    "IIB_2015_追試_D4_Q5",
+    "黒本2023_IIB_第2回_D5_Q2",
+    "黒本2023_IIB_第2回_D5_Q3",
+    "黒本2023_IIB_第2回_D5_Q4",
+    "黒本2024_IIB_第2回_D5_Q2",
+    "黒本2024_IIB_第2回_D5_Q3"
+   ],
+   "frequency_note": "9問(うち新課程0問)。"
+  },
+  {
+   "id": "IIBC.vector.P09",
+   "name": "空間座標:成分で内積・垂直・直交分解",
+   "description": "成分計算、大きさ、直交する基底への分解、垂直条件で点を決める。",
+   "typical_flow": "成分 → 内積 → 垂直 → 係数",
+   "key_skills": [
+    "IIBC.vector.S11",
+    "IIBC.vector.S09",
+    "IIBC.vector.S07"
+   ],
+   "question_ids": [
+    "IIBC_2025_本試_D6_Q2",
+    "IIBC_2025_本試_D6_Q3",
+    "IIBC_2025_本試_D6_Q5",
+    "IIB_2018_追試_D4_Q1",
+    "IIB_2018_追試_D4_Q2",
+    "IIB_2019_追試_D4_Q1",
+    "IIB_2020_本試_D4_Q1",
+    "IIB_2020_本試_D4_Q2",
+    "IIB_2020_本試_D4_Q3",
+    "IIB_2020_本試_D4_Q4",
+    "IIB_2020_本試_D4_Q5",
+    "IIB_2022_追試_D5_Q1",
+    "IIB_2022_追試_D5_Q2",
+    "IIB_2024_本試_D5_Q1",
+    "黒本2025_IIBC_第3回_D6_Q1",
+    "黒本2025_IIBC_第3回_D6_Q2"
+   ],
+   "frequency_note": "16問(うち新課程5問)。"
+  },
+  {
+   "id": "IIBC.vector.P10",
+   "name": "空間:直線と平面の交点・三角形の内外・体積比",
+   "description": "直線と平面の交点を係数和1や成分で求め、内外・体積比を調べる。",
+   "typical_flow": "交点を2通りに → 係数和=1 → 比",
+   "key_skills": [
+    "IIBC.vector.S26",
+    "IIBC.vector.S05",
+    "IIBC.vector.S13"
+   ],
+   "question_ids": [
+    "IIB_2023_追試_D5_Q1",
+    "IIB_2023_追試_D5_Q2",
+    "IIB_2023_追試_D5_Q4",
+    "黒本2023_IIB_第3回_D5_Q1",
+    "黒本2023_IIB_第4回_D5_Q2",
+    "黒本2024_IIB_第4回_D5_Q1",
+    "黒本2026_IIBC_第4回_D6_Q2"
+   ],
+   "frequency_note": "7問(うち新課程1問)。"
+  },
+  {
+   "id": "IIBC.vector.P11",
+   "name": "垂線の足・高さ・四面体の体積",
+   "description": "垂線の足を内積0の連立で求め、高さと体積を求める。",
+   "typical_flow": "H=sOA+tOC → 内積0の2式 → 三平方 → 体積",
+   "key_skills": [
+    "IIBC.vector.S15",
+    "IIBC.vector.S14",
+    "IIBC.vector.S12"
+   ],
+   "question_ids": [
+    "IIB_2019_本試_D4_Q3",
+    "IIB_2019_本試_D4_Q4",
+    "IIB_2021_追試_D5_Q1",
+    "IIB_2021_追試_D5_Q2",
+    "黒本2023_IIB_第3回_D5_Q2",
+    "黒本2024_IIB_第4回_D5_Q2",
+    "黒本2025_IIBC_第3回_D6_Q3",
+    "黒本2025_IIBC_第3回_D6_Q4",
+    "黒本2026_IIBC_第3回_D6_Q4",
+    "黒本2026_IIBC_第4回_D6_Q3",
+    "黒本2026_IIBC_第4回_D6_Q4"
+   ],
+   "frequency_note": "11問(うち新課程5問)。"
+  },
+  {
+   "id": "IIBC.vector.P12",
+   "name": "点と直線・ねじれ2直線の最短距離",
+   "description": "距離の最小を垂直条件か平方完成で求める。",
+   "typical_flow": "点を t で表す → 垂直 or 平方完成 → 最小値",
+   "key_skills": [
+    "IIBC.vector.S16",
+    "IIBC.vector.S17"
+   ],
+   "question_ids": [
+    "IIB_2015_追試_D4_Q3",
+    "IIB_2016_本試_D4_Q1",
+    "IIB_2024_本試_D5_Q2",
+    "IIB_2024_本試_D5_Q3",
+    "IIB_2024_追試_D5_Q3",
+    "黒本2024_IIB_第3回_D5_Q1",
+    "黒本2024_IIB_第3回_D5_Q2",
+    "黒本2024_IIB_第3回_D5_Q3",
+    "黒本2024_IIB_第3回_D5_Q4"
+   ],
+   "frequency_note": "9問(うち新課程0問)。"
+  },
+  {
+   "id": "IIBC.vector.P13",
+   "name": "球面と直線の接点・接線・接点のつくる円",
+   "description": "球面の式と直線を連立して重解、接点と中心の直角三角形。",
+   "typical_flow": "平方完成で中心 → 代入 → 判別式=0 → 三平方",
+   "key_skills": [
+    "IIBC.vector.S20",
+    "IIBC.vector.S14"
+   ],
+   "question_ids": [
+    "黒本2026_IIBC_第3回_D6_Q1",
+    "黒本2026_IIBC_第3回_D6_Q2",
+    "黒本2026_IIBC_第3回_D6_Q3",
+    "黒本2026_IIBC_第3回_D6_Q4"
+   ],
+   "frequency_note": "4問(うち新課程4問)。"
+  },
+  {
+   "id": "IIBC.vector.P14",
+   "name": "平面の方程式・立体の断面",
+   "description": "法線と平面の式、辺との交点の個数で断面の形を決める。",
+   "typical_flow": "平面の式 → 各辺の符号 → 断面",
+   "key_skills": [
+    "IIBC.vector.S21",
+    "IIBC.vector.S26"
+   ],
+   "question_ids": [
+    "IIB_2022_追試_D5_Q3",
+    "黒本2023_IIB_第4回_D5_Q2",
+    "黒本2023_IIB_第4回_D5_Q3"
+   ],
+   "frequency_note": "3問(うち新課程0問)。"
+  },
+  {
+   "id": "IIBC.vector.P15",
+   "name": "正多角形・正多面体・黄金比の対称性",
+   "description": "対称性から内積・座標を決め、次数下げで辺・対角線を求める。",
+   "typical_flow": "対称性で文字を減らす → 座標/内積 → 次数下げ",
+   "key_skills": [
+    "IIBC.vector.S24",
+    "IIBC.vector.S03"
+   ],
+   "question_ids": [
+    "IIB_2016_追試_D4_Q1",
+    "IIB_2016_追試_D4_Q2",
+    "IIB_2016_追試_D4_Q3",
+    "IIB_2017_本試_D4_Q1",
+    "IIB_2017_追試_D4_Q1",
+    "IIB_2017_追試_D4_Q2",
+    "IIB_2017_追試_D4_Q3",
+    "IIB_2017_追試_D4_Q4",
+    "IIB_2021_本試_D5_Q1",
+    "IIB_2021_本試_D5_Q2",
+    "IIB_2021_本試_D5_Q3",
+    "黒本2023_IIB_第3回_D5_Q2"
+   ],
+   "frequency_note": "12問(うち新課程0問)。"
+  },
+  {
+   "id": "IIBC.vector.P16",
+   "name": "平面に関する対称点・折れ線の最短経路",
+   "description": "対称点を法線成分の反転で求め、折れ線の最短を線分長にする。",
+   "typical_flow": "直交分解 → 法線成分反転 → 同じ側か確認 → 線分",
+   "key_skills": [
+    "IIBC.vector.S22",
+    "IIBC.vector.S11"
+   ],
+   "question_ids": [
+    "IIB_2018_追試_D4_Q3",
+    "IIB_2018_追試_D4_Q4",
+    "IIB_2020_追試_D4_Q3"
+   ],
+   "frequency_note": "3問(うち新課程0問)。"
+  },
+  {
+   "id": "IIBC.vector.P17",
+   "name": "外心・垂心の位置ベクトル",
+   "description": "外心は AO·AB=|AB|²/2 などの連立、垂心は2本の垂直条件。",
+   "typical_flow": "垂線の足=中点 → 2式 → s,t",
+   "key_skills": [
+    "IIBC.vector.S23",
+    "IIBC.vector.S10"
+   ],
+   "question_ids": [
+    "IIB_2017_本試_D4_Q3",
+    "IIB_2020_追試_D4_Q4",
+    "黒本2023_IIB_第5回_D4_Q2",
+    "黒本2023_IIB_第5回_D4_Q3",
+    "黒本2026_IIBC_第1回_D6_Q4"
+   ],
+   "frequency_note": "5問(うち新課程1問)。"
+  },
+  {
+   "id": "IIBC.vector.P18",
+   "name": "「すべての点で一定」の条件",
+   "description": "動点を含む内積が一定となる条件をパラメータの係数=0で決める。",
+   "typical_flow": "P=B+uBC → 係数=0 → 端点で値",
+   "key_skills": [
+    "IIBC.vector.S19",
+    "IIBC.vector.S07"
+   ],
+   "question_ids": [
+    "黒本2024_IIB_第5回_D5_Q5"
+   ],
+   "frequency_note": "1問(うち新課程0問)。"
+  },
+  {
+   "id": "IIBC.vector.P19",
+   "name": "角度条件・解の存在条件の吟味",
+   "description": "2乗後の角度の符号、球面上の点の存在条件、2次方程式の解の配置。",
+   "typical_flow": "式を立てる → 判別・符号 → 吟味",
+   "key_skills": [
+    "IIBC.vector.S25",
+    "IIBC.vector.S07"
+   ],
+   "question_ids": [
+    "IIBC_2025_本試_D6_Q4",
+    "IIBC_2025_本試_D6_Q6",
+    "IIBC_2026_追試_D6_Q3",
+    "IIB_2023_追試_D5_Q3"
+   ],
+   "frequency_note": "4問(うち新課程3問)。"
+  },
+  {
+   "id": "IIBC.vector.P20",
+   "name": "四面体・三角錐の辺・角の内積設定",
+   "description": "頂点から出る辺と角の条件から内積を作り、垂線・距離・長さの条件を調べる。",
+   "typical_flow": "辺と角 → 内積表 → 垂直/距離",
+   "key_skills": [
+    "IIBC.vector.S07",
+    "IIBC.vector.S09",
+    "IIBC.vector.S10"
+   ],
+   "question_ids": [
+    "IIB_2016_本試_D4_Q1",
+    "IIB_2016_本試_D4_Q2",
+    "IIB_2019_本試_D4_Q1",
+    "IIB_2019_本試_D4_Q2",
+    "IIB_2023_本試_D5_Q1",
+    "IIB_2023_本試_D5_Q2",
+    "IIB_2023_本試_D5_Q3"
+   ],
+   "frequency_note": "7問(うち新課程0問)。"
+  }
+ ],
+ "question_map": {
+  "IIBC_2025_本試_D6_Q1": {
+   "patterns": [
+    "IIBC.vector.P03"
+   ],
+   "skills": [
+    "IIBC.vector.S08",
+    "IIBC.vector.S09"
+   ]
+  },
+  "IIBC_2025_本試_D6_Q2": {
+   "patterns": [
+    "IIBC.vector.P09"
+   ],
+   "skills": [
+    "IIBC.vector.S11"
+   ]
+  },
+  "IIBC_2025_本試_D6_Q3": {
+   "patterns": [
+    "IIBC.vector.P09"
+   ],
+   "skills": [
+    "IIBC.vector.S11"
+   ]
+  },
+  "IIBC_2025_本試_D6_Q4": {
+   "patterns": [
+    "IIBC.vector.P19"
+   ],
+   "skills": [
+    "IIBC.vector.S20"
+   ]
+  },
+  "IIBC_2025_本試_D6_Q5": {
+   "patterns": [
+    "IIBC.vector.P09"
+   ],
+   "skills": [
+    "IIBC.vector.S27"
+   ]
+  },
+  "IIBC_2025_本試_D6_Q6": {
+   "patterns": [
+    "IIBC.vector.P19"
+   ],
+   "skills": [
+    "IIBC.vector.S20"
+   ]
+  },
+  "IIBC_2025_追試_D6_Q1": {
+   "patterns": [
+    "IIBC.vector.P01"
+   ],
+   "skills": [
+    "IIBC.vector.S04",
+    "IIBC.vector.S02"
+   ]
+  },
+  "IIBC_2025_追試_D6_Q2": {
+   "patterns": [
+    "IIBC.vector.P01"
+   ],
+   "skills": [
+    "IIBC.vector.S04"
+   ]
+  },
+  "IIBC_2025_追試_D6_Q3": {
+   "patterns": [
+    "IIBC.vector.P01"
+   ],
+   "skills": [
+    "IIBC.vector.S04"
+   ]
+  },
+  "IIBC_2026_本試_D6_Q1": {
+   "patterns": [
+    "IIBC.vector.P02"
+   ],
+   "skills": [
+    "IIBC.vector.S03",
+    "IIBC.vector.S02"
+   ]
+  },
+  "IIBC_2026_本試_D6_Q2": {
+   "patterns": [
+    "IIBC.vector.P06"
+   ],
+   "skills": [
+    "IIBC.vector.S06",
+    "IIBC.vector.S05"
+   ]
+  },
+  "IIBC_2026_本試_D6_Q3": {
+   "patterns": [
+    "IIBC.vector.P06"
+   ],
+   "skills": [
+    "IIBC.vector.S06"
+   ]
+  },
+  "IIBC_2026_本試_D6_Q4": {
+   "patterns": [
+    "IIBC.vector.P05"
+   ],
+   "skills": [
+    "IIBC.vector.S06"
+   ]
+  },
+  "IIBC_2026_追試_D6_Q1": {
+   "patterns": [
+    "IIBC.vector.P01"
+   ],
+   "skills": [
+    "IIBC.vector.S04",
+    "IIBC.vector.S01"
+   ]
+  },
+  "IIBC_2026_追試_D6_Q2": {
+   "patterns": [
+    "IIBC.vector.P04"
+   ],
+   "skills": [
+    "IIBC.vector.S09",
+    "IIBC.vector.S08"
+   ]
+  },
+  "IIBC_2026_追試_D6_Q3": {
+   "patterns": [
+    "IIBC.vector.P19"
+   ],
+   "skills": [
+    "IIBC.vector.S09",
+    "IIBC.vector.S25"
+   ]
+  },
+  "IIB_2015_本試_D4_Q1": {
+   "patterns": [
+    "IIBC.vector.P03"
+   ],
+   "skills": [
+    "IIBC.vector.S08",
+    "IIBC.vector.S09",
+    "IIBC.vector.S03",
+    "X.reuse_previous"
+   ]
+  },
+  "IIB_2015_本試_D4_Q2": {
+   "patterns": [
+    "IIBC.vector.P04"
+   ],
+   "skills": [
+    "IIBC.vector.S08",
+    "IIBC.vector.S09",
+    "IIBC.vector.S12"
+   ]
+  },
+  "IIB_2015_本試_D4_Q3": {
+   "patterns": [
+    "IIBC.vector.P01"
+   ],
+   "skills": [
+    "IIBC.vector.S04",
+    "IIBC.vector.S03"
+   ]
+  },
+  "IIB_2015_本試_D4_Q4": {
+   "patterns": [
+    "IIBC.vector.P07"
+   ],
+   "skills": [
+    "IIBC.vector.S12",
+    "IIBC.vector.S13"
+   ]
+  },
+  "IIB_2015_追試_D4_Q1": {
+   "patterns": [
+    "IIBC.vector.P08"
+   ],
+   "skills": [
+    "IIBC.vector.S08",
+    "IIBC.vector.S18"
+   ]
+  },
+  "IIB_2015_追試_D4_Q2": {
+   "patterns": [
+    "IIBC.vector.P08"
+   ],
+   "skills": [
+    "IIBC.vector.S18",
+    "IIBC.vector.S08"
+   ]
+  },
+  "IIB_2015_追試_D4_Q3": {
+   "patterns": [
+    "IIBC.vector.P12"
+   ],
+   "skills": [
+    "IIBC.vector.S16",
+    "IIBC.vector.S10"
+   ]
+  },
+  "IIB_2015_追試_D4_Q4": {
+   "patterns": [
+    "IIBC.vector.P08"
+   ],
+   "skills": [
+    "IIBC.vector.S14"
+   ]
+  },
+  "IIB_2015_追試_D4_Q5": {
+   "patterns": [
+    "IIBC.vector.P08"
+   ],
+   "skills": [
+    "IIBC.vector.S18"
+   ]
+  },
+  "IIB_2016_本試_D4_Q1": {
+   "patterns": [
+    "IIBC.vector.P12",
+    "IIBC.vector.P20"
+   ],
+   "skills": [
+    "IIBC.vector.S08",
+    "IIBC.vector.S16"
+   ]
+  },
+  "IIB_2016_本試_D4_Q2": {
+   "patterns": [
+    "IIBC.vector.P20",
+    "IIBC.vector.P03"
+   ],
+   "skills": [
+    "IIBC.vector.S08",
+    "IIBC.vector.S12"
+   ]
+  },
+  "IIB_2016_追試_D4_Q1": {
+   "patterns": [
+    "IIBC.vector.P15"
+   ],
+   "skills": [
+    "IIBC.vector.S24"
+   ]
+  },
+  "IIB_2016_追試_D4_Q2": {
+   "patterns": [
+    "IIBC.vector.P15"
+   ],
+   "skills": [
+    "IIBC.vector.S24",
+    "IIBC.vector.S11"
+   ]
+  },
+  "IIB_2016_追試_D4_Q3": {
+   "patterns": [
+    "IIBC.vector.P15",
+    "IIBC.vector.P01"
+   ],
+   "skills": [
+    "IIBC.vector.S04",
+    "IIBC.vector.S24"
+   ]
+  },
+  "IIB_2017_本試_D4_Q1": {
+   "patterns": [
+    "IIBC.vector.P15"
+   ],
+   "skills": [
+    "IIBC.vector.S03"
+   ]
+  },
+  "IIB_2017_本試_D4_Q2": {
+   "patterns": [
+    "IIBC.vector.P01"
+   ],
+   "skills": [
+    "IIBC.vector.S04"
+   ]
+  },
+  "IIB_2017_本試_D4_Q3": {
+   "patterns": [
+    "IIBC.vector.P17"
+   ],
+   "skills": [
+    "IIBC.vector.S09"
+   ]
+  },
+  "IIB_2017_本試_D4_Q4": {
+   "patterns": [
+    "IIBC.vector.P03"
+   ],
+   "skills": [
+    "IIBC.vector.S08",
+    "IIBC.vector.S12",
+    "X.reuse_previous"
+   ]
+  },
+  "IIB_2017_追試_D4_Q1": {
+   "patterns": [
+    "IIBC.vector.P15",
+    "IIBC.vector.P03"
+   ],
+   "skills": [
+    "IIBC.vector.S07",
+    "IIBC.vector.S08"
+   ]
+  },
+  "IIB_2017_追試_D4_Q2": {
+   "patterns": [
+    "IIBC.vector.P15",
+    "IIBC.vector.P03"
+   ],
+   "skills": [
+    "IIBC.vector.S08",
+    "X.reuse_previous"
+   ]
+  },
+  "IIB_2017_追試_D4_Q3": {
+   "patterns": [
+    "IIBC.vector.P15"
+   ],
+   "skills": [
+    "IIBC.vector.S08",
+    "IIBC.vector.S24"
+   ]
+  },
+  "IIB_2017_追試_D4_Q4": {
+   "patterns": [
+    "IIBC.vector.P15"
+   ],
+   "skills": [
+    "IIBC.vector.S24"
+   ]
+  },
+  "IIB_2018_本試_D4_Q1": {
+   "patterns": [
+    "IIBC.vector.P02"
+   ],
+   "skills": [
+    "IIBC.vector.S08",
+    "IIBC.vector.S04"
+   ]
+  },
+  "IIB_2018_本試_D4_Q2": {
+   "patterns": [
+    "IIBC.vector.P01"
+   ],
+   "skills": [
+    "IIBC.vector.S04",
+    "IIBC.vector.S06"
+   ]
+  },
+  "IIB_2018_本試_D4_Q3": {
+   "patterns": [
+    "IIBC.vector.P04"
+   ],
+   "skills": [
+    "IIBC.vector.S08",
+    "IIBC.vector.S09"
+   ]
+  },
+  "IIB_2018_追試_D4_Q1": {
+   "patterns": [
+    "IIBC.vector.P09",
+    "IIBC.vector.P03"
+   ],
+   "skills": [
+    "IIBC.vector.S08",
+    "IIBC.vector.S09"
+   ]
+  },
+  "IIB_2018_追試_D4_Q2": {
+   "patterns": [
+    "IIBC.vector.P09"
+   ],
+   "skills": [
+    "IIBC.vector.S11",
+    "IIBC.vector.S08"
+   ]
+  },
+  "IIB_2018_追試_D4_Q3": {
+   "patterns": [
+    "IIBC.vector.P16"
+   ],
+   "skills": [
+    "IIBC.vector.S11",
+    "IIBC.vector.S22"
+   ]
+  },
+  "IIB_2018_追試_D4_Q4": {
+   "patterns": [
+    "IIBC.vector.P16"
+   ],
+   "skills": [
+    "IIBC.vector.S11",
+    "IIBC.vector.S22"
+   ]
+  },
+  "IIB_2019_本試_D4_Q1": {
+   "patterns": [
+    "IIBC.vector.P20",
+    "IIBC.vector.P03"
+   ],
+   "skills": [
+    "IIBC.vector.S09",
+    "IIBC.vector.S12"
+   ]
+  },
+  "IIB_2019_本試_D4_Q2": {
+   "patterns": [
+    "IIBC.vector.P03",
+    "IIBC.vector.P20"
+   ],
+   "skills": [
+    "IIBC.vector.S08",
+    "IIBC.vector.S03",
+    "IIBC.vector.S07",
+    "IIBC.vector.S02",
+    "IIBC.vector.S12"
+   ]
+  },
+  "IIB_2019_本試_D4_Q3": {
+   "patterns": [
+    "IIBC.vector.P11"
+   ],
+   "skills": [
+    "IIBC.vector.S09",
+    "IIBC.vector.S14",
+    "IIBC.vector.S11",
+    "IIBC.vector.S12"
+   ]
+  },
+  "IIB_2019_本試_D4_Q4": {
+   "patterns": [
+    "IIBC.vector.P11",
+    "IIBC.vector.P07"
+   ],
+   "skills": [
+    "IIBC.vector.S14",
+    "IIBC.vector.S12"
+   ]
+  },
+  "IIB_2019_追試_D4_Q1": {
+   "patterns": [
+    "IIBC.vector.P09"
+   ],
+   "skills": [
+    "IIBC.vector.S09",
+    "IIBC.vector.S07",
+    "IIBC.vector.S12"
+   ]
+  },
+  "IIB_2020_本試_D4_Q1": {
+   "patterns": [
+    "IIBC.vector.P09"
+   ],
+   "skills": [
+    "IIBC.vector.S08",
+    "IIBC.vector.S09"
+   ]
+  },
+  "IIB_2020_本試_D4_Q2": {
+   "patterns": [
+    "IIBC.vector.P09"
+   ],
+   "skills": [
+    "IIBC.vector.S04",
+    "IIBC.vector.S09",
+    "IIBC.vector.S08"
+   ]
+  },
+  "IIB_2020_本試_D4_Q3": {
+   "patterns": [
+    "IIBC.vector.P09"
+   ],
+   "skills": [
+    "IIBC.vector.S08",
+    "IIBC.vector.S12"
+   ]
+  },
+  "IIB_2020_本試_D4_Q4": {
+   "patterns": [
+    "IIBC.vector.P09"
+   ],
+   "skills": [
+    "IIBC.vector.S09",
+    "IIBC.vector.S19"
+   ]
+  },
+  "IIB_2020_本試_D4_Q5": {
+   "patterns": [
+    "IIBC.vector.P09",
+    "IIBC.vector.P03"
+   ],
+   "skills": [
+    "IIBC.vector.S14",
+    "IIBC.vector.S12",
+    "IIBC.vector.S10"
+   ]
+  },
+  "IIB_2020_追試_D4_Q1": {
+   "patterns": [
+    "IIBC.vector.P03"
+   ],
+   "skills": [
+    "IIBC.vector.S08",
+    "IIBC.vector.S04"
+   ]
+  },
+  "IIB_2020_追試_D4_Q2": {
+   "patterns": [
+    "IIBC.vector.P04"
+   ],
+   "skills": [
+    "IIBC.vector.S08",
+    "IIBC.vector.S09"
+   ]
+  },
+  "IIB_2020_追試_D4_Q3": {
+   "patterns": [
+    "IIBC.vector.P16"
+   ],
+   "skills": [
+    "IIBC.vector.S04",
+    "IIBC.vector.S08"
+   ]
+  },
+  "IIB_2020_追試_D4_Q4": {
+   "patterns": [
+    "IIBC.vector.P17"
+   ],
+   "skills": [
+    "IIBC.vector.S04",
+    "IIBC.vector.S23",
+    "X.reuse_previous"
+   ]
+  },
+  "IIB_2021_本試_D5_Q1": {
+   "patterns": [
+    "IIBC.vector.P15"
+   ],
+   "skills": [
+    "IIBC.vector.S04",
+    "IIBC.vector.S03",
+    "IIBC.vector.S24"
+   ]
+  },
+  "IIB_2021_本試_D5_Q2": {
+   "patterns": [
+    "IIBC.vector.P15"
+   ],
+   "skills": [
+    "IIBC.vector.S08",
+    "IIBC.vector.S11",
+    "IIBC.vector.S24"
+   ]
+  },
+  "IIB_2021_本試_D5_Q3": {
+   "patterns": [
+    "IIBC.vector.P15",
+    "IIBC.vector.P04"
+   ],
+   "skills": [
+    "IIBC.vector.S09",
+    "IIBC.vector.S08"
+   ]
+  },
+  "IIB_2021_追試_D5_Q1": {
+   "patterns": [
+    "IIBC.vector.P11"
+   ],
+   "skills": [
+    "IIBC.vector.S09",
+    "IIBC.vector.S10",
+    "IIBC.vector.S08"
+   ]
+  },
+  "IIB_2021_追試_D5_Q2": {
+   "patterns": [
+    "IIBC.vector.P11"
+   ],
+   "skills": [
+    "IIBC.vector.S09",
+    "IIBC.vector.S06",
+    "IIBC.vector.S15",
+    "X.reuse_previous"
+   ]
+  },
+  "IIB_2022_本試_D5_Q1": {
+   "patterns": [
+    "IIBC.vector.P02",
+    "IIBC.vector.P03"
+   ],
+   "skills": [
+    "IIBC.vector.S04",
+    "IIBC.vector.S08"
+   ]
+  },
+  "IIB_2022_本試_D5_Q2": {
+   "patterns": [
+    "IIBC.vector.P04"
+   ],
+   "skills": [
+    "IIBC.vector.S09",
+    "IIBC.vector.S08"
+   ]
+  },
+  "IIB_2022_本試_D5_Q3": {
+   "patterns": [
+    "IIBC.vector.P05"
+   ],
+   "skills": [
+    "IIBC.vector.S06",
+    "IIBC.vector.S09",
+    "X.reuse_previous"
+   ]
+  },
+  "IIB_2022_本試_D5_Q4": {
+   "patterns": [
+    "IIBC.vector.P03"
+   ],
+   "skills": [
+    "IIBC.vector.S08",
+    "IIBC.vector.S11"
+   ]
+  },
+  "IIB_2022_追試_D5_Q1": {
+   "patterns": [
+    "IIBC.vector.P09"
+   ],
+   "skills": [
+    "IIBC.vector.S03",
+    "IIBC.vector.S08"
+   ]
+  },
+  "IIB_2022_追試_D5_Q2": {
+   "patterns": [
+    "IIBC.vector.P09"
+   ],
+   "skills": [
+    "IIBC.vector.S09",
+    "IIBC.vector.S08",
+    "IIBC.vector.S10",
+    "IIBC.vector.S24"
+   ]
+  },
+  "IIB_2022_追試_D5_Q3": {
+   "patterns": [
+    "IIBC.vector.P14"
+   ],
+   "skills": [
+    "IIBC.vector.S19",
+    "IIBC.vector.S10",
+    "IIBC.vector.S09",
+    "IIBC.vector.S21"
+   ]
+  },
+  "IIB_2023_本試_D5_Q1": {
+   "patterns": [
+    "IIBC.vector.P20"
+   ],
+   "skills": [
+    "IIBC.vector.S08",
+    "IIBC.vector.S09",
+    "IIBC.vector.S10"
+   ]
+  },
+  "IIB_2023_本試_D5_Q2": {
+   "patterns": [
+    "IIBC.vector.P20"
+   ],
+   "skills": [
+    "IIBC.vector.S09",
+    "IIBC.vector.S10",
+    "IIBC.vector.S08",
+    "X.reuse_previous"
+   ]
+  },
+  "IIB_2023_本試_D5_Q3": {
+   "patterns": [
+    "IIBC.vector.P20"
+   ],
+   "skills": [
+    "IIBC.vector.S10",
+    "IIBC.vector.S09",
+    "IIBC.vector.S27",
+    "X.reuse_previous"
+   ]
+  },
+  "IIB_2023_追試_D5_Q1": {
+   "patterns": [
+    "IIBC.vector.P10"
+   ],
+   "skills": [
+    "IIBC.vector.S04",
+    "IIBC.vector.S26"
+   ]
+  },
+  "IIB_2023_追試_D5_Q2": {
+   "patterns": [
+    "IIBC.vector.P03",
+    "IIBC.vector.P10"
+   ],
+   "skills": [
+    "IIBC.vector.S08"
+   ]
+  },
+  "IIB_2023_追試_D5_Q3": {
+   "patterns": [
+    "IIBC.vector.P19"
+   ],
+   "skills": [
+    "IIBC.vector.S25",
+    "IIBC.vector.S08"
+   ]
+  },
+  "IIB_2023_追試_D5_Q4": {
+   "patterns": [
+    "IIBC.vector.P10",
+    "IIBC.vector.P06"
+   ],
+   "skills": [
+    "IIBC.vector.S04",
+    "IIBC.vector.S06"
+   ]
+  },
+  "IIB_2024_本試_D5_Q1": {
+   "patterns": [
+    "IIBC.vector.P09"
+   ],
+   "skills": [
+    "IIBC.vector.S08",
+    "IIBC.vector.S09"
+   ]
+  },
+  "IIB_2024_本試_D5_Q2": {
+   "patterns": [
+    "IIBC.vector.P12"
+   ],
+   "skills": [
+    "IIBC.vector.S16",
+    "IIBC.vector.S08",
+    "IIBC.vector.S09"
+   ]
+  },
+  "IIB_2024_本試_D5_Q3": {
+   "patterns": [
+    "IIBC.vector.P12"
+   ],
+   "skills": [
+    "IIBC.vector.S17",
+    "IIBC.vector.S09"
+   ]
+  },
+  "IIB_2024_追試_D5_Q1": {
+   "patterns": [
+    "IIBC.vector.P02"
+   ],
+   "skills": [
+    "IIBC.vector.S04"
+   ]
+  },
+  "IIB_2024_追試_D5_Q2": {
+   "patterns": [
+    "IIBC.vector.P04"
+   ],
+   "skills": [
+    "IIBC.vector.S09",
+    "IIBC.vector.S11"
+   ]
+  },
+  "IIB_2024_追試_D5_Q3": {
+   "patterns": [
+    "IIBC.vector.P12"
+   ],
+   "skills": [
+    "IIBC.vector.S10",
+    "IIBC.vector.S11"
+   ]
+  },
+  "黒本2023_IIB_第1回_D5_Q1": {
+   "patterns": [
+    "IIBC.vector.P01"
+   ],
+   "skills": [
+    "IIBC.vector.S04"
+   ]
+  },
+  "黒本2023_IIB_第1回_D5_Q2": {
+   "patterns": [
+    "IIBC.vector.P06"
+   ],
+   "skills": [
+    "IIBC.vector.S05",
+    "IIBC.vector.S03"
+   ]
+  },
+  "黒本2023_IIB_第1回_D5_Q3": {
+   "patterns": [
+    "IIBC.vector.P03",
+    "IIBC.vector.P07"
+   ],
+   "skills": [
+    "IIBC.vector.S08",
+    "IIBC.vector.S12",
+    "IIBC.vector.S13"
+   ]
+  },
+  "黒本2023_IIB_第2回_D5_Q1": {
+   "patterns": [
+    "IIBC.vector.P03"
+   ],
+   "skills": [
+    "IIBC.vector.S08",
+    "IIBC.vector.S12",
+    "IIBC.vector.S07"
+   ]
+  },
+  "黒本2023_IIB_第2回_D5_Q2": {
+   "patterns": [
+    "IIBC.vector.P08"
+   ],
+   "skills": [
+    "IIBC.vector.S10",
+    "IIBC.vector.S11"
+   ]
+  },
+  "黒本2023_IIB_第2回_D5_Q3": {
+   "patterns": [
+    "IIBC.vector.P08"
+   ],
+   "skills": [
+    "IIBC.vector.S18",
+    "IIBC.vector.S08"
+   ]
+  },
+  "黒本2023_IIB_第2回_D5_Q4": {
+   "patterns": [
+    "IIBC.vector.P08"
+   ],
+   "skills": [
+    "IIBC.vector.S18",
+    "IIBC.vector.S08",
+    "IIBC.vector.S19"
+   ]
+  },
+  "黒本2023_IIB_第3回_D5_Q1": {
+   "patterns": [
+    "IIBC.vector.P10"
+   ],
+   "skills": [
+    "IIBC.vector.S04",
+    "IIBC.vector.S06",
+    "IIBC.vector.S05",
+    "X.reuse_previous"
+   ]
+  },
+  "黒本2023_IIB_第3回_D5_Q2": {
+   "patterns": [
+    "IIBC.vector.P15",
+    "IIBC.vector.P11"
+   ],
+   "skills": [
+    "IIBC.vector.S09",
+    "IIBC.vector.S08",
+    "IIBC.vector.S11",
+    "IIBC.vector.S13",
+    "X.reuse_previous"
+   ]
+  },
+  "黒本2023_IIB_第4回_D5_Q1": {
+   "patterns": [
+    "IIBC.vector.P02"
+   ],
+   "skills": [
+    "IIBC.vector.S09",
+    "IIBC.vector.S03"
+   ]
+  },
+  "黒本2023_IIB_第4回_D5_Q2": {
+   "patterns": [
+    "IIBC.vector.P10",
+    "IIBC.vector.P14"
+   ],
+   "skills": [
+    "IIBC.vector.S04",
+    "IIBC.vector.S21",
+    "IIBC.vector.S26"
+   ]
+  },
+  "黒本2023_IIB_第4回_D5_Q3": {
+   "patterns": [
+    "IIBC.vector.P14"
+   ],
+   "skills": [
+    "IIBC.vector.S21",
+    "IIBC.vector.S08",
+    "IIBC.vector.S12",
+    "IIBC.vector.S19"
+   ]
+  },
+  "黒本2023_IIB_第5回_D4_Q1": {
+   "patterns": [
+    "IIBC.vector.P03"
+   ],
+   "skills": [
+    "IIBC.vector.S08",
+    "IIBC.vector.S12"
+   ]
+  },
+  "黒本2023_IIB_第5回_D4_Q2": {
+   "patterns": [
+    "IIBC.vector.P17"
+   ],
+   "skills": [
+    "IIBC.vector.S23",
+    "IIBC.vector.S08"
+   ]
+  },
+  "黒本2023_IIB_第5回_D4_Q3": {
+   "patterns": [
+    "IIBC.vector.P17"
+   ],
+   "skills": [
+    "IIBC.vector.S23",
+    "IIBC.vector.S04"
+   ]
+  },
+  "黒本2023_IIB_第5回_D4_Q4": {
+   "patterns": [
+    "IIBC.vector.P01"
+   ],
+   "skills": [
+    "IIBC.vector.S04",
+    "IIBC.vector.S06"
+   ]
+  },
+  "黒本2023_IIB_第5回_D4_Q5": {
+   "patterns": [
+    "IIBC.vector.P01"
+   ],
+   "skills": [
+    "IIBC.vector.S04",
+    "IIBC.vector.S13"
+   ]
+  },
+  "黒本2023_IIB_第5回_D4_Q6": {
+   "patterns": [
+    "IIBC.vector.P07"
+   ],
+   "skills": [
+    "IIBC.vector.S12",
+    "IIBC.vector.S24",
+    "IIBC.vector.S13"
+   ]
+  },
+  "黒本2024_IIB_第1回_D5_Q1": {
+   "patterns": [
+    "IIBC.vector.P02"
+   ],
+   "skills": [
+    "IIBC.vector.S01",
+    "IIBC.vector.S27"
+   ]
+  },
+  "黒本2024_IIB_第1回_D5_Q2": {
+   "patterns": [
+    "IIBC.vector.P03"
+   ],
+   "skills": [
+    "IIBC.vector.S08",
+    "IIBC.vector.S12"
+   ]
+  },
+  "黒本2024_IIB_第1回_D5_Q3": {
+   "patterns": [
+    "IIBC.vector.P04"
+   ],
+   "skills": [
+    "IIBC.vector.S09",
+    "IIBC.vector.S16",
+    "IIBC.vector.S02"
+   ]
+  },
+  "黒本2024_IIB_第1回_D5_Q4": {
+   "patterns": [
+    "IIBC.vector.P07"
+   ],
+   "skills": [
+    "IIBC.vector.S12"
+   ]
+  },
+  "黒本2024_IIB_第2回_D5_Q1": {
+   "patterns": [
+    "IIBC.vector.P02"
+   ],
+   "skills": [
+    "IIBC.vector.S09",
+    "IIBC.vector.S08",
+    "IIBC.vector.S18",
+    "IIBC.vector.S02"
+   ]
+  },
+  "黒本2024_IIB_第2回_D5_Q2": {
+   "patterns": [
+    "IIBC.vector.P08"
+   ],
+   "skills": [
+    "IIBC.vector.S18",
+    "IIBC.vector.S06"
+   ]
+  },
+  "黒本2024_IIB_第2回_D5_Q3": {
+   "patterns": [
+    "IIBC.vector.P08"
+   ],
+   "skills": [
+    "IIBC.vector.S18",
+    "IIBC.vector.S19",
+    "IIBC.vector.S27",
+    "X.reuse_previous"
+   ]
+  },
+  "黒本2024_IIB_第3回_D5_Q1": {
+   "patterns": [
+    "IIBC.vector.P12"
+   ],
+   "skills": [
+    "IIBC.vector.S08",
+    "IIBC.vector.S09"
+   ]
+  },
+  "黒本2024_IIB_第3回_D5_Q2": {
+   "patterns": [
+    "IIBC.vector.P12"
+   ],
+   "skills": [
+    "IIBC.vector.S08",
+    "IIBC.vector.S17"
+   ]
+  },
+  "黒本2024_IIB_第3回_D5_Q3": {
+   "patterns": [
+    "IIBC.vector.P12"
+   ],
+   "skills": [
+    "IIBC.vector.S17",
+    "IIBC.vector.S09"
+   ]
+  },
+  "黒本2024_IIB_第3回_D5_Q4": {
+   "patterns": [
+    "IIBC.vector.P12"
+   ],
+   "skills": [
+    "IIBC.vector.S08",
+    "IIBC.vector.S14",
+    "IIBC.vector.S24"
+   ]
+  },
+  "黒本2024_IIB_第4回_D5_Q1": {
+   "patterns": [
+    "IIBC.vector.P10",
+    "IIBC.vector.P05"
+   ],
+   "skills": [
+    "IIBC.vector.S04",
+    "IIBC.vector.S06"
+   ]
+  },
+  "黒本2024_IIB_第4回_D5_Q2": {
+   "patterns": [
+    "IIBC.vector.P11"
+   ],
+   "skills": [
+    "IIBC.vector.S10",
+    "IIBC.vector.S14"
+   ]
+  },
+  "黒本2024_IIB_第5回_D5_Q1": {
+   "patterns": [
+    "IIBC.vector.P02"
+   ],
+   "skills": [
+    "IIBC.vector.S04",
+    "X.reuse_previous"
+   ]
+  },
+  "黒本2024_IIB_第5回_D5_Q2": {
+   "patterns": [
+    "IIBC.vector.P01"
+   ],
+   "skills": [
+    "IIBC.vector.S04",
+    "X.reuse_previous"
+   ]
+  },
+  "黒本2024_IIB_第5回_D5_Q3": {
+   "patterns": [
+    "IIBC.vector.P07"
+   ],
+   "skills": [
+    "IIBC.vector.S13"
+   ]
+  },
+  "黒本2024_IIB_第5回_D5_Q4": {
+   "patterns": [
+    "IIBC.vector.P03"
+   ],
+   "skills": [
+    "IIBC.vector.S08"
+   ]
+  },
+  "黒本2024_IIB_第5回_D5_Q5": {
+   "patterns": [
+    "IIBC.vector.P18"
+   ],
+   "skills": [
+    "IIBC.vector.S19",
+    "IIBC.vector.S08"
+   ]
+  },
+  "黒本2025_IIBC_第1回_D6_Q1": {
+   "patterns": [
+    "IIBC.vector.P02"
+   ],
+   "skills": [
+    "IIBC.vector.S04",
+    "IIBC.vector.S01"
+   ]
+  },
+  "黒本2025_IIBC_第1回_D6_Q2": {
+   "patterns": [
+    "IIBC.vector.P01"
+   ],
+   "skills": [
+    "IIBC.vector.S04"
+   ]
+  },
+  "黒本2025_IIBC_第1回_D6_Q3": {
+   "patterns": [
+    "IIBC.vector.P01"
+   ],
+   "skills": [
+    "IIBC.vector.S04",
+    "IIBC.vector.S08",
+    "IIBC.vector.S06",
+    "X.reuse_previous"
+   ]
+  },
+  "黒本2025_IIBC_第2回_D6_Q1": {
+   "patterns": [
+    "IIBC.vector.P03"
+   ],
+   "skills": [
+    "IIBC.vector.S08",
+    "IIBC.vector.S01"
+   ]
+  },
+  "黒本2025_IIBC_第2回_D6_Q2": {
+   "patterns": [
+    "IIBC.vector.P03"
+   ],
+   "skills": [
+    "IIBC.vector.S08",
+    "IIBC.vector.S06",
+    "IIBC.vector.S01",
+    "X.reuse_previous"
+   ]
+  },
+  "黒本2025_IIBC_第2回_D6_Q3": {
+   "patterns": [
+    "IIBC.vector.P03"
+   ],
+   "skills": [
+    "IIBC.vector.S08",
+    "IIBC.vector.S02",
+    "X.reuse_previous"
+   ]
+  },
+  "黒本2025_IIBC_第3回_D6_Q1": {
+   "patterns": [
+    "IIBC.vector.P09"
+   ],
+   "skills": [
+    "IIBC.vector.S08",
+    "IIBC.vector.S12"
+   ]
+  },
+  "黒本2025_IIBC_第3回_D6_Q2": {
+   "patterns": [
+    "IIBC.vector.P09"
+   ],
+   "skills": [
+    "IIBC.vector.S09",
+    "IIBC.vector.S14",
+    "IIBC.vector.S25"
+   ]
+  },
+  "黒本2025_IIBC_第3回_D6_Q3": {
+   "patterns": [
+    "IIBC.vector.P11"
+   ],
+   "skills": [
+    "IIBC.vector.S14",
+    "IIBC.vector.S12"
+   ]
+  },
+  "黒本2025_IIBC_第3回_D6_Q4": {
+   "patterns": [
+    "IIBC.vector.P11"
+   ],
+   "skills": [
+    "IIBC.vector.S14",
+    "IIBC.vector.S06"
+   ]
+  },
+  "黒本2025_IIBC_第4回_D6_Q1": {
+   "patterns": [
+    "IIBC.vector.P01"
+   ],
+   "skills": [
+    "IIBC.vector.S04",
+    "IIBC.vector.S03"
+   ]
+  },
+  "黒本2025_IIBC_第4回_D6_Q2": {
+   "patterns": [
+    "IIBC.vector.P02"
+   ],
+   "skills": [
+    "IIBC.vector.S04",
+    "IIBC.vector.S08"
+   ]
+  },
+  "黒本2025_IIBC_第4回_D6_Q3": {
+   "patterns": [
+    "IIBC.vector.P03"
+   ],
+   "skills": [
+    "IIBC.vector.S12",
+    "IIBC.vector.S08",
+    "IIBC.vector.S13",
+    "IIBC.vector.S27"
+   ]
+  },
+  "黒本2026_IIBC_第1回_D6_Q1": {
+   "patterns": [
+    "IIBC.vector.P02"
+   ],
+   "skills": [
+    "IIBC.vector.S04"
+   ]
+  },
+  "黒本2026_IIBC_第1回_D6_Q2": {
+   "patterns": [
+    "IIBC.vector.P01"
+   ],
+   "skills": [
+    "IIBC.vector.S04"
+   ]
+  },
+  "黒本2026_IIBC_第1回_D6_Q3": {
+   "patterns": [
+    "IIBC.vector.P04"
+   ],
+   "skills": [
+    "IIBC.vector.S09",
+    "IIBC.vector.S08"
+   ]
+  },
+  "黒本2026_IIBC_第1回_D6_Q4": {
+   "patterns": [
+    "IIBC.vector.P17"
+   ],
+   "skills": [
+    "IIBC.vector.S23"
+   ]
+  },
+  "黒本2026_IIBC_第2回_D6_Q1": {
+   "patterns": [
+    "IIBC.vector.P02"
+   ],
+   "skills": [
+    "IIBC.vector.S03"
+   ]
+  },
+  "黒本2026_IIBC_第2回_D6_Q2": {
+   "patterns": [
+    "IIBC.vector.P01"
+   ],
+   "skills": [
+    "IIBC.vector.S04"
+   ]
+  },
+  "黒本2026_IIBC_第2回_D6_Q3": {
+   "patterns": [
+    "IIBC.vector.P07"
+   ],
+   "skills": [
+    "IIBC.vector.S12",
+    "IIBC.vector.S13"
+   ]
+  },
+  "黒本2026_IIBC_第2回_D6_Q4": {
+   "patterns": [
+    "IIBC.vector.P05"
+   ],
+   "skills": [
+    "IIBC.vector.S06"
+   ]
+  },
+  "黒本2026_IIBC_第2回_D6_Q5": {
+   "patterns": [
+    "IIBC.vector.P03"
+   ],
+   "skills": [
+    "IIBC.vector.S08",
+    "IIBC.vector.S27"
+   ]
+  },
+  "黒本2026_IIBC_第3回_D6_Q1": {
+   "patterns": [
+    "IIBC.vector.P13"
+   ],
+   "skills": [
+    "IIBC.vector.S20"
+   ]
+  },
+  "黒本2026_IIBC_第3回_D6_Q2": {
+   "patterns": [
+    "IIBC.vector.P13"
+   ],
+   "skills": [
+    "IIBC.vector.S20"
+   ]
+  },
+  "黒本2026_IIBC_第3回_D6_Q3": {
+   "patterns": [
+    "IIBC.vector.P13"
+   ],
+   "skills": [
+    "IIBC.vector.S08",
+    "IIBC.vector.S09",
+    "IIBC.vector.S20"
+   ]
+  },
+  "黒本2026_IIBC_第3回_D6_Q4": {
+   "patterns": [
+    "IIBC.vector.P13",
+    "IIBC.vector.P11"
+   ],
+   "skills": [
+    "IIBC.vector.S14",
+    "IIBC.vector.S18",
+    "IIBC.vector.S27"
+   ]
+  },
+  "黒本2026_IIBC_第4回_D6_Q1": {
+   "patterns": [
+    "IIBC.vector.P02"
+   ],
+   "skills": [
+    "IIBC.vector.S01"
+   ]
+  },
+  "黒本2026_IIBC_第4回_D6_Q2": {
+   "patterns": [
+    "IIBC.vector.P10"
+   ],
+   "skills": [
+    "IIBC.vector.S04",
+    "IIBC.vector.S06"
+   ]
+  },
+  "黒本2026_IIBC_第4回_D6_Q3": {
+   "patterns": [
+    "IIBC.vector.P11"
+   ],
+   "skills": [
+    "IIBC.vector.S09",
+    "IIBC.vector.S11"
+   ]
+  },
+  "黒本2026_IIBC_第4回_D6_Q4": {
+   "patterns": [
+    "IIBC.vector.P11"
+   ],
+   "skills": [
+    "IIBC.vector.S14",
+    "IIBC.vector.S08",
+    "IIBC.vector.S27"
+   ]
+  }
+ }
+}

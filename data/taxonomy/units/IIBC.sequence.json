@@ -843,8 +843,14 @@
     "IIBC.sequence.S05",
     "IIBC.sequence.S02"
    ],
-   "frequency_note": "小問数 1(新課程の本試・追試 0、旧課程の本試・追試 0、黒本 1)。新課程の本試(2025)で出題。旧課程の追試、黒本にも。",
+   "frequency_note": "小問数 7(新課程の本試・追試 4、旧課程の本試・追試 2、黒本 1)。新課程の本試(2025)で出題。旧課程の追試、黒本にも。",
    "question_ids": [
+    "IIBC_2025_本試_D4_Q1",
+    "IIBC_2025_本試_D4_Q2",
+    "IIBC_2025_本試_D4_Q3",
+    "IIBC_2025_本試_D4_Q4",
+    "IIB_2016_追試_D3_Q1",
+    "IIB_2016_追試_D3_Q2",
     "黒本2024_IIB_第3回_D4_Q3"
    ]
   },
@@ -883,14 +889,8 @@
     "IIBC.sequence.S15",
     "IIBC.sequence.S11"
    ],
-   "frequency_note": "小問数 11(新課程の本試・追試 4、旧課程の本試・追試 4、黒本 3)。2021追試・黒本(2024第4回・2026第3回)で出題。",
+   "frequency_note": "小問数 5(新課程の本試・追試 0、旧課程の本試・追試 2、黒本 3)。2021追試・黒本(2024第4回・2026第3回)で出題。",
    "question_ids": [
-    "IIBC_2025_本試_D4_Q1",
-    "IIBC_2025_本試_D4_Q2",
-    "IIBC_2025_本試_D4_Q3",
-    "IIBC_2025_本試_D4_Q4",
-    "IIB_2016_追試_D3_Q1",
-    "IIB_2016_追試_D3_Q2",
     "IIB_2021_追試_D4_2_Q1",
     "IIB_2021_追試_D4_2_Q2",
     "黒本2024_IIB_第4回_D4_Q2",
@@ -1014,7 +1014,7 @@
  "question_map": {
   "IIBC_2025_本試_D4_Q1": {
    "patterns": [
-    "IIBC.sequence.P16"
+    "IIBC.sequence.P14"
    ],
    "skills": [
     "IIBC.sequence.S18",
@@ -1023,7 +1023,7 @@
   },
   "IIBC_2025_本試_D4_Q2": {
    "patterns": [
-    "IIBC.sequence.P16",
+    "IIBC.sequence.P14",
     "IIBC.sequence.P02"
    ],
    "skills": [
@@ -1033,7 +1033,7 @@
   },
   "IIBC_2025_本試_D4_Q3": {
    "patterns": [
-    "IIBC.sequence.P16",
+    "IIBC.sequence.P14",
     "IIBC.sequence.P02"
    ],
    "skills": [
@@ -1043,7 +1043,7 @@
   },
   "IIBC_2025_本試_D4_Q4": {
    "patterns": [
-    "IIBC.sequence.P16",
+    "IIBC.sequence.P14",
     "IIBC.sequence.P04"
    ],
    "skills": [
@@ -1262,7 +1262,7 @@
   },
   "IIB_2016_追試_D3_Q1": {
    "patterns": [
-    "IIBC.sequence.P16"
+    "IIBC.sequence.P14"
    ],
    "skills": [
     "IIBC.sequence.S18",
@@ -1271,7 +1271,7 @@
   },
   "IIB_2016_追試_D3_Q2": {
    "patterns": [
-    "IIBC.sequence.P16",
+    "IIBC.sequence.P14",
     "IIBC.sequence.P11"
    ],
    "skills": [

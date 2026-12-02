@@ -637,39 +637,52 @@
   },
   {
    "id": "IIBC.trig.P10",
-   "name": "単位円・円周上の点と距離・面積",
-   "description": "P(cosθ,sinθ)、偏角2θ、半径r倍の点を使い、距離・面積・平行条件・軌跡を三角関数で表す。",
-   "typical_flow": "点の座標を偏角で書く→距離2乗(余弦定理型)や面積を cosθ,sinθ で表す→合成や2次関数で最大・最小",
+   "name": "単位円上の点の座標と位置関係の条件",
+   "description": "P(cosθ,sinθ)、偏角2θの点、半径r倍の点を座標で書き、一直線・平行・直角・正三角形・同じ高さなどの条件を三角関数の式にする。",
+   "typical_flow": "点を偏角で書く→条件を座標の式(一致・内積・差)に直す→cos,sin の方程式を解く",
    "key_skills": [
     "IIBC.trig.S19",
-    "IIBC.trig.S20",
-    "IIBC.trig.S01"
+    "IIBC.trig.S09",
+    "IIBC.trig.S03"
    ],
-   "frequency_note": "毎年のように出る。2025黒本第1回、2026黒本第4回、2023黒本第3,5回など、新課程で配点が大きい。",
+   "frequency_note": "2025本試D1・黒本2023第3,5回・2026第4回で毎年のように出題。条件の言い換えが得点差。",
    "question_ids": [
     "IIBC_2025_本試_D1_Q2",
     "IIBC_2025_本試_D1_Q3",
-    "IIB_2015_本試_D1_1_Q1",
     "IIB_2015_本試_D1_1_Q2",
     "IIB_2015_本試_D1_1_Q3",
-    "IIB_2018_追試_D1_1_Q1",
-    "IIB_2018_追試_D1_1_Q2",
-    "IIB_2018_追試_D1_1_Q3",
     "IIB_2021_追試_D1_2_Q1",
     "IIB_2021_追試_D1_2_Q2",
     "IIB_2021_追試_D1_2_Q3",
     "黒本2023_IIB_第3回_D1_1_Q1",
     "黒本2023_IIB_第3回_D1_1_Q2",
-    "黒本2023_IIB_第3回_D1_1_Q3",
     "黒本2023_IIB_第5回_D1_2_Q1",
     "黒本2023_IIB_第5回_D1_2_Q2",
     "黒本2023_IIB_第5回_D1_2_Q3",
     "黒本2023_IIB_第5回_D1_2_Q4",
-    "黒本2024_IIB_第4回_D1_1_Q2",
-    "黒本2025_IIBC_第1回_D1_Q1",
-    "黒本2025_IIBC_第1回_D1_Q2",
     "黒本2025_IIBC_第1回_D1_Q3",
-    "黒本2026_IIBC_第4回_D1_Q1",
+    "黒本2026_IIBC_第4回_D1_Q1"
+   ]
+  },
+  {
+   "id": "IIBC.trig.P17",
+   "name": "円周上の点の距離・面積の最大・最小",
+   "description": "距離の2乗(余弦定理型)や三角形・扇形の面積を cosθ,sinθ で表し、合成や2次関数で最大・最小を求める。",
+   "typical_flow": "距離/面積を θ の式に→倍角・合成または cosθ の2次関数→範囲つき最大・最小",
+   "key_skills": [
+    "IIBC.trig.S20",
+    "IIBC.trig.S19",
+    "IIBC.trig.S01"
+   ],
+   "frequency_note": "2015本・2018追・黒本2025第1回・2026第4回。新課程の図形×三角関数融合として重要。",
+   "question_ids": [
+    "IIB_2015_本試_D1_1_Q1",
+    "IIB_2018_追試_D1_1_Q1",
+    "IIB_2018_追試_D1_1_Q2",
+    "IIB_2018_追試_D1_1_Q3",
+    "黒本2023_IIB_第3回_D1_1_Q3",
+    "黒本2024_IIB_第4回_D1_1_Q2",
+    "黒本2025_IIBC_第1回_D1_Q3",
     "黒本2026_IIBC_第4回_D1_Q2",
     "黒本2026_IIBC_第4回_D1_Q3",
     "黒本2026_IIBC_第4回_D1_Q4"
@@ -883,7 +896,7 @@
   },
   "IIB_2015_本試_D1_1_Q1": {
    "patterns": [
-    "IIBC.trig.P10"
+    "IIBC.trig.P17"
    ],
    "skills": [
     "IIBC.trig.S08",
@@ -1019,7 +1032,7 @@
   },
   "IIB_2018_追試_D1_1_Q1": {
    "patterns": [
-    "IIBC.trig.P10"
+    "IIBC.trig.P17"
    ],
    "skills": [
     "IIBC.trig.S08",
@@ -1030,7 +1043,7 @@
   "IIB_2018_追試_D1_1_Q2": {
    "patterns": [
     "IIBC.trig.P06",
-    "IIBC.trig.P10"
+    "IIBC.trig.P17"
    ],
    "skills": [
     "IIBC.trig.S08",
@@ -1039,7 +1052,7 @@
   },
   "IIB_2018_追試_D1_1_Q3": {
    "patterns": [
-    "IIBC.trig.P10",
+    "IIBC.trig.P17",
     "IIBC.trig.P14"
    ],
    "skills": [
@@ -1321,7 +1334,7 @@
   },
   "黒本2023_IIB_第3回_D1_1_Q3": {
    "patterns": [
-    "IIBC.trig.P10"
+    "IIBC.trig.P17"
    ],
    "skills": [
     "IIBC.trig.S01",
@@ -1435,7 +1448,7 @@
   "黒本2024_IIB_第4回_D1_1_Q2": {
    "patterns": [
     "IIBC.trig.P01",
-    "IIBC.trig.P10"
+    "IIBC.trig.P17"
    ],
    "skills": [
     "IIBC.trig.S01",
@@ -1466,7 +1479,6 @@
   },
   "黒本2025_IIBC_第1回_D1_Q1": {
    "patterns": [
-    "IIBC.trig.P10",
     "IIBC.trig.P15"
    ],
    "skills": [
@@ -1477,8 +1489,7 @@
   },
   "黒本2025_IIBC_第1回_D1_Q2": {
    "patterns": [
-    "IIBC.trig.P01",
-    "IIBC.trig.P10"
+    "IIBC.trig.P01"
    ],
    "skills": [
     "IIBC.trig.S01",
@@ -1487,7 +1498,8 @@
   },
   "黒本2025_IIBC_第1回_D1_Q3": {
    "patterns": [
-    "IIBC.trig.P10"
+    "IIBC.trig.P10",
+    "IIBC.trig.P17"
    ],
    "skills": [
     "IIBC.trig.S08",
@@ -1660,7 +1672,7 @@
   },
   "黒本2026_IIBC_第4回_D1_Q2": {
    "patterns": [
-    "IIBC.trig.P10"
+    "IIBC.trig.P17"
    ],
    "skills": [
     "IIBC.trig.S20"
@@ -1669,7 +1681,7 @@
   "黒本2026_IIBC_第4回_D1_Q3": {
    "patterns": [
     "IIBC.trig.P02",
-    "IIBC.trig.P10"
+    "IIBC.trig.P17"
    ],
    "skills": [
     "IIBC.trig.S04"
@@ -1679,7 +1691,7 @@
    "patterns": [
     "IIBC.trig.P01",
     "IIBC.trig.P02",
-    "IIBC.trig.P10"
+    "IIBC.trig.P17"
    ],
    "skills": [
     "IIBC.trig.S01",

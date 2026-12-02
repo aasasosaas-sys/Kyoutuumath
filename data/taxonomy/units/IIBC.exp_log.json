@@ -572,24 +572,39 @@
     "IIB_2016_本試_D1_1_Q1",
     "IIB_2016_本試_D1_1_Q3",
     "IIB_2016_追試_D1_1_Q1",
-    "IIB_2017_追試_D1_2_Q1",
     "IIB_2017_追試_D1_2_Q2",
-    "IIB_2018_追試_D1_2_Q4",
     "IIB_2019_本試_D1_2_Q1",
-    "IIB_2019_本試_D1_2_Q2",
     "IIB_2019_追試_D1_2_Q1",
     "IIB_2023_本試_D1_2_Q1",
     "IIB_2024_追試_D1_1_Q1",
+    "黒本2023_IIB_第4回_D1_1_Q1",
+    "黒本2024_IIB_第2回_D1_2_Q1",
+    "黒本2024_IIB_第5回_D1_2_Q1",
+    "黒本2025_IIBC_第2回_D2_Q1",
+    "黒本2026_IIBC_第3回_D2_Q1"
+   ]
+  },
+  {
+   "id": "IIBC.exp_log.P17",
+   "name": "対数方程式・不等式を真数条件つきで解く",
+   "description": "対数を含む方程式・不等式で、真数条件を最初に書き、解の範囲を絞る。",
+   "typical_flow": "定義域→対数の和・差をまとめる→方程式/不等式→定義域で吟味",
+   "key_skills": [
+    "IIBC.exp_log.S04",
+    "IIBC.exp_log.S01",
+    "IIBC.exp_log.S05"
+   ],
+   "frequency_note": "2017追・2018本・黒本2023第2,4回・2026第3回。",
+   "question_ids": [
+    "IIB_2017_追試_D1_2_Q1",
+    "IIB_2018_追試_D1_2_Q4",
+    "IIB_2019_本試_D1_2_Q2",
     "IIB_2024_追試_D1_2_Q1",
     "IIB_2024_追試_D1_2_Q2",
     "黒本2023_IIB_第2回_D1_2_Q1",
     "黒本2023_IIB_第4回_D1_1_Q1",
     "黒本2023_IIB_第4回_D1_1_Q2",
-    "黒本2024_IIB_第2回_D1_2_Q1",
     "黒本2024_IIB_第2回_D1_2_Q2",
-    "黒本2024_IIB_第5回_D1_2_Q1",
-    "黒本2025_IIBC_第2回_D2_Q1",
-    "黒本2026_IIBC_第3回_D2_Q1",
     "黒本2026_IIBC_第3回_D2_Q2"
    ]
   },
@@ -979,7 +994,7 @@
   },
   "IIB_2017_追試_D1_2_Q1": {
    "patterns": [
-    "IIBC.exp_log.P07",
+    "IIBC.exp_log.P17",
     "IIBC.exp_log.P08"
    ],
    "skills": [
@@ -1069,7 +1084,7 @@
   "IIB_2018_追試_D1_2_Q4": {
    "patterns": [
     "IIBC.exp_log.P05",
-    "IIBC.exp_log.P07"
+    "IIBC.exp_log.P17"
    ],
    "skills": [
     "IIBC.exp_log.S02",
@@ -1089,7 +1104,7 @@
   },
   "IIB_2019_本試_D1_2_Q2": {
    "patterns": [
-    "IIBC.exp_log.P07",
+    "IIBC.exp_log.P17",
     "IIBC.exp_log.P15"
    ],
    "skills": [
@@ -1318,7 +1333,7 @@
   },
   "IIB_2024_追試_D1_2_Q1": {
    "patterns": [
-    "IIBC.exp_log.P07"
+    "IIBC.exp_log.P17"
    ],
    "skills": [
     "IIBC.exp_log.S01",
@@ -1327,7 +1342,7 @@
   },
   "IIB_2024_追試_D1_2_Q2": {
    "patterns": [
-    "IIBC.exp_log.P07",
+    "IIBC.exp_log.P17",
     "IIBC.exp_log.P08"
    ],
    "skills": [
@@ -1362,7 +1377,7 @@
    "patterns": [
     "IIBC.exp_log.P04",
     "IIBC.exp_log.P05",
-    "IIBC.exp_log.P07"
+    "IIBC.exp_log.P17"
    ],
    "skills": [
     "IIBC.exp_log.S01",
@@ -1419,7 +1434,8 @@
   },
   "黒本2023_IIB_第4回_D1_1_Q1": {
    "patterns": [
-    "IIBC.exp_log.P07"
+    "IIBC.exp_log.P07",
+    "IIBC.exp_log.P17"
    ],
    "skills": [
     "IIBC.exp_log.S01",
@@ -1429,7 +1445,7 @@
   },
   "黒本2023_IIB_第4回_D1_1_Q2": {
    "patterns": [
-    "IIBC.exp_log.P07",
+    "IIBC.exp_log.P17",
     "IIBC.exp_log.P10"
    ],
    "skills": [
@@ -1513,7 +1529,7 @@
   },
   "黒本2024_IIB_第2回_D1_2_Q2": {
    "patterns": [
-    "IIBC.exp_log.P07",
+    "IIBC.exp_log.P17",
     "IIBC.exp_log.P08",
     "IIBC.exp_log.P13"
    ],
@@ -1710,7 +1726,7 @@
   },
   "黒本2026_IIBC_第3回_D2_Q2": {
    "patterns": [
-    "IIBC.exp_log.P07",
+    "IIBC.exp_log.P17",
     "IIBC.exp_log.P08",
     "IIBC.exp_log.P12"
    ],
