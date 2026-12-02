@@ -1,0 +1,3067 @@
+{
+ "schema_version": 1,
+ "exam_id": "IA_2017_本試",
+ "source": {
+  "type": "past",
+  "year": 2017,
+  "subject": "IA",
+  "session": "本試",
+  "curriculum": "旧",
+  "duplicate_of": null,
+  "drive_file_ids": [],
+  "average_score": null,
+  "average_score_note": "記憶による参考値は未記入(不明)。問題PDF・解答PDFはOCRで崩れており、一部の問題文は正解表から再構成"
+ },
+ "daimon": [
+  {
+   "id": "IA_2017_本試_D1_1",
+   "no": 1,
+   "sub": "[1]",
+   "title": "数と式:x+k/x 型の式の値",
+   "units": [
+    "IA.numbers_expr"
+   ],
+   "points": 10,
+   "recommended_time_sec": 240,
+   "structure": {
+    "dependencies": [
+     {
+      "from": "Q1",
+      "to": "Q2",
+      "kind": "発想",
+      "note": "同じ対称式の考え方(和と積)を4乗に使う。値は Q2 では問題文の 9 を直接使う"
+     }
+    ],
+    "independent": [
+     "Q2"
+    ],
+    "solvable_without_prev": [
+     "Q2"
+    ],
+    "recovery": [
+     {
+      "at": "Q2",
+      "how": "Q1 を飛ばしても x²+4/x²=9 から直接 81−8=73 と出せる"
+     }
+    ],
+    "high_value": [
+     "Q1"
+    ],
+    "low_efficiency": [],
+    "solve_order": [
+     "Q1",
+     "Q2"
+    ],
+    "chain_risk": "連鎖はほぼない(Q2 は Q1 の結果を使わない)。Q1 のウ(ab=2)を誤る人は Q2 の ab=4 も誤りやすい(知識の共通性)。"
+   },
+   "questions": [
+    {
+     "id": "IA_2017_本試_D1_1_Q1",
+     "marks": [
+      "アイ",
+      "ウ",
+      "エ",
+      "オカ"
+     ],
+     "answers": {
+      "アイ": "13",
+      "ウ": "2",
+      "エ": "7",
+      "オカ": "13"
+     },
+     "points": 7,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2017年度 センター試験(旧課程)数学Ⅰ・数学A 本試験 第1問[1] アイ〜オカ",
+      "unit": "IA.numbers_expr",
+      "related_units": [],
+      "prerequisites": [
+       "x と 2/x の積が定数 2 になること",
+       "(a+b)²=a²+2ab+b²",
+       "a³+b³=(a+b)(a²−ab+b²)"
+      ],
+      "formulas": [
+       "(x+2/x)²=x²+4+4/x²",
+       "x³+8/x³=(x+2/x)(x²−2+4/x²)"
+      ],
+      "theorems": [
+       "なし(この小問は名前のついた定理を使わず、公式と計算で解く)"
+      ],
+      "difficulty": "A基本",
+      "standard_solution": "(x+2/x)²=x²+2·x·(2/x)+4/x²=x²+4/x²+4=9+4=13(アイ=13)。x>0 より x+2/x>0 なので x+2/x=√13。x³+8/x³=(x+2/x)(x²−x·(2/x)+4/x²)=(x+2/x)(x²+4/x²−2)=√13·(9−2)=7√13(ウ=2、エ=7、オカ=13)。",
+      "efficient_solution": "a=x, b=2/x と置いて ab=2 を先に確認し、a²+b²=9 から a+b=√(9+2ab)=√13、a³+b³=(a+b)(a²+b²−ab)=√13·7 と、対称式の公式だけで処理する。",
+      "alt_solutions": [
+       "x²+4/x²=9 を解いて x²=… を出し x を具体的に求めるのは遠回り(x²=(9±√65)/2 で√が重なる)。"
+      ],
+      "focus_points": [
+       "『x²+4/x²=9』と『x+2/x』が x と 2/x の組で現れる",
+       "x が正の実数(平方根の符号を決める)",
+       "アイ・ウ・エオカ が 2乗→3乗の順に並ぶ誘導"
+      ],
+      "thought_process": "x²+4/x²=9 は x と 2/x の2乗の和 → a=x, b=2/x とおくと ab=x·(2/x)=2 が定数 → 対称式(a²+b², a+b, ab)の関係が使える → (a+b)²=a²+b²+2ab=9+4。x>0 から a+b>0。3乗は a³+b³=(a+b)(a²−ab+b²) で ab=2 を入れるので ウ=2。x を具体的に解く発想は不要。",
+      "why_formula": "x の値自体は無理数が重なり計算が破綻する。対称式は『和と積』だけで全て表せるので、a+b と ab(定数)に落とすのが最短。",
+      "formula_triggers": [
+       "x と k/x が同時に出る(積が定数)→ a=x, b=k/x と置いて対称式",
+       "『x²+…/x²』→ 2乗の展開の逆",
+       "x が正 → 平方根の符号"
+      ],
+      "guidance_intent": "2乗→3乗の順に誘導し、a+b と a²+b² の関係を使った3乗の公式の適用を体験させる。次の x⁴+16/x⁴(Q2)の準備。",
+      "use_previous": "大問の最初で前問はない。√13(アイ)がエオカの 7√13 に使われる。",
+      "skippable_calc": [
+       "x の具体値の計算",
+       "a³+b³ の公式の展開の検算"
+      ],
+      "unnecessary_values": [
+       "x の値",
+       "x³ や 8/x³ の個別の値"
+      ],
+      "choice_methods": [
+       "なし(数値を直接マークする形式で選択肢は使えない)"
+      ],
+      "time_tips": [
+       {
+        "tip": "ab=2 を最初に書いて公式に代入",
+        "conditions": "x と k/x の積が定数のとき",
+        "exceptions": "積が定数でない(x と 1/x² など)と使えない",
+        "risk": "ab=2 を ab=4 や 1 と誤って ウ=4 などにする"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "アイ",
+        "wrong": "11",
+        "thinking": "(x+2/x)²=9+2=11(2ab=2·2=4 の 4 を 2 と誤る)"
+       },
+       {
+        "mark": "ウ",
+        "wrong": "4",
+        "thinking": "a²−ab+b² の ab を 4 とする(2·2 と混同)"
+       },
+       {
+        "mark": "ウ",
+        "wrong": "1",
+        "thinking": "ab を 1 と考える(1/x 型の癖)"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "対称式の 2ab を計算するときの 2·2 の取り違え",
+        "category": "計算能力の不足"
+       },
+       {
+        "cause": "a³+b³ の公式の −ab の値の取り違え",
+        "category": "公式の暗記不足"
+       }
+      ],
+      "inefficient_correct": [
+       "なし(標準的な解き方で時間はほぼ最短)"
+      ],
+      "skills_needed": [
+       "IA-NL-S1"
+      ],
+      "recommended_time": {
+       "sec": 120,
+       "reason": "(x+2/x)²=13 に30秒、x³+8/x³ の公式に1分、検算30秒。"
+      },
+      "skip_criteria": "飛ばさない。第1問で最も速く確実に取る。",
+      "application": "x+k/x 型の対称式(2乗・3乗・4乗)。x を求めず和と積で処理する。",
+      "similar_patterns": [
+       "IA_2017_本試_D1_1_Q2",
+       "IA_2021_本試(式の値)"
+      ],
+      "diagnosis_method": "(A)『x+2/x=√13 のとき x²+4/x²』(2乗の展開のみ)と(B)『a+b, ab から a³+b³』(公式適用のみ)を別々に出す。Aが×→計算能力、Bが×→公式の暗記不足。",
+      "mastery_check_ideas": [
+       "【初見】x>0, x²+9/x²=10 のとき x+3/x, x³+27/x³, x⁴+81/x⁴。答え: 4, 28, 82(x=1 を代入して 10, 4, 28, 82 を確認済み)"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択",
+      "計算省略"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表で全マーク一致。配点は解答PDFより。"
+     }
+    },
+    {
+     "id": "IA_2017_本試_D1_1_Q2",
+     "marks": [
+      "キク"
+     ],
+     "answers": {
+      "キク": "73"
+     },
+     "points": 3,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2017年度 センター試験(旧課程)数学Ⅰ・数学A 本試験 第1問[1] キク",
+      "unit": "IA.numbers_expr",
+      "related_units": [],
+      "prerequisites": [
+       "(x²+4/x²)²=x⁴+8+16/x⁴"
+      ],
+      "formulas": [
+       "x⁴+16/x⁴=(x²+4/x²)²−2·x²·(4/x²)=81−8"
+      ],
+      "theorems": [
+       "なし(この小問は名前のついた定理を使わず、公式と計算で解く)"
+      ],
+      "difficulty": "A基本",
+      "standard_solution": "x⁴+16/x⁴=(x²+4/x²)²−2·x²·(4/x²)=9²−8=73(キク=73)。",
+      "efficient_solution": "a=x², b=4/x² とみて ab=4、a²+b²=(a+b)²−2ab=81−8。1乗の値 √13 は使わない。",
+      "alt_solutions": [
+       "(x+2/x)⁴ を展開して引く方法は重い(√13 の4乗 169 から係数を引く: 169−4·… の計算が増える)。"
+      ],
+      "focus_points": [
+       "4乗なので 2乗の値 9 をさらに2乗する",
+       "a=x², b=4/x² の積 ab=4(2·2 でなく 4)"
+      ],
+      "thought_process": "4乗の和 → 4乗は2乗の2乗 → x²+4/x²=9 をもう一度 a+b として (a+b)²−2ab → ab=x²·(4/x²)=4 → 81−8=73。x+2/x の方を4乗する手もあるが、すでに 9 が分かっているので2乗の方が速い。",
+      "why_formula": "すでに分かっている値(9)を使い回すと展開が1回で済む。x+2/x を4乗するより項数が少ない。",
+      "formula_triggers": [
+       "4乗の和 → 2乗の和の2乗を作る",
+       "分かっている最も近い次数の値を使う"
+      ],
+      "guidance_intent": "Q1 の2乗(9)を使って4乗まで進めさせる。『前に求めた値を使い回す』練習。",
+      "use_previous": "大問内で、x²+4/x²=9(問題文)を2乗して使う。Q1 の √13 は使わない。",
+      "skippable_calc": [
+       "x や x+2/x の値",
+       "ab=4 以外の途中展開"
+      ],
+      "unnecessary_values": [
+       "x+2/x=√13"
+      ],
+      "choice_methods": [
+       "なし(数値を直接マークする形式で選択肢は使えない)"
+      ],
+      "time_tips": [
+       {
+        "tip": "(x²+4/x²)² の 2ab を 8 と暗算",
+        "conditions": "ab が定数(=4)と分かっているとき",
+        "exceptions": "ab が定数でない場合は使えない",
+        "risk": "2ab を 4 または 2 として 77 や 79 を出す"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "キク",
+        "wrong": "77",
+        "thinking": "2ab=2×2 と誤り 81−4=77"
+       },
+       {
+        "mark": "キク",
+        "wrong": "79",
+        "thinking": "81−2=79(2ab の 2 だけ引く)"
+       },
+       {
+        "mark": "キク",
+        "wrong": "65",
+        "thinking": "(x+2/x)⁴ 側 169 から 104 を引くなど別の展開で崩す"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "2ab の計算(2·4=8)ミス",
+        "category": "計算能力の不足"
+       },
+       {
+        "cause": "すでに出た値(9)を使わず別の展開に走る",
+        "category": "非効率な解法の選択"
+       }
+      ],
+      "inefficient_correct": [
+       "なし(標準的な解き方で時間はほぼ最短)"
+      ],
+      "skills_needed": [
+       "IA-NL-S1"
+      ],
+      "recommended_time": {
+       "sec": 60,
+       "reason": "x²+4/x²=9 の2乗から 2·4 を引くだけ。1分。"
+      },
+      "skip_criteria": "飛ばさない。Q1 で詰まっても単独で取れる。",
+      "application": "x^n+k^n/x^n の漸化的な計算。2乗の値を使い回す。",
+      "similar_patterns": [
+       "IA_2017_本試_D1_1_Q1"
+      ],
+      "diagnosis_method": "(A)『a²+b²=9, ab=4 のとき a⁴+b⁴』(公式のみ)を出す。×なら計算能力。さらに(B)『x⁴+16/x⁴ を x+2/x=√13 から出せ』で非効率な解法の選択を確認。",
+      "mastery_check_ideas": [
+       "【初見】x²+9/x²=10 のとき x⁴+81/x⁴。(10)²−2·9=82。答え: 82(x=1 で 1+81=82 と確認済み)"
+      ]
+     },
+     "strategy_tags": [
+      "計算省略"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表で一致。配点は解答PDFより。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "IA_2017_本試_D1_2",
+   "no": 1,
+   "sub": "[2]",
+   "title": "集合と命題:必要条件・十分条件、対偶",
+   "units": [
+    "IA.sets_logic"
+   ],
+   "points": 10,
+   "recommended_time_sec": 300,
+   "structure": {
+    "dependencies": [
+     {
+      "from": "Q1",
+      "to": "Q2",
+      "kind": "値",
+      "note": "Q1 の P⊂Q(p⇒q 真)を Q2 の C(対偶)で使う"
+     }
+    ],
+    "independent": [
+     "Q1"
+    ],
+    "solvable_without_prev": [
+     "Q1",
+     "Q2(B・A は単独)"
+    ],
+    "recovery": [
+     {
+      "at": "Q2",
+      "how": "Q1 が崩れても x=1, −1 を代入して p⇒q を直接確かめれば C は出せる"
+     }
+    ],
+    "high_value": [
+     "Q1"
+    ],
+    "low_efficiency": [],
+    "solve_order": [
+     "Q1",
+     "Q2"
+    ],
+    "chain_risk": "Q1 のケ(包含の向き)を逆にすると Q2 の C も逆に誤る。Q1 のコ・サ(複合条件)だけ誤っても Q2 には連鎖しない。"
+   },
+   "questions": [
+    {
+     "id": "IA_2017_本試_D1_2_Q1",
+     "marks": [
+      "ケ",
+      "コ",
+      "サ",
+      "シ"
+     ],
+     "answers": {
+      "ケ": "0",
+      "コ": "2",
+      "サ": "3",
+      "シ": "1"
+     },
+     "points": 7,
+     "accuracy_rate": null,
+     "ocr_uncertain": true,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2017年度 センター試験(旧課程)数学Ⅰ・数学A 本試験 第1問[2] ケ〜シ",
+      "unit": "IA.sets_logic",
+      "related_units": [],
+      "prerequisites": [
+       "必要条件・十分条件の定義(p⇒q が真のとき p は q の十分条件)",
+       "条件を集合に直す",
+       "ド・モルガンの法則"
+      ],
+      "formulas": [
+       "p⇒q が真 ⇔ P⊂Q",
+       "p̄ の集合=Pの補集合",
+       "p∨q=P∪Q, p∧q=P∩Q"
+      ],
+      "theorems": [
+       "なし(この小問は名前のついた定理を使わず、公式と計算で解く)"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "p: x=1 → P={1}、q: x²=1 → Q={1,−1}。ケ: q は p の何か。p⇒q 真(P⊂Q)、q⇒p 偽(x=−1)。よって q は p の必要条件だが十分条件でない(ケ=⓪)。コ(再構成): (p または q) は q と同値(P∪Q=Q)で必要十分(コ=②)。サ: (p または q̄)の集合は P∪Q̄={x≠−1}。q(Q={±1})との関係は、一方向とも偽(x=−1 は Q∖(P∪Q̄) に属する、x=0 は P∪Q̄∖Q に属する)なのでどちらでもない(サ=③)。シ: (p̄ かつ q)の集合=P̄∩Q={−1} ⊂ Q なので十分条件(シ=①)。",
+      "efficient_solution": "各条件を数直線の点に直して書く(P={1}, Q={1,−1}, P̄=x≠1, Q̄=x≠±1)。向きは『小さい集合 ⇒ 大きい集合』が真。反例は x=−1 と x=0 の2点だけで全て判定できる。",
+      "alt_solutions": [
+       "命題の真偽を x=1, −1, 0 の3値に代入して表にする(p, q の真偽の組を3行で全判定)。"
+      ],
+      "focus_points": [
+       "p が x=1、q が x²=1 と包含関係が一目で分かる設定",
+       "『p または q̄』『p̄ かつ q』と否定を含む複合条件",
+       "選択肢が ⓪必要だが十分でない ①十分だが必要でない ②必要十分 ③どちらでもない の4つ"
+      ],
+      "thought_process": "条件が x の方程式なので集合 P={1}, Q={1,−1} に直す → 必要・十分は包含関係で決まる(小 ⇒ 大が真)→ 否定・複合条件は補集合・和・共通部分で集合を作る → 反例になる x=−1, 0 を代入して偽を確定。『A は B であるための』の A が矢印の左(十分側)かを毎回確認。",
+      "why_formula": "真理値表より集合の方が、無限に値がある条件でも1回で図示できる。反例 x=−1 は p が偽で q が真になる値で、多くの判定に使える。",
+      "formula_triggers": [
+       "条件が x=1, x²=1 のように具体的な解集合をもつ → 集合に直す",
+       "『または』『かつ』『でない』が混在 → ド・モルガンと集合演算",
+       "『A は B であるための条件』→ A⇒B(十分)か B⇒A(必要)かを矢印の向きで確認"
+      ],
+      "guidance_intent": "ケで p⊂q の基本形を確認させ、コ・サ・シで否定と和・共通部分を含む複合条件の判定へ進め、Q2 の真偽判定に必要な集合の見方を作る。",
+      "use_previous": "大問内の最初の小問。次の Q2 は p, q の集合 P, Q を使うので、ケの結論(P⊂Q)が基礎になる。",
+      "skippable_calc": [
+       "サ・シの集合を全て書き出す必要はない(反例1つで偽が決まる)"
+      ],
+      "unnecessary_values": [
+       "x=2 など反例にならない値"
+      ],
+      "choice_methods": [
+       "4つの選択肢に絞られているので、p⇒q と q⇒p の真偽をそれぞれ決めれば自動的に選択肢が決まる(2回の真偽判定で足りる)"
+      ],
+      "time_tips": [
+       {
+        "tip": "反例を x=−1, 0 の2点に固定して全小問に使う",
+        "conditions": "条件が x=1, x²=1 のように点集合で表されるとき",
+        "exceptions": "条件が不等式で区間になるときは別の反例が必要",
+        "risk": "反例を挙げずに直感で包含を決めて向きを逆にする"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ケ",
+        "wrong": "1",
+        "thinking": "必要と十分の向きを逆にして『十分だが必要でない』を選ぶ"
+       },
+       {
+        "mark": "サ",
+        "wrong": "2",
+        "thinking": "(p または q̄)を『p かつ q̄』と読み違えて集合を狭くし別の関係を選ぶ"
+       },
+       {
+        "mark": "シ",
+        "wrong": "3",
+        "thinking": "p̄ かつ q の集合を x≠1 の全体と取り違えてどちらでもないとする"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "必要条件と十分条件の向きの取り違え",
+        "category": "公式の意味の理解不足"
+       },
+       {
+        "cause": "否定・かつ・または を集合に直すミス",
+        "category": "条件整理能力の不足"
+       },
+       {
+        "cause": "反例(x=−1)を探さず推測で答える",
+        "category": "非効率な解法の選択"
+       }
+      ],
+      "inefficient_correct": [
+       "なし(標準的な解き方で時間はほぼ最短)"
+      ],
+      "skills_needed": [
+       "IA-NL-S5",
+       "IA-NL-S7",
+       "IA-NL-M2"
+      ],
+      "recommended_time": {
+       "sec": 200,
+       "reason": "p, q, p̄, q̄ を集合にして4問を各40〜50秒。"
+      },
+      "skip_criteria": "飛ばさない。ただしコ(複合)で1分以上迷ったら仮マークして先へ。",
+      "application": "必要・十分条件の判定全般。条件→集合→包含関係。反例は境界の値・0・負から探す。",
+      "similar_patterns": [
+       "IA_2017_本試_D1_2_Q2",
+       "IA_2021_本試(必要十分)"
+      ],
+      "diagnosis_method": "(A)『p: x=1 と q: x²=1 を集合で書き、P⊂Q か』(集合化のみ)と(B)『P̄∩Q を求めよ』(否定・共通部分のみ)と(C)『A は B の十分条件の意味』(定義のみ)を別々に出す。Aが×→基礎知識不足、Bが×→条件整理能力、Cが×→公式の意味の理解不足。",
+      "mastery_check_ideas": [
+       "【初見】p: x²=4, q: x=2 のとき q は p であるための何条件か。q⇒p 真、p⇒q 偽(x=−2)。答え: 十分条件であるが必要条件でない(=⓪〜③ なら ①)"
+      ]
+     },
+     "strategy_tags": [
+      "条件整理",
+      "選択肢活用"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表は全て一致。ただしコの命題文はOCRで崩れ、正解 ② に合うよう再構成(OCR不確実)。配点は解答PDFより。"
+     }
+    },
+    {
+     "id": "IA_2017_本試_D1_2_Q2",
+     "marks": [
+      "ス"
+     ],
+     "answers": {
+      "ス": "2"
+     },
+     "points": 3,
+     "accuracy_rate": null,
+     "ocr_uncertain": true,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2017年度 センター試験(旧課程)数学Ⅰ・数学A 本試験 第1問[2] ス",
+      "unit": "IA.sets_logic",
+      "related_units": [],
+      "prerequisites": [
+       "命題の真偽は集合の包含で",
+       "対偶の真偽は元の命題と一致"
+      ],
+      "formulas": [
+       "p⇒q の対偶 q̄⇒p̄"
+      ],
+      "theorems": [
+       "なし(この小問は名前のついた定理を使わず、公式と計算で解く)"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "r: x>0 とする。A「(p かつ q)⇒r」: P∩Q={1}⊂{x>0} で真。B「q⇒r」: x=−1 は q を満たすが r を満たさず偽。C「q̄⇒p̄」: 対偶は p⇒q で P⊂Q なので真。A真・B偽・C真に対応する選択肢を選ぶ(ス=②)。",
+      "efficient_solution": "B は反例 x=−1 一発、C は対偶にして Q1(ケ)の結論 p⇒q に直す。A は {1} が正の数であることを確認するだけ。",
+      "alt_solutions": [
+       "x=1, −1, 2 の3値で p, q, r の真偽を表にして3命題を判定。"
+      ],
+      "focus_points": [
+       "命題が3つ(A, B, C)あり、それぞれ真偽を問う",
+       "C が q̄⇒p̄ と否定の形(対偶に直す合図)",
+       "r: x>0 で x=−1 が反例になる"
+      ],
+      "thought_process": "3つの命題の真偽 → B は q⇒r で、q を満たす x=−1 が r を満たさない反例 → 偽。C は q̄⇒p̄ で否定が付いている → 対偶 p⇒q にすると Q1 で確認済みの真。A は P∩Q={1}。『反例が1つ見つかれば偽』『対偶に直せば既知』の2技法で全部判定できる。",
+      "why_formula": "C を直接 q̄⇒p̄ で調べると x≠±1 が全て x≠1 を満たすかという抽象的な判断になり遠回り。対偶 p⇒q は1行で真。",
+      "formula_triggers": [
+       "命題が否定形(q̄⇒p̄)→ 対偶 p⇒q",
+       "『偽』を示す → 反例を1つ探す(0, −1, 境界)"
+      ],
+      "guidance_intent": "Q1 で作った集合の見方をそのまま3命題に使わせる。対偶と反例の2つの技法を確認させる。",
+      "use_previous": "Q1 の結論 P⊂Q(p⇒q 真)を C で使う。Q1 のケを誤った人は C も誤る。",
+      "skippable_calc": [
+       "A の P∩Q={1} の詳細(1>0 を確認するだけ)"
+      ],
+      "unnecessary_values": [
+       "命題 A, B, C 以外の命題"
+      ],
+      "choice_methods": [
+       "選択肢が ⓪〜⑦ の真偽の組合せ。B だけ偽と分かれば『A真B偽C真』が一意に絞れる(A, C の確認だけでよい)"
+      ],
+      "time_tips": [
+       {
+        "tip": "B の反例 x=−1 を最初に確認",
+        "conditions": "q が x²=1 のように負の解を含み、r が正の数のとき",
+        "exceptions": "解が全て正のときは反例が出ない",
+        "risk": "x=−1 を見落として B を真とする"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ス",
+        "wrong": "0",
+        "thinking": "B を真と誤判断して『全て真』を選ぶ(x=−1 の見落とし)"
+       },
+       {
+        "mark": "ス",
+        "wrong": "3",
+        "thinking": "C を直接調べて混乱し『偽』とする"
+       },
+       {
+        "mark": "ス",
+        "wrong": "1",
+        "thinking": "A を偽と誤認(x=1 が正であることの確認漏れ)"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "負の解 x=−1 の見落とし",
+        "category": "条件整理能力の不足"
+       },
+       {
+        "cause": "対偶を使わず直接調べて誤る",
+        "category": "非効率な解法の選択"
+       }
+      ],
+      "inefficient_correct": [
+       "なし(標準的な解き方で時間はほぼ最短)"
+      ],
+      "skills_needed": [
+       "IA-NL-S6",
+       "IA-NL-S7"
+      ],
+      "recommended_time": {
+       "sec": 90,
+       "reason": "A, B, C を各30秒。反例 x=−1 と対偶で終わる。"
+      },
+      "skip_criteria": "見切り不要。Q1 を飛ばしても単独で取れる。",
+      "application": "命題の真偽を A, B, C の組で問う問題。偽は反例、否定形は対偶。",
+      "similar_patterns": [
+       "IA_2017_本試_D1_2_Q1"
+      ],
+      "diagnosis_method": "(A)『q⇒r の反例』(反例探し)と(B)『q̄⇒p̄ の対偶』(対偶化)を別々に出す。Aが×→条件整理能力、Bが×→公式の暗記不足。",
+      "mastery_check_ideas": [
+       "【初見】p: x²=4, q: x=2, r: x>0。(p かつ q)⇒r、p⇒r、q̄⇒p̄ の真偽。(p∧q)={2}⊂{x>0} で真、p⇒r は x=−2 が反例で偽、q̄⇒p̄ は対偶 p⇒q が x=−2 で偽なので偽。答え: 真・偽・偽(x=−2,2,3 の表で python 検算済み)"
+      ]
+     },
+     "strategy_tags": [
+      "条件整理",
+      "見切り"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表で一致(A真・B偽・C真=②)。r の定義(x>0)は再構成(OCR不確実)。配点は解答PDFより。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "IA_2017_本試_D1_3",
+   "no": 1,
+   "sub": "[3]",
+   "title": "2次関数:頂点の座標と最小値(置き換え)",
+   "units": [
+    "IA.quadratic"
+   ],
+   "points": 10,
+   "recommended_time_sec": 360,
+   "structure": {
+    "dependencies": [
+     {
+      "from": "Q1",
+      "to": "Q2",
+      "kind": "式",
+      "note": "Q1 の頂点 x 座標 3a²+5a を Q2 で最小化"
+     },
+     {
+      "from": "Q1",
+      "to": "Q3",
+      "kind": "式",
+      "note": "Q1 の頂点 y 座標 9a⁴+24a²+16 を Q3 で最小化"
+     }
+    ],
+    "independent": [],
+    "solvable_without_prev": [
+     "Q2(3a²+5a が分かれば)"
+    ],
+    "recovery": [
+     {
+      "at": "Q3",
+      "how": "Q1 が崩れても g の頂点 y 座標を自分で c−p² と計算し直せる(1.5分)"
+     }
+    ],
+    "high_value": [
+     "Q1"
+    ],
+    "low_efficiency": [],
+    "solve_order": [
+     "Q1",
+     "Q2",
+     "Q3"
+    ],
+    "chain_risk": "Q1(頂点の式)が崩れると Q2・Q3 が連鎖失点する。Q3 のノハは範囲 t≧0 の理解不足が独立の失点要因。"
+   },
+   "questions": [
+    {
+     "id": "IA_2017_本試_D1_3_Q1",
+     "marks": [
+      "セ",
+      "ソ",
+      "タ",
+      "チツ",
+      "テト"
+     ],
+     "answers": {
+      "セ": "3",
+      "ソ": "5",
+      "タ": "9",
+      "チツ": "24",
+      "テト": "16"
+     },
+     "points": 4,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2017年度 センター試験(旧課程)数学Ⅰ・数学A 本試験 第1問[3] セ〜テト",
+      "unit": "IA.quadratic",
+      "related_units": [],
+      "prerequisites": [
+       "y=x²−2px+c の頂点は (p, c−p²)",
+       "(3a²+5a)²=9a⁴+30a³+25a²"
+      ],
+      "formulas": [
+       "頂点 (p, c−p²)"
+      ],
+      "theorems": [
+       "なし(この小問は名前のついた定理を使わず、公式と計算で解く)"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "g(x)=x²−2(3a²+5a)x+(18a⁴+30a³+49a²+16)。p=3a²+5a とおくと頂点の x 座標は p=3a²+5a(セ=3、ソ=5)。y 座標は c−p²=18a⁴+30a³+49a²+16−(9a⁴+30a³+25a²)=9a⁴+24a²+16(タ=9、チツ=24、テト=16)。",
+      "efficient_solution": "『x²−2px+c の頂点は (p, c−p²)』と覚え、括弧の中をそのまま頂点の x 座標とする。y は c−p² で 30a³ が消えることを検算に使う。",
+      "alt_solutions": [
+       "平方完成 g(x)=(x−p)²+c−p² を展開して係数比較。"
+      ],
+      "focus_points": [
+       "x の係数が −2(…)と『−2』でくくられている",
+       "後の t=a² の置き換え予告(a³ の項が消える)",
+       "a⁴, a³, a², 定数の4項"
+      ],
+      "thought_process": "g(x)=x²−2(…)x+… の形 → 頂点の x 座標は括弧の中そのもの → y 座標は定数項−(括弧の中)² → a³ の項(30a³)は 2·3·5=30 でちょうど消える設計 → 残りは a の偶数次だけで t=a² と置ける。",
+      "why_formula": "平方完成を展開で毎回やるより、『x²−2px+c』の型を覚えて c−p² を出す方が行数が半分。",
+      "formula_triggers": [
+       "x²−2(…)x+… → 頂点の x 座標は括弧の中",
+       "a の高次式の係数が与えられている → (括弧)² を展開して差をとる",
+       "a³ の項が消える → 後で a² の置き換え"
+      ],
+      "guidance_intent": "後の t=a² の置き換えへの準備。a³ が消えることで偶数次の式にさせる設計。",
+      "use_previous": "大問内の最初。ここで得た 3a²+5a がナニヌネ(Q2)の最小値に、9a⁴+24a²+16 がノハ(Q3)に使われる。",
+      "skippable_calc": [
+       "a³ の項の計算は『30a³−30a³=0』で終わる(検算にだけ使う)"
+      ],
+      "unnecessary_values": [
+       "g の判別式"
+      ],
+      "choice_methods": [
+       "なし(数値を直接マークする形式で選択肢は使えない)"
+      ],
+      "time_tips": [
+       {
+        "tip": "頂点 y 座標=定数項−p²",
+        "conditions": "x² の係数が 1 で x の係数が −2p と書かれているとき",
+        "exceptions": "x² の係数が 1 でないときは c−p²/a 型に直す",
+        "risk": "c+p² と符号を誤る"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "タ",
+        "wrong": "27",
+        "thinking": "頂点の y 座標を c+p²(符号ミス)で 18+9=27 とする"
+       },
+       {
+        "mark": "チツ",
+        "wrong": "74",
+        "thinking": "頂点の y 座標を c+p² と符号を誤り 49a²+25a²=74a² とする"
+       },
+       {
+        "mark": "セ",
+        "wrong": "6",
+        "thinking": "括弧の中を 2 倍して 6a²+10a と答える"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "c−p² の符号の誤り",
+        "category": "計算能力の不足"
+       },
+       {
+        "cause": "(3a²+5a)² の展開(2·3·5=30)の誤り",
+        "category": "計算能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "なし(標準的な解き方で時間はほぼ最短)"
+      ],
+      "skills_needed": [
+       "IA-QF-S1",
+       "IA-QF-M8"
+      ],
+      "recommended_time": {
+       "sec": 240,
+       "reason": "頂点の x 座標は読み取り10秒、y 座標は (3a²+5a)² の展開に1.5分、整理1分、検算1分。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "2次関数の頂点の軌跡・最小値問題。y=x²−2px+c の型。",
+      "similar_patterns": [
+       "IA_2017_本試_D1_3_Q2"
+      ],
+      "diagnosis_method": "(A)『x²−2(3a²+5a)x+c の頂点』(型の暗記)と(B)『(3a²+5a)² の展開』(計算のみ)を別々に出す。Aが×→公式の暗記不足、Bが×→計算能力。",
+      "mastery_check_ideas": [
+       "【初見】g(x)=x²−2(2a²+a)x+4a⁴+4a³+5a²+3 の頂点。(2a²+a, 4a²+3)。答え: x 座標 2a²+a、y 座標 4a²+3(a=1 で g(x) の最小値 7 と一致を python で確認済み)"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択",
+      "計算省略"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表で全て一致。配点は解答PDFより。"
+     }
+    },
+    {
+     "id": "IA_2017_本試_D1_3_Q2",
+     "marks": [
+      "ナニ",
+      "ヌネ"
+     ],
+     "answers": {
+      "ナニ": "25",
+      "ヌネ": "12"
+     },
+     "points": 3,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2017年度 センター試験(旧課程)数学Ⅰ・数学A 本試験 第1問[3] ナニ〜ヌネ",
+      "unit": "IA.quadratic",
+      "related_units": [],
+      "prerequisites": [
+       "平方完成",
+       "a が実数全体を動くときの2次関数の最小"
+      ],
+      "formulas": [
+       "3a²+5a=3(a+5/6)²−25/12"
+      ],
+      "theorems": [
+       "なし(この小問は名前のついた定理を使わず、公式と計算で解く)"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "頂点の x 座標 3a²+5a を a の関数と見て平方完成: 3a²+5a=3(a²+(5/3)a)=3{(a+5/6)²−25/36}=3(a+5/6)²−25/12。a=−5/6 で最小値 −25/12(ナニ=25、ヌネ=12)。",
+      "efficient_solution": "最小値の公式 −b²/(4a)=−25/(4·3)=−25/12 で暗算。",
+      "alt_solutions": [
+       "微分は使わず頂点公式 a=−5/6 を代入: 3·25/36−25/6=25/12−50/12=−25/12。"
+      ],
+      "focus_points": [
+       "a が実数全体を動くことが前提(範囲制限なし)",
+       "ナニ/ヌネ が分数 −□/□ の形"
+      ],
+      "thought_process": "頂点の x 座標を a の2次式 3a²+5a と見る → a が実数全体なので平方完成か公式 −b²/4a で最小 → −25/12。",
+      "why_formula": "2次関数の最小は軸の公式が最速。実数全体なので範囲を考える必要がない。",
+      "formula_triggers": [
+       "『頂点の x 座標の最小値』→ a の2次式として平方完成"
+      ],
+      "guidance_intent": "Q1 で頂点が文字 a の式になったことを使い、2段階の最小(x 座標→y 座標)を区別させる。",
+      "use_previous": "Q1 の 3a²+5a(セソ)を使う。",
+      "skippable_calc": [
+       "平方完成の途中計算"
+      ],
+      "unnecessary_values": [
+       "頂点の y 座標"
+      ],
+      "choice_methods": [
+       "なし(数値を直接マークする形式で選択肢は使えない)"
+      ],
+      "time_tips": [
+       {
+        "tip": "−b²/(4a) の公式で一発",
+        "conditions": "a が実数全体を動くとき",
+        "exceptions": "a に範囲制限(a≧0 など)があるときは使えない",
+        "risk": "分母を 4·3 でなく 2·3 と誤る"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ヌネ",
+        "wrong": "06",
+        "thinking": "−25/6 と平方完成の 1/4 を忘れる"
+       },
+       {
+        "mark": "ナニ",
+        "wrong": "05",
+        "thinking": "(5/6)² の 25/36 に 3 を掛け忘れ"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "平方完成の係数処理ミス",
+        "category": "計算能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "なし(標準的な解き方で時間はほぼ最短)"
+      ],
+      "skills_needed": [
+       "IA-QF-S1"
+      ],
+      "recommended_time": {
+       "sec": 100,
+       "reason": "平方完成1分。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "2次式の最小(範囲なし)。",
+      "similar_patterns": [
+       "IA_2017_本試_D1_3_Q3"
+      ],
+      "diagnosis_method": "(A)『3a²+5a の最小値』(平方完成のみ)を出し、×なら計算能力。",
+      "mastery_check_ideas": [
+       "【初見】2a²+a の最小値。−1/8(a=−1/4)。答え: −1/8(python で検算済み)"
+      ]
+     },
+     "strategy_tags": [
+      "計算省略"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表で一致(最小値 −25/12)。配点は解答PDFより。"
+     }
+    },
+    {
+     "id": "IA_2017_本試_D1_3_Q3",
+     "marks": [
+      "ノ",
+      "ハ"
+     ],
+     "answers": {
+      "ノ": "1",
+      "ハ": "6"
+     },
+     "points": 3,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2017年度 センター試験(旧課程)数学Ⅰ・数学A 本試験 第1問[3] ノハ",
+      "unit": "IA.quadratic",
+      "related_units": [],
+      "prerequisites": [
+       "置き換え t=a² の範囲 t≧0",
+       "(3t+4)² の因数分解"
+      ],
+      "formulas": [
+       "9t²+24t+16=(3t+4)²"
+      ],
+      "theorems": [
+       "なし(この小問は名前のついた定理を使わず、公式と計算で解く)"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "頂点の y 座標 9a⁴+24a²+16 は t=a²(t≧0)で 9t²+24t+16=(3t+4)²。t≧0 で単調増加なので t=0 のとき最小値 16(ノハ=16)。頂点 t=−4/3 は範囲外。",
+      "efficient_solution": "(3t+4)² と見れば t≧0 で 3t+4≧4 なので最小は 16 と暗算。",
+      "alt_solutions": [
+       "t=0, 1 を代入して増加することを確認。"
+      ],
+      "focus_points": [
+       "『t=a² とおく』という誘導",
+       "a² は 0 以上"
+      ],
+      "thought_process": "a⁴ と a² だけの式 → t=a² とおいて2次関数 → 置き換えた t の範囲は t≧0 → 頂点が範囲外なら端 t=0 で最小。",
+      "why_formula": "置き換えをした後の変数の範囲を作らないと、頂点で最小と誤答する。",
+      "formula_triggers": [
+       "a の偶数次だけの式 → t=a² と置く",
+       "置き換えたら範囲を必ず書く"
+      ],
+      "guidance_intent": "Q1 で a³ を消して偶数次だけにした意図が回収される。範囲 t≧0 に気づく力を問う。",
+      "use_previous": "Q1 の 9a⁴+24a²+16 をそのまま使う。Q1 が崩れると連鎖。",
+      "skippable_calc": [
+       "頂点 t=−4/3 での値(0)の計算"
+      ],
+      "unnecessary_values": [
+       "t が負の場合"
+      ],
+      "choice_methods": [
+       "なし(数値を直接マークする形式で選択肢は使えない)"
+      ],
+      "time_tips": [
+       {
+        "tip": "(3t+4)² に気づいて t≧0 で最小16を暗算",
+        "conditions": "判別式0の完全平方式のとき",
+        "exceptions": "完全平方でないときは頂点と範囲の比較が必要",
+        "risk": "t≧0 を忘れて 0 と答える"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ノ",
+        "wrong": "0",
+        "thinking": "t の範囲を忘れ頂点 t=−4/3 の値 0 を最小とする"
+       },
+       {
+        "mark": "ハ",
+        "wrong": "9",
+        "thinking": "t=0 での 16 を 9 と書き違える"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "置き換え後の範囲(t≧0)の見落とし",
+        "category": "条件整理能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "なし(標準的な解き方で時間はほぼ最短)"
+      ],
+      "skills_needed": [
+       "IA-QF-S4",
+       "IA-QF-M3"
+      ],
+      "recommended_time": {
+       "sec": 120,
+       "reason": "t=a²≧0 の確認と 9t²+24t+16=(3t+4)² の観察で2分。"
+      },
+      "skip_criteria": "見切り不要。迷ったら t=0 を代入した 16 をマーク。",
+      "application": "a²=t の置き換え。範囲を作る。",
+      "similar_patterns": [
+       "IA_2017_本試_D1_3_Q2"
+      ],
+      "diagnosis_method": "(A)『9t²+24t+16 の頂点』と(B)『t≧0 での最小値』を別々に出す。A○B×→条件整理能力。",
+      "mastery_check_ideas": [
+       "【初見】4t²+12t+9(t=a²≧0)の最小。(2t+3)²、t=0 で 9。答え: 9(頂点 t=−3/2 は範囲外、python で確認済み)"
+      ]
+     },
+     "strategy_tags": [
+      "条件整理",
+      "計算省略"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表で一致(最小値 16)。配点は解答PDFより。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "IA_2017_本試_D2_1",
+   "no": 2,
+   "sub": "[1]",
+   "title": "図形と計量:余弦定理・正弦定理・面積",
+   "units": [
+    "IA.geometry_metric"
+   ],
+   "points": 15,
+   "recommended_time_sec": 420,
+   "structure": {
+    "dependencies": [
+     {
+      "from": "Q1",
+      "to": "Q2",
+      "kind": "値",
+      "note": "Q1 の sin∠BAC=(√6+√2)/4 を Q2 の面積公式に使う"
+     }
+    ],
+    "independent": [],
+    "solvable_without_prev": [
+     "Q1"
+    ],
+    "recovery": [
+     {
+      "at": "Q2",
+      "how": "Q1 のオまでが崩れても、面積比 △ABD:△ABC=AD:AC で AD=AC·(√2/6)/(√3/2) を直接出せる(△ABC=½·AB·BC·sin60°)"
+     }
+    ],
+    "high_value": [
+     "Q1"
+    ],
+    "low_efficiency": [],
+    "solve_order": [
+     "Q1",
+     "Q2"
+    ],
+    "chain_risk": "Q1 のウエオ(sin)を誤ると Q2 全体が連鎖して失点。Q1 のアイ(AC, R)は Q2 に使われないので連鎖しない。"
+   },
+   "questions": [
+    {
+     "id": "IA_2017_本試_D2_1_Q1",
+     "marks": [
+      "ア",
+      "イ",
+      "ウ",
+      "エ",
+      "オ"
+     ],
+     "answers": {
+      "ア": "6",
+      "イ": "2",
+      "ウ": "6(ウエは順不同)",
+      "エ": "2",
+      "オ": "4"
+     },
+     "points": 9,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2017年度 センター試験(旧課程)数学Ⅰ・数学A 本試験 第2問[1] ア〜オ",
+      "unit": "IA.geometry_metric",
+      "related_units": [
+       "IA.numbers_expr"
+      ],
+      "prerequisites": [
+       "余弦定理 b²=a²+c²−2ac cosB",
+       "正弦定理 a/sinA=2R",
+       "(√3+1)(√3−1)=2",
+       "√ の有理化"
+      ],
+      "formulas": [
+       "AC²=AB²+BC²−2AB·BC cos60°",
+       "AC/sin60°=2R",
+       "sin∠BAC=BC/(2R)"
+      ],
+      "theorems": [
+       "なし(この小問は名前のついた定理を使わず、公式と計算で解く)"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "AB=√3−1, BC=√3+1, ∠B=60°。AC²=(√3−1)²+(√3+1)²−2(√3−1)(√3+1)cos60°=(4−2√3)+(4+2√3)−2·2·(1/2)=8−2=6、AC=√6(ア=6)。正弦定理 2R=AC/sin60°=√6/(√3/2)=2√2 より R=√2(イ=2)。sin∠BAC=BC/(2R)=(√3+1)/(2√2)=(√6+√2)/4(ウ・エ=6・2、オ=4)。",
+      "efficient_solution": "AB²+BC²=2(3+1)=8、AB·BC=3−1=2 と和差の公式で先に計算。2R=2√2 から sin∠BAC=BC/(2R) と正弦定理を2度使い、角 A の大きさ(105°)は求めない。",
+      "alt_solutions": [
+       "△ABC の頂点 C から AB の延長に垂線を下ろして直角三角形で AC を出す(余弦定理より遅い)。"
+      ],
+      "focus_points": [
+       "AB=√3−1 と BC=√3+1 が共役で積が 2 になる",
+       "∠ABC=60°(余弦定理の cos60°=1/2)",
+       "求めるのが AC・外接円の半径・sin∠BAC の順(余弦→正弦→正弦)"
+      ],
+      "thought_process": "2辺 AB, BC とその間の角 B=60° が与えられ、残りの辺 AC を求める → 『2辺とその間の角』は余弦定理の合図。外接円の半径は『辺と対角の比』→ 正弦定理 AC/sinB=2R。sin∠BAC は『辺 BC と対角 A』なので BC/sinA=2R から sinA=BC/(2R)。AB·BC=(√3)²−1=2 を先に出す。",
+      "why_formula": "三角形の3辺を決めるには余弦定理、半径や角の sin は正弦定理。面積から出す方法(S=½AB·BC sinB と S=abc/4R)は半径まで一度に出せるが計算が重い。",
+      "formula_triggers": [
+       "2辺とその間の角 → 余弦定理",
+       "外接円の半径・辺と対角 → 正弦定理 a/sinA=2R",
+       "共役な数の積 (√3−1)(√3+1) → 2"
+      ],
+      "guidance_intent": "(1) で余弦→正弦と進め、sin∠BAC を後の(2)の面積で使わせるために2R を経由して sinA を作らせる。",
+      "use_previous": "大問の最初で前問はない。sin∠BAC=(√6+√2)/4 は Q2 の面積公式で使う。",
+      "skippable_calc": [
+       "∠BAC の大きさ(105°)の計算",
+       "AC=√6 の近似値"
+      ],
+      "unnecessary_values": [
+       "∠ACB の値"
+      ],
+      "choice_methods": [
+       "なし(数値を直接マークする形式で選択肢は使えない)"
+      ],
+      "time_tips": [
+       {
+        "tip": "AB²+BC² を 2(a²+b²) の和公式、AB·BC=2 を差の積で先取り",
+        "conditions": "辺が p±q の共役の形のとき",
+        "exceptions": "共役でないときは使えない",
+        "risk": "cos60° の 2 倍を落として 8−4=4 にする"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ア",
+        "wrong": "4",
+        "thinking": "余弦定理の −2ab cosC の 2 を落として AC²=8−2·… を 8−2=6 でなく 8−4=4 とする"
+       },
+       {
+        "mark": "イ",
+        "wrong": "8",
+        "thinking": "2R=2√2 を R=2√2 とする"
+       },
+       {
+        "mark": "オ",
+        "wrong": "2",
+        "thinking": "(√3+1)/(2√2) の有理化で分母を 2 とする"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "余弦定理の係数 2 の取り違え",
+        "category": "計算能力の不足"
+       },
+       {
+        "cause": "正弦定理の 2R と R の取り違え",
+        "category": "公式の暗記不足"
+       },
+       {
+        "cause": "有理化の分母の計算ミス",
+        "category": "計算能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "なし(標準的な解き方で時間はほぼ最短)"
+      ],
+      "skills_needed": [
+       "IA-TR-S1",
+       "IA-TR-S2",
+       "IA-TR-S3"
+      ],
+      "recommended_time": {
+       "sec": 270,
+       "reason": "余弦定理(積 AB·BC=2 の先取り)1.5分、正弦定理30秒、sinA の有理化1.5分。"
+      },
+      "skip_criteria": "飛ばさない(9点)。",
+      "application": "2辺とその間の角から外接円の半径・sin を出す三角形の問題全般。",
+      "similar_patterns": [
+       "IA_2017_本試_D2_1_Q2",
+       "IA_2025_本試(図形と計量)"
+      ],
+      "diagnosis_method": "(A)『AC を求めよ』(余弦定理のみ)と(B)『AC=√6, ∠B=60° のとき R』(正弦定理のみ)と(C)『sin∠BAC を R と BC から』を別々に出す。Aが×→計算能力、Bが×→公式の暗記不足(2R)、Cが×→公式選択能力。",
+      "mastery_check_ideas": [
+       "【初見】AB=2, BC=3, ∠B=60° のとき AC, R, sin∠BAC。AC=√7、R=√7/(2·√3/2)=√21/3、sinA=BC/(2R)=3√21/14。答え: √7, √21/3, 3√21/14(python で数値検算済み)"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択",
+      "計算省略"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表で全て一致(AC=√6, R=√2, sin∠BAC=(√6+√2)/4。ウエは順不同)。配点は解答PDFより。"
+     }
+    },
+    {
+     "id": "IA_2017_本試_D2_1_Q2",
+     "marks": [
+      "カ",
+      "キ",
+      "ク",
+      "ケ",
+      "コ",
+      "サ"
+     ],
+     "answers": {
+      "カ": "2",
+      "キ": "3",
+      "ク": "2",
+      "ケ": "3",
+      "コ": "2",
+      "サ": "3"
+     },
+     "points": 6,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2017年度 センター試験(旧課程)数学Ⅰ・数学A 本試験 第2問[1] カ〜サ",
+      "unit": "IA.geometry_metric",
+      "related_units": [
+       "IA.numbers_expr"
+      ],
+      "prerequisites": [
+       "三角形の面積 S=½AB·AD sin∠BAD",
+       "D が AC 上なので ∠BAD=∠BAC"
+      ],
+      "formulas": [
+       "△ABD=½·AB·AD·sin∠BAC=√2/6"
+      ],
+      "theorems": [
+       "なし(この小問は名前のついた定理を使わず、公式と計算で解く)"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "D は AC 上なので ∠BAD=∠BAC。△ABD=½·AB·AD·sin∠BAC=√2/6 より AB·AD=(√2/3)/sin∠BAC=(√2/3)·4/(√6+√2)=4√2/(3(√6+√2))=4/(3(√3+1))=4(√3−1)/(3·2)=2(√3−1)/3=(2√3−2)/3(カ=2、キ=3、ク=2、ケ=3)。AD=AB·AD/AB=(2(√3−1)/3)/(√3−1)=2/3(コ=2、サ=3)。",
+      "efficient_solution": "AB·AD を一塊(積)として扱う: 面積公式から積が出るので AB=√3−1 で割れば AD。√2 を約分すると 1/(√3+1)=(√3−1)/2 の有理化だけ。AD=2/3 が有理数になるのは AB の因子 (√3−1) が打ち消すから(検算)。",
+      "alt_solutions": [
+       "Dが AC を AD:DC に分ける比から面積比 △ABD:△ABC=AD:AC を使う。△ABC=½·AB·BC sin60°=√3/2, AD=AC·(√2/6)/(√3/2)=√6·√2/(3√3)=2/3 と出す(面積比で AD を一気に出せる)。"
+      ],
+      "focus_points": [
+       "『△ABD の面積が √2/6』",
+       "D が辺 AC 上(角 BAC が共通)",
+       "AB·AD を先に出して、次に AD(誘導の段階)",
+       "答えが分数(AD=2/3 と有理数)"
+      ],
+      "thought_process": "面積が与えられ、辺 AD を求める → 面積=½·(2辺)·sin(間の角)。△ABD の2辺は AB, AD で間の角は ∠BAD=∠BAC(D が AC 上)→ sin∠BAC は Q1 で出した値 → AB·AD の積が先に出る(穴の誘導)→ AB で割って AD。AB=√3−1 が約分される設計なので結果が有理数 2/3 になるはず、と検算。",
+      "why_formula": "面積公式 S=½bc sinA は、角 A が共通の2つの三角形(△ABD, △ABC)で使い回せる。AD を直接出すには面積比 △ABD/△ABC=AD/AC の方が速いが、誘導は積から。",
+      "formula_triggers": [
+       "面積が与えられた三角形 → ½·2辺·sin(間の角)",
+       "D が辺上 → 角は元の三角形と共通",
+       "穴が AB·AD を先に聞く → 積を一塊で扱う"
+      ],
+      "guidance_intent": "Q1 で sin∠BAC を求めさせたのは、この小問の面積公式で使うため。積→辺の2段階で、計算を分割して取り易くしている。",
+      "use_previous": "Q1 の sin∠BAC=(√6+√2)/4 を使う。Q1 のウ・エ・オが誤ると AB·AD が全て崩れる(連鎖失点)。",
+      "skippable_calc": [
+       "有理化の途中の√ の約分は暗算",
+       "AD を求めた後 AC 上にあるかの確認(AD=2/3<√6)"
+      ],
+      "unnecessary_values": [
+       "DC の長さ",
+       "△BCD の面積"
+      ],
+      "choice_methods": [
+       "なし(数値を直接マークする形式で選択肢は使えない)"
+      ],
+      "time_tips": [
+       {
+        "tip": "面積比 △ABD:△ABC=AD:AC で AD を直接出す",
+        "conditions": "△ABD と △ABC が頂点 B を共有し底辺が AC 上のとき",
+        "exceptions": "D が辺上にないときは使えない",
+        "risk": "面積 △ABC を計算する手間が余分になる(sin60° の再利用)"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "カ",
+        "wrong": "1",
+        "thinking": "面積公式の ½ を忘れ AB·AD=(√2/6)/sin∠BAC として 1 を含む形になる"
+       },
+       {
+        "mark": "コ",
+        "wrong": "1",
+        "thinking": "AD=AB·AD/AB の割り算で AB=√3−1 の約分を誤り別の値にする"
+       },
+       {
+        "mark": "キ",
+        "wrong": "6",
+        "thinking": "有理化の分母を 6 としてしまう"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "面積公式の係数 ½ の落とし",
+        "category": "公式の暗記不足"
+       },
+       {
+        "cause": "有理化の計算ミス",
+        "category": "計算能力の不足"
+       },
+       {
+        "cause": "前問の sin∠BAC を使わず別の角で面積を立てる",
+        "category": "前問の利用不足"
+       }
+      ],
+      "inefficient_correct": [
+       "なし(標準的な解き方で時間はほぼ最短)"
+      ],
+      "skills_needed": [
+       "IA-TR-S3",
+       "IA-NL-S2"
+      ],
+      "recommended_time": {
+       "sec": 240,
+       "reason": "面積公式の立式1分、sin の有理化2分、AD の約分1分。"
+      },
+      "skip_criteria": "飛ばさない。ただしカキクケで有理化が重いと感じたら、AD=2/3 を面積比で先に出し、積は AD×AB で逆算できる。",
+      "application": "面積が与えられた三角形の辺・点の位置を求める問題。面積比・共通角。",
+      "similar_patterns": [
+       "IA_2017_本試_D2_1_Q1"
+      ],
+      "diagnosis_method": "(A)『△ABD の面積を AB, AD, sin∠BAC で表せ』(立式のみ)と(B)『4√2/(3(√6+√2)) を簡単に』(有理化のみ)を別々に出す。Aが×→立式能力、Bが×→計算能力。",
+      "mastery_check_ideas": [
+       "【初見】AB=2, BC=3, ∠B=60° の △ABC(sinA=3√21/14)で、D を AC 上にとり △ABD の面積が √3 となる AD。△ABC=3√3/2 より AD/AC=√3/(3√3/2)=2/3、AC=√7 なので AD=2√7/3。答え: 2√7/3(½·AB·AD·sinA=√3 から AB·AD=2√3/sinA を出して AB=2 で割っても同じ。python で数値検算済み)"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択",
+      "条件整理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表で全て一致(AB·AD=(2√3−2)/3, AD=2/3)。配点は解答PDFより。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "IA_2017_本試_D2_2",
+   "no": 2,
+   "sub": "[2]",
+   "title": "データの分析:散布図・変量変換・ヒストグラムと箱ひげ図",
+   "units": [
+    "IA.data"
+   ],
+   "points": 15,
+   "recommended_time_sec": 540,
+   "structure": {
+    "dependencies": [],
+    "independent": [
+     "Q1",
+     "Q2",
+     "Q3"
+    ],
+    "solvable_without_prev": [
+     "Q1",
+     "Q2",
+     "Q3"
+    ],
+    "recovery": [],
+    "high_value": [
+     "Q2"
+    ],
+    "low_efficiency": [
+     "Q1(反例探しが時間を食う)"
+    ],
+    "solve_order": [
+     "Q2",
+     "Q1",
+     "Q3"
+    ],
+    "chain_risk": "3つの小問は資料が別で独立。連鎖失点はない。Q1 は図の読み取りで時間を失いやすい。"
+   },
+   "questions": [
+    {
+     "id": "IA_2017_本試_D2_2_Q1",
+     "marks": [
+      "シ",
+      "ス",
+      "セ"
+     ],
+     "answers": {
+      "シ": "1",
+      "ス": "4",
+      "セ": "6(順不同)"
+     },
+     "points": 6,
+     "accuracy_rate": null,
+     "ocr_uncertain": true,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2017年度 センター試験(旧課程)数学Ⅰ・数学A 本試験 第2問[2] シ〜セ",
+      "unit": "IA.data",
+      "related_units": [],
+      "prerequisites": [
+       "散布図の相関の向きと強さ",
+       "『最大・最小・すべて』を含む主張は反例1点で偽"
+      ],
+      "formulas": [],
+      "theorems": [
+       "なし(定理は使わず図の読み取りで解く)"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "図1の散布図から3つ選ぶ。⓪『X と V の相関は X と Y の相関より強い』は散布図の点の散らばり方から誤り。①『X と Y には正の相関』は右上がりで正。②『V 最大のジャンプは X も最大』、③『V 最大は Y も最大』、⑤『X が 80 以上はすべて V が 93 以上』は図で反例の点がある。④『Y が最小のジャンプは X が最小ではない』、⑥『Y が55以上かつ V が94以上のジャンプはない』は図で成り立つ。よって 1, 4, 6。",
+      "efficient_solution": "①の全体傾向を最初に確定し、残りは『最大・最小・すべて・ない』の断定表現を端の点で確認する(1点の反例で切る)。",
+      "alt_solutions": [
+       "補助線(Y=55, V=94 の水平・垂直線)を引いて領域に点が入るかで⑥を判定。"
+      ],
+      "focus_points": [
+       "『最大』『最小』『すべて』『ジャンプはない』と断定する主張",
+       "図1に3つの散布図(X–V, X–Y など)がある",
+       "『3つ選べ』(選択数が決まっている)"
+      ],
+      "thought_process": "散布図から正しい主張を選ぶ → 傾向の主張(正の相関)は全体の形、断定の主張(最大・すべて・ない)は端の点・領域で確認 → 断定は反例1点で偽、成り立つなら全ての点を確認するが、図の端だけを見れば足りる。『3つ』と決まっているので ①④⑥ が揃えば確定。",
+      "why_formula": "散布図の読み取りは計算ではなく目視。傾向は相関、断定は反例探しで時間を短縮できる。",
+      "formula_triggers": [
+       "『最大』『すべて』『ない』→ 反例1点",
+       "『相関』→ 点の分布の向き・直線への集まり具合"
+      ],
+      "guidance_intent": "(2)の変量変換の前に、散布図の読み方を確認する小問。細かい数値ではなく図の読みを問う。",
+      "use_previous": "大問内の最初。Q2 とは独立。",
+      "skippable_calc": [
+       "相関係数の数値計算(不要)"
+      ],
+      "unnecessary_values": [
+       "各点の正確な座標"
+      ],
+      "choice_methods": [
+       "なし(数値を直接マークする形式で選択肢は使えない)"
+      ],
+      "time_tips": [
+       {
+        "tip": "断定表現は端の点の反例で即断",
+        "conditions": "主張に『最大』『最小』『すべて』『ない』が含まれるとき",
+        "exceptions": "傾向だけの主張(相関が強い)には使えない",
+        "risk": "図の端の点を見落として真と判断する"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ス",
+        "wrong": "2",
+        "thinking": "『V が最大なら X も最大』と全体傾向から真と判断して②を選ぶ"
+       },
+       {
+        "mark": "シ",
+        "wrong": "0",
+        "thinking": "X–V の相関が X–Y より強いと見た目で判断する"
+       },
+       {
+        "mark": "セ",
+        "wrong": "5",
+        "thinking": "『X が 80 以上はすべて V が 93 以上』を図の端を見ずに真とする"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "散布図の個別の点の読み落とし",
+        "category": "問題文の読解不足"
+       },
+       {
+        "cause": "傾向と断定の区別がない",
+        "category": "条件整理能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "なし(標準的な解き方で時間はほぼ最短)"
+      ],
+      "skills_needed": [
+       "IA-DA-S15",
+       "IA-DA-M7",
+       "IA-X7"
+      ],
+      "recommended_time": {
+       "sec": 240,
+       "reason": "選択肢7つを散布図で各30秒。反例の点を探す。"
+      },
+      "skip_criteria": "見切りの目安: 3つ目が決まらなければ2つ確定(①と一つ)で仮マークして次へ。",
+      "application": "散布図・ヒストグラムの主張の真偽問題。",
+      "similar_patterns": [
+       "IA_2017_本試_D2_2_Q2"
+      ],
+      "diagnosis_method": "(A)『①〜⑥ のうち断定表現を含むものを選べ』(読解)と(B)『その主張に反例の点があるか』(図の読み)を別々に出す。Aが×→問題文の読解不足、Bが×→図形的思考力の不足。",
+      "mastery_check_ideas": [
+       "【初見】5点 (X,Y)=(1,5),(2,4),(3,6),(4,8),(5,7) の散布図で『Y が最大のジャンプは X も最大』は正しいか。Y 最大は (4,8)、X 最大は 5 なので偽(反例1点)。答え: 偽(python で最大点を確認済み)"
+      ]
+     },
+     "strategy_tags": [
+      "選択肢活用",
+      "見切り"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表で一致(1・4・6、順不同)。散布図・選択肢の内容は問題PDFのOCRが崩れており、解答表・選択肢から再構成(OCR不確実)。配点は解答PDFより。"
+     }
+    },
+    {
+     "id": "IA_2017_本試_D2_2_Q2",
+     "marks": [
+      "ソ",
+      "タ",
+      "チ"
+     ],
+     "answers": {
+      "ソ": "4",
+      "タ": "3",
+      "チ": "2"
+     },
+     "points": 6,
+     "accuracy_rate": null,
+     "ocr_uncertain": true,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2017年度 センター試験(旧課程)数学Ⅰ・数学A 本試験 第2問[2] ソ〜チ",
+      "unit": "IA.data",
+      "related_units": [],
+      "prerequisites": [
+       "X=aD+b のとき 分散は a² 倍、共分散は a 倍(Y は変換なし)、相関係数は a>0 で不変"
+      ],
+      "formulas": [
+       "V(aD+b)=a²V(D)",
+       "Cov(aD+b, Y)=a Cov(D,Y)",
+       "r は a>0 で不変"
+      ],
+      "theorems": [
+       "なし(この小問は名前のついた定理を使わず、公式と計算で解く)"
+      ],
+      "difficulty": "A基本",
+      "standard_solution": "X=1.80×(D−125.0)+60.0=1.80D−165.0。a=1.80, b=−165.0。X の分散は a²=1.80²=3.24 倍(ソ=④)。X と Y の共分散は D と Y の共分散の a=1.80 倍(タ=③)。相関係数は a>0 なので変わらず 1 倍(チ=②)。",
+      "efficient_solution": "定数項(−125.0, +60.0)は全て無視し、係数 1.80 だけを見る。分散は2乗、共分散は1乗、相関係数は1(符号だけ)。",
+      "alt_solutions": [
+       "具体的に D=0,1,2 などの小さなデータで確かめる。"
+      ],
+      "focus_points": [
+       "X=1.80×(D−125.0)+60.0 という1次式",
+       "Y は変換されない(共分散の倍率は a だけ)",
+       "相関係数は正の倍率では不変"
+      ],
+      "thought_process": "X=aD+b の1次変換 → 平行移動(b)は散らばりに無関係、倍率 a だけが効く → 分散 a²、共分散 a(Y は不変なので Y 側の倍率 1)、相関係数 a/|a|=+1。−125.0, 60.0 は即無視。",
+      "why_formula": "定義式に戻って計算するより、変換の公式を覚えて係数だけを見る方が1問10秒。",
+      "formula_triggers": [
+       "1次変換 aD+b → 分散 a²、共分散 a、相関係数不変(a>0)",
+       "定数を足し引きする部分は散らばりに無関係"
+      ],
+      "guidance_intent": "散布図(Q1)とは別の知識(変量変換)を分けて問う。係数だけを見る習慣をつける。",
+      "use_previous": "Q1 とは独立。",
+      "skippable_calc": [
+       "分散の具体的な値",
+       "−125.0 の影響"
+      ],
+      "unnecessary_values": [
+       "平均の変換(今回は問われない)"
+      ],
+      "choice_methods": [
+       "なし(数値を直接マークする形式で選択肢は使えない)"
+      ],
+      "time_tips": [
+       {
+        "tip": "定数項を無視して倍率の1乗・2乗だけを答える",
+        "conditions": "1次変換のとき",
+        "exceptions": "変換が非線形(D²など)のとき使えない",
+        "risk": "分散を a 倍(3.24 でなく 1.80)と誤答"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ソ",
+        "wrong": "3",
+        "thinking": "分散を 1.80 倍とする(2乗を忘れる)"
+       },
+       {
+        "mark": "タ",
+        "wrong": "4",
+        "thinking": "共分散を 3.24 倍とする(Y も変換したと誤解)"
+       },
+       {
+        "mark": "チ",
+        "wrong": "3",
+        "thinking": "相関係数も 1.80 倍とする"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "分散が a² 倍であることの暗記不足",
+        "category": "公式の暗記不足"
+       },
+       {
+        "cause": "共分散で一方だけ変換されることの理解不足",
+        "category": "公式の意味の理解不足"
+       }
+      ],
+      "inefficient_correct": [
+       "なし(標準的な解き方で時間はほぼ最短)"
+      ],
+      "skills_needed": [
+       "IA-DA-S2",
+       "IA-DA-M2",
+       "IA-DA-M14"
+      ],
+      "recommended_time": {
+       "sec": 100,
+       "reason": "変量変換の公式を3回適用するだけ。1分半。"
+      },
+      "skip_criteria": "飛ばさない。30秒で取れる。",
+      "application": "変量変換の問題全般(温度の換算、点数の標準化)。",
+      "similar_patterns": [
+       "IA_2017_本試_D2_2_Q1"
+      ],
+      "diagnosis_method": "(A)『X=2D+3 のとき V(X), 標準偏差』と(B)『共分散と相関係数の変換』を別々に出す。Aが×→公式の暗記不足、Bが×→公式の意味の理解不足。",
+      "mastery_check_ideas": [
+       "【初見】X=−2.0(D−100)+50 のとき X の分散は D の何倍、X と Y の共分散、相関係数は D と Y の何倍か。答え: 4倍、−2倍、−1倍(符号反転)(numpy で乱数データで検算済み)"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択",
+      "計算省略"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表で一致(分散 3.24 倍=④、共分散 1.80 倍=③、相関係数 1 倍=②)。選択肢の対応は正解表より。配点は解答PDFより。"
+     }
+    },
+    {
+     "id": "IA_2017_本試_D2_2_Q3",
+     "marks": [
+      "ツ",
+      "テ"
+     ],
+     "answers": {
+      "ツ": "0",
+      "テ": "1"
+     },
+     "points": 3,
+     "accuracy_rate": null,
+     "ocr_uncertain": true,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2017年度 センター試験(旧課程)数学Ⅰ・数学A 本試験 第2問[2] ツ・テ",
+      "unit": "IA.data",
+      "related_units": [],
+      "prerequisites": [
+       "ヒストグラムから最小・最大・四分位が入る階級を読む",
+       "箱ひげ図の最小値・四分位・中央値・最大値"
+      ],
+      "formulas": [],
+      "theorems": [
+       "なし(定理は使わず図の読み取りで解く)"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "1回目の最小値は 108.0。ヒストグラムの最も小さい階級が 108.0 を含む A(階級の左端が 105〜110)。箱ひげ図は左端(最小値)が 108.0 付近にある a。よって1回目は A–a(ツ=⓪)。図3(2回分の箱ひげ図)から中央値は1回目の方が大きい(テ=①)。",
+      "efficient_solution": "最小値という1つの具体値だけでヒストグラムと箱ひげ図を同時に特定する。最大値・四分位は検算に回す。",
+      "alt_solutions": [
+       "29 人なので中央値は大きさ順で 15 番目。ヒストグラムの累積度数で中央値が入る階級を確認し、箱ひげ図の中央線と照合。"
+      ],
+      "focus_points": [
+       "『1回目の最小値は 108.0』という具体的な数値",
+       "ヒストグラム A, B と箱ひげ図 a, b の対応",
+       "29 人(中央値=15 番目)"
+      ],
+      "thought_process": "ヒストグラムと箱ひげ図を対応させる → 一致の手がかりは具体値(最小値108.0)→ 最小の階級に 108.0 が入るヒストグラム、左端が 108.0 の箱ひげ図 → A–a。テは図3から中央値・四分位範囲・最大・最小を1つずつ比較し、選択肢のうち図で確実に言えるものを選ぶ。",
+      "why_formula": "ヒストグラムから箱ひげ図の数値は階級幅の誤差があるので、確実に読める最小値・最大値から対応させる。",
+      "formula_triggers": [
+       "具体値(最小値)が与えられている → 対応づけの鍵",
+       "29 人 → 中央値は15番目、四分位は8番目・22番目付近"
+      ],
+      "guidance_intent": "Q1・Q2 とは別の資料(ヒストグラムと箱ひげ図)の対応力。誘導は最小値108.0 で特定させる。",
+      "use_previous": "Q1・Q2 とは独立。",
+      "skippable_calc": [
+       "平均の計算",
+       "度数の厳密な数え"
+      ],
+      "unnecessary_values": [
+       "2回目の最小値"
+      ],
+      "choice_methods": [
+       "なし(数値を直接マークする形式で選択肢は使えない)"
+      ],
+      "time_tips": [
+       {
+        "tip": "最小値→最小階級で対応を即決",
+        "conditions": "最小値が与えられているとき",
+        "exceptions": "最小値が階級の境界に近く2つの階級にまたがるとき",
+        "risk": "最大値だけで判断し誤る"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ツ",
+        "wrong": "1",
+        "thinking": "A–b を選ぶ(最大値だけで対応させる)"
+       },
+       {
+        "mark": "テ",
+        "wrong": "0",
+        "thinking": "四分位範囲が1回目が大きいと図の箱の長さを誤読"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "最小値108.0 を使わず別の統計量で対応させる",
+        "category": "条件整理能力の不足"
+       },
+       {
+        "cause": "箱ひげ図の読み誤り",
+        "category": "問題文の読解不足"
+       }
+      ],
+      "inefficient_correct": [
+       "なし(標準的な解き方で時間はほぼ最短)"
+      ],
+      "skills_needed": [
+       "IA-DA-S15",
+       "IA-DA-S1"
+      ],
+      "recommended_time": {
+       "sec": 150,
+       "reason": "最小値108.0 から階級を特定1分、箱ひげ図の比較1分。"
+      },
+      "skip_criteria": "見切りの目安: 迷ったら次の大問へ(3点)。",
+      "application": "ヒストグラムと箱ひげ図の対応問題。",
+      "similar_patterns": [
+       "IA_2017_本試_D2_2_Q1"
+      ],
+      "diagnosis_method": "(A)『ヒストグラムから最小値の入る階級を答えよ』(読み取りのみ)と(B)『箱ひげ図の各値を読め』(読み取りのみ)を別々に出す。",
+      "mastery_check_ideas": [
+       "【初見】データ数 31 のヒストグラム(階級の度数 3, 6, 9, 8, 5)で中央値(16番目)の入る階級。累積度数 3, 9, 18, … で 16 番目は 3 つ目の階級。答え: 3 つ目の階級(python で累積を検算済み)"
+      ]
+     },
+     "strategy_tags": [
+      "選択肢活用",
+      "条件整理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表で一致(ツ=⓪ A–a、テ=①)。ヒストグラム・箱ひげ図の細部は再構成(OCR不確実)。配点は解答PDFより。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "IA_2017_本試_D3",
+   "no": 3,
+   "sub": null,
+   "title": "場合の数と確率:くじ引きと条件付き確率",
+   "units": [
+    "IA.probability"
+   ],
+   "points": 20,
+   "recommended_time_sec": 720,
+   "structure": {
+    "dependencies": [
+     {
+      "from": "Q1",
+      "to": "Q3",
+      "kind": "値",
+      "note": "(1)の P(E₁)=5/6 が(3)の分母"
+     },
+     {
+      "from": "Q2",
+      "to": "Q3",
+      "kind": "値",
+      "note": "(2)の P(E)=1/2 が(3)の分子"
+     },
+     {
+      "from": "Q2",
+      "to": "Q4",
+      "kind": "発想",
+      "note": "同じ選択肢群の『だけ』の使い分け"
+     },
+     {
+      "from": "Q3",
+      "to": "Q5",
+      "kind": "値",
+      "note": "(3)の p₁ と(4)の確率から(5)を判定"
+     }
+    ],
+    "independent": [
+     "Q1"
+    ],
+    "solvable_without_prev": [
+     "Q1",
+     "Q2",
+     "Q4のス〜タ(対称性で)"
+    ],
+    "recovery": [
+     {
+      "at": "Q5",
+      "how": "Q3 が崩れても分子 P(E)=1/2、分母 5/6 を自分で再計算すれば p₁=p₂=p₃ は出せる"
+     }
+    ],
+    "high_value": [
+     "Q2",
+     "Q4"
+    ],
+    "low_efficiency": [
+     "Q5(直感で時間を使うな)"
+    ],
+    "solve_order": [
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4",
+     "Q5"
+    ],
+    "chain_risk": "Q1・Q2 が Q3(条件付き確率)の前提で、Q2 を誤ると Q3・Q5 まで連鎖する。Q4 のコサシは Q2 の選択肢の読みを引きずるが、ス〜タは対称性で独立に取れる。"
+   },
+   "questions": [
+    {
+     "id": "IA_2017_本試_D3_Q1",
+     "marks": [
+      "ア",
+      "イ"
+     ],
+     "answers": {
+      "ア": "5",
+      "イ": "6"
+     },
+     "points": 2,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2017年度 センター試験(旧課程)数学Ⅰ・数学A 本試験 第3問(1) アイ",
+      "unit": "IA.probability",
+      "related_units": [],
+      "prerequisites": [
+       "余事象の確率 P(Ē)=1−P(E)",
+       "戻さない確率の積"
+      ],
+      "formulas": [
+       "P(E₁)=1−P(A, B ともはずれ)"
+      ],
+      "theorems": [
+       "なし(この小問は名前のついた定理を使わず、公式と計算で解く)"
+      ],
+      "difficulty": "A基本",
+      "standard_solution": "E₁(A, B の少なくとも一方があたり)の余事象は『A, B ともはずれ』。A がはずれる確率 2/4、続いて B がはずれる確率 1/3 より (2/4)(1/3)=1/6。P(E₁)=1−1/6=5/6(ア=5、イ=6)。",
+      "efficient_solution": "『少なくとも一方』は余事象で一発。はずれ2本のうち2本とも A, B に入る確率=1/C(4,2)=1/6 と組合せでも暗算できる。",
+      "alt_solutions": [
+       "4本から2本を選ぶ組合せ C(4,2)=6 通りのうち、はずれ2本を選ぶのが1通りなので余事象 1/6。"
+      ],
+      "focus_points": [
+       "『少なくとも一方』",
+       "『戻さずに』",
+       "あたり2本・はずれ2本の4本"
+      ],
+      "thought_process": "『少なくとも一方があたり』→ 直接数えると3通り(あたりはずれ、はずれあたり、あたりあたり)で面倒 → 余事象『A, B ともはずれ』1通りを引く。戻さない→ 2回目は残り3本。",
+      "why_formula": "『少なくとも』の確率は余事象が最短。直接3通りを足すのは計算が3倍。",
+      "formula_triggers": [
+       "『少なくとも』→ 余事象",
+       "『戻さない』→ 分母が 4,3,2 と減る"
+      ],
+      "guidance_intent": "(2)以降の事象 E, E₁, E₂, E₃ を扱うための基本。余事象の確認。",
+      "use_previous": "大問の最初。P(E₁)=5/6 は (3) の条件付き確率の分母に使う。",
+      "skippable_calc": [
+       "あたりあたりなどの個別の確率"
+      ],
+      "unnecessary_values": [
+       "C が引く確率"
+      ],
+      "choice_methods": [
+       "なし(数値を直接マークする形式で選択肢は使えない)"
+      ],
+      "time_tips": [
+       {
+        "tip": "余事象で一発",
+        "conditions": "『少なくとも』『1つ以上』の問題",
+        "exceptions": "直接数える方が早いとき(少ない場合の数)",
+        "risk": "余事象と元の事象を取り違える"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ア",
+        "wrong": "3",
+        "thinking": "戻す場合の確率と混同して (1/2)²=1/4 から 3/4 とする"
+       },
+       {
+        "mark": "ア",
+        "wrong": "1",
+        "thinking": "余事象 1/6 をそのまま答える(1−を忘れる)"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "『戻さない』の条件の見落とし",
+        "category": "問題文の読解不足"
+       },
+       {
+        "cause": "余事象を引き忘れる",
+        "category": "公式の暗記不足"
+       }
+      ],
+      "inefficient_correct": [
+       "なし(標準的な解き方で時間はほぼ最短)"
+      ],
+      "skills_needed": [
+       "IA-PR-S1",
+       "IA-PR-M4"
+      ],
+      "recommended_time": {
+       "sec": 60,
+       "reason": "余事象で2行。1分。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "『少なくとも』全般。",
+      "similar_patterns": [
+       "IA_2017_本試_D3_Q2"
+      ],
+      "diagnosis_method": "(A)『A, B ともはずれの確率』(積のみ)と(B)『少なくとも一方の言い換え』を別々に出す。Aが×→計算能力、Bが×→公式選択能力。",
+      "mastery_check_ideas": [
+       "【初見】あたり3本・はずれ2本の5本から A, B が順に引く。少なくとも一方があたりの確率。余事象 (2/5)(1/4)=1/10 より 9/10。答え: 9/10(itertools で全列挙検算済み)"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択",
+      "計算省略"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表で一致(5/6)。配点は解答PDFより。"
+     }
+    },
+    {
+     "id": "IA_2017_本試_D3_Q2",
+     "marks": [
+      "ウ",
+      "エ",
+      "オ",
+      "カ",
+      "キ"
+     ],
+     "answers": {
+      "ウ": "1",
+      "エ": "3",
+      "オ": "5(順不同)",
+      "カ": "1",
+      "キ": "2"
+     },
+     "points": 5,
+     "accuracy_rate": null,
+     "ocr_uncertain": true,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2017年度 センター試験(旧課程)数学Ⅰ・数学A 本試験 第3問(2) ウ〜キ",
+      "unit": "IA.probability",
+      "related_units": [],
+      "prerequisites": [
+       "排反事象の和",
+       "『だけ』と『が』の区別"
+      ],
+      "formulas": [
+       "P(E)=Σ P(排反事象)"
+      ],
+      "theorems": [
+       "なし(この小問は名前のついた定理を使わず、公式と計算で解く)"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "A, B, C で2本のあたりを引くとは、3人のうち『ちょうど1人だけがはずれ』。排反な3事象は『A だけがはずれ』(①)・『B だけがはずれ』(③)・『C だけがはずれ』(⑤)。各確率は順番によらず (2/4)(2/3)(1/2)=1/6、和は 1/2(カ=1、キ=2)。",
+      "efficient_solution": "『A がはずれ』のように『だけ』のない事象は B, C 側の状況で重なる(排反でない)ので除く。『だけ』の3つが排反の和という原則に絞り、各確率は対称性で 1/6 と暗算。",
+      "alt_solutions": [
+       "あたり2本の入る位置を C(3,2)=3 通りとして、それぞれ (2/4)(1/3)(1/2)·… 順列で計算。"
+      ],
+      "focus_points": [
+       "選択肢が『A がはずれ』と『A だけがはずれ』の2系統",
+       "排反(同時に起こらない)",
+       "あたり2本は3人のうち2人が引く"
+      ],
+      "thought_process": "『A, B, C で2本のあたりを引く』= 3人のうちはずれが1人 → どの1人がはずれか3通り → 『だけ』が付いた事象は互いに排反。『A がはずれ』のように『だけ』のない事象は、B・C がはずれる場合(あたりが1本以下)も含むので E に含まれない場合が混じり、使えない。確率は1通り (2/4)(2/3)(1/2)=1/6。",
+      "why_formula": "排反に分ける方が確率の加法定理を使えて明快。選択肢の『だけ』の有無が排反性を決める。",
+      "formula_triggers": [
+       "『ちょうど1』→ 『だけ』",
+       "選択肢が『だけ』あり・なしで並ぶ → 排反性に注意"
+      ],
+      "guidance_intent": "(3)(4)(5) で同じ選択肢群を使い回すので、ここで『だけ』の意味をつかませる。",
+      "use_previous": "(1) とは独立の事象 E を作る。",
+      "skippable_calc": [
+       "各3事象の確率を別々に計算する必要はない(対称性で全て 1/6)"
+      ],
+      "unnecessary_values": [
+       "D のくじ(4本目)"
+      ],
+      "choice_methods": [
+       "⓪〜⑤ の6択のうち『だけ』が付く ①③⑤ が排反になる、という選択肢の構造を使う"
+      ],
+      "time_tips": [
+       {
+        "tip": "対称性で3事象の確率を 1/6 で一括",
+        "conditions": "くじ引きの公平性が使えるとき",
+        "exceptions": "順序が影響する問題には使えない",
+        "risk": "『が』と『だけ』を取り違えて ⓪②④ を選ぶ"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ウ",
+        "wrong": "0",
+        "thinking": "『A がはずれ』と『A だけがはずれ』を取り違えて ⓪ を選ぶ"
+       },
+       {
+        "mark": "カ",
+        "wrong": "1",
+        "thinking": "確率の和を 1/6×3 でなく 1/6 だけにして 1/6 とし キ=6"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "『だけ』の有無の見落とし",
+        "category": "条件整理能力の不足"
+       },
+       {
+        "cause": "排反の意味の理解不足",
+        "category": "公式の意味の理解不足"
+       }
+      ],
+      "inefficient_correct": [
+       "なし(標準的な解き方で時間はほぼ最短)"
+      ],
+      "skills_needed": [
+       "IA-PR-S4"
+      ],
+      "recommended_time": {
+       "sec": 180,
+       "reason": "E の言い換え1分、確率の計算1分、検算1分。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "くじ引き・順列の排反分解。",
+      "similar_patterns": [
+       "IA_2017_本試_D3_Q4"
+      ],
+      "diagnosis_method": "(A)『ちょうど1人がはずれる確率』(計算のみ)と(B)『A がはずれ と A だけがはずれ の違い』(読解のみ)を別々に出す。",
+      "mastery_check_ideas": [
+       "【初見】あたり3本・はずれ2本の5本を A, B, C が順に引く。3人で2本のあたりを引く確率。C(3,2)C(2,1)/C(5,3)=6/10=3/5。答え: 3/5(itertools で全列挙検算済み)"
+      ]
+     },
+     "strategy_tags": [
+      "条件整理",
+      "公式選択"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表で一致(ウエオ=①③⑤ 順不同、確率 1/2)。選択肢の対応は問題文OCRより再構成(OCR不確実)。配点は解答PDFより。"
+     }
+    },
+    {
+     "id": "IA_2017_本試_D3_Q3",
+     "marks": [
+      "ク",
+      "ケ"
+     ],
+     "answers": {
+      "ク": "3",
+      "ケ": "5"
+     },
+     "points": 2,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2017年度 センター試験(旧課程)数学Ⅰ・数学A 本試験 第3問(3) クケ",
+      "unit": "IA.probability",
+      "related_units": [],
+      "prerequisites": [
+       "条件付き確率 P_A(B)=P(A∩B)/P(A)",
+       "E⊂E₁ なら E∩E₁=E"
+      ],
+      "formulas": [
+       "P_{E₁}(E)=P(E)/P(E₁)"
+      ],
+      "theorems": [
+       "なし(この小問は名前のついた定理を使わず、公式と計算で解く)"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "E(3人で2本あたり)が起これば A, B 両方がはずれるはずがない(はずれは1本だけ)ので E⊂E₁。よって P(E∩E₁)=P(E)=1/2。P_{E₁}(E)=P(E)/P(E₁)=(1/2)/(5/6)=3/5(ク=3、ケ=5)。",
+      "efficient_solution": "E⊂E₁ を一言で確認して分子を P(E) とし、(1/2)÷(5/6)=3/5。",
+      "alt_solutions": [
+       "E₁ の6通り(あたりの位置)を数えて、その中の E が占める割合を数える。"
+      ],
+      "focus_points": [
+       "『E₁ が起こったときの E の条件付き確率』",
+       "E と E₁ の包含関係"
+      ],
+      "thought_process": "条件付き確率は P(A∩B)/P(A)。E∩E₁ は E が E₁ に含まれるなら E そのもの → P(E)=1/2、P(E₁)=5/6(前問)→ 3/5。積 P(E)P(E₁) にしない(独立でない)。",
+      "why_formula": "条件付き確率の定義式のみ。独立ではないので掛け算は不可。",
+      "formula_triggers": [
+       "『〜が起こったとき』→ 条件付き確率",
+       "事象の包含 → 共通部分は小さい方"
+      ],
+      "guidance_intent": "(1)(2) で作った P(E₁), P(E) をここで合わせて使う。",
+      "use_previous": "(1) の 5/6 と (2) の 1/2 を使う。(1)(2)が崩れると連鎖。",
+      "skippable_calc": [
+       "E∩E₁ を別に数える"
+      ],
+      "unnecessary_values": [
+       "E₂, E₃"
+      ],
+      "choice_methods": [
+       "なし(数値を直接マークする形式で選択肢は使えない)"
+      ],
+      "time_tips": [
+       {
+        "tip": "E⊂E₁ なら分子は P(E)",
+        "conditions": "事象が包含関係にあるとき",
+        "exceptions": "包含でない場合は E∩E₁ を別に計算",
+        "risk": "P(E)P(E₁) と積にする"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ク",
+        "wrong": "5",
+        "thinking": "P(E)P(E₁)=5/12 と積にする(5/12 でク=5, ケ=12 は入らず混乱)"
+       },
+       {
+        "mark": "ケ",
+        "wrong": "6",
+        "thinking": "分母に P(E₁)=5/6 の 6 を入れる"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "条件付き確率と独立の混同",
+        "category": "公式の意味の理解不足"
+       },
+       {
+        "cause": "前問の値の利用不足",
+        "category": "前問の利用不足"
+       }
+      ],
+      "inefficient_correct": [
+       "なし(標準的な解き方で時間はほぼ最短)"
+      ],
+      "skills_needed": [
+       "IA-PR-M2"
+      ],
+      "recommended_time": {
+       "sec": 90,
+       "reason": "E⊂E₁ の確認30秒、割り算30秒。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "条件付き確率で包含関係を使う。",
+      "similar_patterns": [
+       "IA_2017_本試_D3_Q5"
+      ],
+      "diagnosis_method": "(A)『E⊂E₁ か』(包含判定)と(B)『P(E)/P(E₁)』(計算)を別々に出す。",
+      "mastery_check_ideas": [
+       "【初見】あたり3・はずれ2の5本を A,B,C が引く。E₁:A,B の少なくとも一方あたり、E:3人で2本あたり。P_{E₁}(E)=(3/5)/(9/10)=2/3。答え: 2/3(itertools で検算済み)"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択",
+      "誘導利用"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表で一致(3/5)。配点は解答PDFより。"
+     }
+    },
+    {
+     "id": "IA_2017_本試_D3_Q4",
+     "marks": [
+      "コ",
+      "サ",
+      "シ",
+      "ス",
+      "セ",
+      "ソ",
+      "タ"
+     ],
+     "answers": {
+      "コ": "0",
+      "サ": "3",
+      "シ": "5(コサシ順不同)",
+      "ス": "5",
+      "セ": "6",
+      "ソ": "5",
+      "タ": "6"
+     },
+     "points": 7,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2017年度 センター試験(旧課程)数学Ⅰ・数学A 本試験 第3問(4) コ〜タ",
+      "unit": "IA.probability",
+      "related_units": [],
+      "prerequisites": [
+       "排反な事象への分解",
+       "くじ引きの公平性"
+      ],
+      "formulas": [
+       "E₂=(A がはずれ)+(A があたりで B だけがはずれ)+(A があたりで C だけがはずれ)"
+      ],
+      "theorems": [
+       "なし(この小問は名前のついた定理を使わず、公式と計算で解く)"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "E₂(B, C の少なくとも一方があたり)を排反に分解。『A がはずれ』(⓪)の場合、残り3本はあたり2・はずれ1なので B, C の少なくとも一方は必ずあたり → 必ず E₂。『A があたり』の場合は B だけがはずれ(③)、C だけがはずれ(⑤)のとき B, C のもう一方があたりで E₂ に含まれる。⓪③⑤(コ・サ・シ)。確率 1/2+1/6+1/6=5/6(ス=5、セ=6)。E₃ も対称性で 5/6(ソ=5、タ=6)。",
+      "efficient_solution": "E₂, E₃ の確率は(1)の E₁ と同じ形で、くじ引きの公平性(誰が何番目に引いても確率は同じ)から全て 5/6。分解(コサシ)は先に確率だけマークして後で戻ってもよい。",
+      "alt_solutions": [
+       "余事象『B, C ともはずれ』=はずれ2本が B, C に入る=1/6 で 1−1/6=5/6。"
+      ],
+      "focus_points": [
+       "(2)と同じ選択肢群 ⓪〜⑤",
+       "『A がはずれ』と『A だけがはずれ』の使い分け",
+       "『B, C の少なくとも一方』"
+      ],
+      "thought_process": "E₂ の排反分解 → A の状態で分ける。A がはずれなら B, C の少なくとも一方は必ずあたり(はずれが残り1本だけ)→『A がはずれ』(だけなし)で全部入る。A があたりのとき B だけ/C だけがはずれが E₂ を構成。(2)と同じ選択肢群なので、『だけ』の有無を逆に使う点が差。",
+      "why_formula": "余事象の確率を使えば 5/6 は一発だが、問われているのは排反な3事象への分解なので、場合分けは A の結果で行う。",
+      "formula_triggers": [
+       "同じ選択肢群が使い回されている → (2)と違う答えになる点を探す",
+       "対称性でマークだけ取る"
+      ],
+      "guidance_intent": "(2)の ①③⑤ の方向に引っ張って誤答させる設計。『A がはずれ』のときだけ事情が違うことに気づかせる。",
+      "use_previous": "(2)の選択肢群の使い方を踏まえる。(1)の 5/6 が確率の見通しに使える。",
+      "skippable_calc": [
+       "各事象の確率の個別計算(対称性で 5/6)"
+      ],
+      "unnecessary_values": [
+       "C=あたりの確率"
+      ],
+      "choice_methods": [
+       "ス・セ・ソ・タは対称性で 5/6 と分かるので、コサシに迷っても確率だけ先に取れる(選択肢と独立)"
+      ],
+      "time_tips": [
+       {
+        "tip": "E₂, E₃ の確率を対称性で 5/6 とする",
+        "conditions": "くじ引き(戻さない)で、誰が何番目に引いても確率が同じとき",
+        "exceptions": "重みが違う(あたりの本数が違う)事象には使えない",
+        "risk": "対称性でなく直接計算して時間を失う"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "コ",
+        "wrong": "1",
+        "thinking": "(2)と同じ ①③⑤ を選ぶ(A がはずれの場合の独立な扱いを考えない)"
+       },
+       {
+        "mark": "ス",
+        "wrong": "1",
+        "thinking": "確率を 1/2 だけにして 1/2 とする"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "誘導の読み違い(前小問の選択肢をそのまま使う)",
+        "category": "誘導への対応力不足"
+       },
+       {
+        "cause": "排反分解の網羅ミス",
+        "category": "場合分け能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "なし(標準的な解き方で時間はほぼ最短)"
+      ],
+      "skills_needed": [
+       "IA-PR-S1",
+       "IA-PR-S4"
+      ],
+      "recommended_time": {
+       "sec": 240,
+       "reason": "E₂ の分解2分、確率30秒、E₃ は対称性で30秒。"
+      },
+      "skip_criteria": "コサシで1分以上迷ったら、ス〜タを対称性で先に取る。",
+      "application": "余事象・対称性を使った確率。",
+      "similar_patterns": [
+       "IA_2017_本試_D3_Q2"
+      ],
+      "diagnosis_method": "(A)『B, C の少なくとも一方があたりの確率』(計算のみ)と(B)『それを排反に分けよ』(分解のみ)を別々に出す。Aが○B×→条件整理能力・場合分け能力。",
+      "mastery_check_ideas": [
+       "【初見】あたり3・はずれ2の5本。B, C の少なくとも一方があたりの確率。余事象(2/5)(1/4)=1/10 → 9/10。答え: 9/10(itertools で検算済み)"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択",
+      "計算省略",
+      "条件整理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表で一致(E₂=⓪③⑤ 確率 5/6、E₃ の確率 5/6)。配点は解答PDFより。"
+     }
+    },
+    {
+     "id": "IA_2017_本試_D3_Q5",
+     "marks": [
+      "チ"
+     ],
+     "answers": {
+      "チ": "6(p₁=p₂=p₃)"
+     },
+     "points": 4,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2017年度 センター試験(旧課程)数学Ⅰ・数学A 本試験 第3問(5) チ",
+      "unit": "IA.probability",
+      "related_units": [],
+      "prerequisites": [
+       "条件付き確率",
+       "E⊂Eᵢ の確認"
+      ],
+      "formulas": [
+       "pᵢ=P(E)/P(Eᵢ)"
+      ],
+      "theorems": [
+       "なし(この小問は名前のついた定理を使わず、公式と計算で解く)"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "E(3人で2本あたり)は E₁, E₂, E₃ のいずれにも含まれ、P(E₁)=P(E₂)=P(E₃)=5/6。したがって p₁=p₂=p₃=(1/2)/(5/6)=3/5(チ=⑥)。",
+      "efficient_solution": "包含関係と P(Eᵢ) の等しさから、計算せず p₁=p₂=p₃ と結論する。",
+      "alt_solutions": [
+       "3つとも具体的に (1/2)/(5/6) を計算して3/5。"
+      ],
+      "focus_points": [
+       "p₁, p₂, p₃ の大小関係を問う",
+       "P(E₁)=P(E₂)=P(E₃)"
+      ],
+      "thought_process": "3つの条件付き確率の比較 → 分子は全て P(E)(E⊂Eᵢ)、分母は全て 5/6 → 等しい。『先に引く人の情報が多いから大きい』という直感は誤り。",
+      "why_formula": "定義式に戻れば分子・分母が同じなので計算不要。",
+      "formula_triggers": [
+       "大小関係を問う → 分子・分母を並べて比べる"
+      ],
+      "guidance_intent": "直感(先に引く人が有利)を捨てて定義に戻らせる設計。",
+      "use_previous": "(3)の p₁=3/5、(4)の P(E₂)=P(E₃)=5/6 を使う。",
+      "skippable_calc": [
+       "p₂, p₃ の具体値"
+      ],
+      "unnecessary_values": [
+       "E₂, E₃ の分解"
+      ],
+      "choice_methods": [
+       "選択肢は大小関係(⓪〜⑥)。p₁=p₂=p₃ は⑥ と1つに決まる"
+      ],
+      "time_tips": [
+       {
+        "tip": "定義式の分子分母を比べて結論",
+        "conditions": "分子・分母が全て等しいと分かるとき",
+        "exceptions": "分母が違うと大小比較が必要",
+        "risk": "直感で大小を決める"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "チ",
+        "wrong": "0",
+        "thinking": "p₁>p₂>p₃ と直感で答える"
+       },
+       {
+        "mark": "チ",
+        "wrong": "2",
+        "thinking": "p₁<p₂ と逆に答える"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "直感に頼って計算しない",
+        "category": "公式の意味の理解不足"
+       },
+       {
+        "cause": "前問の利用不足",
+        "category": "前問の利用不足"
+       }
+      ],
+      "inefficient_correct": [
+       "なし(標準的な解き方で時間はほぼ最短)"
+      ],
+      "skills_needed": [
+       "IA-PR-S4"
+      ],
+      "recommended_time": {
+       "sec": 60,
+       "reason": "E⊂E₁,E₂,E₃ と P(Eᵢ)=5/6 で一瞬。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "条件付き確率の大小比較。",
+      "similar_patterns": [
+       "IA_2017_本試_D3_Q3"
+      ],
+      "diagnosis_method": "(A)『p₂ を計算せよ』(計算のみ)と(B)『大小関係を計算せずに述べよ』(推論のみ)を別々に出す。",
+      "mastery_check_ideas": [
+       "【初見】あたり3・はずれ2の5本で、E: 3人で2本あたり。p₁=P_{E₁}(E)、p₂=P_{E₂}(E) の大小。P(E₁)=9/10, P(E₂)=9/10 より p₁=p₂=2/3。答え: p₁=p₂=2/3(itertools で検算済み)"
+      ]
+     },
+     "strategy_tags": [
+      "見切り",
+      "公式選択"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表で一致(チ=⑥)。配点は解答PDFより。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "IA_2017_本試_D4",
+   "no": 4,
+   "sub": null,
+   "title": "整数の性質:倍数の判定法・約数の個数・2進法の末尾の0(旧課程のみ)",
+   "units": [
+    "IA.integers"
+   ],
+   "points": 20,
+   "recommended_time_sec": 720,
+   "questions": [
+    {
+     "id": "IA_2017_本試_D4_Q1",
+     "marks": [
+      "ア",
+      "イ"
+     ],
+     "answers": {
+      "ア": "2",
+      "イ": "6(順不同)"
+     },
+     "points": 2,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": true,
+     "a": {},
+     "strategy_tags": [],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "旧課程のみの内容(整数の性質)のため30項目の分析は行わない(ユーザー決定 2026-12-02)。解答照合表で全マーク一致。"
+     }
+    },
+    {
+     "id": "IA_2017_本試_D4_Q2",
+     "marks": [
+      "ウ",
+      "エ",
+      "オ",
+      "カ",
+      "キ",
+      "ク",
+      "ケ",
+      "コサ"
+     ],
+     "answers": {
+      "ウ": "3",
+      "エ": "0",
+      "オ": "6",
+      "カ": "9",
+      "キ": "6",
+      "ク": "0",
+      "ケ": "6",
+      "コサ": "14"
+     },
+     "points": 9,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": true,
+     "a": {},
+     "strategy_tags": [],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "旧課程のみの内容(整数の性質)のため30項目の分析は行わない(ユーザー決定 2026-12-02)。解答照合表で全マーク一致。"
+     }
+    },
+    {
+     "id": "IA_2017_本試_D4_Q3",
+     "marks": [
+      "シス",
+      "セソ",
+      "タ",
+      "チツ"
+     ],
+     "answers": {
+      "シス": "24",
+      "セソ": "16",
+      "タ": "8",
+      "チツ": "24"
+     },
+     "points": 9,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": true,
+     "a": {},
+     "strategy_tags": [],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "旧課程のみの内容(整数の性質)のため30項目の分析は行わない(ユーザー決定 2026-12-02)。解答照合表で全マーク一致。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "IA_2017_本試_D5",
+   "no": 5,
+   "sub": null,
+   "title": "図形の性質:方べきの定理・メネラウスの定理・内接円",
+   "units": [
+    "IA.plane_geometry",
+    "IA.geometry_metric"
+   ],
+   "points": 20,
+   "recommended_time_sec": 720,
+   "structure": {
+    "dependencies": [
+     {
+      "from": "Q1",
+      "to": "Q2",
+      "kind": "値",
+      "note": "Q1 の CE=7/2 から BE=9/2 を作りメネラウスに使う"
+     },
+     {
+      "from": "Q3",
+      "to": "Q4",
+      "kind": "値",
+      "note": "Q3 の ∠B=60° を S と ∠IBC=30° に使う"
+     }
+    ],
+    "independent": [
+     "Q3",
+     "Q4"
+    ],
+    "solvable_without_prev": [
+     "Q3",
+     "Q4"
+    ],
+    "recovery": [
+     {
+      "at": "Q2",
+      "how": "Q1 が崩れても方べきを自分でやり直せば CE は再計算できる(1分)"
+     }
+    ],
+    "high_value": [
+     "Q1",
+     "Q4"
+    ],
+    "low_efficiency": [
+     "Q2(メネラウス+延長上の判定)"
+    ],
+    "solve_order": [
+     "Q1",
+     "Q3",
+     "Q4",
+     "Q2"
+    ],
+    "chain_risk": "(1)(Q1→Q2)と(2)(Q3→Q4)は独立。(1) 内では Q1 の CE を誤ると Q2 が連鎖失点。(2) 内では Q3 の 60° を誤ると Q4 が連鎖する。選択問題なので(2)だけ先に取る戦略も有効。"
+   },
+   "questions": [
+    {
+     "id": "IA_2017_本試_D5_Q1",
+     "marks": [
+      "アイ",
+      "ウ",
+      "エ"
+     ],
+     "answers": {
+      "アイ": "28",
+      "ウ": "7",
+      "エ": "2"
+     },
+     "points": 6,
+     "accuracy_rate": null,
+     "ocr_uncertain": true,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2017年度 センター試験(旧課程)数学Ⅰ・数学A 本試験 第5問(1) アイ〜エ(方べき)",
+      "unit": "IA.plane_geometry",
+      "related_units": [],
+      "prerequisites": [
+       "方べきの定理: 点 C から2本の割線 CB·CE=CD·CA",
+       "AD=3 のとき CD=AC−AD=4"
+      ],
+      "formulas": [
+       "CB·CE=CD·CA"
+      ],
+      "theorems": [
+       "なし(この小問は名前のついた定理を使わず、公式と計算で解く)"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "C は円の外側の点で、C から2本の割線 C-B-E(直線 BC)と C-D-A(直線 CA)が引ける。方べきの定理より BC·CE=CD·CA。CD=AC−AD=7−3=4、CA=7 なので BC·CE=4·7=28(アイ=28)。BC=8 より CE=28/8=7/2(ウ=7、エ=2)。",
+      "efficient_solution": "外の点 C から円に引いた2本の直線が見えたら、すぐ『線分の積=線分の積』を書く。CD は AC−AD の引き算で 4、CA は 7 のまま使う(AD ではなく CD と CA の2つが方べきの2辺)。",
+      "alt_solutions": [
+       "△CDE と △CBA の相似(∠CDE=∠CBA)から CD/CB=CE/CA でも同じ式になる(方べきの定理の証明そのもの)。"
+      ],
+      "focus_points": [
+       "『△ABD の外接円と直線 BC の B 以外の交点 E』(円と直線の交点→割線)",
+       "C が円の外にあること",
+       "BC·CE の積を先に聞いている"
+      ],
+      "thought_process": "円と直線 BC の交点 E を求めたい → 点 C から円に2本の割線(CB-E と CD-A)がある → 方べきの定理 CB·CE=CD·CA。CD は AD=3 から AC−3=4。どの2線分の積が等しいかは『C から出る2本』で決める。BC·CE の積を先に聞かれているのが方べきのヒント。",
+      "why_formula": "円と直線の交点の長さは、相似でも出るが方べきの定理が1行。三平方や余弦定理では円の情報が使えない。",
+      "formula_triggers": [
+       "円と直線の交点の長さ、点が円の外 → 方べきの定理",
+       "『外接円』と『直線との交点』が並ぶ → 割線"
+      ],
+      "guidance_intent": "BC·CE の値を先に出させて CE を求めさせる、方べきの定理の定型誘導。続くメネラウスで DE と AB の交点 F の比を出す準備。",
+      "use_previous": "大問の最初。CE=7/2 は次の Q2 のメネラウスで BE=BC−CE=9/2 に使う。",
+      "skippable_calc": [
+       "相似による証明"
+      ],
+      "unnecessary_values": [
+       "△ABD の外接円の半径"
+      ],
+      "choice_methods": [
+       "なし(数値を直接マークする形式で選択肢は使えない)"
+      ],
+      "time_tips": [
+       {
+        "tip": "積 BC·CE=CD·CA の4線分だけを先に整理",
+        "conditions": "C から2本の割線が見えるとき",
+        "exceptions": "C が円の内部にあるときは内分の形(線分の積は AP·PB=CP·PD)で別の式になる",
+        "risk": "CD と AD を取り違える"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "アイ",
+        "wrong": "21",
+        "thinking": "CD を AD=3 と取り違え 3·7=21"
+       },
+       {
+        "mark": "ウ",
+        "wrong": "9",
+        "thinking": "CE と BE=9/2 を取り違える"
+       },
+       {
+        "mark": "アイ",
+        "wrong": "24",
+        "thinking": "BC·CE を BC·BE と誤る"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "方べきの定理で線分の選び方を誤る(AD と CD の取り違え)",
+        "category": "公式選択能力の不足"
+       },
+       {
+        "cause": "図の読み違い(CE と BE)",
+        "category": "図形的思考力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "なし(標準的な解き方で時間はほぼ最短)"
+      ],
+      "skills_needed": [
+       "IA-GE-S1",
+       "IA-GE-M1"
+      ],
+      "recommended_time": {
+       "sec": 150,
+       "reason": "方べきの定理の立式1分、CE の割り算30秒、検算(CE<BC)30秒。"
+      },
+      "skip_criteria": "飛ばさない(6点)。",
+      "application": "円と直線の交点・方べきの定理。",
+      "similar_patterns": [
+       "IA_2017_本試_D5_Q2"
+      ],
+      "diagnosis_method": "(A)『方べきの定理の式を書け』(立式のみ)と(B)『CD=AC−AD の計算』(線分の長さのみ)を別々に出す。Aが×→公式の暗記不足、Bが×→図形的思考力の不足。",
+      "mastery_check_ideas": [
+       "【初見】AB=5, BC=8, AC=7 で AC 上に AD=5 となる D、△ABD の外接円と直線 BC の交点 E。CD=2、BC·CE=2·7=14、CE=14/8=7/4。答え: BC·CE=14, CE=7/4(座標計算で検算済み)"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択",
+      "図形的処理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表で一致(BC·CE=28, CE=7/2)。点Dと外接円の設定は問題文OCRより再構成。配点は解答PDFより。"
+     }
+    },
+    {
+     "id": "IA_2017_本試_D5_Q2",
+     "marks": [
+      "オカ",
+      "キ",
+      "クケ",
+      "コ"
+     ],
+     "answers": {
+      "オカ": "12",
+      "キ": "7",
+      "クケ": "21",
+      "コ": "5"
+     },
+     "points": 6,
+     "accuracy_rate": null,
+     "ocr_uncertain": true,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2017年度 センター試験(旧課程)数学Ⅰ・数学A 本試験 第5問(1) オカ〜コ(メネラウス)",
+      "unit": "IA.plane_geometry",
+      "related_units": [],
+      "prerequisites": [
+       "メネラウスの定理(△ABC と直線 DEF)",
+       "F が線分 AB の延長上にあること"
+      ],
+      "formulas": [
+       "(AF/FB)(BE/EC)(CD/DA)=1"
+      ],
+      "theorems": [
+       "なし(この小問は名前のついた定理を使わず、公式と計算で解く)"
+      ],
+      "difficulty": "C難",
+      "standard_solution": "△ABC と直線 DEF(D は AC 上、E は BC 上、F は直線 AB 上)にメネラウスの定理を使う: (AF/FB)·(BE/EC)·(CD/DA)=1。BE=BC−CE=8−7/2=9/2、EC=7/2、CD=4、DA=3 より (AF/FB)·(9/7)·(4/3)=1 → AF/FB=7/12、BF/AF=12/7(オカ=12、キ=7)。F は A の外側(直線 AB の A 側の延長)にあるので BF=AF+AB=AF+3。12AF=7(AF+3) → 5AF=21 → AF=21/5(クケ=21、コ=5)。",
+      "efficient_solution": "メネラウスは『頂点→分点→頂点』と三角形を一周する形で比を並べる: A→F→B、B→E→C、C→D→A。F が線分外かは『DE を延長したとき AB の A 側か B 側か』で判断し、BF=AF+AB と置く。",
+      "alt_solutions": [
+       "座標を置いて直線 DE と AB の交点を計算する方法(メネラウスより遅い)。"
+      ],
+      "focus_points": [
+       "『直線 AB と直線 DE の交点を F』(三角形 ABC を1本の直線が横切る形)",
+       "BF/AF の比を聞く",
+       "F が線分上でなく延長上"
+      ],
+      "thought_process": "△ABC に直線 DE が引かれ、AB との交点が F → 三角形を1本の直線が横切る形 → メネラウスの定理。比 BE/EC は Q1 の CE から、CD/DA は D の取り方から。比 AF/FB が出たら、F が内分か外分かを図で確認 → 12/7>1 なので BF>AF で F は A の外側。BF=AF+3 で AF の方程式。",
+      "why_formula": "1本の直線が三角形の3辺(の延長)と交わるときはメネラウス、3頂点から出る線が1点で交わるときはチェバ。ここは直線なのでメネラウス。",
+      "formula_triggers": [
+       "三角形と、辺の延長を含む3点で交わる1本の直線 → メネラウス",
+       "比が 1 より大きく出る → 外分の疑い",
+       "『延長上の交点』→ BF=AF+AB と置く"
+      ],
+      "guidance_intent": "Q1 の CE から BE を出させ、比のメネラウスへ。F の位置判断を要求して、図の読みを試す。",
+      "use_previous": "Q1 の CE=7/2 を BE, EC に使う。Q1 が崩れると全て連鎖する。",
+      "skippable_calc": [
+       "F の座標",
+       "△AFD の計算"
+      ],
+      "unnecessary_values": [
+       "DF の長さ"
+      ],
+      "choice_methods": [
+       "なし(数値を直接マークする形式で選択肢は使えない)"
+      ],
+      "time_tips": [
+       {
+        "tip": "メネラウスは1周の形で比を機械的に並べる",
+        "conditions": "三角形と直線の交点が明確なとき",
+        "exceptions": "交点が内分か外分かで AF, FB の和差が変わる点",
+        "risk": "F を線分 AB 上と決めつけて BF=3−AF とする"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "オカ",
+        "wrong": "07",
+        "thinking": "AF/FB=7/12 の分子分母を逆にして答える(BF/AF=7/12 としてしまう)"
+       },
+       {
+        "mark": "クケ",
+        "wrong": "21(コ=19)",
+        "thinking": "F を線分上として BF=3−AF とし 21/19 を得る"
+       },
+       {
+        "mark": "コ",
+        "wrong": "7",
+        "thinking": "比の取り方を誤り AF=36/5 などになる"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "メネラウスの比の順序の取り違え",
+        "category": "公式選択能力の不足"
+       },
+       {
+        "cause": "F の位置(延長上)の判断ミス",
+        "category": "図形的思考力の不足"
+       },
+       {
+        "cause": "分数の方程式の計算ミス",
+        "category": "計算能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "なし(標準的な解き方で時間はほぼ最短)"
+      ],
+      "skills_needed": [
+       "IA-GE-S2",
+       "IA-GE-M2",
+       "IA-GE-M3"
+      ],
+      "recommended_time": {
+       "sec": 240,
+       "reason": "メネラウスの立式2分、F の位置(A の外側)の判定1分、AF の方程式1分。"
+      },
+      "skip_criteria": "時間がなければ飛ばす(難しめ)。Q3 以降(内接円)は独立なので先に取る。",
+      "application": "メネラウスの定理で交点の比を出し、外分の長さに変える問題。",
+      "similar_patterns": [
+       "IA_2017_本試_D5_Q1"
+      ],
+      "diagnosis_method": "(A)『メネラウスの式を書け』(立式のみ)と(B)『AF/FB=7/12 のとき F は内分か外分か、AF の長さ』(位置判断)を別々に出す。Aが×→公式の暗記不足、Bが×→図形的思考力の不足。",
+      "mastery_check_ideas": [
+       "【初見】AB=5, BC=8, AC=7、AD=5 の D(CD=2)、CE=7/4(BE=25/4)のとき AF/FB。(AF/FB)(25/4)/(7/4)(2/5)=1 → AF/FB=7/10、F は A の外側、BF=AF+5 → AF=35/3。答え: AF=35/3(座標計算で交点を検算済み)"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択",
+      "図形的処理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表で一致(BF/AF=12/7, AF=21/5)。直線 AB と DE の交点 F の設定は再構成(OCR不確実)。配点は解答PDFより。"
+     }
+    },
+    {
+     "id": "IA_2017_本試_D5_Q3",
+     "marks": [
+      "サ",
+      "シ"
+     ],
+     "answers": {
+      "サシ": "60"
+     },
+     "points": 2,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2017年度 センター試験(旧課程)数学Ⅰ・数学A 本試験 第5問(2) サシ",
+      "unit": "IA.geometry_metric",
+      "related_units": [],
+      "prerequisites": [
+       "余弦定理 cosB=(a²+c²−b²)/(2ac)"
+      ],
+      "formulas": [
+       "cosB=(AB²+BC²−AC²)/(2·AB·BC)"
+      ],
+      "theorems": [
+       "なし(この小問は名前のついた定理を使わず、公式と計算で解く)"
+      ],
+      "difficulty": "A基本",
+      "standard_solution": "cos∠ABC=(AB²+BC²−AC²)/(2·AB·BC)=(9+64−49)/(2·3·8)=24/48=1/2、∠ABC=60°(サシ=60)。",
+      "efficient_solution": "3辺3,8,7 の組は余弦定理で cos が 1/2 になる定番。暗算でも 9+64−49=24。",
+      "alt_solutions": [
+       "60°を仮定して AC²=9+64−24=49 と逆算して確認。"
+      ],
+      "focus_points": [
+       "3辺が与えられている(AB=3, BC=8, AC=7)",
+       "『∠ABC』を聞く"
+      ],
+      "thought_process": "3辺から角 → 余弦定理。B の両側が AB, BC、対辺が AC。",
+      "why_formula": "3辺から角を出せるのは余弦定理のみ。",
+      "formula_triggers": [
+       "3辺が与えられ角を聞かれる → 余弦定理"
+      ],
+      "guidance_intent": "(2) は(1)と独立。∠B=60° を後の BI の計算(∠IBC=30°)に使う。",
+      "use_previous": "(1)とは独立。",
+      "skippable_calc": [
+       "sin の計算"
+      ],
+      "unnecessary_values": [
+       "∠A, ∠C"
+      ],
+      "choice_methods": [
+       "なし(数値を直接マークする形式で選択肢は使えない)"
+      ],
+      "time_tips": [
+       {
+        "tip": "特別な辺の組(3,8,7)は cos=1/2 と覚える",
+        "conditions": "辺の組が余弦定理で 1/2 になる有名な組のとき",
+        "exceptions": "他の組では使えない",
+        "risk": "対辺を取り違える"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "サシ",
+        "wrong": "30",
+        "thinking": "cosB=√3/2 と取り違える"
+       },
+       {
+        "mark": "サシ",
+        "wrong": "120",
+        "thinking": "余弦定理の符号ミスで cos=−1/2"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "余弦定理の分子の符号・対辺の取り違え",
+        "category": "公式の暗記不足"
+       }
+      ],
+      "inefficient_correct": [
+       "なし(標準的な解き方で時間はほぼ最短)"
+      ],
+      "skills_needed": [
+       "IA-TR-S1"
+      ],
+      "recommended_time": {
+       "sec": 60,
+       "reason": "余弦定理で1分。"
+      },
+      "skip_criteria": "(1)で詰まったら先に取る。",
+      "application": "3辺から角を求める。",
+      "similar_patterns": [
+       "IA_2017_本試_D5_Q4"
+      ],
+      "diagnosis_method": "(A)『3,8,7 の三角形の cos』のみを出す。",
+      "mastery_check_ideas": [
+       "【初見】AB=5, BC=8, AC=7 の ∠ABC。cosB=(25+64−49)/80=1/2、60°。答え: 60°(python で検算済み)"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択",
+      "計算省略"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表で一致(60°)。配点は解答PDFより。"
+     }
+    },
+    {
+     "id": "IA_2017_本試_D5_Q4",
+     "marks": [
+      "スセソ",
+      "タチツ"
+     ],
+     "answers": {
+      "スセソ": "2√3/3",
+      "タチツ": "4√3/3"
+     },
+     "points": 6,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2017年度 センター試験(旧課程)数学Ⅰ・数学A 本試験 第5問(2) スセソ〜タチツ",
+      "unit": "IA.plane_geometry",
+      "related_units": [
+       "IA.geometry_metric"
+      ],
+      "prerequisites": [
+       "S=½ac sinB",
+       "r=S/s(s は半周)",
+       "接線の長さ=s−対辺",
+       "内心は角の二等分線上"
+      ],
+      "formulas": [
+       "S=rs",
+       "BI=(s−AC)/cos∠IBC"
+      ],
+      "theorems": [
+       "なし(この小問は名前のついた定理を使わず、公式と計算で解く)"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "S=½·AB·BC·sin60°=½·3·8·(√3/2)=6√3、s=(3+8+7)/2=9。r=S/s=6√3/9=2√3/3(スセソ)。内接円と BC の接点 T を考えると BT=s−AC=9−7=2、∠IBC=∠B/2=30°。BI=BT/cos30°=2/(√3/2)=4/√3=4√3/3(タチツ)。",
+      "efficient_solution": "S=rs で r は即座に出る。BI は r と ∠IBC=30° を使い BI=r/sin30°=2r=4√3/3 とも出せる(r の結果を使うと検算になる)。",
+      "alt_solutions": [
+       "BI=r/sin(B/2)=(2√3/3)/(1/2)=4√3/3。"
+      ],
+      "focus_points": [
+       "内接円の半径と内心 I までの距離",
+       "∠B=60° を使う(Q3)",
+       "s=9(半周)"
+      ],
+      "thought_process": "内接円の半径 → 面積 S と半周 s で r=S/s。S は ½·AB·BC·sin60°(サシ の 60° をそのまま使える)。BI → 内心は ∠B の二等分線上、接点から BI を見ると ∠IBC=30° の直角三角形 → BI=r/sin30° か BT/cos30°。",
+      "why_formula": "r を求める公式 S=rs が最短。BI は接線の長さ s−AC と 30° の組み合わせ。",
+      "formula_triggers": [
+       "内接円・半径 → S=rs",
+       "内心までの距離 → 角の二等分線と直角三角形"
+      ],
+      "guidance_intent": "Q3 で ∠B=60° を出させたのは、S の sin60° と ∠IBC=30° を使うため。",
+      "use_previous": "Q3 の ∠B=60° を使う。Q3 が崩れると連鎖。",
+      "skippable_calc": [
+       "内心の座標",
+       "他の接点"
+      ],
+      "unnecessary_values": [
+       "外接円の半径"
+      ],
+      "choice_methods": [
+       "なし(数値を直接マークする形式で選択肢は使えない)"
+      ],
+      "time_tips": [
+       {
+        "tip": "BI=2r(∠IBC=30° のとき)",
+        "conditions": "∠B=60° で内心 I から辺への垂線を考えるとき",
+        "exceptions": "∠B が 60° でないと使えない",
+        "risk": "半周 s を周の長さ 18 として r=√3/3 とする"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "スセソ",
+        "wrong": "√3/3",
+        "thinking": "s を周の長さ 18 にして r=S/18=√3/3"
+       },
+       {
+        "mark": "タチツ",
+        "wrong": "√3",
+        "thinking": "BI=r/sin60° として √3·… とする"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "S=rs の s が半周であることの暗記不足",
+        "category": "公式の暗記不足"
+       },
+       {
+        "cause": "∠IBC が ∠B の半分であることの見落とし",
+        "category": "図形的思考力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "なし(標準的な解き方で時間はほぼ最短)"
+      ],
+      "skills_needed": [
+       "IA-TR-S4",
+       "IA-GE-S4"
+      ],
+      "recommended_time": {
+       "sec": 180,
+       "reason": "面積と r=S/s に1.5分、BI(接線の長さ+30°)に1.5分。"
+      },
+      "skip_criteria": "(1)を飛ばしても取れる。",
+      "application": "三角形の内接円。",
+      "similar_patterns": [
+       "IA_2017_本試_D5_Q3"
+      ],
+      "diagnosis_method": "(A)『S=6√3, s=9 のとき r』(公式適用のみ)と(B)『∠B=60° のとき BI と r の関係』(内心の位置のみ)を別々に出す。",
+      "mastery_check_ideas": [
+       "【初見】AB=5, BC=8, AC=7 の内接円の半径と BI。S=10√3, s=10, r=√3, BT=s−AC=3, BI=3/cos30°=2√3。答え: r=√3, BI=2√3(python で検算済み)"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択",
+      "図形的処理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表で一致(r=2√3/3, BI=4√3/3)。配点は解答PDFより。"
+     }
+    }
+   ]
+  }
+ ]
+}
