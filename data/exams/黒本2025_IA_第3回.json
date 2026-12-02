@@ -1,0 +1,3652 @@
+{
+ "schema_version": 1,
+ "exam_id": "黒本2025_IA_第3回",
+ "source": {
+  "type": "kuro",
+  "year": 2025,
+  "subject": "IA",
+  "session": "第3回",
+  "curriculum": "新",
+  "duplicate_of": null,
+  "drive_file_ids": [
+   "1OPYWThZ0VrclthbEH5s1FEMD5ME682gi"
+  ],
+  "average_score": null,
+  "average_score_note": "不明(黒本にこの回の平均点・設問別正答率の掲載なし)。大問の標準解答時間は黒本記載で、第1問・第2問が各21分、第3問・第4問が各14分。"
+ },
+ "daimon": [
+  {
+   "id": "黒本2025_IA_第3回_D1_1",
+   "no": 1,
+   "sub": "〔1〕",
+   "title": "数と式・集合と命題:複2次式の因数分解・実数解の個数・必要十分条件",
+   "units": [
+    "IA.numbers_expr",
+    "IA.sets_logic"
+   ],
+   "points": 10,
+   "recommended_time_sec": 420,
+   "structure": {
+    "dependencies": [
+     {
+      "from": "Q1",
+      "to": "Q2",
+      "kind": "式",
+      "note": "Q1 の (t−2a)(t−a+2) を a=0, 2 で使う"
+     },
+     {
+      "from": "Q1",
+      "to": "Q3",
+      "kind": "式",
+      "note": "t=2a, a−2 の符号で解の個数を判定"
+     },
+     {
+      "from": "Q1",
+      "to": "Q4",
+      "kind": "式",
+      "note": "t=2 となる条件を a=1, 4 に直す"
+     }
+    ],
+    "independent": [],
+    "solvable_without_prev": [
+     "Q2(因数分解を自分で作れば独立)",
+     "Q3",
+     "Q4"
+    ],
+    "recovery": [
+     {
+      "at": "Q2〜Q4",
+      "how": "Q1 のア・イが出なくても x⁴−(3a−2)x²+2a²−4a=0 を a の2次式として解き、t=2a, a−2 を自分で求め直せる。Q4 は t=2 が解の条件だけで a=1, 4 が出るので Q1 を飛ばしても可"
+     }
+    ],
+    "high_value": [
+     "Q1(1分で2点)",
+     "Q2(1.5分で4点)"
+    ],
+    "low_efficiency": [],
+    "solve_order": [
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4"
+    ],
+    "chain_risk": "Q1 の符号ミス(t−a−2)はQ2〜Q4 の全マークに連鎖(最大8点)。Q2 の t≧0 の見落としは Q3 の t>0 の判断にも響く。Q4 は Q1 の結果(t=2a)が正しければ独立に取れる。"
+   },
+   "questions": [
+    {
+     "id": "黒本2025_IA_第3回_D1_1_Q1",
+     "marks": [
+      "ア",
+      "イ"
+     ],
+     "answers": {
+      "ア": "2",
+      "イ": "2"
+     },
+     "points": 2,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "黒本2025(河合塾 共通テスト総合問題集)数学Ⅰ・数学A 第3回(新課程・100点70分) 第1問〔1〕 ア・イ(複2次式のたすき掛け)",
+      "unit": "IA.numbers_expr",
+      "related_units": [
+       "IA.quadratic(2次方程式)"
+      ],
+      "prerequisites": [
+       "t=x² とおいて t の2次方程式にする",
+       "たすき掛け(積が定数項、和が1次の係数)",
+       "定数項 2a²−4a=2a(a−2)"
+      ],
+      "formulas": [
+       "x⁴−(3a−2)x²+2a²−4a=t²−(3a−2)t+2a(a−2)=(t−2a)(t−a+2)"
+      ],
+      "theorems": [
+       "なし"
+      ],
+      "difficulty": "A基本",
+      "standard_solution": "t=x² とおくと t²−(3a−2)t+2a²−4a=0。2a²−4a=2a(a−2) で、2a+(a−2)=3a−2 なので (t−2a)(t−(a−2))=(t−2a)(t−a+2)。ア=2, イ=2。",
+      "efficient_solution": "解答の形 (t−□a)(t−a+□) が与えられているので、□a×(a−□)=2a(a−2) から □=2 と決まる。展開して確かめる必要はない。",
+      "alt_solutions": [
+       "解の公式で t=((3a−2)±√((3a−2)²−4(2a²−4a)))/2=((3a−2)±(a+2))/2 から t=2a, a−2 を出す(判別式 (a+2)² の平方完成に気づく必要あり)"
+      ],
+      "focus_points": [
+       "『t=x² とおく』→ t の2次方程式",
+       "空欄の形 (t−□a)(t−a+□) → 定数項 2a(a−2) との対応",
+       "1次の係数 3a−2 が和 2a+(a−2) に一致"
+      ],
+      "thought_process": "x⁴ と x² だけの式 → t=x² とおいて2次式。t² の係数1、定数項 2a²−4a=2a(a−2) と因数分解できる形に見える。たすき掛けで『積が 2a·(a−2)、和が 2a+(a−2)=3a−2』となる2数 2a, a−2 を探す。空欄の形から □a=2a と □=2 が即決。",
+      "why_formula": "文字を含む2次式は判別式や解の公式でも解けるが、定数項が因数分解できる形で和も合うので、たすき掛けが1行で済み、結果の t=2a, a−2 が後のウ〜クの実数解の個数の議論にそのまま使える。",
+      "formula_triggers": [
+       "x の偶数次だけの式(x⁴, x², 定数)→ t=x² の置き換え",
+       "文字を含む2次式で定数項が因数分解できる → たすき掛け"
+      ],
+      "guidance_intent": "複2次式を t の2次式に落とし、2つの解 t=2a, a−2 を作る。以降の問題すべての土台。",
+      "use_previous": "なし(第1問の最初)。(t−2a)(t−a+2) は以降のウ〜ケ全部で使う。",
+      "skippable_calc": [
+       "展開による検算(符号の確認だけで足りる)"
+      ],
+      "unnecessary_values": [
+       "x の値(まだ求める段階ではない)"
+      ],
+      "choice_methods": [
+       "数値マーク。空欄の形から □=2 と決まる"
+      ],
+      "time_tips": [
+       {
+        "tip": "空欄の形から □ を決める",
+        "conditions": "解答の形が与えられていて、定数項の因数分解が見えているとき",
+        "exceptions": "形が与えられない記述式では因数分解を自分で行う必要がある",
+        "risk": "□ を決めたあと符号(−a+2 か −a−2)を確認せず誤る"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "イ",
+        "wrong": "−2(欄に入らず気づく)",
+        "thinking": "(t−2a)(t−a−2) と符号を間違え、イを −2 と書こうとする(積 2a(a+2) になり定数項 2a(a−2) と合わない)"
+       },
+       {
+        "mark": "ア",
+        "wrong": "1 または 4",
+        "thinking": "2a·(a−2) の 2 を 1 や 4 と読み違える"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "たすき掛けの符号ミス",
+        "category": "計算能力の不足"
+       },
+       {
+        "cause": "置き換えをせず4次式として悩む",
+        "category": "発想力不足"
+       }
+      ],
+      "inefficient_correct": [
+       "解の公式で t を出す"
+      ],
+      "skills_needed": [
+       "IA-NL-S10"
+      ],
+      "recommended_time": {
+       "sec": 60,
+       "reason": "配点2点の基本。たすき掛けで1分。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "複2次式 x⁴+px²+q の因数分解と、解の個数の議論。",
+      "similar_patterns": [
+       "IA-NL-S10",
+       "黒本2025_IA_第1回_D1_1_Q1"
+      ],
+      "diagnosis_method": "(A)t=x² とおく置き換えができるか、(B)たすき掛けの積・和の探索ができるかを別々の問題にする。A で誤れば『発想力不足』、B で誤れば『計算能力の不足』。",
+      "mastery_check_ideas": [
+       "x⁴−(3a+3)x²+2a²+6a=0 を t=x² とおいて因数分解せよ。答え: (t−2a)(t−a−3)=0(sympy で因数分解を確認済み)"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択",
+      "条件整理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は黒本の正解表と一致(一次分析の解答照合表で全マーク○)。配点は黒本記載。黒本にこの回の設問別正答率・平均点の掲載なし。OCRが崩れていたため一次分析はページ画像で読み直して再構成(ケは画像で①と確認済み)。"
+     }
+    },
+    {
+     "id": "黒本2025_IA_第3回_D1_1_Q2",
+     "marks": [
+      "ウ",
+      "エ",
+      "オ",
+      "カ",
+      "キ"
+     ],
+     "answers": {
+      "ウ": "0",
+      "エ": "−",
+      "オ": "2",
+      "カ": "0",
+      "キ": "2"
+     },
+     "points": 4,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "黒本2025(河合塾 共通テスト総合問題集)数学Ⅰ・数学A 第3回(新課程・100点70分) 第1問〔1〕 ウ〜キ(a=0, a=2 のときの実数解)",
+      "unit": "IA.numbers_expr",
+      "related_units": [
+       "なし"
+      ],
+      "prerequisites": [
+       "t=x²≧0 の条件",
+       "a=0 のとき (t)(t+2)=0",
+       "a=2 のとき t(t−4)=0",
+       "x²=t から x=±√t"
+      ],
+      "formulas": [
+       "x²=t≧0 ⇒ x=±√t"
+      ],
+      "theorems": [
+       "なし"
+      ],
+      "difficulty": "A基本",
+      "standard_solution": "a=0 のとき (t−0)(t−0+2)=t(t+2)=0。t=x²≧0 なので t=0、x=0(ウ=0)。a=2 のとき (t−4)(t−2+2)=t(t−4)=0 で x²=0, 4 → x=−2, 0, 2(エオ=−2、カ=0、キ=2)。",
+      "efficient_solution": "因数分解済みの式に a を代入するだけ。t=−2 は x²=−2 で実数解なしと即切る。",
+      "alt_solutions": [
+       "元の4次式に a=0, a=2 を代入して x²(x²−4)=0 などを直接解く"
+      ],
+      "focus_points": [
+       "『t=x² とおいたので t≧0』",
+       "a=0 の t=−2 は捨てる",
+       "a=2 の t=0 は x=0(重解)として残る",
+       "解の個数・解の形は『−2, 0, 2』"
+      ],
+      "thought_process": "置き換えた t は x² なので負にならない。a=0 のとき t=0, −2 → −2 は捨てる → x=0。a=2 のとき t=4, 0 → x=±2 と x=0 の3つ(t=0 は x=0 の1つ)。",
+      "why_formula": "代入が済んだ因数分解形を使うと、t の符号の判断だけで実数解が決まる。元の4次式を直接解くのは因数分解の手間がかかる。",
+      "formula_triggers": [
+       "置き換えをしたときの範囲 → t≧0 を忘れない",
+       "解の個数 → t=0 は1個、t>0 は2個"
+      ],
+      "guidance_intent": "置き換えた変数の範囲(t≧0)に注意して、実数解を数える練習。ク(異なる4つの実数解)の準備。",
+      "use_previous": "Q1 の因数分解を使う。",
+      "skippable_calc": [
+       "a=0, 2 以外の a の考察"
+      ],
+      "unnecessary_values": [
+       "t=−2 の x(虚数)"
+      ],
+      "choice_methods": [
+       "数値マーク。ウは1つなので 0 と決まる"
+      ],
+      "time_tips": [
+       {
+        "tip": "t≧0 で負の t を即捨てる",
+        "conditions": "置き換えが t=x² のとき",
+        "exceptions": "t が x の一次式(例 t=x+1)では範囲の条件が変わる",
+        "risk": "t=0 の重解を2つと数える"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ウ",
+        "wrong": "±√2 を書こうとして迷う",
+        "thinking": "t=−2 も使って x=±√(−2) を考える(t≧0 の見落とし)"
+       },
+       {
+        "mark": "エオ・カ・キ",
+        "wrong": "解を2つしか書かない",
+        "thinking": "a=2 で x=0 を落とす(t=0 の見落とし)"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "置き換え後の変数の範囲を忘れる",
+        "category": "条件整理能力の不足"
+       },
+       {
+        "cause": "t=0 の場合を見落とす",
+        "category": "場合分け能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "元の式を展開して解く"
+      ],
+      "skills_needed": [
+       "IA-NL-S10",
+       "IA-NL-M10"
+      ],
+      "recommended_time": {
+       "sec": 90,
+       "reason": "代入と範囲の確認で1.5分。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "置き換えをしたあとの範囲の吟味、重解を含む解の個数。",
+      "similar_patterns": [
+       "IA-NL-S10",
+       "IA-NL-M10"
+      ],
+      "diagnosis_method": "(A)t=x²≧0 の条件だけを問う問題、(B)t=0 のときの解の個数だけを問う問題を別々に出す。A で誤れば『条件整理能力の不足』、B で誤れば『場合分け能力の不足』。",
+      "mastery_check_ideas": [
+       "a=1 のとき x⁴−(3a−2)x²+2a²−4a=0 の実数解を求めよ。答え: t=2, −1 で t≧0 より t=2、x=±√2(sympy で確認済み)"
+      ]
+     },
+     "strategy_tags": [
+      "条件整理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は黒本の正解表と一致(一次分析の解答照合表で全マーク○)。配点は黒本記載。黒本にこの回の設問別正答率・平均点の掲載なし。OCRが崩れていたため一次分析はページ画像で読み直して再構成(ケは画像で①と確認済み)。"
+     }
+    },
+    {
+     "id": "黒本2025_IA_第3回_D1_1_Q3",
+     "marks": [
+      "ク"
+     ],
+     "answers": {
+      "ク": "2"
+     },
+     "points": 2,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "黒本2025(河合塾 共通テスト総合問題集)数学Ⅰ・数学A 第3回(新課程・100点70分) 第1問〔1〕 ク(異なる4つの実数解)",
+      "unit": "IA.numbers_expr",
+      "related_units": [
+       "IA.quadratic(2次方程式の解の配置)"
+      ],
+      "prerequisites": [
+       "t=x²>0 の解1つにつき x が2個",
+       "異なる2つの正の t が必要",
+       "2a>0, a−2>0, 2a≠a−2"
+      ],
+      "formulas": [
+       "異なる4つの実数解 ⇔ t=2a, a−2 が異なる正の数"
+      ],
+      "theorems": [
+       "なし"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "t=2a と t=a−2 がともに正で相異なればよい。2a>0 → a>0、a−2>0 → a>2、2a≠a−2 → a≠−2(a>2 のとき成り立つ)。よって a>2(選択肢②)。",
+      "efficient_solution": "解が具体的に t=2a, a−2 と出ているので判別式は不要。a=3 を代入して t=6, 1 → x=±√6, ±1 の4つと確かめて②を選ぶ。",
+      "alt_solutions": [
+       "a<0, 0<a<2, a>2 の3つに分けて x の個数を数える"
+      ],
+      "focus_points": [
+       "『異なる四つの実数解』→ t の正の解2つ(x=±√t が各2個)",
+       "t=0 は x=0 の1個だけなので不可",
+       "選択肢が a の範囲の3択"
+      ],
+      "thought_process": "異なる実数解が4つ=x²=t の正の t が2つ(それぞれ ±√t で2個)。t=2a, a−2 は a の式なので、それぞれ正で相異なる条件を a の範囲にする。2a>0 と a−2>0 を同時に満たすのは a>2。2a=a−2 は a=−2 で範囲外。",
+      "why_formula": "4つの実数解の条件は『異なる2つの正の解』で判別式(≧0)とは別の条件になる。解が因数分解で出ているときは判別式を使わず直接2つの解の符号を調べる方が速い。",
+      "formula_triggers": [
+       "『異なる4つの実数解』→ 置き換え後の方程式が異なる2つの正の解",
+       "t=0 を含むと x の個数が3つ"
+      ],
+      "guidance_intent": "置き換えた方程式の解の個数と、元の方程式の実数解の個数の関係を、解が具体的に出た状態で確認させる。",
+      "use_previous": "Q1 の t=2a, a−2 と Q2 の t≧0 の考え方を使う。",
+      "skippable_calc": [
+       "判別式の計算",
+       "x の具体的な値"
+      ],
+      "unnecessary_values": [
+       "a<0 の場合の細かい分類"
+      ],
+      "choice_methods": [
+       "3択。a=3 を代入して t=6, 1(ともに正で異なる)→ 4個、a=1 を代入して t=2, −1(1つが負)→ 2個として絞る"
+      ],
+      "time_tips": [
+       {
+        "tip": "a=3 など1つ代入して確かめる",
+        "conditions": "選択肢が範囲で、1点で正しい選択肢が絞れるとき",
+        "exceptions": "a=3 で条件を満たしても他の選択肢(例: a>0)も a=3 を含むため絞れない場合は、条件を満たさない値 a=1 も代入する",
+        "risk": "1つだけで決めて早合点する"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ク",
+        "wrong": "①(0<a か a≧2 など)",
+        "thinking": "t≧0 を『t>0』にしないで t=0 を含める、a≧2 とする"
+       },
+       {
+        "mark": "ク",
+        "wrong": "⓪(a>0 だけ)",
+        "thinking": "2a>0 だけを見て a−2>0 を見ない"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "t=0 を含めて数える",
+        "category": "条件整理能力の不足"
+       },
+       {
+        "cause": "片方の解の符号しか調べない",
+        "category": "問題文の読解不足"
+       }
+      ],
+      "inefficient_correct": [
+       "判別式から D>0 を計算する"
+      ],
+      "skills_needed": [
+       "IA-NL-S10",
+       "IA-NL-M10"
+      ],
+      "recommended_time": {
+       "sec": 90,
+       "reason": "1.5分。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "『実数解の個数』『異なる解』を置き換えた方程式の解の符号で数える問題。",
+      "similar_patterns": [
+       "IA-NL-S10",
+       "IA-NL-M10"
+      ],
+      "diagnosis_method": "(A)『異なる4つの実数解』を t の条件に言い換える問題、(B)2a>0, a−2>0 を解く問題を別々に出す。A で誤れば『条件整理能力の不足』、B で誤れば『計算能力の不足』。",
+      "mastery_check_ideas": [
+       "x⁴−(4a+4)x²+3a(a+4)=0(因数分解 (t−3a)(t−a−4))が異なる4つの実数解をもつ a の範囲を求めよ。答え: a>0 かつ a≠2(a=2 で t=6 の重解。numpy で a=−1, 0.5, 1, 2, 3 の実数解の個数 2, 4, 4, 2, 4 を確認済み)"
+      ]
+     },
+     "strategy_tags": [
+      "条件整理",
+      "選択肢活用"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は黒本の正解表と一致(一次分析の解答照合表で全マーク○)。配点は黒本記載。黒本にこの回の設問別正答率・平均点の掲載なし。OCRが崩れていたため一次分析はページ画像で読み直して再構成(ケは画像で①と確認済み)。"
+     }
+    },
+    {
+     "id": "黒本2025_IA_第3回_D1_1_Q4",
+     "marks": [
+      "ケ"
+     ],
+     "answers": {
+      "ケ": "1"
+     },
+     "points": 2,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "黒本2025(河合塾 共通テスト総合問題集)数学Ⅰ・数学A 第3回(新課程・100点70分) 第1問〔1〕 ケ(必要条件・十分条件)",
+      "unit": "IA.sets_logic",
+      "related_units": [
+       "IA.numbers_expr"
+      ],
+      "prerequisites": [
+       "条件を a の集合に直す",
+       "p⇒q が真なら p は q の十分条件",
+       "反例で偽を示す"
+      ],
+      "formulas": [
+       "p ⇒ q 真 ⇔ P⊂Q(集合の包含)"
+      ],
+      "theorems": [
+       "なし"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "『x=√2 が解』⇔ t=2 が t=2a または a−2 の一方に等しい ⇔ 2a=2 または a−2=2 ⇔ a=1 または a=4。『a=1』⇒『√2 が解』は真だが、逆は a=4 が反例。よって a=1 は十分条件だが必要条件ではない(①)。",
+      "efficient_solution": "集合 {1}⊂{1,4} と見て十分条件。反例 a=4 の1つで必要条件を否定。",
+      "alt_solutions": [
+       "a=1 を代入して t=2, −1 → x=±√2 を確認、a=4 を代入して t=8, 2 → x=±√8, ±√2 も解になることを確認"
+      ],
+      "focus_points": [
+       "『x=√2 が解』→ t=2 が解になる条件を a で表す",
+       "『a=1 は…条件』→ p=『a=1』、q=『√2 が解』",
+       "選択肢が必要・十分の4通り",
+       "a=4 を見落とさない"
+      ],
+      "thought_process": "必要条件・十分条件を問う → 条件を集合にする。『√2 が解』は t=2 が t=2a または t=a−2 のどちらかと一致するので a=1 または 4 の2通り。『a=1』は {1}、『√2 が解』は {1,4}。{1}⊂{1,4} なので十分条件(a=1 ⇒ 解)。逆は反例 a=4。",
+      "why_formula": "必要・十分を『言葉』で考えるより集合の包含で見た方が逆を取り違えにくい。a=4 の発見が鍵なので、t=2 を2通りに解いて a の2つの値を出すのが最短。",
+      "formula_triggers": [
+       "『必要条件』『十分条件』→ 集合の包含",
+       "『解である』→ 方程式に代入した条件を a の式に直す"
+      ],
+      "guidance_intent": "解である条件を a の集合にして、必要・十分を判定する。a=4 の見落としが罠。",
+      "use_previous": "Q1 の t=2a, a−2 を使う。",
+      "skippable_calc": [
+       "a=1, 4 以外の a の検討"
+      ],
+      "unnecessary_values": [
+       "x=−√2 の場合(同じ条件)"
+      ],
+      "choice_methods": [
+       "4択。a=4 の反例が見つかれば⓪(必要条件)と②(必要十分)は消える"
+      ],
+      "time_tips": [
+       {
+        "tip": "反例 a=4 で必要条件を一発で否定",
+        "conditions": "『…が解』と a の条件が1対多のとき",
+        "exceptions": "1対1(a の1つの値だけ)のときは必要十分になる",
+        "risk": "反例を探さず a=1 だけで必要十分と答える"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ケ",
+        "wrong": "⓪",
+        "thinking": "必要と十分を取り違える"
+       },
+       {
+        "mark": "ケ",
+        "wrong": "②",
+        "thinking": "a=4 を見落として必要十分条件と答える"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "必要条件と十分条件の取り違え",
+        "category": "基礎知識不足"
+       },
+       {
+        "cause": "a=4 の見落とし",
+        "category": "条件整理能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "解の条件を使わず a=1, 4 の2通りを個別に代入して確認する"
+      ],
+      "skills_needed": [
+       "IA-NL-S5",
+       "IA-NL-S6"
+      ],
+      "recommended_time": {
+       "sec": 90,
+       "reason": "1.5分。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "『p は q の○○条件』の判定、方程式の解の条件を集合にして判断する問題。",
+      "similar_patterns": [
+       "IA-NL-S5",
+       "IA-NL-S6"
+      ],
+      "diagnosis_method": "(A)条件を集合に直す問題、(B)包含から必要・十分を判定する問題を別々に出す。A で誤れば『条件整理能力の不足』、B で逆に答えれば『基礎知識不足』。",
+      "mastery_check_ideas": [
+       "x=√3 が x⁴−(3a−2)x²+2a²−4a=0 の解であることについて、a=5 は必要か十分か答えよ。答え: t=3 が解 ⇔ 2a=3 または a−2=3 ⇔ a=3/2 または a=5(sympy で確認済み)なので a=5 は十分条件だが必要条件ではない"
+      ]
+     },
+     "strategy_tags": [
+      "条件整理",
+      "逆算"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は黒本の正解表と一致(一次分析の解答照合表で全マーク○)。配点は黒本記載。黒本にこの回の設問別正答率・平均点の掲載なし。OCRが崩れていたため一次分析はページ画像で読み直して再構成(ケは画像で①と確認済み)。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "黒本2025_IA_第3回_D1_2",
+   "no": 1,
+   "sub": "〔2〕",
+   "title": "図形と計量:正五角形と五稜郭(中心角・tan・三角比の表で長さ・星形の面積と周)",
+   "units": [
+    "IA.geometry_metric"
+   ],
+   "points": 20,
+   "recommended_time_sec": 840,
+   "structure": {
+    "dependencies": [
+     {
+      "from": "Q1",
+      "to": "Q3",
+      "kind": "式",
+      "note": "Q1 のソ(△OAB=(a²/4)tan54°)を5倍して五角形の面積に使う"
+     },
+     {
+      "from": "Q2",
+      "to": "Q3",
+      "kind": "値",
+      "note": "Q2 の AB=300 を a に使う"
+     },
+     {
+      "from": "Q2",
+      "to": "Q4",
+      "kind": "図",
+      "note": "Q2 の直角三角形 AFL(FL=40, ∠AFL=75°)を AF の計算に使う"
+     }
+    ],
+    "independent": [
+     "Q1",
+     "Q2"
+    ],
+    "solvable_without_prev": [
+     "Q1",
+     "Q2",
+     "Q4(AF の長さだけなら Q2 なしでも可)"
+    ],
+    "recovery": [
+     {
+      "at": "Q3",
+      "how": "Q1 のソが出なくても正五角形の面積を『5×(1辺×高さ÷2)』で自分で作り直せる。Q2 の AB=300 は選択肢の概算(約300)でも代用可"
+     }
+    ],
+    "high_value": [
+     "Q1(基本10点)",
+     "Q2(基本4点)"
+    ],
+    "low_efficiency": [
+     "Q3(概算の計算量が多い)"
+    ],
+    "solve_order": [
+     "Q1",
+     "Q2",
+     "Q4",
+     "Q3"
+    ],
+    "chain_risk": "Q1 の AM=a/2 の見落としは Q3 の五角形の面積に連鎖。Q2 の AB の誤りは Q3 に連鎖。Q4 は Q2 の図(△AFL)を使うが、独立に AF を求められる。"
+   },
+   "questions": [
+    {
+     "id": "黒本2025_IA_第3回_D1_2_Q1",
+     "marks": [
+      "コ",
+      "サ",
+      "シ",
+      "ス",
+      "セ",
+      "ソ"
+     ],
+     "answers": {
+      "コ": "7",
+      "サ": "2",
+      "シ": "5",
+      "ス": "4",
+      "セ": "1",
+      "ソ": "2"
+     },
+     "points": 10,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "黒本2025(河合塾 共通テスト総合問題集)数学Ⅰ・数学A 第3回(新課程・100点70分) 第1問〔2〕 コサ・シス・セ・ソ(正五角形の中心角・底角・OM・△OAB の面積)",
+      "unit": "IA.geometry_metric",
+      "related_units": [
+       "IA.plane_geometry(正多角形)"
+      ],
+      "prerequisites": [
+       "正n角形の中心角=360°/n",
+       "二等辺三角形の底角=(180°−頂角)/2",
+       "直角三角形の tan=対辺/隣辺",
+       "三角形の面積=½×底辺×高さ"
+      ],
+      "formulas": [
+       "中心角=360°/5",
+       "OM=AM·tan∠OAM",
+       "△OAB=½·AB·OM"
+      ],
+      "theorems": [
+       "なし"
+      ],
+      "difficulty": "A基本",
+      "standard_solution": "正五角形の中心 O と頂点 A, B を結ぶと二等辺三角形 OAB。∠AOB=360°/5=72°(コサ=72)、∠OAB=(180°−72°)/2=54°(シス=54)。M を AB の中点とすると OM⊥AB、AM=a/2 なので OM=AM·tan54°=(a/2)tan54°(セ=①)。△OAB=½·a·(a/2)tan54°=(a²/4)tan54°(ソ=②)。",
+      "efficient_solution": "正五角形の面積を最終的に使うので、△OAB=(a²/4)tan54° を5倍する形(ト)を見据え、OM=(a/2)tan54° を直角三角形の高さとして選ぶ。",
+      "alt_solutions": [
+       "OA を正弦定理で出して△OAB=½OA²sin72° とする(ソの選択肢の形に合わない)"
+      ],
+      "focus_points": [
+       "『正五角形』→ 中心角72°",
+       "『OM⊥AB』→ M は AB の中点で AM=a/2",
+       "選択肢に tan54° が並ぶ → 対辺/隣辺 OM/AM",
+       "△OAB の面積選択肢が a²/4 か a²/2 か"
+      ],
+      "thought_process": "正n角形は中心と頂点を結んで合同な二等辺三角形に分ける。中心角=360°/5、底角=(180°−72°)/2。OM⊥AB と M が AB の中点であることから直角三角形 OAM。tan54°=OM/AM → OM=AM tan54°。AM=a/2 を落とさない。面積は底辺 a×高さ OM÷2。",
+      "why_formula": "直角三角形に切り分けて tan を使う方法が、後半の五角形の面積(5倍)と星形(ト)にそのままつながる。正弦定理で辺を出すと別の公式が増える。",
+      "formula_triggers": [
+       "正多角形 → 中心と頂点を結んで合同な二等辺三角形に分ける",
+       "底辺と高さが tan で結ばれる → 直角三角形を作る"
+      ],
+      "guidance_intent": "正五角形を中心角72°の三角形に分け、tan で高さを表し面積を a の式にする(トの五角形の面積の準備)。",
+      "use_previous": "なし。ソの (a²/4)tan54° は トで5倍して使う。",
+      "skippable_calc": [
+       "OA の長さ",
+       "ヘロンの公式による面積計算"
+      ],
+      "unnecessary_values": [
+       "内角108°"
+      ],
+      "choice_methods": [
+       "セ・ソとも選択肢の形(a/2·tan54° と a²/4·tan54°)を、AM=a/2 を基準に絞る"
+      ],
+      "time_tips": [
+       {
+        "tip": "AM=a/2 を先に書く",
+        "conditions": "M が AB の中点であると分かるとき(二等辺三角形)",
+        "exceptions": "一般の三角形では M は中点でない",
+        "risk": "AM を a としてしまい、面積の係数が2倍になる"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "コサ",
+        "wrong": "108",
+        "thinking": "内角108°と中心角72°を混同"
+       },
+       {
+        "mark": "セ",
+        "wrong": "⓪(a·tan54°)",
+        "thinking": "AM=a として OM=a·tan54° を選ぶ"
+       },
+       {
+        "mark": "セ",
+        "wrong": "③((a/2)/tan54°)",
+        "thinking": "tan を逆にとり OM=AM/tan54° とする(tan の定義の混乱)"
+       },
+       {
+        "mark": "ソ",
+        "wrong": "⓪((a²/2)tan54°)",
+        "thinking": "AM=a としたまま面積を計算して係数が2倍"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "正多角形の中心角と内角の混同",
+        "category": "基礎知識不足"
+       },
+       {
+        "cause": "AM=a/2 の見落とし",
+        "category": "条件整理能力の不足"
+       },
+       {
+        "cause": "tan の対辺・隣辺の取り違え",
+        "category": "公式の意味の理解不足"
+       }
+      ],
+      "inefficient_correct": [
+       "余弦定理で OA を出してから面積を出す"
+      ],
+      "skills_needed": [
+       "IA-TR-S3",
+       "IA-TR-S7"
+      ],
+      "recommended_time": {
+       "sec": 150,
+       "reason": "中心角・底角30秒、OM 1分、面積1分。"
+      },
+      "skip_criteria": "飛ばさない。基本10点。",
+      "application": "正n角形の面積・外接円の半径、三角比の表を使う測量問題。",
+      "similar_patterns": [
+       "IA-TR-S7",
+       "黒本2025_IA_第1回_D1_2_Q1"
+      ],
+      "diagnosis_method": "(A)正n角形の中心角・底角を問うだけの問題、(B)tan で高さを表すだけの問題を別々に出す。A で誤れば『基礎知識不足』、B で誤れば『公式の意味の理解不足』。",
+      "mastery_check_ideas": [
+       "正八角形の1辺を a とするとき、中心角、底角、中心から辺までの距離 OM、面積を求めよ。答え: 45°、67.5°、OM=(a/2)tan67.5°、面積=2(1+√2)a²。python で 8·(a²/4)tan67.5° と 2(1+√2)a² の一致を確認済み"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択",
+      "条件整理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は黒本の正解表と一致(一次分析の解答照合表で全マーク○)。配点は黒本記載。黒本にこの回の設問別正答率・平均点の掲載なし。OCRが崩れていたため一次分析はページ画像で読み直して再構成(ケは画像で①と確認済み)。"
+     }
+    },
+    {
+     "id": "黒本2025_IA_第3回_D1_2_Q2",
+     "marks": [
+      "タ",
+      "チ",
+      "ツ",
+      "テ"
+     ],
+     "answers": {
+      "タ": "8",
+      "チ": "0",
+      "ツ": "2",
+      "テ": "2"
+     },
+     "points": 4,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "黒本2025(河合塾 共通テスト総合問題集)数学Ⅰ・数学A 第3回(新課程・100点70分) 第1問〔2〕 タチ・ツ・テ(三角比の表で AB の長さ)",
+      "unit": "IA.geometry_metric",
+      "related_units": [
+       "なし"
+      ],
+      "prerequisites": [
+       "直角三角形の tan=対辺/隣辺",
+       "二等辺三角形の頂点から底辺への垂線は底辺の中点を通る",
+       "三角比の表の読み取り(tan75°=3.7321)"
+      ],
+      "formulas": [
+       "AL=FL·tan75°",
+       "AB=2AL"
+      ],
+      "theorems": [
+       "なし"
+      ],
+      "difficulty": "A基本",
+      "standard_solution": "直角三角形 AFL で ∠AFL=75°、FL=40 なので AL=FL·tan75°=40tan75°。△FAB は FA=FB の二等辺三角形で L は AB の中点なので AB=2AL=80tan75°(タチ=80、ツ=②)。tan75°=3.7321 を代入して AB≒298.6≒300(テ=②)。",
+      "efficient_solution": "AB≒80×3.73=298.4 と概算し、選択肢の間隔(100刻み)で300を選ぶ。",
+      "alt_solutions": [
+       "AB の半分 AL を求めてから2倍する",
+       "sin, cos を使うなら AF を介するので遠回り"
+      ],
+      "focus_points": [
+       "『∠ALF=90°』『△FAB は二等辺三角形』→ L は AB の中点",
+       "選択肢の tan75° → 対辺 AL/隣辺 FL",
+       "『AB の長さ』は AL の2倍",
+       "選択肢の間隔(100刻み)"
+      ],
+      "thought_process": "直角三角形 AFL で FL=40(隣辺)と ∠75°(角)が分かり、求めたい AL は対辺 → tan75°。AB は AL の2倍(L は中点)。表の値を代入して概算し、選択肢の刻みに合わせる。",
+      "why_formula": "対辺・隣辺の関係から tan を選ぶのが最短。sin, cos を使うと斜辺 AF を先に求める必要があり1ステップ増える。",
+      "formula_triggers": [
+       "『隣辺と角が既知で対辺を求める』→ tan",
+       "『二等辺三角形の頂点から底辺への垂線』→ 底辺を2等分"
+      ],
+      "guidance_intent": "三角比の表(tan75°)を読んで、実測の長さを概算する日常場面の問題。",
+      "use_previous": "なし(Q3, Q4 の準備になる AB の長さ)。",
+      "skippable_calc": [
+       "tan75°=3.7321 の小数第4位まで",
+       "AF の長さ"
+      ],
+      "unnecessary_values": [
+       "∠FAB の大きさ"
+      ],
+      "choice_methods": [
+       "数値マーク。ツは tan75° の選択肢、テは概算の300"
+      ],
+      "time_tips": [
+       {
+        "tip": "三角比の表の値を切り上げ・概算して選択肢の刻みに合わせる",
+        "conditions": "選択肢の間隔が大きい(100刻み)とき",
+        "exceptions": "間隔が小さい(10刻み)と概算が使えない",
+        "risk": "tan を cos の値と取り違える"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ツ",
+        "wrong": "sin75° または cos75°",
+        "thinking": "対辺・隣辺の取り違え(tan を使わない)"
+       },
+       {
+        "mark": "テ",
+        "wrong": "149 に近い選択肢",
+        "thinking": "AB=AL として 40tan75°≒149 にしてしまい、2倍を忘れる"
+       },
+       {
+        "mark": "タチ",
+        "wrong": "40",
+        "thinking": "AB と AL を混同する"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "AB=AL と取り違える",
+        "category": "条件整理能力の不足"
+       },
+       {
+        "cause": "tan の対辺・隣辺を取り違える",
+        "category": "公式の意味の理解不足"
+       }
+      ],
+      "inefficient_correct": [
+       "AF を cos で出してから AB を余弦定理で出す"
+      ],
+      "skills_needed": [
+       "IA-TR-S7",
+       "IA-TR-S11"
+      ],
+      "recommended_time": {
+       "sec": 120,
+       "reason": "2分。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "三角比の表を使った実測・測量問題。",
+      "similar_patterns": [
+       "IA-TR-S7",
+       "IA-TR-S11"
+      ],
+      "diagnosis_method": "(A)直角三角形で tan を選ぶ問題、(B)AB=2AL の倍を問う問題を別々に出す。A で誤れば『公式の意味の理解不足』、B で誤れば『条件整理能力の不足』。",
+      "mastery_check_ideas": [
+       "FL=30、∠AFL=70°、AB=2AL のとき AB の長さを求めよ(tan70°=2.7475)。答え: AB=60tan70°≒164.8(python で 60tan70°=164.85 を確認済み)"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択",
+      "計算省略"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は黒本の正解表と一致(一次分析の解答照合表で全マーク○)。配点は黒本記載。黒本にこの回の設問別正答率・平均点の掲載なし。OCRが崩れていたため一次分析はページ画像で読み直して再構成(ケは画像で①と確認済み)。"
+     }
+    },
+    {
+     "id": "黒本2025_IA_第3回_D1_2_Q3",
+     "marks": [
+      "ト"
+     ],
+     "answers": {
+      "ト": "2"
+     },
+     "points": 3,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "黒本2025(河合塾 共通テスト総合問題集)数学Ⅰ・数学A 第3回(新課程・100点70分) 第1問〔2〕 ト(星形の面積)",
+      "unit": "IA.geometry_metric",
+      "related_units": [
+       "なし"
+      ],
+      "prerequisites": [
+       "正五角形の面積=△OAB×5",
+       "星形=正五角形−へこみの三角形×5",
+       "三角形の面積=½×底辺×高さ",
+       "概算(選択肢の刻みに合わせる)"
+      ],
+      "formulas": [
+       "正五角形の面積=5·(a²/4)tan54°"
+      ],
+      "theorems": [
+       "なし"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "正五角形の面積=5·(300²/4)·tan54°=112500×1.3764≒154845。へこみ△FAB=½·300·40=6000、5個で30000。星形=154845−30000=124845≒125000(②)。",
+      "efficient_solution": "112500×1.3764 を 112500×1.4=157500 から 112500×0.0236≒2655 を引いて≒154845。選択肢が1000刻みなので概算で足りる。",
+      "alt_solutions": [
+       "星形を10個の小三角形に分けて足す(計算量が多い)"
+      ],
+      "focus_points": [
+       "『星形の面積』→ 正五角形−5つのへこみ",
+       "(1)の『正五角形の面積=ソ×5』をそのまま使う",
+       "△FAB の底辺 AB=300, 高さ 40",
+       "選択肢が1000刻み"
+      ],
+      "thought_process": "星形の面積を問われている → 正五角形(1辺 AB=300)から、5つの辺それぞれに食い込む二等辺三角形 △FAB(底辺 AB=300、高さ FL=40)を引いたものと見る(黒本の解説と選択肢②の値に一致)。(1)で△OAB=(a²/4)tan54° を求めたので正五角形=その5倍。△FAB=½×300×40=6000 を5個引く。選択肢が1000刻みなので概算でよい。",
+      "why_formula": "△OAB を5倍する方法が(1)の誘導で用意されているので最短。星形全体を直接分割するより計算が少ない。",
+      "formula_triggers": [
+       "『星形の面積』→ 既知の図形(五角形)から引く・足す",
+       "(1)の結果を5倍して使う"
+      ],
+      "guidance_intent": "(1)の誘導を使い、星形の面積を概算する。",
+      "use_previous": "(1)のソ(△OAB=(a²/4)tan54°)を5倍して使う。Q2 の AB=300 を使う。",
+      "skippable_calc": [
+       "112500×1.3764 の厳密な計算",
+       "△FAB 以外の三角形"
+      ],
+      "unnecessary_values": [
+       "tan54° の小数第5位以下"
+      ],
+      "choice_methods": [
+       "選択肢が1000刻みなので、概算の有効数字を2〜3桁に決める"
+      ],
+      "time_tips": [
+       {
+        "tip": "概算(112500×1.4 から引く)",
+        "conditions": "選択肢の間隔が1000刻みなどで大きいとき",
+        "exceptions": "間隔が小さいと誤差で選択肢が決まらない",
+        "risk": "概算の方向を誤る(1.4 を使い引く量を足してしまう)"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ト",
+        "wrong": "184845 に近い選択肢",
+        "thinking": "へこみ三角形を引かずに足してしまう(星形を正五角形+三角形と考える)"
+       },
+       {
+        "mark": "ト",
+        "wrong": "約142000",
+        "thinking": "へこみ三角形を5個でなく1個しか引かない(図の読み違い)"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "へこみを足してしまう",
+        "category": "問題文の読解不足"
+       },
+       {
+        "cause": "三角形の個数を数え違える",
+        "category": "条件整理能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "5つのへこみ△FAB と五角形を別々に細かく分割して面積を足す"
+      ],
+      "skills_needed": [
+       "IA-TR-S3",
+       "IA-TR-S13"
+      ],
+      "recommended_time": {
+       "sec": 150,
+       "reason": "2.5分。"
+      },
+      "skip_criteria": "概算で選べるので飛ばさない。",
+      "application": "正多角形・星形の面積、三角比の表を使った概算。",
+      "similar_patterns": [
+       "IA-TR-S7"
+      ],
+      "diagnosis_method": "(A)正五角形の面積を前問から5倍する問題、(B)へこみ三角形の面積を引く問題を別々に出す。A で誤れば『前問の利用不足』、B で誤れば『問題文の読解不足』。",
+      "mastery_check_ideas": [
+       "正五角形の1辺200、へこみ△FAB の高さ30のとき星形の面積を求めよ。答え: 5·(200²/4)tan54°−5·½·200·30≒53819。python で 68819.1−15000=53819.1 を確認済み"
+      ]
+     },
+     "strategy_tags": [
+      "誘導利用",
+      "計算省略",
+      "選択肢活用"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は黒本の正解表と一致(一次分析の解答照合表で全マーク○)。配点は黒本記載。黒本にこの回の設問別正答率・平均点の掲載なし。OCRが崩れていたため一次分析はページ画像で読み直して再構成(ケは画像で①と確認済み)。"
+     }
+    },
+    {
+     "id": "黒本2025_IA_第3回_D1_2_Q4",
+     "marks": [
+      "ナ"
+     ],
+     "answers": {
+      "ナ": "3"
+     },
+     "points": 3,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "黒本2025(河合塾 共通テスト総合問題集)数学Ⅰ・数学A 第3回(新課程・100点70分) 第1問〔2〕 ナ(星形の周の長さ)",
+      "unit": "IA.geometry_metric",
+      "related_units": [
+       "なし"
+      ],
+      "prerequisites": [
+       "直角三角形の cos=隣辺/斜辺",
+       "星形の周は同じ長さの辺10本",
+       "概算"
+      ],
+      "formulas": [
+       "AF=FL/cos75°"
+      ],
+      "theorems": [
+       "なし"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "AF=FL/cos75°=40/0.2588≒154.6。星形の周は AF と等しい10本の辺からなり、周=10×154.6≒1546≒1550(③)。",
+      "efficient_solution": "AF≒40/0.26≒154 から10倍して1540〜1550 と概算し、選択肢の刻み(50)に合わせて1550。",
+      "alt_solutions": [
+       "AL=40tan75° から AF=√(AL²+FL²) を三平方で出す(計算量が多い)"
+      ],
+      "focus_points": [
+       "『星形の周の長さ』→ 辺10本",
+       "直角三角形 AFL で ∠AFL=75°, FL=40 → 斜辺 AF は cos75°",
+       "選択肢の間隔50"
+      ],
+      "thought_process": "星形の周は(五角形の辺ではなく)5つの突起の両側10本の線分 AF など。1本は AF で、直角三角形 AFL の斜辺。隣辺 FL と角が分かるので cos75°=FL/AF → AF=FL/cos75°。10倍。",
+      "why_formula": "斜辺を求めるのに cos を使うのが最短。三平方で出すと tan75° の値から AL を介して2段階になる。",
+      "formula_triggers": [
+       "『斜辺を求める』→ 隣辺÷cos",
+       "『星形の周』→ 辺の本数を数える"
+      ],
+      "guidance_intent": "表の cos75° を使い、辺の本数(10本)を数える力を見る。",
+      "use_previous": "Q2 の △AFL を使う。",
+      "skippable_calc": [
+       "AL の長さ",
+       "三平方の計算"
+      ],
+      "unnecessary_values": [
+       "五角形の辺 AB"
+      ],
+      "choice_methods": [
+       "選択肢の間隔50に合わせて概算"
+      ],
+      "time_tips": [
+       {
+        "tip": "AF≒154 から周を概算",
+        "conditions": "選択肢の間隔が大きいとき",
+        "exceptions": "間隔が小さいと 1546 と 1550 の区別が必要",
+        "risk": "辺の本数を5本と数える"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ナ",
+        "wrong": "⓪(約770)",
+        "thinking": "辺の本数を5本と数える"
+       },
+       {
+        "mark": "ナ",
+        "wrong": "約4140",
+        "thinking": "AF=FL/sin75° と取り違え、AF≒41.4 でなく 414 にして×10"
+       },
+       {
+        "mark": "ナ",
+        "wrong": "1500",
+        "thinking": "1545.6 を1500 に丸める(選択肢の幅50の読み違い)"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "辺の本数の数え違い",
+        "category": "問題文の読解不足"
+       },
+       {
+        "cause": "cos と sin の取り違え",
+        "category": "公式の意味の理解不足"
+       }
+      ],
+      "inefficient_correct": [
+       "AF を三平方で出す"
+      ],
+      "skills_needed": [
+       "IA-TR-S7"
+      ],
+      "recommended_time": {
+       "sec": 150,
+       "reason": "2.5分。"
+      },
+      "skip_criteria": "飛ばさない。概算で取れる。",
+      "application": "星形・多角形の周の長さ、三角比の表を使った概算。",
+      "similar_patterns": [
+       "IA-TR-S7"
+      ],
+      "diagnosis_method": "(A)斜辺を cos で出す問題、(B)辺の本数を数える問題を別々に出す。A で誤れば『公式の意味の理解不足』、B で誤れば『問題文の読解不足』。",
+      "mastery_check_ideas": [
+       "FL=30、∠AFL=70°、星形の辺10本のとき周を求めよ(cos70°=0.3420)。答え: 10×30/cos70°≒877。python で 877.14 を確認済み"
+      ]
+     },
+     "strategy_tags": [
+      "計算省略",
+      "選択肢活用"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は黒本の正解表と一致(一次分析の解答照合表で全マーク○)。配点は黒本記載。黒本にこの回の設問別正答率・平均点の掲載なし。OCRが崩れていたため一次分析はページ画像で読み直して再構成(ケは画像で①と確認済み)。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "黒本2025_IA_第3回_D2_1",
+   "no": 2,
+   "sub": "〔1〕",
+   "title": "2次関数:長方形の柵と直角二等辺三角形の共通部分の面積の最大(場合分け)",
+   "units": [
+    "IA.quadratic",
+    "IA.geometry_metric"
+   ],
+   "points": 15,
+   "recommended_time_sec": 540,
+   "structure": {
+    "dependencies": [
+     {
+      "from": "Q1",
+      "to": "Q3",
+      "kind": "式",
+      "note": "Q1 の T=長方形−2·½(PS−AP)² を文字 x の T(x) に一般化"
+     },
+     {
+      "from": "Q2",
+      "to": "Q3",
+      "kind": "式",
+      "note": "Q2 の PQ=160−x, AP=x/2+20 を T(x) に代入"
+     }
+    ],
+    "independent": [],
+    "solvable_without_prev": [
+     "Q2(Q1 なしでも立式できる)"
+    ],
+    "recovery": [
+     {
+      "at": "Q3",
+      "how": "Q2 のオ・カが出なくても周の長さ320 から PQ=160−x、AB=200 から AP=(200−PQ)/2 を作り直せる。コは Q1 の値 T(80)=6000 で選択肢を検算"
+     }
+    ],
+    "high_value": [
+     "Q1(2分で2点)",
+     "Q2(2分で4点)",
+     "Q3のキク・ケ"
+    ],
+    "low_efficiency": [
+     "Q3のコ・サシ(展開と最大の計算が重い)"
+    ],
+    "solve_order": [
+     "Q1",
+     "Q2",
+     "Q3のキク・ケ",
+     "Q3のコ→サシ"
+    ],
+    "chain_risk": "Q2 の PQ, AP の立式ミスは Q3 の全マーク(最大9点)に連鎖。Q1 の誤りは Q3 に直接連鎖しない(Q3 は Q2 の式から作れる)。"
+   },
+   "questions": [
+    {
+     "id": "黒本2025_IA_第3回_D2_1_Q1",
+     "marks": [
+      "ア",
+      "イ",
+      "ウ",
+      "エ"
+     ],
+     "answers": {
+      "ア": "6",
+      "イ": "0",
+      "ウ": "0",
+      "エ": "0"
+     },
+     "points": 2,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "黒本2025(河合塾 共通テスト総合問題集)数学Ⅰ・数学A 第3回(新課程・100点70分) 第2問〔1〕 アイウエ(PS=80 のときの共通部分の面積)",
+      "unit": "IA.quadratic",
+      "related_units": [
+       "IA.geometry_metric(図形の面積)"
+      ],
+      "prerequisites": [
+       "長方形の面積=縦×横",
+       "はみ出した部分は直角二等辺三角形",
+       "直角二等辺三角形の面積=½×(直角を挟む辺)²",
+       "三角形 OAB は高さ100、底辺200の直角二等辺三角形"
+      ],
+      "formulas": [
+       "T=PQ·PS−2·½(PS−AP)²"
+      ],
+      "theorems": [
+       "なし"
+      ],
+      "difficulty": "A基本",
+      "standard_solution": "周の長さ320 で PS=80 のとき PQ=(320−2·80)/2=80、AP=(200−80)/2=60。PS=80>AP=60 なので長方形の上の角2つが三角形 OAB からはみ出す。はみ出した部分は直角を挟む2辺が PS−AP=20 の直角二等辺三角形2つ。共通部分 T=6400−2·½·20²=6400−400=6000(アイウエ=6000)。",
+      "efficient_solution": "長方形の面積 80×80=6400 から、はみ出し2個(各 ½·20²=200)を引く。20=PS−AP を求めればあとは暗算。",
+      "alt_solutions": [
+       "共通部分を台形として直接面積計算(OA, OB の直線の式から高さ80での幅を出す)"
+      ],
+      "focus_points": [
+       "『周の長さ320』→ PQ+PS=160",
+       "『O を通る対称軸について対称』→ P, Q は AB の中点から等しい距離",
+       "AP=60<PS=80 → 上の角がはみ出す",
+       "はみ出しは2つ(左右対称)"
+      ],
+      "thought_process": "共通部分=長方形−はみ出し。PS=80 と周の長さ320 から PQ=80、AP=(200−PQ)/2=60。三角形 OAB は底角45°の直角二等辺三角形なので、辺 OA は AB から45°で立ち上がる。長方形の上の角 S は A から水平に AP=60、高さ PS=80 の位置にあり、AP<PS なので OA の外側にはみ出す(水平方向のはみ出し=PS−AP=20)。はみ出した部分は45°の線で切られた直角二等辺三角形で、直角を挟む辺が20。左右で2つ。T=80×80−2×½×20²=6000。",
+      "why_formula": "はみ出した部分が直角二等辺三角形であることを使えば、台形を作る方法より式が少なく、次の Q3 の2次関数 T(x) の形(長方形−(PS−AP)²)にそのまま一般化できる。",
+      "formula_triggers": [
+       "『長方形と三角形の共通部分』→ 長方形−はみ出し",
+       "三角形が直角二等辺 → はみ出しも直角二等辺",
+       "対称 → はみ出しは2つ"
+      ],
+      "guidance_intent": "具体値 PS=80 で面積の作り方を体験させ、Q3 の x を文字にした一般の T(x) の準備にする。",
+      "use_previous": "なし(第2問〔1〕の最初)。T=長方形−2·½(PS−AP)² の形は Q3 で使う。",
+      "skippable_calc": [
+       "OA の直線の式",
+       "台形の面積計算"
+      ],
+      "unnecessary_values": [
+       "O の座標"
+      ],
+      "choice_methods": [
+       "数値マーク。6400 から 400 を引くだけ"
+      ],
+      "time_tips": [
+       {
+        "tip": "はみ出しを直角二等辺三角形と見る",
+        "conditions": "三角形が直角二等辺三角形のとき",
+        "exceptions": "三角形の底角が45°でないと、はみ出しの形が変わる",
+        "risk": "はみ出しを1つだけ引く"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "アイウエ",
+        "wrong": "6200",
+        "thinking": "はみ出した部分を1つだけ引く"
+       },
+       {
+        "mark": "アイウエ",
+        "wrong": "他",
+        "thinking": "直角二等辺三角形の辺を AP=60 と取り違えて ½·60² などを引く"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "はみ出しの個数(2つ)を見落とす",
+        "category": "条件整理能力の不足"
+       },
+       {
+        "cause": "はみ出す辺の長さ(PS−AP)を取り違える",
+        "category": "図形的思考力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "台形として面積を出す"
+      ],
+      "skills_needed": [
+       "IA-QF-S9"
+      ],
+      "recommended_time": {
+       "sec": 120,
+       "reason": "2分。"
+      },
+      "skip_criteria": "飛ばさない。基本の2点。",
+      "application": "図形の面積を x の2次関数にして場合分けする問題の導入。",
+      "similar_patterns": [
+       "IA-QF-S9",
+       "黒本2025_IA_第3回_D2_1_Q3"
+      ],
+      "diagnosis_method": "(A)PQ, AP を求める問題、(B)はみ出しの面積を求める問題を別々に出す。A で誤れば『立式能力の不足』、B で1つだけ引けば『図形的思考力の不足』。",
+      "mastery_check_ideas": [
+       "周の長さ280、PS=80 のとき共通部分の面積を求めよ(AB=200, 高さ100)。答え: PQ=60、AP=70<80 なのではみ出しは10、T=60×80−2×½×10²=4700(高さ80での三角形の幅200−160=40、PQ=60 より左右に10ずつはみ出すことと一致)"
+      ]
+     },
+     "strategy_tags": [
+      "図形的処理",
+      "条件整理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は黒本の正解表と一致(一次分析の解答照合表で全マーク○)。配点は黒本記載。黒本にこの回の設問別正答率・平均点の掲載なし。OCRが崩れていたため一次分析はページ画像で読み直して再構成(ケは画像で①と確認済み)。"
+     }
+    },
+    {
+     "id": "黒本2025_IA_第3回_D2_1_Q2",
+     "marks": [
+      "オ",
+      "カ"
+     ],
+     "answers": {
+      "オ": "2",
+      "カ": "7"
+     },
+     "points": 4,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "黒本2025(河合塾 共通テスト総合問題集)数学Ⅰ・数学A 第3回(新課程・100点70分) 第2問〔1〕 オ・カ(PQ, AP を x で表す)",
+      "unit": "IA.quadratic",
+      "related_units": [
+       "なし"
+      ],
+      "prerequisites": [
+       "周の長さ=2(PQ+PS)",
+       "P, Q が AB 上で O を通る対称軸について対称 → AP=(AB−PQ)/2"
+      ],
+      "formulas": [
+       "PQ=(320−2x)/2",
+       "AP=(200−PQ)/2"
+      ],
+      "theorems": [
+       "なし"
+      ],
+      "difficulty": "A基本",
+      "standard_solution": "PS=x とおく。周の長さ320 より 2(PQ+x)=320、PQ=160−x(オ=②)。AP=(200−PQ)/2=(200−160+x)/2=(40+x)/2=x/2+20(カ=⑦)。",
+      "efficient_solution": "(1)の x=80 を代入して PQ=80, AP=60 になる選択肢を選ぶ。選択肢の形が1次式なので x=80 の検算だけで絞れる。",
+      "alt_solutions": [
+       "AP を図の対称性から AB の中点からの距離を使って求める"
+      ],
+      "focus_points": [
+       "『PS=x』『周の長さ320』→ PQ=160−x",
+       "P, Q は対称 → AP=(200−PQ)/2",
+       "選択肢の1次式 → x=80 を代入して確認"
+      ],
+      "thought_process": "周の長さ=2(縦+横)。縦 PS=x、横 PQ=160−x。AB=200 から PQ を除いた分を左右に等分して AP=(200−PQ)/2。(1)の x=80 で PQ=80, AP=60 と一致する式が正しい。",
+      "why_formula": "文字を使う前に(1)の具体値を代入して検算する方法が速く、符号ミスを防げる。",
+      "formula_triggers": [
+       "『周の長さ』→ 2(縦+横)",
+       "『対称』→ 残りを2等分"
+      ],
+      "guidance_intent": "文字 x を使って辺の長さを立式する。Q3 の2次関数の準備。",
+      "use_previous": "Q1 の x=80 のときの値(PQ=80, AP=60)を検算に使う。",
+      "skippable_calc": [
+       "T(x) の展開"
+      ],
+      "unnecessary_values": [
+       "△OAB の高さの式"
+      ],
+      "choice_methods": [
+       "オ・カとも選択肢を x=80 で検算して絞る"
+      ],
+      "time_tips": [
+       {
+        "tip": "x=80 を代入して選択肢を検算",
+        "conditions": "選択肢が x の1次式のとき",
+        "exceptions": "1点では傾きの異なる式が同じ値になる場合もあるので2点で確認する",
+        "risk": "検算が1点だけで誤った選択肢を残す"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "オ",
+        "wrong": "⓪(320−2x)",
+        "thinking": "PQ=320−2x とし半分にしない(周の長さ 320 の半分にしない)"
+       },
+       {
+        "mark": "カ",
+        "wrong": "④(x+40)",
+        "thinking": "AP を 200−PQ と半分にしない"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "周の長さの半分を取り忘れる",
+        "category": "立式能力の不足"
+       },
+       {
+        "cause": "対称性から AP を半分にしない",
+        "category": "図形的思考力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "PQ, AP を図から長さの設定をやり直す"
+      ],
+      "skills_needed": [
+       "IA-QF-S9"
+      ],
+      "recommended_time": {
+       "sec": 120,
+       "reason": "2分。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "図形の辺を文字で立式して2次関数にする問題。",
+      "similar_patterns": [
+       "IA-QF-S9"
+      ],
+      "diagnosis_method": "(A)周の長さから PQ を立式する問題、(B)対称性から AP を立式する問題を別々に出す。A で誤れば『立式能力の不足』、B で誤れば『図形的思考力の不足』。",
+      "mastery_check_ideas": [
+       "周の長さ280のとき PQ, AP を x(=PS)の式で表せ。答え: PQ=140−x, AP=x/2+30。python で x=60 のとき PQ=80, AP=60 になることを確認済み"
+      ]
+     },
+     "strategy_tags": [
+      "選択肢活用",
+      "条件整理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は黒本の正解表と一致(一次分析の解答照合表で全マーク○)。配点は黒本記載。黒本にこの回の設問別正答率・平均点の掲載なし。OCRが崩れていたため一次分析はページ画像で読み直して再構成(ケは画像で①と確認済み)。"
+     }
+    },
+    {
+     "id": "黒本2025_IA_第3回_D2_1_Q3",
+     "marks": [
+      "キ",
+      "ク",
+      "ケ",
+      "コ",
+      "サ",
+      "シ"
+     ],
+     "answers": {
+      "キ": "4",
+      "ク": "0",
+      "ケ": "1",
+      "コ": "5",
+      "サ": "7",
+      "シ": "2"
+     },
+     "points": 9,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "黒本2025(河合塾 共通テスト総合問題集)数学Ⅰ・数学A 第3回(新課程・100点70分) 第2問〔1〕 キク・ケ・コ・サシ(場合分けと面積の最大)",
+      "unit": "IA.quadratic",
+      "related_units": [
+       "IA.geometry_metric"
+      ],
+      "prerequisites": [
+       "長方形が三角形に含まれる条件 AP≧PS",
+       "形が変わる境目で場合分け",
+       "2次関数の定義域つき最大・最小",
+       "2次関数の頂点(平方完成)"
+      ],
+      "formulas": [
+       "T(x)=x(160−x)(x≦40)",
+       "T(x)=x(160−x)−(x/2−20)²(40<x<100)"
+      ],
+      "theorems": [
+       "なし"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "長方形が三角形に含まれる ⇔ AP≧PS ⇔ x/2+20≧x ⇔ x≦40(キク=40)。このとき T=x(160−x)=−x²+160x(ケ=①)。40<x<100 のとき上の2隅がはみ出し、T=x(160−x)−(x−AP)²=x(160−x)−(x/2−20)²=−(5/4)x²+180x−400(コ=⑤)。0<x≦40 では T=−(x−80)²+6400 が増加で最大は T(40)=4800。40<x<100 では軸 x=180/(5/2)=72、T(72)=6080。よって最大は x=72(サシ=72)。",
+      "efficient_solution": "コは Q1 の x=80 で T=6000 になるかで選択肢を検算する(⑤:−8000+14400−400=6000)。サシは x=72(軸は 180÷(5/2))と頂点が範囲 40<x<100 に入ることだけ確認。0<x≦40 側は増加なので端の T(40)=4800 と比べる必要もない(6080>4800)。",
+      "alt_solutions": [
+       "T を x の2次関数として場合ごとに平方完成し、頂点・端点の値を比較する",
+       "微分は使えないので、増減を軸との位置で判断"
+      ],
+      "focus_points": [
+       "会話文『AP≧PS』→ 場合分けの境目 x=40",
+       "前問(1)の T=面積−2·½(PS−AP)² の形をそのまま使う",
+       "コの選択肢に x=80 を代入して 6000 になるものを選ぶ",
+       "『最大値』→ 各区間の最大を比べる",
+       "定義域 0<x<100(PQ>0 より x<160 ではなく、△OAB の高さが100)"
+      ],
+      "thought_process": "面積 T を x で表す → 長方形が三角形から出るかどうかで式が変わる → 境目 AP=PS=x の x=40。x≦40 は T=x(160−x)(長方形全体)、x>40 は (1)と同じ『長方形−はみ出し』で T=x(160−x)−(x−AP)²。展開して2次式 −(5/4)x²+180x−400。それぞれの区間で頂点と区間の位置関係を調べ、最大を比べる。x≦40 側は軸 80 が右側で増加 → 右端 T(40)=4800、x>40 側は軸 72 が区間内 → T(72)=6080。大きい方が最大。",
+      "why_formula": "場合分けの境目(x=40)をまず決めてから、各区間の式を作り、軸と区間を比べる。T(x) をいきなり1つの式で扱うと、はみ出しの有無を見落とす。コは(1)の結果で検算すれば式の展開ミスを防げる。",
+      "formula_triggers": [
+       "『長方形と三角形の共通部分』→ はみ出しの有無で場合分け",
+       "会話文の条件(AP≧PS)→ 場合分けの境目",
+       "定義域つきの2次関数の最大 → 軸と区間の位置"
+      ],
+      "guidance_intent": "(1)の『面積=長方形−2·½(PS−AP)²』を文字に一般化し、場合分けと最大を問う。会話文の AP≧PS が境目の誘導。",
+      "use_previous": "(1)の T=6000(x=80)、(2)の AP=x/2+20、PQ=160−x を使う。",
+      "skippable_calc": [
+       "T(72) の厳密な計算(区間 x≦40 の最大4800より大きいと分かればよい)",
+       "x≦40 側の頂点 x=80 の値(区間外)"
+      ],
+      "unnecessary_values": [
+       "x≧100 の場合"
+      ],
+      "choice_methods": [
+       "コは選択肢を x=80 で検算(6000)。キクは選択肢から40を選ぶだけ。サシは軸 x=72 を平方完成せず 180÷(5/2) で出す"
+      ],
+      "time_tips": [
+       {
+        "tip": "コは x=80 を代入して6000になる選択肢を選ぶ",
+        "conditions": "(1)で x=80 の T=6000 が与えられているとき",
+        "exceptions": "x=80 が 40<x<100 に入っていることが前提。他の場合分け区間では使えない",
+        "risk": "1点だけでは係数の異なる別の選択肢も 6000 になる場合があるので2点目も確認する"
+       },
+       {
+        "tip": "x≦40 側は増加なので端の値 T(40)=4800 と比べる",
+        "conditions": "区間が頂点 x=80 の左側にあるとき(上に凸で軸が右)",
+        "exceptions": "軸が区間内にあるときは頂点の値を比較する",
+        "risk": "端の値と頂点の値の比較を省いて x=40 とする"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ケ",
+        "wrong": "⓪(x=80)",
+        "thinking": "x≦40 の区間の頂点 x=80 を答え(定義域の見落とし)"
+       },
+       {
+        "mark": "コ",
+        "wrong": "③または④",
+        "thinking": "係数の計算ミス(展開で x/2−20 の2乗を誤る)"
+       },
+       {
+        "mark": "サシ",
+        "wrong": "144",
+        "thinking": "軸を 180/(5/4)=144 と計算(係数 −5/4 の2倍を忘れる)"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "定義域を無視して頂点を答える",
+        "category": "場合分け能力の不足"
+       },
+       {
+        "cause": "展開の係数ミス",
+        "category": "計算能力の不足"
+       },
+       {
+        "cause": "場合分けの境目を見落とす",
+        "category": "条件整理能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "T(x) を展開して場合ごとに微分的に増減を調べる"
+      ],
+      "skills_needed": [
+       "IA-QF-S9",
+       "IA-QF-S5",
+       "IA-QF-S4"
+      ],
+      "recommended_time": {
+       "sec": 300,
+       "reason": "境目2分、コの立式2分、最大1.5分。目安5分(9点)。"
+      },
+      "skip_criteria": "キク・ケは1.5分で取る。コで3分以上かかったら選択肢を x=80 で検算して先へ。",
+      "application": "図形の面積を x の関数にして場合分けする問題、定義域つきの最大・最小。",
+      "similar_patterns": [
+       "IA-QF-S9",
+       "IA-QF-S5",
+       "黒本2025_IA_第1回_D2_1_Q3"
+      ],
+      "diagnosis_method": "(A)場合分けの境目を求める問題、(B)展開と平方完成の計算問題、(C)定義域内の最大を問う問題を別々に出す。A で誤れば『条件整理能力の不足』、B で誤れば『計算能力の不足』、C で誤れば『場合分け能力の不足』。",
+      "mastery_check_ideas": [
+       "周の長さ280、AB=200、高さ100。T(x)=x(140−x)(x≦60)、T(x)=−(5/4)x²+170x−900(60<x<100) のとき最大とそのときの x を求めよ。答え: x=68 で最大 4880(x≦60 側の最大は T(60)=4800)。python 全探索で確認済み"
+      ]
+     },
+     "strategy_tags": [
+      "場合分け",
+      "計算省略",
+      "選択肢活用",
+      "図形的処理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は黒本の正解表と一致(一次分析の解答照合表で全マーク○)。配点は黒本記載。黒本にこの回の設問別正答率・平均点の掲載なし。OCRが崩れていたため一次分析はページ画像で読み直して再構成(ケは画像で①と確認済み)。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "黒本2025_IA_第3回_D2_2",
+   "no": 2,
+   "sub": "〔2〕",
+   "title": "データの分析:映画館数・体育館数・図書館数(箱ひげ図とヒストグラムの対応・箱ひげ図・散布図・相関係数)",
+   "units": [
+    "IA.data"
+   ],
+   "points": 12,
+   "recommended_time_sec": 540,
+   "structure": {
+    "dependencies": [],
+    "independent": [
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4"
+    ],
+    "solvable_without_prev": [
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4"
+    ],
+    "recovery": [
+     {
+      "at": "全体",
+      "how": "4つの小問は互いに独立。時間が足りなければ Q4(1分)と Q1(最大・最小の階級で絞る)を先に取る"
+     }
+    ],
+    "high_value": [
+     "Q4(1分で2点)",
+     "Q1(2分で2点)"
+    ],
+    "low_efficiency": [
+     "Q2, Q3(各5択で2つ選ぶため時間がかかる)"
+    ],
+    "solve_order": [
+     "Q4",
+     "Q1",
+     "Q2",
+     "Q3"
+    ],
+    "chain_risk": "連鎖はない。ただし選択式の複数選択(セ,ソ と タ,チ)は2つとも正しく選ばないと得点にならない可能性があるので、各選択肢の判断を誤ると4点を失う。"
+   },
+   "questions": [
+    {
+     "id": "黒本2025_IA_第3回_D2_2_Q1",
+     "marks": [
+      "ス"
+     ],
+     "answers": {
+      "ス": "3"
+     },
+     "points": 2,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "黒本2025(河合塾 共通テスト総合問題集)数学Ⅰ・数学A 第3回(新課程・100点70分) 第2問〔2〕 ス(箱ひげ図とヒストグラムの対応)",
+      "unit": "IA.data",
+      "related_units": [
+       "なし"
+      ],
+      "prerequisites": [
+       "47個のデータの四分位数の位置(Q1=12番目、中央値=24番目、Q3=36番目)",
+       "累積度数から階級を特定",
+       "箱ひげ図の最小値・最大値の階級"
+      ],
+      "formulas": [
+       "中央値=(n+1)/2 番目",
+       "Q1=下半分(23個)の中央値=12番目",
+       "Q3=上半分の中央値=36番目"
+      ],
+      "theorems": [
+       "なし"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "2000年度の箱ひげ図は最小値5〜10、Q1は10〜15、中央値15〜20、Q3は20台前半、最大値30〜35。最大値が30〜35の階級にあるのは②③(⓪①は35〜40、④は25〜30、⑤は40〜45)。0〜5の階級が0なのは③④。両方を満たすのは③。累積度数でも Q1=12番目が10〜15、中央値24番目が15〜20、Q3=36番目が20台前半となり③(0,5,15,15,10,1,1)が一致。",
+      "efficient_solution": "最大値の階級と最小値の階級だけで③に絞れる(累積度数の確認は検算で十分)。",
+      "alt_solutions": [
+       "累積度数を各ヒストグラムで全部計算して Q1, 中央値, Q3 の位置を確かめる(時間がかかる)"
+      ],
+      "focus_points": [
+       "47個 → Q1=12番目、中央値=24番目、Q3=36番目",
+       "箱ひげ図の最大値・最小値の階級が各ヒストグラムと一致するか",
+       "⓪〜⑤のヒストグラムの階級が5刻み"
+      ],
+      "thought_process": "箱ひげ図の最大・最小は、ヒストグラムの最も大きい・小さい階級に必ずある。この2点だけで選択肢が絞れる。残った選択肢について、四分位数の位置(12, 24, 36 番目)を累積度数で確かめる。",
+      "why_formula": "ヒストグラムの全累積度数を出すより、最小・最大の階級で消去する方が速い(②③まで絞ってから累積度数)。",
+      "formula_triggers": [
+       "箱ひげ図とヒストグラムの対応 → 最大・最小の階級",
+       "47個 → 四分位数の位置を番目で決める"
+      ],
+      "guidance_intent": "データの個数から四分位数の位置を決め、累積度数で階級を特定する力を見る。",
+      "use_previous": "なし。",
+      "skippable_calc": [
+       "全選択肢の累積度数",
+       "平均値の計算"
+      ],
+      "unnecessary_values": [
+       "外れ値の判定"
+      ],
+      "choice_methods": [
+       "最大値・最小値の階級で6択を2択に絞り、累積度数で確定"
+      ],
+      "time_tips": [
+       {
+        "tip": "最大・最小の階級で消去",
+        "conditions": "箱ひげ図の最大値・最小値が階級に読み取れるとき",
+        "exceptions": "最大値の階級が複数の選択肢で一致するときは Q1 以降も確認が必要",
+        "risk": "最大・最小の階級が境界ぎりぎりのとき(30ちょうど)は階級の定義を確認"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ス",
+        "wrong": "④",
+        "thinking": "似た形の④を選ぶ(最小値の階級を確認しない)"
+       },
+       {
+        "mark": "ス",
+        "wrong": "他",
+        "thinking": "47個の四分位数を 11.75番目などと小数で考え、何番目か決められない"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "四分位数の番目の決め方を知らない",
+        "category": "基礎知識不足"
+       },
+       {
+        "cause": "消去の順序が悪く時間がかかる",
+        "category": "非効率な解法の選択"
+       }
+      ],
+      "inefficient_correct": [
+       "全ヒストグラムの累積度数を計算する"
+      ],
+      "skills_needed": [
+       "IA-DA-S1",
+       "IA-X2"
+      ],
+      "recommended_time": {
+       "sec": 120,
+       "reason": "2分。"
+      },
+      "skip_criteria": "最大値・最小値で絞って2分で決まらなければ後回し。",
+      "application": "箱ひげ図 ⇔ ヒストグラムの対応(毎年)。",
+      "similar_patterns": [
+       "IA-DA-S1",
+       "IA-X2"
+      ],
+      "diagnosis_method": "(A)n=47 の四分位数の位置を問う問題、(B)最大値の階級で消去する問題を別々に出す。A で誤れば『基礎知識不足』、B で時間がかかれば『非効率な解法の選択』。",
+      "mastery_check_ideas": [
+       "n=49 のデータで Q1, 中央値, Q3 は何番目と何番目の平均か。答え: 中央値は25番目、Q1=12番目と13番目の平均、Q3=37番目と38番目の平均(下半分・上半分が各24個で偶数のため)。手計算で確認"
+      ]
+     },
+     "strategy_tags": [
+      "選択肢活用",
+      "条件整理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は黒本の正解表と一致(一次分析の解答照合表で全マーク○)。配点は黒本記載。黒本にこの回の設問別正答率・平均点の掲載なし。OCRが崩れていたため一次分析はページ画像で読み直して再構成(ケは画像で①と確認済み)。"
+     }
+    },
+    {
+     "id": "黒本2025_IA_第3回_D2_2_Q2",
+     "marks": [
+      "セ",
+      "ソ"
+     ],
+     "answers": {
+      "セ": "1",
+      "ソ": "2"
+     },
+     "points": 4,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "黒本2025(河合塾 共通テスト総合問題集)数学Ⅰ・数学A 第3回(新課程・100点70分) 第2問〔2〕 セ・ソ(箱ひげ図から読み取れること)",
+      "unit": "IA.data",
+      "related_units": [
+       "なし"
+      ],
+      "prerequisites": [
+       "範囲・四分位範囲・四分位偏差(=IQR/2)",
+       "中央値と平均値の大小",
+       "100万人あたりの値の平均と総数の違い"
+      ],
+      "formulas": [
+       "四分位偏差=(Q3−Q1)/2"
+      ],
+      "theorems": [
+       "なし"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "① 第3四分位数はおよそ20→18→16→14→12 と減り続けるので正しい。② すべての時点で中央値<平均値。中央値は24番目なので、平均値より小さい都道府県は少なくとも24都道府県以上で正しい。⓪ 2015年度の範囲は2010年度より小さいので誤り。③ 四分位範囲はどれも10未満なので四分位偏差は5未満で誤り(選択肢の主張が逆)。④ 100万人あたりの値の平均からは総数は分からない(各県の人口が不明)。→ セ・ソ=①, ②(順不同)。",
+      "efficient_solution": "各選択肢を『図から直接読めるか』で判断し、読めない④と、数値の取り違えやすい③⓪を先に消す。①②は図の目盛りで確定。",
+      "alt_solutions": [
+       "各選択肢を数値で厳密に確かめる(図の読み取りの範囲では不可能)"
+      ],
+      "focus_points": [
+       "『100万人あたり』→ 総数ではない",
+       "『四分位偏差』と『四分位範囲』の違い",
+       "『中央値<平均値』→ 平均より小さい県が24県以上",
+       "箱の上端(第3四分位数)の推移"
+      ],
+      "thought_process": "選択肢ごとに『箱ひげ図の5つの値と平均値の印だけで言えるか』を判断する。①は上端の推移、②は中央値と平均値の位置関係から『平均値より小さい県が過半数』と言える。④は人口が分からないので言えない。",
+      "why_formula": "図から読み取れる量(5数要約・平均値の印)だけで判断することが肝心。言えるものと言えないものを分ける設問。",
+      "formula_triggers": [
+       "『読み取れること』→ 図に描かれた5数要約・平均値だけで判断",
+       "『100万人あたり』→ 総数との区別"
+      ],
+      "guidance_intent": "箱ひげ図の読み取りの限界(言えること・言えないこと)を試す。",
+      "use_previous": "Q1 の箱ひげ図(2000年度)の読み方を引き継ぐ。",
+      "skippable_calc": [
+       "各県の値",
+       "平均値の正確な値"
+      ],
+      "unnecessary_values": [
+       "ヒストグラムの詳細"
+      ],
+      "choice_methods": [
+       "①②は図で確定。④は人口が不明で即除外"
+      ],
+      "time_tips": [
+       {
+        "tip": "言えないものを先に消す(④)",
+        "conditions": "『~から~が分かる』型の選択肢",
+        "exceptions": "図から分かる情報だけで消せるが、見かけ上正しそうな選択肢で迷うことがある",
+        "risk": "数値が合っている選択肢でも『総数』のような読み取れない量を含む"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "セ,ソ",
+        "wrong": "④を含む組",
+        "thinking": "『平均値の折れ線が最大=総数最大』と考える(人口あたりの値の意味を誤解)"
+       },
+       {
+        "mark": "セ,ソ",
+        "wrong": "③を含む組",
+        "thinking": "四分位偏差と四分位範囲を混同する"
+       },
+       {
+        "mark": "セ,ソ",
+        "wrong": "⓪を含む組",
+        "thinking": "範囲を最大値と最小値の階級幅で読み違える"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "人口あたりの値の意味を誤解",
+        "category": "問題文の読解不足"
+       },
+       {
+        "cause": "四分位偏差と四分位範囲の混同",
+        "category": "基礎知識不足"
+       }
+      ],
+      "inefficient_correct": [
+       "各県の値を推測して計算する"
+      ],
+      "skills_needed": [
+       "IA-DA-S4",
+       "IA-DA-M5"
+      ],
+      "recommended_time": {
+       "sec": 150,
+       "reason": "2.5分。"
+      },
+      "skip_criteria": "3分で決まらなければ①②を優先。",
+      "application": "箱ひげ図から『言えること・言えないこと』を判定する問題。",
+      "similar_patterns": [
+       "IA-DA-M5",
+       "IA-DA-S4"
+      ],
+      "diagnosis_method": "(A)四分位偏差と四分位範囲の定義問題、(B)『人口あたりの値』と総数の関係問題を別々に出す。A で誤れば『基礎知識不足』、B で誤れば『問題文の読解不足』。",
+      "mastery_check_ideas": [
+       "県X: 人口200万・映画館8館(100万人あたり4.0)、県Y: 人口50万・3館(6.0)の次年、X: 6館(3.0)、Y: 4館(8.0)のとき、100万人あたりの平均と総数の変化を答えよ。答え: 平均は 5.0→5.5 と増えるが総数は 11→10 と減る。手計算で確認"
+      ]
+     },
+     "strategy_tags": [
+      "条件整理",
+      "選択肢活用"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は黒本の正解表と一致(一次分析の解答照合表で全マーク○)。配点は黒本記載。黒本にこの回の設問別正答率・平均点の掲載なし。OCRが崩れていたため一次分析はページ画像で読み直して再構成(ケは画像で①と確認済み)。"
+     }
+    },
+    {
+     "id": "黒本2025_IA_第3回_D2_2_Q3",
+     "marks": [
+      "タ",
+      "チ"
+     ],
+     "answers": {
+      "タ": "1",
+      "チ": "3"
+     },
+     "points": 4,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "黒本2025(河合塾 共通テスト総合問題集)数学Ⅰ・数学A 第3回(新課程・100点70分) 第2問〔2〕 タ・チ(散布図から読み取れること)",
+      "unit": "IA.data",
+      "related_units": [
+       "なし"
+      ],
+      "prerequisites": [
+       "正の相関(右上がり)",
+       "範囲の比較",
+       "補助線 y=x, x+y=一定 の意味",
+       "最大の点が別の指標でも最大とは限らない"
+      ],
+      "formulas": [
+       "範囲=最大値−最小値"
+      ],
+      "theorems": [
+       "なし"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "① 点が右上がりに分布し、正の相関があるので正しい。③ 体育館数の範囲 ≒235−15=220、図書館数の範囲 ≒66−9=57 で、3倍して171<220 なので正しい。⓪ 体育館数が最大(≒235)の点は図書館数が最大ではない(誤り)。② 図書館数>体育館数(直線 y=x より上)の点は3つ未満。④ 図書館数が最大の点(≒(145,65))は和が約210で、和が2番目に大きいとは限らない。→ タ・チ=①, ③(順不同)。",
+      "efficient_solution": "②④は補助線(y=x と x+y=一定)を引いて判断。①は図を見て右上がり。③は範囲の概算を2回行うだけ。",
+      "alt_solutions": [
+       "全点を読み取って数値の表を作る"
+      ],
+      "focus_points": [
+       "『相関』→ 右上がりか",
+       "『範囲』→ 軸ごとの最大−最小",
+       "補助線 y=x(図書館>体育館)、x+y=k(和)",
+       "散布図の読み取りはおおよそで足りる"
+      ],
+      "thought_process": "散布図の読み取りでは、相関の向き(右上がり=正)、軸ごとの範囲、補助線で差・和を読む。選択肢を図の見た目と補助線で判断し、点の座標を厳密に読む必要はない。",
+      "why_formula": "補助線を引くと『和が最大』『差が最大』が一目で分かる。全点の座標を読むより速く確実。",
+      "formula_triggers": [
+       "『散布図』『相関』→ 向きと強さ",
+       "『和』『差』→ 補助線"
+      ],
+      "guidance_intent": "散布図から範囲・相関・補助線を読み取る力を試す。",
+      "use_previous": "なし。",
+      "skippable_calc": [
+       "全点の数値",
+       "相関係数の計算(次のツ)"
+      ],
+      "unnecessary_values": [
+       "個々の県の名前"
+      ],
+      "choice_methods": [
+       "補助線で判断できる②④を先に処理し、①③を確認"
+      ],
+      "time_tips": [
+       {
+        "tip": "補助線(x+y=一定)で和の大小を見る",
+        "conditions": "散布図の点が比較的少ないとき",
+        "exceptions": "点が多く重なるときは読みにくい",
+        "risk": "直線の傾きを誤る(x+y=一定は傾き−1)"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "タ,チ",
+        "wrong": "③を迷う",
+        "thinking": "③の範囲を目盛りから粗く読み、3倍と比べてどちらとも言えないと迷う"
+       },
+       {
+        "mark": "タ,チ",
+        "wrong": "④を選ぶ",
+        "thinking": "和ではなく図書館数だけで比べる"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "補助線の使い方を知らない",
+        "category": "図形的思考力の不足"
+       },
+       {
+        "cause": "範囲の読み取りの精度が低い",
+        "category": "計算能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "点の座標を全部読み取る"
+      ],
+      "skills_needed": [
+       "IA-DA-S14",
+       "IA-X2"
+      ],
+      "recommended_time": {
+       "sec": 150,
+       "reason": "2.5分。"
+      },
+      "skip_criteria": "3分で決まらなければ①③を優先。",
+      "application": "散布図の補助線(差・和・比)の読み取り。",
+      "similar_patterns": [
+       "IA-DA-S14",
+       "黒本2025_IA_第2回_D2_2_Q2"
+      ],
+      "diagnosis_method": "(A)補助線 x+y=k が何を表すかの問題、(B)範囲の概算問題を別々に出す。A で誤れば『図形的思考力の不足』、B で誤れば『計算能力の不足』。",
+      "mastery_check_ideas": [
+       "点が (30,20),(235,60),(145,65),(100,40),(180,55) のとき、x+y が最大の点と y が最大の点を答えよ。答え: 和は 50,295,210,140,235 で最大は (235,60)、y 最大は (145,65) で一致しない。python で確認済み"
+      ]
+     },
+     "strategy_tags": [
+      "図形的処理",
+      "選択肢活用"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は黒本の正解表と一致(一次分析の解答照合表で全マーク○)。配点は黒本記載。黒本にこの回の設問別正答率・平均点の掲載なし。OCRが崩れていたため一次分析はページ画像で読み直して再構成(ケは画像で①と確認済み)。"
+     }
+    },
+    {
+     "id": "黒本2025_IA_第3回_D2_2_Q4",
+     "marks": [
+      "ツ"
+     ],
+     "answers": {
+      "ツ": "6"
+     },
+     "points": 2,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "黒本2025(河合塾 共通テスト総合問題集)数学Ⅰ・数学A 第3回(新課程・100点70分) 第2問〔2〕 ツ(相関係数)",
+      "unit": "IA.data",
+      "related_units": [
+       "IA.numbers_expr"
+      ],
+      "prerequisites": [
+       "相関係数 r=共分散/(標準偏差×標準偏差)"
+      ],
+      "formulas": [
+       "r=s_xy/(s_x s_y)"
+      ],
+      "theorems": [
+       "なし"
+      ],
+      "difficulty": "A基本",
+      "standard_solution": "r=39.12/(45.81×6.73)=39.12/308.3≒0.127≒0.13(⑥)。",
+      "efficient_solution": "選択肢の0.13 が有力。45.81×6.73≒308 の概算から 39.12/308≒0.127 として選択肢と照合。",
+      "alt_solutions": [
+       "分散を使わず標準偏差で計算する"
+      ],
+      "focus_points": [
+       "『相関係数』→ 共分散÷(標準偏差の積)",
+       "分母は2つの標準偏差の積",
+       "与えられた数値が共分散と標準偏差の2つ"
+      ],
+      "thought_process": "相関係数の定義に代入するだけ。分母は2つの標準偏差の積。分散(標準偏差の2乗)と標準偏差の区別に注意。",
+      "why_formula": "定義式に代入するのが最短。",
+      "formula_triggers": [
+       "『相関係数』→ 定義式に代入"
+      ],
+      "guidance_intent": "相関係数の定義式を知っているかを問う。",
+      "use_previous": "なし。",
+      "skippable_calc": [
+       "45.81×6.73 の厳密な値"
+      ],
+      "unnecessary_values": [
+       "散布図の細部"
+      ],
+      "choice_methods": [
+       "選択肢の間隔を見て概算"
+      ],
+      "time_tips": [
+       {
+        "tip": "45.81×6.73≒308 と概算",
+        "conditions": "選択肢が離れているとき",
+        "exceptions": "選択肢が近いときは厳密に計算する",
+        "risk": "桁を間違える"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ツ",
+        "wrong": "別の選択肢",
+        "thinking": "標準偏差でなく分散を使う(39.12/(2098.38×45.35))"
+       },
+       {
+        "mark": "ツ",
+        "wrong": "別の選択肢",
+        "thinking": "分母に標準偏差を1つしか使わない"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "分散と標準偏差の混同",
+        "category": "基礎知識不足"
+       },
+       {
+        "cause": "分母が積であることの見落とし",
+        "category": "公式の暗記不足"
+       }
+      ],
+      "inefficient_correct": [
+       "表計算で全点から相関係数を計算する"
+      ],
+      "skills_needed": [
+       "IA-DA-S3"
+      ],
+      "recommended_time": {
+       "sec": 60,
+       "reason": "1分。"
+      },
+      "skip_criteria": "飛ばさない。1分で取れる。",
+      "application": "相関係数の定義式の代入、逆算。",
+      "similar_patterns": [
+       "IA-DA-S3",
+       "黒本2025_IA_第2回_D2_2_Q4"
+      ],
+      "diagnosis_method": "(A)定義式に代入する問題、(B)分散と標準偏差の区別を問う問題。A で誤れば『公式の暗記不足』、B で誤れば『基礎知識不足』。",
+      "mastery_check_ideas": [
+       "共分散−12.6、標準偏差が 4.2 と 6 のとき相関係数を求めよ。答え: −12.6/(4.2×6)=−0.5(python で確認済み)"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は黒本の正解表と一致(一次分析の解答照合表で全マーク○)。配点は黒本記載。黒本にこの回の設問別正答率・平均点の掲載なし。OCRが崩れていたため一次分析はページ画像で読み直して再構成(ケは画像で①と確認済み)。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "黒本2025_IA_第3回_D2_3",
+   "no": 2,
+   "sub": "〔3〕",
+   "title": "データの分析:仮説検定(硬貨の表の出やすさ)",
+   "units": [
+    "IA.data"
+   ],
+   "points": 3,
+   "recommended_time_sec": 180,
+   "structure": {
+    "dependencies": [],
+    "independent": [
+     "Q1"
+    ],
+    "solvable_without_prev": [
+     "Q1"
+    ],
+    "recovery": [
+     {
+      "at": "Q1",
+      "how": "テ/トナニ が出なくてもヌ・ネの結論は、5%未満かどうかの見当(表の度数が少ない)から選べる場合がある。ただし確率を求めてから結論を出すのが確実"
+     }
+    ],
+    "high_value": [
+     "Q1(2分で3点)"
+    ],
+    "low_efficiency": [],
+    "solve_order": [
+     "Q1"
+    ],
+    "chain_risk": "テ/トナニ(確率)を誤るとヌ・ネの結論(5%との比較)にも連鎖(最大1点)。ただしヌ・ネは『5%未満=退ける』の型に合えば独立に選べる。"
+   },
+   "questions": [
+    {
+     "id": "黒本2025_IA_第3回_D2_3_Q1",
+     "marks": [
+      "テ",
+      "ト",
+      "ナ",
+      "ニ",
+      "ヌ",
+      "ネ"
+     ],
+     "answers": {
+      "テ": "4",
+      "ト": "1",
+      "ナ": "2",
+      "ニ": "5",
+      "ヌ": "1",
+      "ネ": "0"
+     },
+     "points": 3,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "黒本2025(河合塾 共通テスト総合問題集)数学Ⅰ・数学A 第3回(新課程・100点70分) 第2問〔3〕 テ/トナニ・ヌ・ネ(仮説検定)",
+      "unit": "IA.data",
+      "related_units": [
+       "IA.probability(確率の計算)"
+      ],
+      "prerequisites": [
+       "仮説検定:『以上』の割合を足して5%と比べる",
+       "5%未満なら仮説は成り立たないと判断する",
+       "割合を分数で表す(32/1000=4/125)"
+      ],
+      "formulas": [
+       "P(11回以上)=26+5+1=32 → 32/1000=4/125=0.032"
+      ],
+      "theorems": [
+       "仮説検定の考え方(新課程)"
+      ],
+      "difficulty": "A基本",
+      "standard_solution": "表の実験結果で『表が11回以上出た』回数は 26(11回)+5(12回)+1(13回)=32、確率は 32/1000=4/125(3.2%)(テ/トナニ=4/125)。これは5%未満なので、仮説B(公平な硬貨)のもとで起こりにくい。よって仮説B は成り立たないと判断できる(ヌ=①)。よって仮説A(表が出やすい)は成り立つと判断できる(ネ=⓪)。",
+      "efficient_solution": "『以上』を足し算して 32、1000 で割って約分(32/1000=4/125)。5% は 50/1000 で 32<50 を確認するだけ。",
+      "alt_solutions": [
+       "確率を小数 0.032 のまま比べる"
+      ],
+      "focus_points": [
+       "『11回以上』→ 11, 12, 13 を足す",
+       "『5%未満』→ ほとんど起こりえない",
+       "仮説Bの否定=仮説Aの成立",
+       "選択肢『成り立つ/成り立たない/判断できない』"
+      ],
+      "thought_process": "仮説検定:『もし仮説B(公平)が正しいなら、今回のような(またはもっと極端な)結果はどのくらい起こるか』を調べる。『以上』は今回の結果より極端な方向もすべて含める。確率が5%未満ならほとんど起こらないので仮説Bを退け、仮説Aを採る。",
+      "why_formula": "検定の手順(『以上』の割合→5%と比較→結論)は型どおり。新課程で頻出なので手順を覚える。",
+      "formula_triggers": [
+       "『実験の結果』『仮説』『5%』→ 検定の型",
+       "『以上』→ 極端な側を足す"
+      ],
+      "guidance_intent": "新課程の仮説検定の考え方(確率が小さければ仮説を退ける)を問う。",
+      "use_previous": "なし。",
+      "skippable_calc": [
+       "確率の厳密な計算(表の度数を足すだけ)"
+      ],
+      "unnecessary_values": [
+       "12回以上の場合の確率(別の設問用)"
+      ],
+      "choice_methods": [
+       "選択肢『成り立つ/成り立たない』を5%と比較して決める"
+      ],
+      "time_tips": [
+       {
+        "tip": "『以上』の度数を足し、1000で割って5%と比べる",
+        "conditions": "実験表から確率が読み取れるとき",
+        "exceptions": "計算で確率を求める検定(二項分布)では別の手法",
+        "risk": "結論の向き(仮説Bを退けて仮説Aを採る)を取り違える"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "テ/トナニ",
+        "wrong": "26/1000=13/500",
+        "thinking": "『11回ちょうど』だけで計算する(『以上』の見落とし)"
+       },
+       {
+        "mark": "ヌ,ネ",
+        "wrong": "②(判断できない)",
+        "thinking": "仮説Aが成り立つかの判断を『判断できない』とする(検定の構造の誤解)"
+       },
+       {
+        "mark": "テ/トナニ",
+        "wrong": "32/1000",
+        "thinking": "約分を忘れる"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "『以上』を『ちょうど』と読む",
+        "category": "問題文の読解不足"
+       },
+       {
+        "cause": "検定の結論の向きを誤る",
+        "category": "公式の意味の理解不足"
+       }
+      ],
+      "inefficient_correct": [
+       "確率を計算で出す"
+      ],
+      "skills_needed": [
+       "IA-DA-S9"
+      ],
+      "recommended_time": {
+       "sec": 120,
+       "reason": "2分。"
+      },
+      "skip_criteria": "飛ばさない。2分で取れる。",
+      "application": "新課程の仮説検定(毎年出題)。",
+      "similar_patterns": [
+       "IA-DA-S9",
+       "黒本2025_IA_第4回_D2_3_Q1"
+      ],
+      "diagnosis_method": "(A)『以上』の度数を足す問題、(B)5%との比較で結論を選ぶ問題を別々に出す。A で誤れば『問題文の読解不足』、B で誤れば『公式の意味の理解不足』。",
+      "mastery_check_ideas": [
+       "10回投げて表が9回以上出た回数が11/1000 のとき、公平と言えるか。8回以上が55/1000 のときは?答え: 11/1000=1.1%<5% なので公平とは言えない、55/1000=5.5%≧5% なので判断できない。手計算で確認"
+      ]
+     },
+     "strategy_tags": [
+      "条件整理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は黒本の正解表と一致(一次分析の解答照合表で全マーク○)。配点は黒本記載。黒本にこの回の設問別正答率・平均点の掲載なし。OCRが崩れていたため一次分析はページ画像で読み直して再構成(ケは画像で①と確認済み)。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "黒本2025_IA_第3回_D3",
+   "no": 3,
+   "sub": null,
+   "title": "図形の性質:二等辺三角形と3つの円(方べき・内対角・直径の円周角・重心・座標で比)",
+   "units": [
+    "IA.plane_geometry",
+    "IA.geometry_metric"
+   ],
+   "points": 20,
+   "recommended_time_sec": 840,
+   "structure": {
+    "dependencies": [
+     {
+      "from": "Q1",
+      "to": "Q2",
+      "kind": "値",
+      "note": "Q1 の AM=6, DM=CM=2 を合同(FMD≡AMC)に使う"
+     },
+     {
+      "from": "Q2",
+      "to": "Q3",
+      "kind": "図",
+      "note": "Q2 で決まる F の位置を使う"
+     },
+     {
+      "from": "Q3",
+      "to": "Q4",
+      "kind": "図",
+      "note": "Q3 の J, O の位置で G の位置を判定"
+     },
+     {
+      "from": "Q4",
+      "to": "Q5",
+      "kind": "式",
+      "note": "Q4 で分かった OD:y=2 を Q5 の直線として使う"
+     }
+    ],
+    "independent": [
+     "Q1"
+    ],
+    "solvable_without_prev": [
+     "Q1",
+     "Q5(座標があれば独立に計算可)"
+    ],
+    "recovery": [
+     {
+      "at": "Q2〜Q5",
+      "how": "Q1 の AM=6 が分かれば座標 M(0,0), C(2,0), A(0,6), D(0,2) を置いて、Q2 以降をすべて座標計算で検算できる。図形的な誘導が分からなくても座標で救える"
+     }
+    ],
+    "high_value": [
+     "Q1(基本9点)",
+     "Q2(2分で2点)",
+     "Q4(2分で2点)"
+    ],
+    "low_efficiency": [
+     "Q5(3点で重い)"
+    ],
+    "solve_order": [
+     "Q1",
+     "Q2",
+     "Q4",
+     "Q3",
+     "Q5"
+    ],
+    "chain_risk": "Q1 の AM, AD の誤りは座標を使う Q2〜Q5 全部に連鎖。Q2 の F の位置を誤ると Q3, Q4, Q5 に連鎖。Q4 の OD(y=2)が分からないと Q5 が崩れる。座標で全部検算できるので連鎖は座標の置き直しで断てる。"
+   },
+   "questions": [
+    {
+     "id": "黒本2025_IA_第3回_D3_Q1",
+     "marks": [
+      "ア",
+      "イ",
+      "ウ",
+      "エ",
+      "オ",
+      "カ",
+      "キ",
+      "ク"
+     ],
+     "answers": {
+      "ア": "6",
+      "イ": "4",
+      "ウ": "2",
+      "エ": "4",
+      "オ": "6",
+      "カ": "1",
+      "キ": "0",
+      "ク": "5"
+     },
+     "points": 9,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "黒本2025(河合塾 共通テスト総合問題集)数学Ⅰ・数学A 第3回(新課程・100点70分) 第3問 ア・イ・ウエ・オ√カキ/ク(AM, AD と方べきの定理で AE)",
+      "unit": "IA.plane_geometry",
+      "related_units": [
+       "IA.geometry_metric(三平方の定理)"
+      ],
+      "prerequisites": [
+       "二等辺三角形の頂点から底辺の中点への線は垂直",
+       "三平方の定理",
+       "内分点の長さ",
+       "方べきの定理 AE·AC=AD·AM"
+      ],
+      "formulas": [
+       "AM=√(AB²−BM²)",
+       "AD=(2/3)AM",
+       "AE·AC=AD·AM"
+      ],
+      "theorems": [
+       "三平方の定理",
+       "方べきの定理"
+      ],
+      "difficulty": "A基本",
+      "standard_solution": "AB=AC=2√10、BC=4、M は BC の中点なので BM=2、AM⊥BC。AM=√(40−4)=6(ア=6)。D は AM を2:1に内分するので AD=6×2/3=4(イ=4)。円C₁ は△DMC の外接円で ∠DMC=90° から DC が直径。A から円C₁ へ引いた割線 A-D-M と A-E-C について方べきの定理 AE·AC=AD·AM=4×6=24(ウエ=24)。AE=24/(2√10)=12/√10=6√10/5(オ√カキ/ク=6√10/5)。",
+      "efficient_solution": "AM=6 は √(40−4)=√36 と暗算。AD=4。方べきは AE·AC=AD·AM=4·6=24 に AC=2√10 を割る。分母の有理化で 6√10/5。",
+      "alt_solutions": [
+       "座標 M(0,0), C(2,0), A(0,6), D(0,2) で円C₁ を求め、直線 AC との交点 E を計算(E=(6/5,12/5)、AE=√((6/5)²+(18/5)²)=6√10/5)"
+      ],
+      "focus_points": [
+       "『AB=AC』『M は BC の中点』→ AM⊥BC",
+       "『D は AM を2:1に内分』→ AD=4, DM=2",
+       "C₁ が△DMC の外接円 → 割線 A-D-M, A-E-C",
+       "空欄の形 オ√カキ/ク → 有理化した形"
+      ],
+      "thought_process": "二等辺三角形で M が底辺の中点 → AM は高さで直角三角形 AMB(または AMC)。AM=√(AB²−BM²)。D は内分点で AD=AM·2/3。点Aから円C₁ に2本の割線 A-D-M と A-E-C → 方べきの定理。積の片側は既知の AD·AM=24 で、AE=24/AC。有理化して空欄の形(オ√カキ/ク)に合わせる。",
+      "why_formula": "割線2本が見えた時点で方べきの定理が最短。座標でも出せるが交点計算が必要で時間がかかる。",
+      "formula_triggers": [
+       "円外の点から2本の割線 → 方べきの定理",
+       "二等辺三角形+中点 → 高さ(直角)",
+       "答えの空欄形 → 有理化"
+      ],
+      "guidance_intent": "二等辺三角形の高さ、内分点、方べきの定理の基本を確認し、後続(MF, JF, 重心)の土台を作る。",
+      "use_previous": "なし(第3問の最初)。AM=6, AD=4, AE=6√10/5 は後続の座標検算で使う。",
+      "skippable_calc": [
+       "円C₁ の中心・半径",
+       "E の座標"
+      ],
+      "unnecessary_values": [
+       "BC を求める必要はない(与えられている)"
+      ],
+      "choice_methods": [
+       "数値マーク。ア・イは暗算、ウエ=24 は方べきの積、オ√カキ/ク は有理化した形に合わせる"
+      ],
+      "time_tips": [
+       {
+        "tip": "AM=√(AB²−BM²) は BM=2 を使う",
+        "conditions": "二等辺三角形で M が中点のとき",
+        "exceptions": "M が中点でないときは使えない",
+        "risk": "BM を4と取り違える"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ウエ",
+        "wrong": "8",
+        "thinking": "AD·DM=4×2=8 と線分の組み合わせを間違える(方べきの定理の線分の取り違え)"
+       },
+       {
+        "mark": "オ√カキ/ク",
+        "wrong": "12/√10",
+        "thinking": "有理化を忘れて 12/√10 のまま止まる"
+       },
+       {
+        "mark": "ア",
+        "wrong": "√40",
+        "thinking": "AM=√(AB²) として BM を引かない"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "方べきの定理で線分の組を誤る",
+        "category": "公式の暗記不足"
+       },
+       {
+        "cause": "有理化を忘れる",
+        "category": "計算能力の不足"
+       },
+       {
+        "cause": "三平方の BM の取り違え",
+        "category": "計算能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "座標で円C₁ と直線 AC の交点を計算する"
+      ],
+      "skills_needed": [
+       "IA-GE-S1"
+      ],
+      "recommended_time": {
+       "sec": 180,
+       "reason": "3分(9点)。"
+      },
+      "skip_criteria": "飛ばさない。基本9点。",
+      "application": "二等辺三角形+中線+方べきの定理の基本問題。",
+      "similar_patterns": [
+       "IA-GE-S1",
+       "黒本2025_IA_第2回_D3_Q3"
+      ],
+      "diagnosis_method": "(A)三平方で AM を出す問題、(B)方べきの定理の立式問題、(C)有理化の計算問題を別々に出す。A で誤れば『計算能力の不足』、B で誤れば『公式の暗記不足』、C で誤れば『計算能力の不足』。",
+      "mastery_check_ideas": [
+       "AB=AC=√10、BC=2、M は BC の中点、D は AM を2:1に内分し、円C₁ は△DMC の外接円。AM, AD, AE を求めよ。答え: AM=3, AD=2, AE=3√10/5。numpy の座標で E=(0.6,1.2), AE=1.897=3√10/5 を確認済み"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択",
+      "計算省略"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は黒本の正解表と一致(一次分析の解答照合表で全マーク○)。配点は黒本記載。黒本にこの回の設問別正答率・平均点の掲載なし。OCRが崩れていたため一次分析はページ画像で読み直して再構成(ケは画像で①と確認済み)。"
+     }
+    },
+    {
+     "id": "黒本2025_IA_第3回_D3_Q2",
+     "marks": [
+      "ケ"
+     ],
+     "answers": {
+      "ケ": "6"
+     },
+     "points": 2,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "黒本2025(河合塾 共通テスト総合問題集)数学Ⅰ・数学A 第3回(新課程・100点70分) 第3問 ケ(MF の長さ)",
+      "unit": "IA.plane_geometry",
+      "related_units": [
+       "なし"
+      ],
+      "prerequisites": [
+       "円に内接する四角形の対角の和=180°",
+       "内対角(外角と向かい合う内角)の関係",
+       "直角三角形の合同",
+       "メネラウスの定理(別解)"
+      ],
+      "formulas": [
+       "四角形 CEDM が円に内接 ⇒ ∠FDM=∠ACM"
+      ],
+      "theorems": [
+       "円に内接する四角形の性質",
+       "合同条件(1辺と両端の角)"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "四角形 CEDM は円C₁ に内接するので ∠FDM=∠ACM(外角=内対角)。∠FMD=∠AMC=90°、DM=CM=2 なので △FMD≡△AMC(1辺とその両端の角)。よって MF=AM=6(ケ=6)。",
+      "efficient_solution": "座標で M(0,0), C(2,0), A(0,6), D(0,2)、E=(6/5,12/5)。直線 ED の傾きは 1/3、y=0 との交点は x=−6 なので F(−6,0)、MF=6。",
+      "alt_solutions": [
+       "メネラウスの定理を△AMC と直線 FDE に適用して MF を出す",
+       "座標を置いて F を計算する"
+      ],
+      "focus_points": [
+       "『四角形 CEDM は円に内接』→ 内対角",
+       "DM=CM=2(D は AM を2:1、AD=4, DM=2、CM=2)",
+       "∠FMD=∠AMC=90°(M の直角)",
+       "F は BC の延長上(B の側)"
+      ],
+      "thought_process": "F を直線 ED と BC の交点とする。円に内接する四角形 CEDM の外角 ∠FDM は内対角 ∠ACM に等しい。直角三角形 FMD と AMC は ∠FDM=∠ACM と ∠FMD=∠AMC=90° と DM=CM=2 で1辺両端の角が等しいので合同。MF=AM=6。",
+      "why_formula": "円に内接する四角形から角を移し、合同で長さを出す筋が誘導に沿う。座標でも出せるが、F の位置(B の側の延長上)を見落とすと符号を誤りやすい。",
+      "formula_triggers": [
+       "円に内接する四角形 → 外角=内対角",
+       "直角2つ+1辺 → 合同"
+      ],
+      "guidance_intent": "円と合同を組み合わせて MF=AM を示す。後続(JF, 重心)で F(−6,0) の位置が必要。",
+      "use_previous": "Q1 の AM=6, DM=CM=2 を使う。",
+      "skippable_calc": [
+       "E の座標",
+       "AE の長さ"
+      ],
+      "unnecessary_values": [
+       "円C₁ の半径"
+      ],
+      "choice_methods": [
+       "数値マーク。6 と決まる(MF=AM)"
+      ],
+      "time_tips": [
+       {
+        "tip": "座標で F を計算する",
+        "conditions": "点の座標が全部分かっているとき",
+        "exceptions": "座標の置き方で図を誤ると符号を誤る",
+        "risk": "F を BC の間にとってしまう"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ケ",
+        "wrong": "2",
+        "thinking": "F を B と C の間にとってしまう(図の書き違い)"
+       },
+       {
+        "mark": "ケ",
+        "wrong": "4",
+        "thinking": "MF=BC と思い込む"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "F の位置(BC の延長上)を誤る",
+        "category": "図形的思考力の不足"
+       },
+       {
+        "cause": "内対角を使えない",
+        "category": "基礎知識不足"
+       }
+      ],
+      "inefficient_correct": [
+       "メネラウスで比を出す"
+      ],
+      "skills_needed": [
+       "IA-GE-S2",
+       "IA-GE-S6",
+       "IA-GE-S12"
+      ],
+      "recommended_time": {
+       "sec": 120,
+       "reason": "2分。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "円に内接する四角形+合同で長さを移す問題。",
+      "similar_patterns": [
+       "IA-GE-S6",
+       "IA-GE-S2"
+      ],
+      "diagnosis_method": "(A)四角形 CEDM の内対角を問う問題、(B)直角三角形の合同を問う問題を別々に出す。A で誤れば『基礎知識不足』、B で誤れば『図形的思考力の不足』。",
+      "mastery_check_ideas": [
+       "AB=AC=√10、BC=2、D は AM を2:1に内分する配置で MF を求めよ。答え: MF=AM=3(DM=CM=1 なので△FMD≡△AMC)。numpy で F=(−3,0) を確認済み"
+      ]
+     },
+     "strategy_tags": [
+      "図形的処理",
+      "誘導利用"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は黒本の正解表と一致(一次分析の解答照合表で全マーク○)。配点は黒本記載。黒本にこの回の設問別正答率・平均点の掲載なし。OCRが崩れていたため一次分析はページ画像で読み直して再構成(ケは画像で①と確認済み)。"
+     }
+    },
+    {
+     "id": "黒本2025_IA_第3回_D3_Q3",
+     "marks": [
+      "コ",
+      "サ"
+     ],
+     "answers": {
+      "コ": "2",
+      "サ": "4"
+     },
+     "points": 4,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "黒本2025(河合塾 共通テスト総合問題集)数学Ⅰ・数学A 第3回(新課程・100点70分) 第3問 コ・サ(平行な直線の組と JF)",
+      "unit": "IA.plane_geometry",
+      "related_units": [
+       "IA.geometry_metric"
+      ],
+      "prerequisites": [
+       "直径の上に立つ円周角は90°",
+       "同じ直線に垂直な2直線は平行",
+       "平行四辺形の対辺は等しい"
+      ],
+      "formulas": [
+       "∠JFC=90°(CJ が直径)",
+       "∠FEC=90°(DC が直径)",
+       "AJFD は平行四辺形 ⇒ JF=AD"
+      ],
+      "theorems": [
+       "円周角の定理(直径)"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "CJ は円C₂ の直径なので ∠JFC=∠JAC=90°。ⓐ AM⊥FC かつ JF⊥FC なので AM∥JF。ⓒ DC は C₁ の直径なので ∠FEC=90°、∠JAC=90° より EF∥AJ。ⓑ は平行でない。コ=2(平行な組はⓐとⓒの2つ)。AJFD が平行四辺形になるので JF=AD=4(サ=4)。",
+      "efficient_solution": "座標で検算:C₂ の中心 O(−2,2)、J=(−6,4)。JF は x=−6 の線分で長さ4。EF と AJ はどちらも傾き1/3。",
+      "alt_solutions": [
+       "座標をおいて各直線の傾きを計算して平行かを判定する"
+      ],
+      "focus_points": [
+       "『CJ は C₂ の直径』→ ∠JFC=90°",
+       "『DC は C₁ の直径』→ ∠FEC=90°",
+       "『AM⊥FC』『JF⊥FC』→ 平行",
+       "AJFD の形(平行四辺形か)"
+      ],
+      "thought_process": "直径があれば円周角90°。CJ が C₂ の直径 → ∠JFC=∠JAC=90°。AM⊥FC(M の直角)と JF⊥FC → AM∥JF(ⓐ)。DC が C₁ の直径 → ∠FEC=90°。∠JAC=90° と合わせて EF⊥EC, AJ⊥AC → EF∥AJ(ⓒ)。2組平行 → 四角形 AJFD は平行四辺形(AD∥JF かつ DF∥AJ…を確認)→ JF=AD=4。",
+      "why_formula": "『直径→90°→平行』の連鎖が誘導。見た目で平行と判断せず、直径の円周角で必ず根拠を作る。",
+      "formula_triggers": [
+       "『直径』→ 円周角90°",
+       "『同じ直線に垂直』→ 平行",
+       "『平行な2組』→ 平行四辺形"
+      ],
+      "guidance_intent": "直径の上に立つ円周角から平行線を見抜き、平行四辺形で長さを移す。",
+      "use_previous": "Q1 の AD=4, Q2 の F の位置を使う。",
+      "skippable_calc": [
+       "円C₂ の半径",
+       "J の座標(座標で解く場合のみ)"
+      ],
+      "unnecessary_values": [
+       "C₂ が通る点の確認"
+      ],
+      "choice_methods": [
+       "コは3つの平行の主張を1つずつ直径の円周角で確認。サは平行四辺形の対辺で AD=JF"
+      ],
+      "time_tips": [
+       {
+        "tip": "座標で検算",
+        "conditions": "点の座標が分かっているとき",
+        "exceptions": "座標を置き間違えると誤る",
+        "risk": "平行の判定に傾きを誤って計算"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "コ",
+        "wrong": "3",
+        "thinking": "ⓑ を見た目で平行と判断する"
+       },
+       {
+        "mark": "サ",
+        "wrong": "6",
+        "thinking": "JF=AM などと誤る"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "見た目で平行と判断する",
+        "category": "図形的思考力の不足"
+       },
+       {
+        "cause": "直径の円周角を使う発想がない",
+        "category": "発想力不足"
+       }
+      ],
+      "inefficient_correct": [
+       "座標を置いて全部計算する"
+      ],
+      "skills_needed": [
+       "IA-GE-S11",
+       "IA-GE-M13"
+      ],
+      "recommended_time": {
+       "sec": 180,
+       "reason": "3分。"
+      },
+      "skip_criteria": "3分で決まらなければ座標検算に切り替える。",
+      "application": "直径の円周角から垂直・平行を示す問題。",
+      "similar_patterns": [
+       "IA-GE-S11",
+       "IA-GE-M13"
+      ],
+      "diagnosis_method": "(A)直径の円周角が90°であることを問う問題、(B)平行四辺形から長さを移す問題を別々に出す。A で誤れば『基礎知識不足』、B で誤れば『図形的思考力の不足』。",
+      "mastery_check_ideas": [
+       "AB=AC=√10、BC=2 の配置で JF の長さを求めよ。答え: JF=AD=2。numpy で O(−1,1), J=(−3,2), F=(−3,0) から JF=2 を確認済み"
+      ]
+     },
+     "strategy_tags": [
+      "図形的処理",
+      "誘導利用"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は黒本の正解表と一致(一次分析の解答照合表で全マーク○)。配点は黒本記載。黒本にこの回の設問別正答率・平均点の掲載なし。OCRが崩れていたため一次分析はページ画像で読み直して再構成(ケは画像で①と確認済み)。"
+     }
+    },
+    {
+     "id": "黒本2025_IA_第3回_D3_Q4",
+     "marks": [
+      "シ"
+     ],
+     "answers": {
+      "シ": "1"
+     },
+     "points": 2,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "黒本2025(河合塾 共通テスト総合問題集)数学Ⅰ・数学A 第3回(新課程・100点70分) 第3問 シ(△AFC の重心 G の位置)",
+      "unit": "IA.plane_geometry",
+      "related_units": [
+       "IA.geometry_metric(重心)"
+      ],
+      "prerequisites": [
+       "重心は中線を2:1に内分",
+       "辺の中点と頂点を結ぶ線が中線",
+       "外心は垂直二等分線の交点"
+      ],
+      "formulas": [
+       "G=(A+F+C)/3(座標)"
+      ],
+      "theorems": [
+       "重心の性質"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "F(−6,0), C(2,0) の中点は B(−2,0) なので、AB は△AFC の中線で G は AB 上(Ⅰ 正)。OD は y=2 で、G=((0−6+2)/3, (6+0+0)/3)=(−4/3, 2) は OD 上(Ⅱ 正)。CO 上にはない(Ⅲ 誤)。選択肢 ①(正・正・誤)。",
+      "efficient_solution": "B が FC の中点と気づけば、Ⅰ は即答。Ⅱ・Ⅲは座標 G=(−4/3,2) を OD(y=2)と CO(C(2,0)→O(−2,2) の直線)に当てはめる。",
+      "alt_solutions": [
+       "図形的に OD ∥ BM などを示す(補助が多い)"
+      ],
+      "focus_points": [
+       "MF=6, FC=8, BC=4 → B は FC の中点(FB=4 かつ BC=4)",
+       "重心は『中線を2:1に内分する点』",
+       "O は△AFC の外心(座標で確認)",
+       "OD は y=2 の水平線"
+      ],
+      "thought_process": "重心の性質を使う。中線 AB(B=FC の中点)上に G がある(Ⅰ)。G の座標は頂点の平均。OD が水平線 y=2 なので G が y=2 かを確認(Ⅱ)。CO は傾きが負の直線なので G はそこにない(Ⅲ)。",
+      "why_formula": "座標で G の位置を確かめるのが最短。図形の性質だけで示すには補助線が多い。",
+      "formula_triggers": [
+       "『重心』→ 頂点の座標の平均",
+       "B が中点 → AB は中線"
+      ],
+      "guidance_intent": "B が FC の中点であることに気づく力と、座標の検算を使う力を試す。",
+      "use_previous": "Q2 の F(−6,0)、Q1 の A(0,6) を座標に使う。",
+      "skippable_calc": [
+       "外心 O の厳密な作図"
+      ],
+      "unnecessary_values": [
+       "△AFC の面積"
+      ],
+      "choice_methods": [
+       "3つの正誤の組み合わせから、確実なⅠ・Ⅱを先に判断"
+      ],
+      "time_tips": [
+       {
+        "tip": "座標で G を計算する",
+        "conditions": "座標が全部分かっているとき",
+        "exceptions": "座標が不明なときは使えない",
+        "risk": "外心と重心を取り違える"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "シ",
+        "wrong": "⓪など(Ⅲ を正とする組)",
+        "thinking": "外心 O と重心 G を混同してⅢを正とする"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "外心と重心を混同する",
+        "category": "基礎知識不足"
+       },
+       {
+        "cause": "B が FC の中点と気づかない",
+        "category": "条件整理能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "作図で G, O の位置を確認する"
+      ],
+      "skills_needed": [
+       "IA-GE-S2",
+       "IA-TR-S13"
+      ],
+      "recommended_time": {
+       "sec": 120,
+       "reason": "2分。"
+      },
+      "skip_criteria": "飛ばさない。座標があれば2分。",
+      "application": "重心・外心・内心の判定問題。",
+      "similar_patterns": [
+       "IA-GE-M6"
+      ],
+      "diagnosis_method": "(A)重心の性質を問う問題、(B)B が中点と気づく問題を別々に出す。A で誤れば『基礎知識不足』、B で誤れば『条件整理能力の不足』。",
+      "mastery_check_ideas": [
+       "F(−3,0), C(1,0), A(0,3) の△AFC の重心 G を求め、G が B(−1,0) と A を結ぶ線上、D(0,1) と O(−1,1) を結ぶ線上、C と O を結ぶ線上にあるか答えよ。答え: G=(−2/3,1)。AB 上(中線)、OD(y=1)上、CO 上にはない。numpy で確認済み"
+      ]
+     },
+     "strategy_tags": [
+      "図形的処理",
+      "条件整理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は黒本の正解表と一致(一次分析の解答照合表で全マーク○)。配点は黒本記載。黒本にこの回の設問別正答率・平均点の掲載なし。OCRが崩れていたため一次分析はページ画像で読み直して再構成(ケは画像で①と確認済み)。"
+     }
+    },
+    {
+     "id": "黒本2025_IA_第3回_D3_Q5",
+     "marks": [
+      "ス",
+      "セ",
+      "ソ",
+      "タ"
+     ],
+     "answers": {
+      "ス": "5",
+      "セ": "1",
+      "ソ": "5",
+      "タ": "2"
+     },
+     "points": 3,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "黒本2025(河合塾 共通テスト総合問題集)数学Ⅰ・数学A 第3回(新課程・100点70分) 第3問 ス・セ・ソ・タ(ND:DK:KL)",
+      "unit": "IA.plane_geometry",
+      "related_units": [
+       "IA.geometry_metric(座標・三平方)"
+      ],
+      "prerequisites": [
+       "円の方程式と直線の交点",
+       "2点間の距離",
+       "比の簡単化"
+      ],
+      "formulas": [
+       "N, L は直線 y=2 と C₂ の交点",
+       "K は直線 y=2 と C₁ の交点"
+      ],
+      "theorems": [
+       "円と直線の位置関係"
+      ],
+      "difficulty": "C難",
+      "standard_solution": "四角形 OBMD は正方形(OB=BM=DM=2)で、直線 OD は y=2。C₁ は中心(1,1)、半径√2。y=2 との交点は D(0,2) と K(2,2)、DK=2。C₂ は中心 O(−2,2)、半径 OC=√(16+4)=2√5。y=2 との交点は N(−2−2√5, 2) と L(−2+2√5, 2)。ND=2+2√5(N から D=0 までの長さ)、KL=2√5−4(L=−2+2√5 から K=2 まで)。比は (1+√5):1:(√5−2)(2で割る)。ス=5, セ=1, ソ=5, タ=2。",
+      "efficient_solution": "y=2 の直線上の x 座標だけで考え、N, D, K, L の x 座標 −2−2√5, 0, 2, −2+2√5 を並べて差を取る。2で割る。",
+      "alt_solutions": [
+       "余弦や三平方でなく、方べきの定理 DN·DL=DK·D... などで長さを出す"
+      ],
+      "focus_points": [
+       "『直線 OD は y=2』(Q4 で判明)",
+       "C₁, C₂ の中心と半径(O(−2,2), 半径2√5)",
+       "交点が N, D, K, L の順で並ぶ",
+       "空欄 ス,セ,ソ,タ=比(1+√5):1:(√5−2)"
+      ],
+      "thought_process": "直線 OD(y=2)上の4点 N, D, K, L の x 座標を求め、順に差をとる。C₁ との交点は K=(2,2)、C₂ との交点は N, L。ND=0−(−2−2√5)=2+2√5、DK=2−0=2、KL=(−2+2√5)−2=2√5−4。比を 2 で割ると(1+√5):1:(√5−2)。",
+      "why_formula": "座標で1本の直線上の長さに直すと、円の方程式の1変数の2次方程式だけで済む。方べきの定理は D を通る弦なので DN·DL=DK·D' の形で補助が要る。",
+      "formula_triggers": [
+       "『直線と円の交点』→ 座標で1変数にする",
+       "『比』→ 最大公約数で割る"
+      ],
+      "guidance_intent": "Q4 で分かった『OD は y=2 の水平線』を使い、直線上の距離に帰着させる。",
+      "use_previous": "Q4 の OD(y=2)、Q2 の座標を使う。",
+      "skippable_calc": [
+       "円の方程式の展開",
+       "C₁ の中心の座標を使った厳密な交点計算(y=2 との交点だけ)"
+      ],
+      "unnecessary_values": [
+       "∠の大きさ"
+      ],
+      "choice_methods": [
+       "数値マーク。√5 の入った比の係数だけを答える"
+      ],
+      "time_tips": [
+       {
+        "tip": "比を2で割る",
+        "conditions": "全部の長さが2の倍数のとき",
+        "exceptions": "奇数が含まれるときは割れない",
+        "risk": "割るのを忘れる"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ス,セ,ソ,タ",
+        "wrong": "L と N を逆にする",
+        "thinking": "L(−2+2√5) と N(−2−2√5) の取り違え"
+       },
+       {
+        "mark": "ス,セ,ソ,タ",
+        "wrong": "半径を OA などで誤計算",
+        "thinking": "C₂ の半径を OC=2√5 でなく別の長さにする"
+       },
+       {
+        "mark": "ス,セ,ソ,タ",
+        "wrong": "比を2で割らない",
+        "thinking": "(2+2√5):2:(2√5−4) のまま答えてマーク欄に入らない"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "交点の順序を取り違える",
+        "category": "条件整理能力の不足"
+       },
+       {
+        "cause": "半径の計算ミス",
+        "category": "計算能力の不足"
+       },
+       {
+        "cause": "比の簡単化を忘れる",
+        "category": "計算能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "余弦定理と角で処理する"
+      ],
+      "skills_needed": [
+       "IA-GE-S13"
+      ],
+      "recommended_time": {
+       "sec": 180,
+       "reason": "3分。残り時間が少なければ後回し(3点)。"
+      },
+      "skip_criteria": "残り時間が少なければ後回しにする。",
+      "application": "座標で直線と円の交点を求め、直線上の長さの比を出す問題。",
+      "similar_patterns": [
+       "IA-GE-S13"
+      ],
+      "diagnosis_method": "(A)円と直線の交点を出す問題、(B)比を簡単にする問題を別々に出す。A で誤れば『計算能力の不足』、B で誤れば『計算能力の不足』。",
+      "mastery_check_ideas": [
+       "AB=AC=√10、BC=2 の配置で ND:DK:KL を求めよ。答え: (1+√5):1:(√5−2)(縮小しても相似なので比は不変)。numpy で ND=1+√5, DK=1, KL=0.236=√5−2 を確認済み"
+      ]
+     },
+     "strategy_tags": [
+      "図形的処理",
+      "見切り",
+      "計算省略"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は黒本の正解表と一致(一次分析の解答照合表で全マーク○)。配点は黒本記載。黒本にこの回の設問別正答率・平均点の掲載なし。OCRが崩れていたため一次分析はページ画像で読み直して再構成(ケは画像で①と確認済み)。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "黒本2025_IA_第3回_D4",
+   "no": 4,
+   "sub": null,
+   "title": "場合の数と確率:終了条件つきの反復試行(3回・4回で終了・最大回数・B の個数 X の分布と期待値・条件付き確率)",
+   "units": [
+    "IA.probability"
+   ],
+   "points": 20,
+   "recommended_time_sec": 840,
+   "structure": {
+    "dependencies": [
+     {
+      "from": "Q1",
+      "to": "Q2",
+      "kind": "発想",
+      "note": "Q1 の終了条件の理解を Q2 の最大回数に使う"
+     },
+     {
+      "from": "Q3",
+      "to": "Q4",
+      "kind": "値",
+      "note": "Q3 の分布(64, 56, 49, 343)を条件付き確率に使う"
+     }
+    ],
+    "independent": [
+     "Q1",
+     "Q2"
+    ],
+    "solvable_without_prev": [
+     "Q1",
+     "Q2",
+     "Q3(ブロックの発想が出れば独立)"
+    ],
+    "recovery": [
+     {
+      "at": "Q4",
+      "how": "Q3 が分からなくても X=0 が AAA(1/8)、X=0,1,2 の和は X=3 の補集合と考え、P(X=3)=(7/8)³ だけ出せれば 169/512 が出せる"
+     },
+     {
+      "at": "Q3",
+      "how": "ブロックが出なければカ/キクの X=1 だけ樹形図で確認し、以降は検算(和=1)で逆算する"
+     }
+    ],
+    "high_value": [
+     "Q1(基本4点)",
+     "Q4(Q3 が取れれば1.5分で3点)"
+    ],
+    "low_efficiency": [
+     "Q3(ブロックの発想が出るまで時間がかかる10点)"
+    ],
+    "solve_order": [
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4"
+    ],
+    "chain_risk": "Q3 の分布を誤ると Q4(条件付き確率)の3点にも連鎖。Q3 は10点の山場で、ブロックの確率7/8 を誤ると全マーク(カ〜ト)に連鎖する。Q1, Q2 は Q3 に直接連鎖しないが、終了条件の読み違いがあると全体に響く。"
+   },
+   "questions": [
+    {
+     "id": "黒本2025_IA_第3回_D4_Q1",
+     "marks": [
+      "ア",
+      "イ",
+      "ウ",
+      "エ"
+     ],
+     "answers": {
+      "ア": "1",
+      "イ": "4",
+      "ウ": "1",
+      "エ": "4"
+     },
+     "points": 4,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "黒本2025(河合塾 共通テスト総合問題集)数学Ⅰ・数学A 第3回(新課程・100点70分) 第4問 ア/イ・ウ/エ(3回・4回で終了する確率)",
+      "unit": "IA.probability",
+      "related_units": [
+       "なし"
+      ],
+      "prerequisites": [
+       "反復試行(各回独立で 1/2)",
+       "終了条件:A が3回連続、または B が合計3回",
+       "3回目に終了した列は4回目に出現しない"
+      ],
+      "formulas": [
+       "確率=列の本数×(1/2)ⁿ"
+      ],
+      "theorems": [
+       "なし"
+      ],
+      "difficulty": "A基本",
+      "standard_solution": "3回で終了:AAA または BBB の2通りで、確率 2×(1/2)³=1/4(ア/イ=1/4)。4回で終了:BAAA(A が3回連続)が1通り(1/16)。BBB を含み4回目に3つ目の B が出るのは、最初の3回に B が2個・A が1個の並び(ABB, BAB, BBA の3通り)のあと4回目に B(ABBB, BABB, BBAB)で3通り(3/16)。合計 4/16=1/4(ウ/エ=1/4)。",
+      "efficient_solution": "3回と4回のどちらも 1/4。4回の場合は『最後の回が終了を決める』ので、最初の3回の並びと最後の1回を分けて数える。",
+      "alt_solutions": [
+       "全列を樹形図に書き出す(4回までなら可能)"
+      ],
+      "focus_points": [
+       "『A が3回連続、または B が合計3回』→ 終了条件",
+       "3回で終了=AAA, BBB",
+       "4回で終了=最後の1回で条件が初めて満たされる",
+       "AAAA は3回目に終了済みなので数えない"
+      ],
+      "thought_process": "終了条件ごとに並びを考える。3回で終わるのは AAA か BBB。4回で終わるのは『3回目までは終わっておらず、4回目に条件が満たされる』場合のみ。A が3連続で4回目に終わるのは BAAA、B が合計3回目で4回目に終わるのは最初の3回に B が2個で、4回目が B(ABBB, BABB, BBAB)。",
+      "why_formula": "樹形図ですべて書くと漏れが出るので、終了条件を2つに分けて、各条件で『初めて満たす』並びだけを数える。",
+      "formula_triggers": [
+       "『初めて終了』『終了条件』→ 終了した列を除く",
+       "『ちょうど n 回目で終了』→ 手前では終了していない"
+      ],
+      "guidance_intent": "終了条件つきの反復試行で『終了した列を除く』習慣を試す。",
+      "use_previous": "なし(第4問の最初)。ここで得た4回の並びの数え方は Q2〜Q3 の一般化に使う。",
+      "skippable_calc": [
+       "5回目以降の確率"
+      ],
+      "unnecessary_values": [
+       "B が0〜1個の4回の並び"
+      ],
+      "choice_methods": [
+       "数値マーク。1/4, 1/4 と決まる"
+      ],
+      "time_tips": [
+       {
+        "tip": "3回で終了した列を4回目に数えない",
+        "conditions": "終了条件が2つ(連続・累積)のとき",
+        "exceptions": "1つだけのとき単純",
+        "risk": "AAAA のように3回目で終了した列を数える"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ウ/エ",
+        "wrong": "1/16 または 5/16",
+        "thinking": "AAAA のように3回目で終了している列を数える"
+       },
+       {
+        "mark": "ウ/エ",
+        "wrong": "3/16",
+        "thinking": "BAAA(A が3連続で終了)を忘れる"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "終了済みの列を数える",
+        "category": "問題文の読解不足"
+       },
+       {
+        "cause": "場合の数え漏れ",
+        "category": "場合分け能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "全列の樹形図を書く"
+      ],
+      "skills_needed": [
+       "IA-PR-S11",
+       "IA-PR-S12"
+      ],
+      "recommended_time": {
+       "sec": 150,
+       "reason": "2.5分。"
+      },
+      "skip_criteria": "飛ばさない。基本4点。",
+      "application": "終了条件つきの確率(『初めて終了』『ちょうど n 回目』)。",
+      "similar_patterns": [
+       "IA-PR-S11",
+       "IA-PR-S12"
+      ],
+      "diagnosis_method": "(A)3回で終了する確率だけを問う問題、(B)4回で終了する確率(終了済みを除く)だけを問う問題を別々に出す。A で誤れば『基礎知識不足』、B で誤れば『問題文の読解不足』。",
+      "mastery_check_ideas": [
+       "A が2回連続、または B が合計2回で終了するとき、2回・3回・4回で終了する確率を求めよ。答え: 2回で終了=AA, BB の 1/2、3回で終了=BAA, ABB, BAB の 3/8、4回で終了=ABAB, BABA…のうち条件を初めて満たす 1/8。python の Fraction による全状態の確率計算で確認済み(総和1)"
+      ]
+     },
+     "strategy_tags": [
+      "条件整理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は黒本の正解表と一致(一次分析の解答照合表で全マーク○)。配点は黒本記載。黒本にこの回の設問別正答率・平均点の掲載なし。OCRが崩れていたため一次分析はページ画像で読み直して再構成(ケは画像で①と確認済み)。"
+     }
+    },
+    {
+     "id": "黒本2025_IA_第3回_D4_Q2",
+     "marks": [
+      "オ"
+     ],
+     "answers": {
+      "オ": "9"
+     },
+     "points": 3,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "黒本2025(河合塾 共通テスト総合問題集)数学Ⅰ・数学A 第3回(新課程・100点70分) 第4問 オ(最大回数)",
+      "unit": "IA.probability",
+      "related_units": [
+       "なし"
+      ],
+      "prerequisites": [
+       "終了しない並びの最大長",
+       "A の連続は2回まで、B は2回まで",
+       "最後の1回で必ず終了"
+      ],
+      "formulas": [
+       "最大回数=(終了しない最長の並び)+1"
+      ],
+      "theorems": [
+       "なし"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "A が3連続にならず B が3回に達しない最長の並びは、A を2回続けて B、A を2回続けて B、A を2回の AABAABAA(8回)。次の1回は A でも B でも終了する(A なら AAA、B なら B が3回)。よって最大9回(オ=9)。",
+      "efficient_solution": "『終了しない最長の並び』を作る:A は2連続まで、B は2個まで → AABAABAA の8回。+1 で9回。",
+      "alt_solutions": [
+       "状態推移図で最長経路を数える"
+      ],
+      "focus_points": [
+       "『最大回数』→ 終了しない最長の並び+1",
+       "A の連続は2回まで(3連続で終了)",
+       "B は合計2回まで(3回で終了)"
+      ],
+      "thought_process": "最大回数=終了しない最長の並びの長さ+1。A は2連続まで、B は2個までなので、AA B AA B AA と並べれば8回。9回目は何が出ても終了。",
+      "why_formula": "状態の数だけで最長経路が決まるので、全部の列を数えるより速い。",
+      "formula_triggers": [
+       "『最大』『最小』回数 → 極端な並びを作る"
+      ],
+      "guidance_intent": "最長の並びを作る発想を問う。",
+      "use_previous": "Q1 の終了条件を使う。",
+      "skippable_calc": [
+       "各回数の確率"
+      ],
+      "unnecessary_values": [
+       "最小回数"
+      ],
+      "choice_methods": [
+       "数値マーク。9"
+      ],
+      "time_tips": [
+       {
+        "tip": "AABAABAA の8回に+1",
+        "conditions": "A が連続で終了、B が累積で終了する条件のとき",
+        "exceptions": "終了条件が異なれば別の形",
+        "risk": "最後の+1を忘れる"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "オ",
+        "wrong": "8",
+        "thinking": "終了しない最長の並び8回を答え、最後の1回(終了を決める回)を数え忘れる"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "最後の1回を数え忘れる",
+        "category": "問題文の読解不足"
+       }
+      ],
+      "inefficient_correct": [
+       "全列を調べる"
+      ],
+      "skills_needed": [
+       "IA-PR-S11"
+      ],
+      "recommended_time": {
+       "sec": 120,
+       "reason": "2分。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "『最大回数』『最小回数』を極端な並びで考える問題。",
+      "similar_patterns": [
+       "IA-PR-S11"
+      ],
+      "diagnosis_method": "(A)終了しない最長の並びを作る問題、(B)+1 を考える問題を別々に出す。A で誤れば『発想力不足』、B で誤れば『問題文の読解不足』。",
+      "mastery_check_ideas": [
+       "A が3連続または B が合計4回で終了するときの最大回数を求めよ。答え: 12 回(AA B AA B AA B AA の11回を並べ、12回目に何が出ても終了)。python の全状態探索で最大12回を確認済み"
+      ]
+     },
+     "strategy_tags": [
+      "逆算",
+      "条件整理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は黒本の正解表と一致(一次分析の解答照合表で全マーク○)。配点は黒本記載。黒本にこの回の設問別正答率・平均点の掲載なし。OCRが崩れていたため一次分析はページ画像で読み直して再構成(ケは画像で①と確認済み)。"
+     }
+    },
+    {
+     "id": "黒本2025_IA_第3回_D4_Q3",
+     "marks": [
+      "カ",
+      "キ",
+      "ク",
+      "ケ",
+      "コ",
+      "サ",
+      "シ",
+      "ス",
+      "セ",
+      "ソ",
+      "タ",
+      "チ",
+      "ツ",
+      "テ",
+      "ト"
+     ],
+     "answers": {
+      "カ": "7",
+      "キ": "6",
+      "ク": "4",
+      "ケ": "4",
+      "コ": "9",
+      "サ": "5",
+      "シ": "1",
+      "ス": "2",
+      "セ": "3",
+      "ソ": "4",
+      "タ": "3",
+      "チ": "1",
+      "ツ": "1",
+      "テ": "8",
+      "ト": "3"
+     },
+     "points": 10,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "黒本2025(河合塾 共通テスト総合問題集)数学Ⅰ・数学A 第3回(新課程・100点70分) 第4問 カ/キク・ケコ/サシス・セソタ・チツテト(X の分布と期待値)",
+      "unit": "IA.probability",
+      "related_units": [
+       "なし"
+      ],
+      "prerequisites": [
+       "確率変数の分布表と期待値 E[X]=ΣxP(X=x)",
+       "『A を2回まで挟んで B』をひとまとまり(ブロック)にする",
+       "確率の和が1(検算)",
+       "等比的な確率の計算"
+      ],
+      "formulas": [
+       "E[X]=Σ x·P(X=x)",
+       "ブロック=(A^kB)(k=0,1,2) の確率=(1/2)^(k+1) の和=7/8"
+      ],
+      "theorems": [
+       "なし"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "B の前に置ける A は0,1,2個(3連続になると終了のため)。『A を0〜2個→B』のかたまりの確率は (1/2+1/4+1/8)=7/8。X=0:AAA → 1/8=64/512。X=1:[ブロック]+AAA → (7/8)·(1/8)=7/64(=56/512)(カ/キク=7/64)。X=2:[ブロック]²+AAA → (7/8)²·(1/8)=49/512(ケコ/サシス=49/512)。X=3:[ブロック]³ → (7/8)³=343/512(セソタ=343)。検算 64+56+49+343=512。期待値=0·64+1·56+2·49+3·343=56+98+1029=1183 → 1183/512(チツテト=1183)。",
+      "efficient_solution": "ブロックの確率7/8 だけ出せば、X=k は (7/8)^k·(1/8)(k=0,1,2)、X=3 は (7/8)³。検算で分母512にそろえる。期待値は 0·64+56+98+1029=1183 を512で割る。",
+      "alt_solutions": [
+       "B を1個ずつ数える(樹形図)",
+       "状態推移図で3つ目の B が出るまでの確率を計算"
+      ],
+      "focus_points": [
+       "『X は B を取り出した回数』→ 0, 1, 2, 3",
+       "A が3連続で終了 → B の前の A は最大2個",
+       "分母が 64, 512 → 2 のべき乗でそろえる",
+       "検算:確率の和=1",
+       "期待値の式 E[X]=ΣxP(X=x)"
+      ],
+      "thought_process": "X の分布を作る。B を1個出すごとに『A の0〜2個+B』のブロックを作り、これが1回の B までの塊。X=k なら k 個のブロックのあとに A を3回続けて終了(X<3)。ブロックの確率は 7/8。X=3 は3個のブロックで終了(A の3連続を待たない)。確率の和が1になることで検算し、期待値を計算。",
+      "why_formula": "B ごとにブロック化すると、確率が等比的に並んで一気に出る。『場合分け→足し算』を各 X ごとにやると計算が重い。検算(和=1)で数え漏れも防げる。",
+      "formula_triggers": [
+       "『B を取り出した回数 X』→ 0〜3",
+       "『A が3連続で終了』→ ブロックの A の最大数が2",
+       "『期待値』→ 分布表を作る",
+       "検算:和=1"
+      ],
+      "guidance_intent": "確率変数の分布を作り、和が1になることで検算させ、期待値を計算させる。",
+      "use_previous": "Q1 の終了条件、Q2 の最長の考え方を使う。",
+      "skippable_calc": [
+       "各 X ごとの全並びの書き出し",
+       "確率の個別計算(ブロックで済む)"
+      ],
+      "unnecessary_values": [
+       "X≧4 の場合(起こらない)"
+      ],
+      "choice_methods": [
+       "数値マーク。64, 56, 49, 343 の和が512になることで検算"
+      ],
+      "time_tips": [
+       {
+        "tip": "ブロック(A^k B)でまとめる",
+        "conditions": "A の連続が最大2、B が最大3と決まっているとき",
+        "exceptions": "終了条件が変わる(例:A が4連続)ならブロックの大きさが変わる",
+        "risk": "ブロックの確率を 7/8 と計算せず 1/2 と誤る"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "カ/キク",
+        "wrong": "1/8",
+        "thinking": "X=0 の場合(AAA)を忘れて X=1 を 1/8 と誤る"
+       },
+       {
+        "mark": "セソタ",
+        "wrong": "279 など(343 以外)",
+        "thinking": "X=3 を 1−(X=1,2 の確率)で求めるとき X=0 の 64 を引き忘れる(1−(56+49)=407 を 343 と取り違える)"
+       },
+       {
+        "mark": "チツテト",
+        "wrong": "1183 に至らない",
+        "thinking": "X=0 の項(0×64)を落として他を足す、または期待値を和で割り忘れる"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "X=0 の場合を落とす",
+        "category": "条件整理能力の不足"
+       },
+       {
+        "cause": "ブロックの確率を誤る",
+        "category": "立式能力の不足"
+       },
+       {
+        "cause": "期待値の足し算で計算ミス",
+        "category": "計算能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "全列を書き出して確率を足す(時間切れ)"
+      ],
+      "skills_needed": [
+       "IA-PR-S10",
+       "IA-PR-S11",
+       "IA-PR-S7"
+      ],
+      "recommended_time": {
+       "sec": 360,
+       "reason": "ブロックの発想に2分、分布表に2分、期待値に2分。6分。"
+      },
+      "skip_criteria": "ブロックの発想が出なければ、カ/キクだけ確保して先へ進む。",
+      "application": "終了条件つきの確率分布と期待値。",
+      "similar_patterns": [
+       "IA-PR-S11",
+       "IA-PR-S10",
+       "黒本2025_IA_第4回_D4_Q2"
+      ],
+      "diagnosis_method": "(A)ブロックの確率を出す問題、(B)分布表の作成と和=1の検算問題、(C)期待値の計算問題を別々に出す。A で誤れば『発想力不足』、B で誤れば『条件整理能力の不足』、C で誤れば『計算能力の不足』。",
+      "mastery_check_ideas": [
+       "A が2連続、または B が合計3回で終了するとき、B の回数 X の分布と E[X] を求めよ。答え: ブロック(A^{0,1}B)の確率 3/4、P(X=0)=1/4, P(X=1)=3/16, P(X=2)=9/64, P(X=3)=27/64、E[X]=111/64。python の Fraction で全状態探索して確認済み"
+      ]
+     },
+     "strategy_tags": [
+      "条件整理",
+      "計算省略",
+      "誘導利用"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は黒本の正解表と一致(一次分析の解答照合表で全マーク○)。配点は黒本記載。黒本にこの回の設問別正答率・平均点の掲載なし。OCRが崩れていたため一次分析はページ画像で読み直して再構成(ケは画像で①と確認済み)。"
+     }
+    },
+    {
+     "id": "黒本2025_IA_第3回_D4_Q4",
+     "marks": [
+      "ナ",
+      "ニ",
+      "ヌ",
+      "ネ",
+      "ノ"
+     ],
+     "answers": {
+      "ナ": "6",
+      "ニ": "4",
+      "ヌ": "1",
+      "ネ": "6",
+      "ノ": "9"
+     },
+     "points": 3,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "黒本2025(河合塾 共通テスト総合問題集)数学Ⅰ・数学A 第3回(新課程・100点70分) 第4問 ナニ/ヌネノ(条件付き確率)",
+      "unit": "IA.probability",
+      "related_units": [
+       "なし"
+      ],
+      "prerequisites": [
+       "条件付き確率 P(B|A)=P(A∩B)/P(A)",
+       "分母は条件の事象",
+       "Q3 の分布を使う"
+      ],
+      "formulas": [
+       "P(X=0 | A で終了)=P(X=0)/P(X=0,1,2)"
+      ],
+      "theorems": [
+       "条件付き確率"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "『A が3連続で終了』という条件は X=0, 1, 2 の場合(B が3回未満で終了)。確率は (64+56+49)/512=169/512。その中で B を一度も出さない(X=0)確率は 64/512。条件付き確率=64/169(ナニ/ヌネノ=64/169)。",
+      "efficient_solution": "Q3 の分布(64, 56, 49, 343)を使うだけ。分母は X=0,1,2 の和=169、分子は X=0 の64。",
+      "alt_solutions": [
+       "全事象から再計算する(重い)"
+      ],
+      "focus_points": [
+       "『A が3連続で終了したとき』→ 条件",
+       "『B を一度も出さない』→ X=0",
+       "Q3 の分布を使う"
+      ],
+      "thought_process": "条件付き確率は分母が『条件の事象』。『A が3連続で終了』は X=0, 1, 2 の場合(X=3 は B が3回で終了)。分子はその中で X=0。Q3 の結果だけで足りる。",
+      "why_formula": "Q3 の分布表を使う。新たな計算は 64+56+49=169 だけ。",
+      "formula_triggers": [
+       "『…のとき』→ 条件付き確率",
+       "条件付き確率の分母=条件の事象"
+      ],
+      "guidance_intent": "Q3 の分布を使って条件付き確率を求める誘導。",
+      "use_previous": "Q3 の分布(64, 56, 49, 343)をそのまま使う。",
+      "skippable_calc": [
+       "全体の確率の再計算"
+      ],
+      "unnecessary_values": [
+       "X=3 の確率(条件に入らない)"
+      ],
+      "choice_methods": [
+       "数値マーク。分母169, 分子64"
+      ],
+      "time_tips": [
+       {
+        "tip": "Q3 の分布から 64/169 を出す",
+        "conditions": "Q3 で分布が出ているとき",
+        "exceptions": "分布が出ていないと使えない",
+        "risk": "分母を全体の1にする"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ナニ/ヌネノ",
+        "wrong": "1/8",
+        "thinking": "分母を全体にして 64/512=1/8 とする(条件付き確率の分母の取り違え)"
+       },
+       {
+        "mark": "ナニ/ヌネノ",
+        "wrong": "64/343",
+        "thinking": "分母を X=3 の確率にする"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "条件付き確率の分母を全体にする",
+        "category": "公式の意味の理解不足"
+       },
+       {
+        "cause": "Q3 の結果を使わない",
+        "category": "前問の利用不足"
+       }
+      ],
+      "inefficient_correct": [
+       "全列を書き出して計算する"
+      ],
+      "skills_needed": [
+       "IA-PR-M2",
+       "IA-PR-S3"
+      ],
+      "recommended_time": {
+       "sec": 90,
+       "reason": "1.5分。"
+      },
+      "skip_criteria": "Q3 が取れていれば必ず取る。",
+      "application": "条件付き確率(分布表を使う)。",
+      "similar_patterns": [
+       "IA-PR-M2",
+       "IA-PR-S3"
+      ],
+      "diagnosis_method": "(A)条件の事象を決める問題、(B)分子・分母を決める問題を別々に出す。A で誤れば『問題文の読解不足』、B で誤れば『公式の意味の理解不足』。",
+      "mastery_check_ideas": [
+       "A が2連続、または B が合計3回で終了するとき、『A で終了した』という条件のもとで B を1回も出さない確率を求めよ。答え: 16/37((1/4)/(37/64) と同じ。分母は X=0,1,2 の確率の和 37/64)。python で確認済み"
+      ]
+     },
+     "strategy_tags": [
+      "条件整理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は黒本の正解表と一致(一次分析の解答照合表で全マーク○)。配点は黒本記載。黒本にこの回の設問別正答率・平均点の掲載なし。OCRが崩れていたため一次分析はページ画像で読み直して再構成(ケは画像で①と確認済み)。"
+     }
+    }
+   ]
+  }
+ ]
+}
