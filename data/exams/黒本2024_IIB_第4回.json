@@ -1,0 +1,2649 @@
+{
+ "schema_version": 1,
+ "exam_id": "黒本2024_IIB_第4回",
+ "source": {
+  "type": "kuro",
+  "year": 2024,
+  "subject": "IIB",
+  "session": "第4回",
+  "curriculum": "旧",
+  "duplicate_of": null,
+  "drive_file_ids": [
+   "1Crckh5-HKSEI7CK-eZb_iH1MgEMgBHXD"
+  ],
+  "average_score": 46.6,
+  "average_score_note": "全統プレ共通テスト(22年)の成績:平均46.6、標準偏差19.9(黒本掲載の公表値)。大問別平均 第1問[1]8.6/17,[2]6.4/13,第2問14.5/30,第3問4.8/20,第4問10.0/20,第5問7.8/20。"
+ },
+ "daimon": [
+  {
+   "id": "黒本2024_IIB_第4回_D1_1",
+   "no": 1,
+   "sub": "〔1〕",
+   "title": "図形と方程式・三角関数:円周上の点と直線の距離、三角形の面積の最大(太郎=三角関数/花子=図形)",
+   "units": [
+    "IIBC.coord_geometry",
+    "IIBC.trig"
+   ],
+   "points": 17,
+   "recommended_time_sec": 600,
+   "structure": {
+    "dependencies": [
+     {
+      "from": "Q1",
+      "to": "Q2",
+      "kind": "値",
+      "note": "Q1の d=2>1(円は直線の原点側)で絶対値を外す。直線 3x+4y−10 を距離の式に使う"
+     },
+     {
+      "from": "Q1",
+      "to": "Q3",
+      "kind": "値",
+      "note": "AB=5,d=2 を面積 (1/2)·5·(d+1) に使う"
+     },
+     {
+      "from": "Q2",
+      "to": "Q3",
+      "kind": "値",
+      "note": "Q2の h の最大値3 と Q3 の d+1 が一致(検算)。(−sinα,−cosα)=(−3/5,−4/5) と一致"
+     }
+    ],
+    "independent": [
+     "Q1"
+    ],
+    "solvable_without_prev": [
+     "Q1",
+     "Q3(図形的処理のみ)"
+    ],
+    "recovery": [
+     {
+      "at": "Q3",
+      "how": "Q2 を飛ばしても d=2 から h の最大 d+1=3、面積 15/2、法線方向 −(3,4)/5 で全部出る"
+     }
+    ],
+    "high_value": [
+     "Q1",
+     "Q3"
+    ],
+    "low_efficiency": [
+     "Q2(キ・ク。正答率18.5%)"
+    ],
+    "solve_order": [
+     "Q1",
+     "Q3",
+     "Q2"
+    ],
+    "chain_risk": "Q1 の直線の式 3x+4y−10=0 を誤ると Q2・Q3 に連鎖。Q2 の符号を誤っても Q3 は独立に解ける。"
+   },
+   "questions": [
+    {
+     "id": "黒本2024_IIB_第4回_D1_1_Q1",
+     "marks": [
+      "ア",
+      "イ",
+      "ウエ",
+      "オ",
+      "カ"
+     ],
+     "answers": {
+      "ア": "5",
+      "イ": "4",
+      "ウエ": "10",
+      "オ": "2",
+      "カ": "2"
+     },
+     "points": 5,
+     "accuracy_rate": 80,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2024 黒本 数学ⅡB 第4回(河合塾 共通テスト予想問題・全統プレ共通テスト'22) 第1〔1〕(1)問 ア〜カ",
+      "unit": "IIBC.coord_geometry",
+      "related_units": [],
+      "prerequisites": [
+       "2点間の距離",
+       "直線の方程式(傾きと1点)",
+       "点と直線の距離",
+       "円と直線の位置関係 d と r"
+      ],
+      "formulas": [
+       "AB=√((x₁−x₂)²+(y₁−y₂)²)",
+       "y−y₁=m(x−x₁)",
+       "d=|ax₀+by₀+c|/√(a²+b²)"
+      ],
+      "theorems": [],
+      "difficulty": "A基本",
+      "standard_solution": "O原点、A(2,1)、B(−2,4)。AB=√(16+9)=5(ア)。傾き (4−1)/(−2−2)=−3/4 → y−1=−(3/4)(x−2) → 3x+4y−10=0(イ=4,ウエ=10)。原点との距離 d=|−10|/√(9+16)=2(オ=2)。円C(半径1)と d=2>1 なので共有点をもたない(カ=②)。",
+      "efficient_solution": "AB は 3,4,5 の直角三角形で即答。直線は 3x+4y=c の形と見て A を代入 6+4=10 → c=10(傾き計算不要)。検算に B(−2,4):−6+16=10。距離は 10/5=2。",
+      "alt_solutions": [
+       "ABの方向ベクトル (−4,3) から法線 (3,4) を取り 3x+4y=10 とする(最短)"
+      ],
+      "focus_points": [
+       "解答欄が『3x+イy−ウエ=0』で x の係数が3",
+       "半径1の円 x²+y²=1",
+       "カの選択肢『共有点をもたない/接する/2点で交わる』",
+       "2点 A(2,1),B(−2,4) の x差4,y差3"
+      ],
+      "thought_process": "AB の長さ → 差が(4,3)なので 3-4-5 → 5。直線 → 解答欄の x係数が3なので 3x+4y+c=0 の形を逆算(法線ベクトル (3,4) は AB 方向 (−4,3) に垂直)。A を代入 c=−10。距離 d=10/5=2。『円との関係』→ d と半径1を比べ 2>1 → 共有点なし。",
+      "why_formula": "直線ABと原点の位置関係を問うので距離公式。連立して判別式でもよいが、d と r の比較が圧倒的に短い。この d=2 が(2)(ii)で『d+1』としてそのまま使われる。",
+      "formula_triggers": [
+       "『直線と円の位置関係』→ d と r",
+       "解答欄の形 3x+□y−□□=0 → 係数をそろえて決め打ち",
+       "差が(4,3) → 3-4-5"
+      ],
+      "guidance_intent": "(2)で P を円周上で動かして△PABの面積を最大にする前提(d=2 で円と直線が離れている)を確認させる。",
+      "use_previous": "なし(最初の設問)。AB=5 と d=2 は(2)で面積 (1/2)·5·h に使う。",
+      "skippable_calc": [
+       "AB は暗算",
+       "傾きの分数計算を省略して 3x+4y=10 と書く"
+      ],
+      "unnecessary_values": [
+       "B の y 切片"
+      ],
+      "choice_methods": [
+       "カ: d=2>半径1 は図を描かなくても明らか。接する・交わる(d≦1)の選択肢を消去"
+      ],
+      "time_tips": [
+       {
+        "tip": "3x+4y=c の形に A を代入して c を決める",
+        "conditions": "解答欄の x係数が与えられているとき",
+        "exceptions": "y係数も分からない形(例: ax+by=c)なら傾きから出す必要がある",
+        "risk": "傾きの符号を誤り 3x−4y とする"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "イ",
+        "wrong": "−4",
+        "thinking": "傾きの符号を誤って 3x−4y… とする"
+       },
+       {
+        "mark": "カ",
+        "wrong": "① 接する",
+        "thinking": "d=2 を半径と比べず、d=1 などと誤認する"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "傾きの符号の計算ミス",
+        "category": "計算能力の不足"
+       },
+       {
+        "cause": "位置関係と d,r の対応の見落とし",
+        "category": "問題文の読解不足"
+       }
+      ],
+      "inefficient_correct": [
+       "傾きを出して点傾斜形を展開してから3x+4y−10=0 に整理する"
+      ],
+      "skills_needed": [
+       "geo-s4"
+      ],
+      "recommended_time": {
+       "sec": 90,
+       "reason": "5マークだが全て易しい。1分半で終える。"
+      },
+      "skip_criteria": "飛ばさない(正答率85〜94%)。",
+      "application": "直線と円の位置関係は d と r の比較。d を後で使う設問が続くので値を残しておく。",
+      "similar_patterns": [
+       "黒本2024_IIB_第3回_D1_1_Q1"
+      ],
+      "diagnosis_method": "(A)『2点を通る直線の方程式』(直線)と(B)『原点と直線の距離』(公式)を別々に出す。Aが誤り → 計算能力の不足、Bが誤り → 公式の暗記不足。",
+      "mastery_check_ideas": [
+       "【初見】A(1,2),B(−3,5)。AB=5、直線 3x+4y−11=0、原点との距離 11/5=2.2>1 なので円 x²+y²=1 とは共有点なし(検算済み)",
+       "【初見】同じ設定で円の半径を 3 にすると位置関係はどうなるか(d=2.2<3 で2点で交わる)"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択",
+      "計算省略"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表(analysis/kuro/黒本2024_IIB_第4回.md)で全マーク一致(黒本の正解表p.60-61)。正答率・配点は黒本の表から。"
+     }
+    },
+    {
+     "id": "黒本2024_IIB_第4回_D1_1_Q2",
+     "marks": [
+      "キ",
+      "ク",
+      "ケ",
+      "コ",
+      "サ"
+     ],
+     "answers": {
+      "キ": "−",
+      "ク": "2",
+      "ケ/コ": "4/5",
+      "サ": "3"
+     },
+     "points": 5,
+     "accuracy_rate": 18.5,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2024 黒本 数学ⅡB 第4回(河合塾 共通テスト予想問題・全統プレ共通テスト'22) 第1〔1〕(2)(i)問 キ〜サ(太郎さんの方法)",
+      "unit": "IIBC.trig",
+      "related_units": [
+       "IIBC.coord_geometry"
+      ],
+      "prerequisites": [
+       "三角関数の合成 a sinθ+b cosθ=√(a²+b²)sin(θ+α)",
+       "絶対値の外し方(符号の確認)",
+       "点と直線の距離"
+      ],
+      "formulas": [
+       "h=|3cosθ+4sinθ−10|/5",
+       "3cosθ+4sinθ=4sinθ+3cosθ=5sin(θ+α)(cosα=4/5,sinα=3/5)"
+      ],
+      "theorems": [],
+      "difficulty": "B標準",
+      "standard_solution": "P(cosθ,sinθ) と直線 3x+4y−10=0 の距離 h=|3cosθ+4sinθ−10|/5。(1)で d=2>1 なので円は直線の原点側にあり 3cosθ+4sinθ−10<0。h=(10−3cosθ−4sinθ)/5=2−(3cosθ+4sinθ)/5。合成:3cosθ+4sinθ=5sin(θ+α)(cosα=ケ/コ=4/5,sinα=サ/コ=3/5。sinθ の係数4が cosα に対応)。h=−sin(θ+α)+2(キ=−,ク=2)。最大値は sin(θ+α)=−1 のとき 3。",
+      "efficient_solution": "絶対値は『原点(円の中心)で 3·0+4·0−10<0 だから円全体で負』と1秒で判断。合成は『sinθ の係数4→cosα=4/5』と先に並べ替え 4sinθ+3cosθ にして取り違えを防ぐ。",
+      "alt_solutions": [
+       "h=2−(3cosθ+4sinθ)/5 を最小・最大の考察から『5sin(θ+α) の最大5』と見て h の最小 1 を直接答える(最大値は −5 のとき 3)"
+      ],
+      "focus_points": [
+       "(1)で円と直線が交わらない(d=2>1)",
+       "絶対値の外側が負",
+       "解答欄『h=キ sin(θ+α)+ク』の符号欄",
+       "cosα,sinα の並びが合成の定義と逆になりやすい"
+      ],
+      "thought_process": "太郎の方法=P を (cosθ,sinθ) と置いて距離 h を θ の式にする。h=|…|/5 の絶対値は、(1)の d>1 から円全体が直線の片側(原点側)にあることを使って符号を決める(中心 0 を代入して負)。3cosθ+4sinθ は sin と cos の和 → 合成。係数を (a,b)=(4,3)(sinの係数4,cosの係数3)と見て r=5、cosα=a/r=4/5,sinα=b/r=3/5。h=(10−5sin(θ+α))/5=2−sin(θ+α)。符号欄キは −。",
+      "why_formula": "三角関数 θ の式の最大・最小は合成が標準。距離を領域で絶対値を外せば h の式が1次になり、sin(θ+α)=−1 のとき最大と読める。",
+      "formula_triggers": [
+       "『点が円周上を動く』+『面積・距離の最大』→ P=(cosθ,sinθ)",
+       "a sinθ+b cosθ → 合成",
+       "絶対値の中身 → 領域(どちら側か)で符号確定",
+       "(1)で円と直線が離れている → 符号は円全体で一定"
+      ],
+      "guidance_intent": "絶対値を外す符号判断を(1)の結論と結びつけられるか、合成の cosα,sinα の対応を取り違えないかを試す。",
+      "use_previous": "(1)の d=2>1(円は直線の原点側)を絶対値の符号判断に使う。3x+4y−10 の係数も流用。",
+      "skippable_calc": [
+       "原点を代入して符号を判断",
+       "合成では r=5 は 3²+4²=25 の暗算"
+      ],
+      "unnecessary_values": [
+       "α の角度そのもの"
+      ],
+      "choice_methods": [
+       "キ・ク: h の最小・最大が円の半径と d から 1,3 になるので、h=2−sin(θ+α) の形(最大3、最小1)だけが整合"
+      ],
+      "time_tips": [
+       {
+        "tip": "原点(円の中心)で符号判断し絶対値を外す",
+        "conditions": "円全体が直線の片側にあるとき(d>r)",
+        "exceptions": "d<r で直線が円と交わるなら符号が θ により変わるので場合分けが必要",
+        "risk": "符号を逆にして +sin(θ+α)−2 と誤る"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "キ・ク",
+        "wrong": "+, −2",
+        "thinking": "絶対値を外す向きを逆にして h=sin(θ+α)−2(負になる)"
+       },
+       {
+        "mark": "ケ",
+        "wrong": "3",
+        "thinking": "cosα=3/5,sinα=4/5 と合成の対応を取り違える"
+       },
+       {
+        "mark": "ク",
+        "wrong": "(絶対値のまま)",
+        "thinking": "絶対値のまま止まる(誘導の読み違い)"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "(1)の d>r を符号判断に使えない",
+        "category": "前問の利用不足"
+       },
+       {
+        "cause": "合成の cosα,sinα の対応を逆にする",
+        "category": "公式の暗記不足"
+       },
+       {
+        "cause": "絶対値の処理を知らない",
+        "category": "基礎知識不足"
+       }
+      ],
+      "inefficient_correct": [
+       "θ の範囲で場合分けして絶対値を外す"
+      ],
+      "skills_needed": [
+       "trig-s1",
+       "trig-s11",
+       "geo-s9"
+      ],
+      "recommended_time": {
+       "sec": 180,
+       "reason": "絶対値1分、合成1分、見直し1分。キ・クの正答率18.5%なので慎重に。"
+      },
+      "skip_criteria": "飛ばさない(次の(ii)の最大値と照合できる)。ケ〜コで cosα,sinα に迷ったら、θ=0 を代入して 3=5sinα を確認(sinα=3/5)。",
+      "application": "『円周上の点と直線の距離』は三角関数の合成で処理でき、(1)の d を使って符号が確定する。最大値は『d+半径』という図形的な答えと一致するので検算になる。",
+      "similar_patterns": [
+       "黒本2025_IIBC_第1回_D1_Q2(合成の cosα,sinα の対応)"
+      ],
+      "diagnosis_method": "(A)『P が円上のとき 3cosθ+4sinθ−10 の符号を答えよ』(符号判断)、(B)『3cosθ+4sinθ を r sin(θ+α) にせよ』(合成)を別々に出す。Aが誤り → 前問の利用不足、Bが誤り → 公式の暗記不足(cosα,sinα の対応)。",
+      "mastery_check_ideas": [
+       "【初見】直線 3x+4y−11=0(円 x²+y²=1 と離れている)。h=(11−3cosθ−4sinθ)/5=11/5−sin(θ+α) で最大値 16/5(sinα=3/5)(検算済み)",
+       "【初見・符号判断】直線 3x+4y−4=0 では円と交わるので符号が変わる。そのとき絶対値はどう扱うか"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択",
+      "誘導利用",
+      "図形的処理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表(analysis/kuro/黒本2024_IIB_第4回.md)で全マーク一致(黒本の正解表p.60-61)。正答率・配点は黒本の表から。"
+     }
+    },
+    {
+     "id": "黒本2024_IIB_第4回_D1_1_Q3",
+     "marks": [
+      "シ",
+      "ス",
+      "セ",
+      "ソ",
+      "タ",
+      "チ",
+      "ツ"
+     ],
+     "answers": {
+      "シ": "1",
+      "スセ/ソ": "15/2",
+      "(−タ/チ, −ツ/チ)": "(−3/5, −4/5)"
+     },
+     "points": 7,
+     "accuracy_rate": 30,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2024 黒本 数学ⅡB 第4回(河合塾 共通テスト予想問題・全統プレ共通テスト'22) 第1〔1〕(2)(ii)問 シ〜ツ(花子さんの方法)",
+      "unit": "IIBC.coord_geometry",
+      "related_units": [
+       "IIBC.trig"
+      ],
+      "prerequisites": [
+       "円周上の点と直線の最大距離=d+r",
+       "垂直な直線の傾き",
+       "円と直線の交点",
+       "面積=(1/2)·AB·h"
+      ],
+      "formulas": [
+       "h_max=d+r",
+       "面積=(1/2)·AB·h",
+       "P=−(法線ベクトル)/|法線ベクトル|"
+      ],
+      "theorems": [],
+      "difficulty": "B標準",
+      "standard_solution": "花子:O を通り AB に垂直な直線 ℓ と円 C の交点が最遠点の候補。h の最大=d+1=3。面積の最大=(1/2)·5·3=15/2(スセ/ソ)。ℓ の傾きは AB の傾き −3/4 の垂直 4/3 → y=(4/3)x。x²+(16/9)x²=1 → x=±3/5。AB から遠い側(第3象限)の交点 P(−3/5,−4/5)(タ/チ,ツ/チ)。(シ=① は解答群の選択肢。正解は黒本の正解表で ①)",
+      "efficient_solution": "最遠点は『AB の法線方向と逆向きの単位ベクトル』=−(3,4)/5=(−3/5,−4/5)。交点の連立は不要。h の最大は d+1=3、面積は (1/2)·5·3。(i)の h=2−sin(θ+α) の最大3と一致。",
+      "alt_solutions": [
+       "(i)の方法で sin(θ+α)=−1 → θ=3π/2−α → (cosθ,sinθ)=(−sinα,−cosα)=(−3/5,−4/5)"
+      ],
+      "focus_points": [
+       "花子『O を通り AB に垂直な直線 ℓ』",
+       "最大=中心からの距離+半径",
+       "P は AB から遠い側",
+       "解答欄が (−□/□, −□/□) と負号が印刷済み"
+      ],
+      "thought_process": "面積=(1/2)·AB·h で AB は固定 → h が最大のとき面積最大。円上の点と直線の距離は『中心から直線までの距離±半径』。最大は d+1=3。そのとき P は『O から AB に下ろした垂線の延長線上で、AB から遠い側』= ℓ(O を通り AB に垂直)と円の交点のうち AB の反対側。ℓ の方向は法線 (3,4)。反対向きの単位ベクトル −(3,4)/5 が P。負号が印刷済みなので近い側(+)は選べない。",
+      "why_formula": "三角関数で θ を求めると α を経由して煩雑。図形的に『垂線の延長上』と見ると座標が即座に出る。(i)の結果と一致して検算にもなる。",
+      "formula_triggers": [
+       "『円周上の点と直線の距離の最大』→ 中心からの距離+半径",
+       "『最大のとき』→ 中心から直線への垂線の延長上",
+       "直線 3x+4y=10 → 法線ベクトル (3,4)"
+      ],
+      "guidance_intent": "(i)の計算(太郎)と図形的処理(花子)の2通りが同じ結果になることを体験させる(解法の比較)。",
+      "use_previous": "(1)の d=2、(i)の h の最大値3 と照合する。",
+      "skippable_calc": [
+       "x²+(16/9)x²=1 の連立は不要",
+       "面積の計算は (1/2)·5·3"
+      ],
+      "unnecessary_values": [
+       "θ,α の具体値"
+      ],
+      "choice_methods": [
+       "シ・ス・セの解答群:最遠点の候補を選ぶ記述では、AB から遠い側の交点であることを明記したものを選ぶ"
+      ],
+      "time_tips": [
+       {
+        "tip": "最遠点=−法線ベクトルの単位ベクトル",
+        "conditions": "直線の方程式 ax+by=c の形で円の中心が原点のとき",
+        "exceptions": "中心が原点以外なら中心+(−法線単位)·半径",
+        "risk": "中心が原点でないのに −(3,4)/5 とする"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "タ〜ツ",
+        "wrong": "(−4/5,−3/5)",
+        "thinking": "ℓ の傾きを 3/4 とし x,y を逆にする"
+       },
+       {
+        "mark": "スセ/ソ",
+        "wrong": "15",
+        "thinking": "面積で 1/2 を忘れる"
+       },
+       {
+        "mark": "タ〜ツ",
+        "wrong": "(3/5,4/5)",
+        "thinking": "AB に近い側の交点を選ぶ"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "図形的に最遠点を決められない",
+        "category": "図形的思考力の不足"
+       },
+       {
+        "cause": "垂直条件の傾き計算の取り違え",
+        "category": "公式の暗記不足"
+       },
+       {
+        "cause": "1/2 の係数忘れ",
+        "category": "計算能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "θ=3π/2−α から cosθ,sinθ を加法定理で計算する"
+      ],
+      "skills_needed": [
+       "geo-s10",
+       "geo-s11"
+      ],
+      "recommended_time": {
+       "sec": 180,
+       "reason": "図形的処理なら1〜2分。連立するなら3分。"
+      },
+      "skip_criteria": "スセ/ソ(15/2)は d+1=3 から1分で取る。座標は −(3,4)/5 で10秒。迷う理由はない。",
+      "application": "『円周上の点と直線の最大・最小距離』と『最遠点の座標』は d±r と法線ベクトルで一瞬。三角関数で解く方法との2通りを確認しておく。",
+      "similar_patterns": [
+       "黒本2024_IIB_第3回_D1_1_Q4",
+       "IIBC.coord_geometry の『円周上の点と直線の最大距離』パターン"
+      ],
+      "diagnosis_method": "(A)『円 x²+y²=1 上の点と直線 3x+4y−10=0 の距離の最大値』(d+r)と(B)『そのときの点の座標』(法線の向き)を別々に出す。Aが誤り → 図形的思考力の不足、Bが誤り → 計算能力の不足(向き・符号)。",
+      "mastery_check_ideas": [
+       "【初見】A(1,2),B(−3,5)(AB=5)、円 x²+y²=1。△PAB の面積の最大値は (1/2)·5·(11/5+1)=8、そのときの P=(−3/5,−4/5)(検算済み)",
+       "【初見・向き】直線 3x+4y−11=0 のとき、円周上で直線に最も近い点の座標を答えよ((3/5,4/5))"
+      ]
+     },
+     "strategy_tags": [
+      "図形的処理",
+      "誘導利用",
+      "条件整理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表(analysis/kuro/黒本2024_IIB_第4回.md)で全マーク一致(黒本の正解表p.60-61)。正答率・配点は黒本の表から。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "黒本2024_IIB_第4回_D1_2",
+   "no": 1,
+   "sub": "〔2〕",
+   "title": "指数・対数:常用対数表と冷却モデル(対数をとると1次関数)",
+   "units": [
+    "IIBC.exp_log"
+   ],
+   "points": 13,
+   "recommended_time_sec": 420,
+   "structure": {
+    "dependencies": [
+     {
+      "from": "Q1",
+      "to": "Q2",
+      "kind": "発想",
+      "note": "Q1の『表の逆引き』をQ2の 10^{0.34}≒2.19 で再利用"
+     }
+    ],
+    "independent": [
+     "Q1"
+    ],
+    "solvable_without_prev": [
+     "Q1",
+     "Q2(ネ/ノハ)"
+    ],
+    "recovery": [
+     {
+      "at": "Q2",
+      "how": "(i)が崩れても表の2点から傾きだけ再計算。(ii)(iii)は選択肢が離れているので概算で絞る"
+     }
+    ],
+    "high_value": [
+     "Q2(ネ,ヒ)"
+    ],
+    "low_efficiency": [
+     "Q2(ヘ。ただし18を足せば取れる)"
+    ],
+    "solve_order": [
+     "Q1",
+     "Q2"
+    ],
+    "chain_risk": "Q2 の(i)の傾きを誤ると(ii)(iii)の3マークが連鎖して崩れる。"
+   },
+   "questions": [
+    {
+     "id": "黒本2024_IIB_第4回_D1_2_Q1",
+     "marks": [
+      "テ",
+      "ト",
+      "ナ",
+      "ニ",
+      "ヌ"
+     ],
+     "answers": {
+      "テ": "3",
+      "ト": "1",
+      "ナニ,ヌ": "6.3,2"
+     },
+     "points": 4,
+     "accuracy_rate": 33.4,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2024 黒本 数学ⅡB 第4回(河合塾 共通テスト予想問題・全統プレ共通テスト'22) 第1〔2〕(1)問 テ〜ヌ",
+      "unit": "IIBC.exp_log",
+      "related_units": [],
+      "prerequisites": [
+       "常用対数と桁数",
+       "指数法則 a^{m+n}=a^m·a^n",
+       "常用対数表の逆引き"
+      ],
+      "formulas": [
+       "10^{2.8}=10²·10^{0.8}",
+       "log₁₀6.31≒0.8000"
+      ],
+      "theorems": [],
+      "difficulty": "A基本",
+      "standard_solution": "10²<10^{2.8}<10³ なので整数部分は3桁(テ=3)。10^{2.8}=10²×10^{0.8}(ト=①)。常用対数表 log₁₀6.31≒0.8000 より 10^{0.8}≒6.31。よって x≒6.3×10²(ナ.ニ×10^ヌ=6.3×10²)。",
+      "efficient_solution": "2.8 の整数部分2 → 桁数=2+1=3。10^{0.8} は表の log 6.31=0.8000 の逆引き。",
+      "alt_solutions": [
+       "log₁₀x=2.8 から桁数を『整数部分+1』で求める"
+      ],
+      "focus_points": [
+       "x=10^{2.8}",
+       "常用対数表(log₁₀6.31≒0.8000)",
+       "選択肢ト①10²×10^{0.8}、②10²+10^{0.8}、③10³−10^{0.2}",
+       "小数第2位まで求める解答形式 ナ.ニ×10^ヌ"
+      ],
+      "thought_process": "x=10^{2.8} の桁数 → 指数の整数部分2 → 10²以上10³未満 → 3桁。値 → 2.8=2+0.8 と分け指数法則で 10²×10^{0.8}。10^{0.8} は表の逆引き(log 6.31=0.8)で 6.31。『x を 6.3×10^2』。",
+      "why_formula": "指数を整数部分と小数部分に分けると、表で引ける 10^{0.8} が出る。+ や − ではなく掛け算になる(指数法則)。",
+      "formula_triggers": [
+       "『10^{小数}』→ 表の逆引き",
+       "桁数 → 指数の整数部分+1",
+       "10^{a+b}=10^a·10^b(足し算の形になっていない選択肢は消去)"
+      ],
+      "guidance_intent": "対数表を使うときの前処理(指数の分解)を確認する。次の(2)で同じ逆引きを使う。",
+      "use_previous": "なし(最初の設問)。",
+      "skippable_calc": [
+       "表の逆引きは 6.31 をそのまま使うだけ"
+      ],
+      "unnecessary_values": [
+       "10^{0.8} の小数第3位以降"
+      ],
+      "choice_methods": [
+       "ト: ②10²+10^{0.8}、③10³−10^{0.2} は指数法則として成り立たない形なので即消去"
+      ],
+      "time_tips": [
+       {
+        "tip": "選択肢の + − を見て指数法則で消去",
+        "conditions": "解答群に指数法則を満たさない形があるとき",
+        "exceptions": "指数法則を満たす選択肢が複数あるなら中身を確認",
+        "risk": "計算せず勘で選ぶ"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "テ",
+        "wrong": "2",
+        "thinking": "10²は3桁の数なのに2桁とする(指数 2 と桁数を混同)"
+       },
+       {
+        "mark": "ナニ",
+        "wrong": "8×10²",
+        "thinking": "10^{0.8}=8 と誤る(表の逆引きができていない)"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "桁数=整数部分+1 の暗記不足",
+        "category": "公式の暗記不足"
+       },
+       {
+        "cause": "対数表の逆引きがわからない",
+        "category": "基礎知識不足"
+       }
+      ],
+      "inefficient_correct": [
+       "電卓がないのに 10^{2.8} を近似計算しようとする"
+      ],
+      "skills_needed": [
+       "explog-s3",
+       "explog-s4"
+      ],
+      "recommended_time": {
+       "sec": 120,
+       "reason": "表の逆引きだけ。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "常用対数表を使う問題は、指数を整数部分と小数部分に分けて表で引く。",
+      "similar_patterns": [
+       "黒本2024_IIB_第3回_D1_2_Q1"
+      ],
+      "diagnosis_method": "(A)『10^{2.8} は何桁か』(桁数)と(B)『10^{0.8} を表から求めよ』(逆引き)を別々に出す。Aが誤り → 公式の暗記不足、Bが誤り → 基礎知識不足。",
+      "mastery_check_ideas": [
+       "【初見】10^{3.4} の桁数は 4桁、10^{0.4}≒2.51(表の逆引き)なので 10^{3.4}≒2.5×10³(検算済み)",
+       "【初見】10^{2.3}≒1.995×10²≒2.0×10²(log 2.00=0.3010)"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択",
+      "選択肢活用"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表(analysis/kuro/黒本2024_IIB_第4回.md)で全マーク一致(黒本の正解表p.60-61)。正答率・配点は黒本の表から。"
+     }
+    },
+    {
+     "id": "黒本2024_IIB_第4回_D1_2_Q2",
+     "marks": [
+      "ネ",
+      "ノ",
+      "ハ",
+      "ヒ",
+      "フ",
+      "ヘ"
+     ],
+     "answers": {
+      "ネ/ノハ": "1/50",
+      "ヒ": "3",
+      "フ": "1",
+      "ヘ": "4"
+     },
+     "points": 9,
+     "accuracy_rate": 40,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2024 黒本 数学ⅡB 第4回(河合塾 共通テスト予想問題・全統プレ共通テスト'22) 第1〔2〕(2)問 ネ〜ヘ",
+      "unit": "IIBC.exp_log",
+      "related_units": [],
+      "prerequisites": [
+       "2点から1次関数の傾き",
+       "log₁₀M^r=r log₁₀M",
+       "常用対数表の逆引き",
+       "差を取った関数 T−18(周囲温度)"
+      ],
+      "formulas": [
+       "u=log₁₀(T−18)=−t/50+1.9",
+       "T=18+10^u"
+      ],
+      "theorems": [],
+      "difficulty": "B標準",
+      "standard_solution": "(i) 表から t=0,5,10 で u=1.9,1.8,1.7 → 傾き(1.8−1.9)/5=−1/50。u=−(1/50)t+1.9(ネ/ノハ=1/50)。(ii) T=45 → T−18=27、u=log₁₀27=3log₁₀3≒3×0.4771=1.4313(ヒ=3)。1.4313=−t/50+1.9 → t=50(1.9−1.4313)=23.4≒23(フ=①)。(iii) t=28 → u=1.9−0.56=1.34、T−18=10^{1.34}=10×10^{0.34}≒10×2.19=21.9、T≒39.9(ヘ=④ 40)。",
+      "efficient_solution": "(i) 傾きは表の2点だけ。(ii) T−18=27 を log にして 3log3。t=50(1.9−u)に u=1.43 を入れて 23.5 → 選択肢の間隔が2なので小数第1位まで。(iii) 10^{1.34} は 10^{1.3}≒20,10^{1.4}≒25 の中間と見て 18+22=40 付近、選択肢 40 を選ぶ。",
+      "alt_solutions": [
+       "(iii)は u=1.34 の対数表の逆引きで 10^{0.34}=2.19 とする標準的な方法"
+      ],
+      "focus_points": [
+       "u=log₁₀(T−18) が t の1次関数",
+       "18は室温",
+       "表の t=0,5,10 の u の値",
+       "(ii)は T=45 から T−18=27",
+       "(iii)は最後に 18 を足す"
+      ],
+      "thought_process": "冷却のモデル→u=log(T−18) が t の1次関数という設定。傾きは表から(1.8−1.9)/5=−1/50、切片は t=0 の 1.9。(ii) T=45 のとき T−18=27 → u=log 27=3 log 3(ヒ=3)。log3≒0.4771 より u≒1.43、t=50(1.9−1.43)=23.5 → 選択肢 23。(iii) t=28 → u=1.34 → T−18=10^{1.34}=10×10^{0.34}=10×2.19 → T=18+21.9≒40。『18を足し戻す』のを忘れない。",
+      "why_formula": "温度 T のままでは指数的に減るが、T−18 の対数を取ると直線になる。この変換を使うと、『t から T』『T から t』が1次式の計算で済む。",
+      "formula_triggers": [
+       "『u=log(…)が t の1次関数』→ 表の2点から傾き",
+       "T=45 → T−18=27(周囲温度を引く)",
+       "log₁₀ 27=3log₁₀3",
+       "『10^{小数}』→ 表の逆引き",
+       "最後に 18 を足し戻す"
+      ],
+      "guidance_intent": "データから対数モデルを作り、対数と真数を往復する(最後に平行移動分を戻す)作業を一通り体験させる。",
+      "use_previous": "(i)の u=−t/50+1.9 を(ii)(iii)で使う。(ii)のヒ=3 が log 27=3 log 3 の変形になっている。",
+      "skippable_calc": [
+       "(ii)は t≒23.4〜23.5 で十分(選択肢間隔2)",
+       "(iii)は 10^{1.34}≒22 の概算で 18+22=40 付近"
+      ],
+      "unnecessary_values": [
+       "グラフの曲線の形",
+       "対数表の細かい値"
+      ],
+      "choice_methods": [
+       "フ: t≒23.4 → 選択肢 23(間隔2なので誤差1以内)",
+       "ヘ: ⓪22 は T−18≒22 で18を足し忘れた値。④40 が正しい"
+      ],
+      "time_tips": [
+       {
+        "tip": "(iii)は 10^{1.34}≒10×2.2 の概算",
+        "conditions": "選択肢の間隔が大きいとき(22,25,27,31,40)",
+        "exceptions": "選択肢が接近しているとき(例 38,39,40)は表を丁寧に引く",
+        "risk": "概算の誤差で隣の選択肢を選ぶ"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ヘ",
+        "wrong": "⓪ 22",
+        "thinking": "10^{1.34}≒21.9 を T と勘違いし 18 を足し忘れる(最頻出)"
+       },
+       {
+        "mark": "フ",
+        "wrong": "② 25",
+        "thinking": "傾きを −1/40 とするなど係数ミス"
+       },
+       {
+        "mark": "ヒ",
+        "wrong": "(T のまま log 45)",
+        "thinking": "T−18=27 とせず log 45 を使う"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "室温 18 を引く・足す処理を忘れる",
+        "category": "問題文の読解不足"
+       },
+       {
+        "cause": "log₁₀27=3log₁₀3 の変形を知らない",
+        "category": "公式の暗記不足"
+       },
+       {
+        "cause": "表の逆引きの誤り",
+        "category": "基礎知識不足"
+       }
+      ],
+      "inefficient_correct": [
+       "T=45 から t をグラフの曲線で読み取る",
+       "10^{1.34} を電卓なしで多項式近似する"
+      ],
+      "skills_needed": [
+       "explog-s9",
+       "explog-s1",
+       "explog-s4"
+      ],
+      "recommended_time": {
+       "sec": 300,
+       "reason": "(i)1分、(ii)2分、(iii)2分。選択式なので概算で十分。"
+      },
+      "skip_criteria": "ネ/ノハ(傾き)とヒ(=3)は2分で取る。フ・ヘは概算で選ぶ。ヘの『18を足す』は必ず確認。",
+      "application": "『対数をとると直線になる』モデル(冷却・減衰・成長)は共通テストで繰り返し出る。最後に平行移動分(室温)を戻すことを毎回確認。",
+      "similar_patterns": [
+       "黒本2024_IIB_第3回_D1_2_Q1",
+       "explog-s9"
+      ],
+      "diagnosis_method": "(A)『表から u の1次関数を作れ』(モデル作成)、(B)『T=45 のときの u の値を log₁₀3 で表せ』(変形)、(C)『u=1.34 のときの T』(逆算+18)を別々に出す。Aが誤り → 立式能力の不足、Bが誤り → 公式の暗記不足、Cが誤り → 問題文の読解不足(18の足し忘れ)。",
+      "mastery_check_ideas": [
+       "【初見】室温20℃、表の t=0,10 で u=log(T−20)=1.9,1.7(傾き −1/50)。t=15 のとき T≒20+10^{1.6}≒59.8(約60℃)(検算済み)",
+       "【初見・逆算】同じ設定で T=50 になる t を求めよ(T−20=30、u≒1.477、t=50(1.9−1.477)≒21)"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択",
+      "計算省略",
+      "選択肢活用",
+      "見切り"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表(analysis/kuro/黒本2024_IIB_第4回.md)で全マーク一致(黒本の正解表p.60-61)。正答率・配点は黒本の表から。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "黒本2024_IIB_第4回_D2",
+   "no": 2,
+   "sub": null,
+   "title": "微分法・積分法:共通接線、対称移動した放物線との面積の和の最小",
+   "units": [
+    "IIBC.differential",
+    "IIBC.integral"
+   ],
+   "points": 30,
+   "recommended_time_sec": 1080,
+   "structure": {
+    "dependencies": [
+     {
+      "from": "Q1",
+      "to": "Q2",
+      "kind": "式",
+      "note": "接線 ℓ の傾き 4t を D の接線の傾きとして使う"
+     },
+     {
+      "from": "Q2",
+      "to": "Q4",
+      "kind": "値",
+      "note": "p=2t,q=−4t² を D の式に代入して頂点"
+     },
+     {
+      "from": "Q4",
+      "to": "Q5",
+      "kind": "式",
+      "note": "E の頂点(2t,0)から E: y=2(x−2t)²"
+     },
+     {
+      "from": "Q3",
+      "to": "Q5",
+      "kind": "値",
+      "note": "S₁=(2/3)t³ を S に加える"
+     }
+    ],
+    "independent": [
+     "Q3"
+    ],
+    "solvable_without_prev": [
+     "Q1",
+     "Q3"
+    ],
+    "recovery": [
+     {
+      "at": "Q5",
+      "how": "Q4 を落としても D を−2x²+8tx−4t² と(*)から作れば頂点が出せる。S は最終式 −4t³+16t²−16t+16/3 を t=0,1 で検算し、S' の因数分解に絞る"
+     }
+    ],
+    "high_value": [
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4"
+    ],
+    "low_efficiency": [
+     "Q5(正答率6.7〜11.5%)"
+    ],
+    "solve_order": [
+     "Q1",
+     "Q3",
+     "Q2",
+     "Q4",
+     "Q5(ネ/ノ→ハヒ/フヘ→ソ〜ナニ/ヌ)"
+    ],
+    "chain_risk": "Q2 の p,q を誤ると Q4・Q5 が全滅。Q4 の E の頂点を誤ると Q5 の S₂ が全て崩れる(Q5 はQ4に強く依存)。Q3 は独立で Q5 でだけ使われる。"
+   },
+   "questions": [
+    {
+     "id": "黒本2024_IIB_第4回_D2_Q1",
+     "marks": [
+      "ア",
+      "イ",
+      "ウ"
+     ],
+     "answers": {
+      "ア": "4",
+      "イt^ウ": "2t²"
+     },
+     "points": 5,
+     "accuracy_rate": 90,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2024 黒本 数学ⅡB 第4回(河合塾 共通テスト予想問題・全統プレ共通テスト'22) 第2問 ア〜ウ",
+      "unit": "IIBC.differential",
+      "related_units": [],
+      "prerequisites": [
+       "微分(x² の導関数)",
+       "接線の方程式 y=f'(t)(x−t)+f(t)"
+      ],
+      "formulas": [
+       "y=f'(t)(x−t)+f(t)"
+      ],
+      "theorems": [],
+      "difficulty": "A基本",
+      "standard_solution": "f(x)=2x²、f'(x)=4x。T(t,2t²) での接線 ℓ: y=4t(x−t)+2t²=4tx−2t²(ア=4,イt^ウ=2t²)。",
+      "efficient_solution": "y=4tx−4t²+2t²=4tx−2t²。定数項は −f'(t)·t+f(t)=−4t²+2t² と暗算。",
+      "alt_solutions": [
+       "連立して接する条件(重解)から 2x²−(4tx−2t²)=2(x−t)² を確認"
+      ],
+      "focus_points": [
+       "C: y=f(x)=2x² 上の T(t,2t²)",
+       "ℓ は T での接線",
+       "解答欄が『イt^ウ』の定数項"
+      ],
+      "thought_process": "接線 → f'(t) を傾き、T を通る点傾斜形。展開すると定数項は 2t²−4t²=−2t²。",
+      "why_formula": "接線の公式は暗記だけでなく『y=f'(t)(x−t)+f(t)』を作る習慣で、定数項の符号ミスを減らせる。",
+      "formula_triggers": [
+       "『C 上の点 T での接線』→ f'(t) と T を通る式"
+      ],
+      "guidance_intent": "後の共通接線の議論に使う ℓ を最初に作らせる。",
+      "use_previous": "なし(最初の設問)。",
+      "skippable_calc": [
+       "f'(t)=4t は暗算"
+      ],
+      "unnecessary_values": [
+       "g(x) の式"
+      ],
+      "choice_methods": [],
+      "time_tips": [
+       {
+        "tip": "接線を y=4t(x−t)+2t² の形のまま書き、展開は最後",
+        "conditions": "接線の式を後で使う(傾きだけ使うなど)とき",
+        "exceptions": "展開形が必要な小問では最後に展開",
+        "risk": "展開ミス"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "イt^ウ",
+        "wrong": "2t²(符号欄の取り違え)",
+        "thinking": "定数項 −2t² の − が欄にない形のため、『2t²』と答えるときに符号欄の意味を取り違える"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "展開の符号ミス",
+        "category": "計算能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "判別式で接する条件から接線を求める"
+      ],
+      "skills_needed": [
+       "calc-s14"
+      ],
+      "recommended_time": {
+       "sec": 60,
+       "reason": "暗算で1分。"
+      },
+      "skip_criteria": "飛ばさない(正答率90%以上)。",
+      "application": "接線の公式は全ての微分の接線問題の出発点。",
+      "similar_patterns": [
+       "黒本2024_IIB_第3回_D2_Q2"
+      ],
+      "diagnosis_method": "『y=2x² の x=t での接線』を出させ、誤りなら公式の暗記不足、展開ミスなら計算能力の不足。",
+      "mastery_check_ideas": [
+       "【初見】f(x)=3x²、T(t,3t²) での接線は y=6tx−3t²(検算済み)",
+       "【初見】f(x)=x³ の x=t での接線は y=3t²x−2t³"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表(analysis/kuro/黒本2024_IIB_第4回.md)で全マーク一致(黒本の正解表p.60-61)。正答率・配点は黒本の表から。"
+     }
+    },
+    {
+     "id": "黒本2024_IIB_第4回_D2_Q2",
+     "marks": [
+      "エ",
+      "オ",
+      "カ",
+      "キ",
+      "ク",
+      "ケ"
+     ],
+     "answers": {
+      "エt²−オpt": "4t²−4pt",
+      "カ": "2",
+      "キクt^ケ": "−4t²"
+     },
+     "points": 7,
+     "accuracy_rate": 75,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2024 黒本 数学ⅡB 第4回(河合塾 共通テスト予想問題・全統プレ共通テスト'22) 第2問 エ〜ケ",
+      "unit": "IIBC.differential",
+      "related_units": [],
+      "prerequisites": [
+       "2曲線が同じ点で同じ接線をもつ条件(値の一致+微分係数の一致)",
+       "微分"
+      ],
+      "formulas": [
+       "g(t)=2t²",
+       "g'(t)=f'(t)=4t"
+      ],
+      "theorems": [],
+      "difficulty": "A〜B",
+      "standard_solution": "D: g(x)=−2x²+4px+q が T を通る → 2t²=−2t²+4pt+q → q=4t²−4pt(エt²−オpt=4t²−4pt)。T での D の接線が ℓ → g'(t)=−4t+4p=4t → p=2t(カ=2)。q=4t²−8t²=−4t²(キクt^ケ=−4t²)。",
+      "efficient_solution": "f(x)−g(x)=4x²−4px−q が (x−t)² の定数倍になる(接点で重解)→ 4(x−t)²=4x²−8tx+4t² と比べて p=2t,q=−4t²(一発)。",
+      "alt_solutions": [
+       "標準解法(2条件の連立)"
+      ],
+      "focus_points": [
+       "太郎・花子の会話『接線も ℓ』",
+       "(*) p=2t,q=−4t² が解答の目標",
+       "T は C と D の共有点",
+       "共通接線=接点が共有で傾きも同じ"
+      ],
+      "thought_process": "D も T を通り、T での接線も ℓ → 『T を通る』と『T での傾きが ℓ と同じ』の2条件。D上の T → 2t²=g(t) から q。傾き → g'(t)=4t から p。g'(x)=−4x+4p を間違えない。q は p を代入。",
+      "why_formula": "2曲線が点 T で接する ⇔ 値の一致+微分係数の一致(または差が (x−t)² の倍数)。差の重解を使うと計算が1行になる。",
+      "formula_triggers": [
+       "『接線を共有する2曲線』→ 値と傾きの2条件",
+       "『2曲線の差が (x−t)² を因数にもつ』"
+      ],
+      "guidance_intent": "共通接線の2条件を立式させ、後の頂点・面積の議論に必要な p,q を t で表させる。",
+      "use_previous": "ア〜ウの ℓ の傾き 4t を使う。",
+      "skippable_calc": [
+       "f−g の重解を使うと連立が不要"
+      ],
+      "unnecessary_values": [
+       "D の頂点(ス・セで扱う)"
+      ],
+      "choice_methods": [],
+      "time_tips": [
+       {
+        "tip": "差 f(x)−g(x)=4(x−t)² と比べて p,q を一発で出す",
+        "conditions": "2曲線が点 t で接する(T を共有)",
+        "exceptions": "接点が共有でない(別の点で交わるなど)なら使えない",
+        "risk": "T を共有していない曲線に使って誤答"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "カ",
+        "wrong": "3/2",
+        "thinking": "g'(t) を −2t+4p と誤り p=3t/2 とする"
+       },
+       {
+        "mark": "キクt^ケ",
+        "wrong": "4t²",
+        "thinking": "q=4t²−4pt に p=2t を代入して 4t²−8t²=−4t² を 4t² と符号を落とす"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "微分の計算ミス(−4x)",
+        "category": "計算能力の不足"
+       },
+       {
+        "cause": "2条件の連立の立式ミス",
+        "category": "立式能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "T の座標を g に代入してから微分を別に連立して整理"
+      ],
+      "skills_needed": [
+       "calc-s14"
+      ],
+      "recommended_time": {
+       "sec": 180,
+       "reason": "2条件の立式1分+代入1分。"
+      },
+      "skip_criteria": "飛ばさない。以降全てに連鎖する。",
+      "application": "共通接線・接する条件は『値+微分係数』か『差が (x−a)² を因数にもつ』の2通り。",
+      "similar_patterns": [
+       "黒本2024_IIB_第3回_D2_Q2"
+      ],
+      "diagnosis_method": "(A)『g(x)=−2x²+4px+q の x=t での値と微分係数』(微分)、(B)『2条件から p,q を求めよ』(連立)を別々に出す。Aが誤り → 計算能力の不足、Bが誤り → 立式能力の不足。",
+      "mastery_check_ideas": [
+       "【初見】f(x)=3x²、g(x)=−3x²+bx+c が T(t,3t²) で共通接線。g'(t)=6t → b=12t、c=3t²+3t²−12t²=−6t²(検算済み)",
+       "【初見・差の方法】f−g=6x²−bx−c=6(x−t)² から b=12t,c=−6t² を一発で"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択",
+      "計算省略",
+      "誘導利用"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表(analysis/kuro/黒本2024_IIB_第4回.md)で全マーク一致(黒本の正解表p.60-61)。正答率・配点は黒本の表から。"
+     }
+    },
+    {
+     "id": "黒本2024_IIB_第4回_D2_Q3",
+     "marks": [
+      "コ",
+      "サ",
+      "シ"
+     ],
+     "answers": {
+      "コ/サ t^シ": "(2/3)t³"
+     },
+     "points": 4,
+     "accuracy_rate": 49.3,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2024 黒本 数学ⅡB 第4回(河合塾 共通テスト予想問題・全統プレ共通テスト'22) 第2問 コ〜シ",
+      "unit": "IIBC.integral",
+      "related_units": [],
+      "prerequisites": [
+       "定積分と面積",
+       "∫x²dx=x³/3"
+      ],
+      "formulas": [
+       "S₁=∫₀ᵗ f(x)dx"
+      ],
+      "theorems": [],
+      "difficulty": "A基本",
+      "standard_solution": "S₁=C: y=2x² と x軸、x=t で囲む面積=∫₀ᵗ2x²dx=(2/3)t³(コ/サ t^シ=2/3 t³)。",
+      "efficient_solution": "係数2×t³/3。",
+      "alt_solutions": [],
+      "focus_points": [
+       "x軸と x=t で囲む",
+       "0<t<1",
+       "C: y=2x²"
+      ],
+      "thought_process": "x軸との間の面積 → 0〜t の定積分。2x² の積分は 2x³/3。",
+      "why_formula": "x軸との間なので符号の確認だけ(2x²≧0)で、そのまま定積分する。",
+      "formula_triggers": [
+       "x軸と曲線と直線で囲む面積 → 定積分"
+      ],
+      "guidance_intent": "Sの一部 S₁ を作る。",
+      "use_previous": "なし(Q1の ℓ は不要)。",
+      "skippable_calc": [
+       "暗算"
+      ],
+      "unnecessary_values": [
+       "ℓ"
+      ],
+      "choice_methods": [],
+      "time_tips": [
+       {
+        "tip": "暗算で (2/3)t³",
+        "conditions": "単純な積分",
+        "exceptions": "区間が負にまたがるときは絶対値",
+        "risk": "計算を飛ばしミス"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "コ/サ",
+        "wrong": "1/3",
+        "thinking": "係数2を忘れて t³/3 とする"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "係数の見落とし",
+        "category": "計算能力の不足"
+       }
+      ],
+      "inefficient_correct": [],
+      "skills_needed": [
+       "calc-s1"
+      ],
+      "recommended_time": {
+       "sec": 60,
+       "reason": "1行。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "面積の基本。",
+      "similar_patterns": [
+       "黒本2024_IIB_第3回_D2_Q1"
+      ],
+      "diagnosis_method": "『∫₀ᵗ2x²dx』のみ。誤りなら計算能力の不足。",
+      "mastery_check_ideas": [
+       "【初見】y=3x²,0≦x≦t の面積は t³(検算済み)",
+       "【初見】y=x²−1 の 0〜t の定積分とは区別(符号に注意)"
+      ]
+     },
+     "strategy_tags": [
+      "計算省略"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表(analysis/kuro/黒本2024_IIB_第4回.md)で全マーク一致(黒本の正解表p.60-61)。正答率・配点は黒本の表から。"
+     }
+    },
+    {
+     "id": "黒本2024_IIB_第4回_D2_Q4",
+     "marks": [
+      "ス",
+      "セ"
+     ],
+     "answers": {
+      "ス": "2",
+      "セ": "0"
+     },
+     "points": 4,
+     "accuracy_rate": 50,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2024 黒本 数学ⅡB 第4回(河合塾 共通テスト予想問題・全統プレ共通テスト'22) 第2問 ス・セ",
+      "unit": "IIBC.differential",
+      "related_units": [
+       "IIBC.coord_geometry"
+      ],
+      "prerequisites": [
+       "平方完成で頂点",
+       "直線 y=c に関する対称移動 (a,b)→(a,2c−b)"
+      ],
+      "formulas": [
+       "点(a,b)の直線 y=c に関する対称点は (a,2c−b)"
+      ],
+      "theorems": [],
+      "difficulty": "B標準",
+      "standard_solution": "D: y=−2x²+8tx−4t²(p=2t,q=−4t²)=−2(x−2t)²+4t² → 頂点(2t,4t²)(ス=②)。D を直線 y=2t² に関して対称移動した E の頂点は (2t,2·2t²−4t²)=(2t,0)(セ=⓪)。",
+      "efficient_solution": "g(x)=−2x²+8tx−4t² の頂点は x=2t(軸 −b/2a=8t/4)、y=g(2t)=−8t²+16t²−4t²=4t²。対称移動は『y座標を 2·(軸の y)−y』。",
+      "alt_solutions": [
+       "E は y=2t² に関する対称 → E: y=2(x−2t)²(頂点(2t,0))を直接書く"
+      ],
+      "focus_points": [
+       "D の x² の係数 −2",
+       "y=2t²(T の y座標)が対称軸",
+       "解答群 ⓪(2t,0)①… ②(2t,4t²)",
+       "対称移動後は下に凸"
+      ],
+      "thought_process": "頂点 → 平方完成。D=−2(x−2t)²+4t²。E は D を y=2t² で折り返したもの。y座標が 4t² の頂点は 2t² より 2t² 上なので、折り返すと 2t² より 2t² 下 → 0。x は変わらず 2t。E は上に凸から下に凸になる。",
+      "why_formula": "対称移動の公式 (a,2c−b) は座標だけで済むので、グラフを描かなくても頂点が出る。x軸対称(−y)との混同に注意。",
+      "formula_triggers": [
+       "『直線 y=c に関して対称移動』→ (a,2c−b)",
+       "2次関数の頂点 → 平方完成"
+      ],
+      "guidance_intent": "Eの頂点がx軸上にあることに気づかせ、S₂ を単純な (x−2t)² の積分にさせる。",
+      "use_previous": "ウ〜ケの p=2t,q=−4t² を g に代入する。",
+      "skippable_calc": [
+       "頂点の y 座標 g(2t) は軸の公式だけ"
+      ],
+      "unnecessary_values": [
+       "E の式全体(頂点だけ必要)"
+      ],
+      "choice_methods": [
+       "セ: E の頂点は x=2t は変わらず、y=0 か 8t² か −4t² かだけ。T の y=2t² より下 → 0 または 負。2·2t²−4t²=0 だけ"
+      ],
+      "time_tips": [
+       {
+        "tip": "対称移動は頂点の y座標を 2c−b と計算",
+        "conditions": "対称軸が x軸に平行な直線 y=c のとき",
+        "exceptions": "対称軸が y 軸に平行(x=c)なら x 座標を 2c−a",
+        "risk": "x軸対称(−b)と混同"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "セ",
+        "wrong": "(2t,−4t²)",
+        "thinking": "x軸に関する対称移動と混同"
+       },
+       {
+        "mark": "セ",
+        "wrong": "③(4t²,2t)",
+        "thinking": "x,y を入れ替える"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "対称移動の公式の理解不足",
+        "category": "公式の意味の理解不足"
+       },
+       {
+        "cause": "軸 y=2t² を T の点対称と誤解",
+        "category": "問題文の読解不足"
+       }
+      ],
+      "inefficient_correct": [
+       "E の式を展開してから頂点を求める"
+      ],
+      "skills_needed": [
+       "NEW:直線 y=c に関する対称移動 (a,b)→(a,2c−b)"
+      ],
+      "recommended_time": {
+       "sec": 120,
+       "reason": "頂点を出して折り返すだけ。"
+      },
+      "skip_criteria": "飛ばさない。ソ〜ヘの前提。",
+      "application": "対称移動後の図形の頂点・面積を問う設問に使う。",
+      "similar_patterns": [
+       "IIBC.differential の対称移動パターン"
+      ],
+      "diagnosis_method": "(A)『D の頂点』(平方完成)と(B)『点(a,b)を y=c で対称移動』(公式)を別々に出す。Aが誤り → 計算能力の不足、Bが誤り → 公式の暗記不足。",
+      "mastery_check_ideas": [
+       "【初見】g(x)=−3x²+12tx−6t²。頂点 (2t,6t²)、y=3t² に関して対称移動すると頂点 (2t,0)(検算済み)",
+       "【初見】点 (2t,6t²) を y=t² で対称移動した点の座標は (2t,−4t²)"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択",
+      "図形的処理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表(analysis/kuro/黒本2024_IIB_第4回.md)で全マーク一致(黒本の正解表p.60-61)。正答率・配点は黒本の表から。"
+     }
+    },
+    {
+     "id": "黒本2024_IIB_第4回_D2_Q5",
+     "marks": [
+      "ソ",
+      "タ",
+      "チ",
+      "ツ",
+      "テ",
+      "ト",
+      "ナ",
+      "ニ",
+      "ヌ",
+      "ネ",
+      "ノ",
+      "ハ",
+      "ヒ",
+      "フ",
+      "ヘ"
+     ],
+     "answers": {
+      "ソタ,チツ,テト,ナニ/ヌ": "−4,16,16,16/3",
+      "ネ/ノ": "2/3",
+      "ハヒ/フヘ": "16/27"
+     },
+     "points": 10,
+     "accuracy_rate": 10.6,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2024 黒本 数学ⅡB 第4回(河合塾 共通テスト予想問題・全統プレ共通テスト'22) 第2問 ソ〜ヘ",
+      "unit": "IIBC.integral",
+      "related_units": [
+       "IIBC.differential"
+      ],
+      "prerequisites": [
+       "(x−a)² 型の積分",
+       "3次関数の増減表",
+       "f'(x) の符号と最小値"
+      ],
+      "formulas": [
+       "∫(x−a)²dx=(x−a)³/3",
+       "S=S₁+S₂"
+      ],
+      "theorems": [],
+      "difficulty": "C難",
+      "standard_solution": "E: y=2(x−2t)²(頂点 (2t,0))。S₂=∫ₜ²2(x−2t)²dx=(2/3)[(x−2t)³]ₜ²=(2/3){(2−2t)³−(−t)³}=(2/3){8(1−t)³+t³}。S=S₁+S₂=(2/3)t³+(2/3)t³+(16/3)(1−t)³=−4t³+16t²−16t+16/3(ソタ=−4,チツ=16,テト=16,ナニ/ヌ=16/3)。S'=−12t²+32t−16=−4(3t−2)(t−2)。0<t<1 では t=2/3 の前後で − → + なので最小(ネ/ノ=2/3)。S(2/3)=16/27(ハヒ/フヘ)。",
+      "efficient_solution": "(x−2t)³ のまま積分して展開を後回し。検算:t=0 で S=16/3=∫₀²2x²dx(E→C)、t=1 で S=4/3=(2/3)+(2/3)。S'(t) のグラフ(上に凸の放物線、t=2/3,2 で x軸と交わる)で符号を確認。",
+      "alt_solutions": [
+       "S を (1−t) の多項式のまま微分する"
+      ],
+      "focus_points": [
+       "E の頂点が x軸上 → y=2(x−2t)²",
+       "積分区間 t≦x≦2(2t<2 なので頂点は区間内)",
+       "S=S₁+S₂",
+       "0<t<1 の範囲"
+      ],
+      "thought_process": "E の頂点(2t,0)から E: y=2(x−2t)²。S₂=Eとx軸と x=t,x=2 の間 → ∫ₜ²2(x−2t)²dx。(x−2t)³ のまま積分。S を t の3次式にまとめ、微分して増減表。S'=−4(3t−2)(t−2)、0<t<1 では t−2<0 なので 3t−2 の符号 → t=2/3 で − から + なので最小。S(2/3)=16/27。",
+      "why_formula": "展開してから積分すると係数が多く誤りやすい。(x−2t)³ のまま上端下端を代入すると係数の整理が最後に一度で済む。最小値は微分と増減表が標準。",
+      "formula_triggers": [
+       "面積の和の最小 → S(t) を微分",
+       "被積分関数が (x−a)² → (x−a)³/3",
+       "『0<t<1 で最小』→ 増減表の範囲確認"
+      ],
+      "guidance_intent": "面積の和を t の3次関数にまとめ、微分して最小値を求めるまでの流れ(積分→微分)を通しで問う。",
+      "use_previous": "S₁=(2/3)t³(コ〜シ)と E の頂点(2t,0)(ス・セ)を使う。",
+      "skippable_calc": [
+       "(x−2t)³ の展開は最後に1回",
+       "t=2 は範囲外と即判断"
+      ],
+      "unnecessary_values": [
+       "E の式の展開"
+      ],
+      "choice_methods": [],
+      "time_tips": [
+       {
+        "tip": "S'(t) を因数分解して符号表",
+        "conditions": "S の係数が整数のとき",
+        "exceptions": "因数分解できない場合は判別式で",
+        "risk": "S' の因数分解を誤り t=2/3 を逃す"
+       },
+       {
+        "tip": "t=0,1 で検算",
+        "conditions": "S の式を作った後",
+        "exceptions": "範囲外の値が出たとき",
+        "risk": "検算を省いて符号ミスを見逃す"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ソタ",
+        "wrong": "+4",
+        "thinking": "(2−2t)³ の符号や (−t)³ の符号処理を誤る"
+       },
+       {
+        "mark": "ハヒ/フヘ",
+        "wrong": "32/27",
+        "thinking": "S(2/3) の通分ミス"
+       },
+       {
+        "mark": "ネ/ノ",
+        "wrong": "2",
+        "thinking": "S'=0 の解 t=2 を範囲内と判断"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "(2−2t)³,(−t)³ の符号処理",
+        "category": "計算能力の不足"
+       },
+       {
+        "cause": "S' の因数分解と範囲の判断",
+        "category": "条件整理能力の不足"
+       },
+       {
+        "cause": "E の頂点がとれず全滅",
+        "category": "前問の利用不足"
+       }
+      ],
+      "inefficient_correct": [
+       "S₂ を展開してから積分する"
+      ],
+      "skills_needed": [
+       "calc-s5",
+       "calc-s2"
+      ],
+      "recommended_time": {
+       "sec": 420,
+       "reason": "S₂ 3分、S の整理1分、微分と増減表3分。正答率が10.6%→6.7%と非常に低い。"
+      },
+      "skip_criteria": "ソ〜ナニ/ヌ(正答率10.6%)に5分以上かかる場合は、ネ/ノだけ S' から取りにいく。時間がなければ飛ばす。",
+      "application": "面積を t の関数にして微分する問題は、まず展開せずに (x−a)³ の形で代入し、検算を t の端点で行う。",
+      "similar_patterns": [
+       "IIBC.integral の『面積の最小』パターン"
+      ],
+      "diagnosis_method": "(A)『∫ₜ²2(x−2t)²dx を計算せよ』(積分)、(B)『S(t) を微分して増減表を書け』(増減)、(C)『t=0,1 の端点で検算せよ』(検算)を別々に出す。Aが誤り → 計算能力の不足、Bが誤り → 公式選択能力の不足、Cが誤り → 検算習慣の不足(時間配分の失敗)。",
+      "mastery_check_ideas": [
+       "【初見】C: y=3x²、g(x)=−3x²+12tx−6t²(p=…)、T(t,3t²)、E: y=3(x−2t)²。S₁=t³,S₂=8(1−t)³+t³,S=2t³+8(1−t)³、S'=6(3t−2)(2−t)、最小は t=2/3 で 8/9(検算済み)",
+       "【初見・検算】t=0 で S=8=∫₀²3x²dx、t=1 で S=2 が成り立つか確認する"
+      ]
+     },
+     "strategy_tags": [
+      "計算省略",
+      "条件整理",
+      "見切り"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表(analysis/kuro/黒本2024_IIB_第4回.md)で全マーク一致(黒本の正解表p.60-61)。正答率・配点は黒本の表から。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "黒本2024_IIB_第4回_D3",
+   "no": 3,
+   "sub": null,
+   "title": "確率分布と統計的な推測:平均・分散、二項分布の正規近似、母比率の信頼区間",
+   "units": [
+    "IIBC.statistics"
+   ],
+   "points": 20,
+   "recommended_time_sec": 720,
+   "structure": {
+    "dependencies": [
+     {
+      "from": "Q1",
+      "to": "Q2",
+      "kind": "値",
+      "note": "X=1 の割合 20% を p=1/5 に使う(E(X)=2.1 は使わない)"
+     }
+    ],
+    "independent": [
+     "Q3"
+    ],
+    "solvable_without_prev": [
+     "Q1",
+     "Q2",
+     "Q3"
+    ],
+    "recovery": [
+     {
+      "at": "Q2",
+      "how": "p は問題文から読めば Q1 を飛ばしても決まる"
+     }
+    ],
+    "high_value": [
+     "Q1",
+     "Q3(ニ・ヘ・ホ)"
+    ],
+    "low_efficiency": [
+     "Q3(ヌ〜フ。端数処理で正答率5.4%)"
+    ],
+    "solve_order": [
+     "Q1",
+     "Q2",
+     "Q3"
+    ],
+    "chain_risk": "3つの小問はほぼ独立で、Q1 の失点が Q2 に連鎖するのは p の誤読のみ。正答率が低く全体で時間が足りなくなりやすい。"
+   },
+   "questions": [
+    {
+     "id": "黒本2024_IIB_第4回_D3_Q1",
+     "marks": [
+      "ア",
+      "イウ",
+      "エオ",
+      "カ",
+      "キク",
+      "ケコ"
+     ],
+     "answers": {
+      "ア": "5",
+      "イウ/エオ": "21/10",
+      "カ": "5",
+      "√キク/ケコ": "√59/10"
+     },
+     "points": 4,
+     "accuracy_rate": 32,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2024 黒本 数学ⅡB 第4回(河合塾 共通テスト予想問題・全統プレ共通テスト'22) 第3問 (1) ア〜コ",
+      "unit": "IIBC.statistics",
+      "related_units": [],
+      "prerequisites": [
+       "確率分布の平均 E(X)=Σxp",
+       "分散 V(X)=E(X²)−{E(X)}²",
+       "標準偏差 σ=√V"
+      ],
+      "formulas": [
+       "E(X)=Σ x p",
+       "V(X)=E(X²)−{E(X)}²",
+       "σ(X)=√V(X)"
+      ],
+      "theorems": [],
+      "difficulty": "A基本",
+      "standard_solution": "割合は合計100%。X=4 の割合ア=100−20−55−20=5(ア=5)。E(X)=(1·20+2·55+3·20+4·5)/100=210/100=21/10(イウ/エオ)。E(X²)=(1·20+4·55+9·20+16·5)/100=500/100=5(カ=5)。V(X)=5−(21/10)²=59/100、σ(X)=√59/10(キク/ケコ)。",
+      "efficient_solution": "%のまま整数計算し最後に100で割る。V は E(X²)−E² で、5−4.41=0.59。",
+      "alt_solutions": [
+       "V(X)=Σ(x−2.1)²p を直接計算する(重い)"
+      ],
+      "focus_points": [
+       "割合の合計=100%",
+       "X=1,2,3,4 の割合",
+       "解答欄が √キク/ケコ(分母10)",
+       "V=E(X²)−{E(X)}² の公式枠(問題文中)"
+      ],
+      "thought_process": "確率分布の平均 → Σ(値×確率)。E(X²) は X² の平均(各値を2乗して同じ確率で足す)。V=E(X²)−E²。σは√。",
+      "why_formula": "直接 V=Σ(x−μ)²p でも出るが、μ=2.1 で小数計算が多い。E(X²)−E² は整数計算で済む。",
+      "formula_triggers": [
+       "『分散』→ E(X²)−{E(X)}²",
+       "『標準偏差』→ √V",
+       "割合の合計 → 100%"
+      ],
+      "guidance_intent": "平均・分散・標準偏差の定義を確認する(後の二項分布への準備)。",
+      "use_previous": "なし(最初の設問)。",
+      "skippable_calc": [
+       "%のまま整数計算",
+       "5−4.41=0.59"
+      ],
+      "unnecessary_values": [],
+      "choice_methods": [],
+      "time_tips": [
+       {
+        "tip": "%のまま整数計算",
+        "conditions": "割合がすべて整数%のとき",
+        "exceptions": "小数%のときは先に100倍する",
+        "risk": "割合を割り忘れる"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "カ",
+        "wrong": "(21/10)²=4.41",
+        "thinking": "E(X²) を {E(X)}² と混同"
+       },
+       {
+        "mark": "キク/ケコ",
+        "wrong": "59/100",
+        "thinking": "σ を √V にし忘れ V を答える"
+       },
+       {
+        "mark": "キク",
+        "wrong": "2.9",
+        "thinking": "V を 5−2.1 とする(E² の2乗忘れ)"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "E(X²) と {E(X)}² の混同",
+        "category": "基礎知識不足"
+       },
+       {
+        "cause": "標準偏差の √ を忘れる",
+        "category": "問題文の読解不足"
+       }
+      ],
+      "inefficient_correct": [
+       "V=Σ(x−2.1)²p を小数で計算"
+      ],
+      "skills_needed": [
+       "stat-s8"
+      ],
+      "recommended_time": {
+       "sec": 180,
+       "reason": "整数計算で3分。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "平均・分散の公式は統計全体の基礎。",
+      "similar_patterns": [
+       "黒本2024_IIB_第3回_D3_Q1"
+      ],
+      "diagnosis_method": "(A)『E(X),E(X²)』(計算)と(B)『V,σ』(定義)を別々に出す。Aが誤り → 計算能力の不足、Bが誤り → 基礎知識不足。",
+      "mastery_check_ideas": [
+       "【初見】X=1:30%,2:40%,3:20%,4:10%。E(X)=2.1、E(X²)=5.3、V(X)=0.89(検算済み)",
+       "【初見】V=0.89 のとき σ=√89/10≒0.943"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択",
+      "計算省略"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表(analysis/kuro/黒本2024_IIB_第4回.md)で全マーク一致(黒本の正解表p.60-61)。正答率・配点は黒本の表から。"
+     }
+    },
+    {
+     "id": "黒本2024_IIB_第4回_D3_Q2",
+     "marks": [
+      "サシス",
+      "セ",
+      "ソ",
+      "タチ",
+      "ツ",
+      "テ",
+      "ト",
+      "ナ"
+     ],
+     "answers": {
+      "サシス": "100",
+      "セ/ソ": "1/5",
+      "タチ": "20",
+      "ツ": "4",
+      "0.テトナ": "0.106"
+     },
+     "points": 8,
+     "accuracy_rate": 22,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2024 黒本 数学ⅡB 第4回(河合塾 共通テスト予想問題・全統プレ共通テスト'22) 第3問 (2) サ〜ナ",
+      "unit": "IIBC.statistics",
+      "related_units": [],
+      "prerequisites": [
+       "二項分布 B(n,p)",
+       "E=np,σ=√(np(1−p))",
+       "正規分布による近似(標準化・正規分布表)"
+      ],
+      "formulas": [
+       "E(Y)=np",
+       "σ(Y)=√(np(1−p))",
+       "P(Y≧a)≒0.5−p((a−np)/σ)"
+      ],
+      "theorems": [],
+      "difficulty": "B標準",
+      "standard_solution": "100人の中で X=1 の人数 Y~B(100,1/5)(サシス=100,セ/ソ=1/5)。E(Y)=20(タチ)、σ(Y)=√(100·1/5·4/5)=4(ツ)。P(Y≧25)=P(Z≧(25−20)/4)=P(Z≧1.25)=0.5−0.3944=0.1056≒0.106(0.テトナ)。",
+      "efficient_solution": "np=20、npq=16 → σ=4。25 は平均+5=+1.25σ。表の p(1.25)=0.3944 → 0.5−0.3944。",
+      "alt_solutions": [
+       "連続補正を使う(問題文が『正規分布で近似』なので不要)"
+      ],
+      "focus_points": [
+       "p は X=1 の割合 20%=1/5(平均 2.1 ではない)",
+       "100人",
+       "P(Y≧25)",
+       "『小数第3位まで』の形式"
+      ],
+      "thought_process": "『100人を抽出して X=1 の人数』→ 成功確率 1/5 の二項分布。p は『X=1 の割合』なので 1/5(E(X)=2.1 とは別)。平均・標準偏差は np, √(np(1−p))。『Y≧25』→ 標準化 (25−20)/4=1.25。上側確率 0.5−表の値。",
+      "why_formula": "二項分布の確率を直接和にすると膨大。n=100 は正規近似が使える大きさ。標準化と表の読みだけで済む。",
+      "formula_triggers": [
+       "『n人を抽出して〜の人数』→ 二項分布",
+       "『P(Y≧a)』『近似』→ 標準化",
+       "p を『割合』から決める"
+      ],
+      "guidance_intent": "二項分布の設定(p を間違えない)と、正規近似での片側確率の計算を確認する。",
+      "use_previous": "(1)の X=1 の割合 20%。",
+      "skippable_calc": [
+       "√16=4",
+       "0.5−0.3944"
+      ],
+      "unnecessary_values": [
+       "(1)の E(X)=2.1"
+      ],
+      "choice_methods": [],
+      "time_tips": [
+       {
+        "tip": "上側=0.5−p(z)",
+        "conditions": "P(Z≧正の値)",
+        "exceptions": "両側・下側の確率",
+        "risk": "0.3944 をそのまま答える"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "セ/ソ",
+        "wrong": "(21/100,など)",
+        "thinking": "p に E(X)=2.1 や 0.55 を使う"
+       },
+       {
+        "mark": "0.テトナ",
+        "wrong": "0.394",
+        "thinking": "表の値 0.3944 をそのまま答える"
+       },
+       {
+        "mark": "0.テトナ",
+        "wrong": "0.894",
+        "thinking": "0.5+0.3944 としてしまう"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "p の決定(割合を確率にする)で誘導を取り違える",
+        "category": "立式能力の不足"
+       },
+       {
+        "cause": "正規分布表の読み方",
+        "category": "公式の意味の理解不足"
+       }
+      ],
+      "inefficient_correct": [
+       "連続補正を使って 24.5 で標準化する"
+      ],
+      "skills_needed": [
+       "stat-s2",
+       "stat-s3",
+       "stat-s9"
+      ],
+      "recommended_time": {
+       "sec": 240,
+       "reason": "設定1分、標準化と表2分、見直し1分。"
+      },
+      "skip_criteria": "サ〜ツは3分で取る。テトナは表で2分、正答率8.3%と低いので慎重に。",
+      "application": "割合 → 二項分布の p。正規近似では 0.5−p(z) の形。",
+      "similar_patterns": [
+       "黒本2024_IIB_第3回_D3_Q1"
+      ],
+      "diagnosis_method": "(A)『Y~B(n,p) の n,p を答えよ』(立式)、(B)『P(Z≧1.25)』(表の読み)を別々に出す。Aが誤り → 立式能力の不足、Bが誤り → 公式の意味の理解不足。",
+      "mastery_check_ideas": [
+       "【初見】400人を抽出し X=1 の割合が 1/10 のとき、Y~B(400,1/10)、E=40,σ=6、P(Y≧52)=P(Z≧2)=0.5−0.4772=0.0228(検算済み)",
+       "【初見】同じ設定で P(Y≦28) を求めよ(P(Z≦−2)=0.0228)"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択",
+      "条件整理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表(analysis/kuro/黒本2024_IIB_第4回.md)で全マーク一致(黒本の正解表p.60-61)。正答率・配点は黒本の表から。"
+     }
+    },
+    {
+     "id": "黒本2024_IIB_第4回_D3_Q3",
+     "marks": [
+      "ニ",
+      "ヌ",
+      "ネ",
+      "ノ",
+      "ハ",
+      "ヒ",
+      "フ",
+      "ヘ",
+      "ホ"
+     ],
+     "answers": {
+      "ニ": "3",
+      "0.ヌネノ,0.ハヒフ": "0.161,0.239",
+      "ヘ": "2",
+      "ホ": "2"
+     },
+     "points": 8,
+     "accuracy_rate": 5.4,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2024 黒本 数学ⅡB 第4回(河合塾 共通テスト予想問題・全統プレ共通テスト'22) 第3問 (3) ニ〜ホ",
+      "unit": "IIBC.statistics",
+      "related_units": [],
+      "prerequisites": [
+       "母比率の信頼区間 R±z√(R(1−R)/n)",
+       "信頼度と z(95%→1.96)",
+       "信頼区間の幅∝z/√n",
+       "正規分布表"
+      ],
+      "formulas": [
+       "R−z√(R(1−R)/n)≦p≦R+z√(R(1−R)/n)",
+       "幅=2z√(R(1−R)/n)",
+       "信頼度=P(|Z|≦z)=2p(z)"
+      ],
+      "theorems": [],
+      "difficulty": "B〜C",
+      "standard_solution": "ニ=③ 1.96√(R(1−R)/n)。(i) n=400,R=0.2 → √(0.2·0.8/400)=0.02、1.96×0.02=0.0392 → 0.1608≦p≦0.2392 → 0.161≦p≦0.239(ヌネノ=161,ハヒフ=239)。(ii) 幅=2·1.96√(R(1−R)/n)。1/4倍にするには √n を4倍 → n を16倍(ヘ=②)。n 固定なら係数 1.96 を 1.96/4=0.49 にする → P(|Z|≦0.49)=2×0.1879=0.3758≒38%(ホ=②)。",
+      "efficient_solution": "(i) 0.2·0.8=0.16、√(0.16/400)=0.4/20=0.02。(ii) 幅∝z/√n。n を a 倍すると幅は 1/√a 倍。1/4 → n×16。信頼度は z=0.49 を表で引き 2倍。",
+      "alt_solutions": [
+       "R をさらに具体化して数値で幅を比較する"
+      ],
+      "focus_points": [
+       "『幅を 1/4 倍』",
+       "『標本の大きさを変えない/信頼度を変えない』の2条件",
+       "表の 0.49 の値 0.1879",
+       "解答群 ヘ:⓪4 ①1/4 ②16 ③1/16、ホ:⓪24 ①30 ②38 ③48"
+      ],
+      "thought_process": "母比率の信頼区間は R±z√(R(1−R)/n)。95%なら z=1.96。(i) 数値代入。(ii) 『幅を 1/4』= 係数 z/√n を 1/4 にする。信頼度を変えない(z 固定)→ √n が4倍 → n が16倍。標本の大きさを変えない(n 固定)→ z が1/4=0.49 → 信頼度=P(−0.49≦Z≦0.49)=2×0.1879=0.3758。",
+      "why_formula": "幅の式 2z√(R(1−R)/n) から『z/√n に比例』と読み取れば、条件を片方ずつ変えるだけで逆算できる。係数 1.96 を暗記しているかが勝負。",
+      "formula_triggers": [
+       "『信頼区間の幅を a 倍』→ z/√n に着目",
+       "『信頼度を求める』→ 表から P(|Z|≦z)=2p(z)",
+       "小数第3位に丸める → 端数処理に注意"
+      ],
+      "guidance_intent": "信頼区間の公式の適用と、標本の大きさ・信頼度を逆算する発展問題。本番2023・2024でも問われた論点。",
+      "use_previous": "(2)の n=100 と異なり(3)は独立の設定。",
+      "skippable_calc": [
+       "n 倍の関係は √ だけ見る",
+       "表の 0.1879 を2倍するだけ"
+      ],
+      "unnecessary_values": [
+       "p の点推定の詳細"
+      ],
+      "choice_methods": [
+       "ヘ: 幅を1/4倍=√n を4倍=n を16倍(②)。⓪4 は √ を忘れた値。③1/16 は逆",
+       "ホ: 1.96/4=0.49 → 信頼度は 95% より小さい → ③48 は大きすぎ。0.1879×2=0.3758≒38"
+      ],
+      "time_tips": [
+       {
+        "tip": "n 固定のとき z を 1/4、信頼度は表から 2p(z)",
+        "conditions": "幅の比が分かっているとき",
+        "exceptions": "幅の比が1/4でなく別の比なら係数を書き直す",
+        "risk": "0.1879 を2倍し忘れ 19% などとする"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ヘ",
+        "wrong": "⓪ 4",
+        "thinking": "幅を1/4にするため標本を4倍(√ を忘れる)"
+       },
+       {
+        "mark": "ホ",
+        "wrong": "⓪ 24",
+        "thinking": "表の 0.1879 を2倍し忘れ約19%から近い 24 を選ぶ"
+       },
+       {
+        "mark": "ヌネノ",
+        "wrong": "0.160",
+        "thinking": "0.1608 を切り捨てて 0.160 とする"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "幅∝1/√n を忘れる",
+        "category": "公式の意味の理解不足"
+       },
+       {
+        "cause": "信頼度と z の関係(両側)の理解不足",
+        "category": "公式の意味の理解不足"
+       },
+       {
+        "cause": "端数処理のミス",
+        "category": "計算能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "幅を実際に計算してから比を取る"
+      ],
+      "skills_needed": [
+       "stat-s6",
+       "stat-s13",
+       "stat-s14"
+      ],
+      "recommended_time": {
+       "sec": 360,
+       "reason": "(i)2分、(ii)4分。ヌ〜フの正答率5.4%と低い。"
+      },
+      "skip_criteria": "ニは30秒で取る。ヌ〜フは端数処理に注意して2分。ヘ・ホは概念問題なので落とさない。",
+      "application": "信頼区間の幅の逆算(標本の大きさ・信頼度)は新課程でも必出。『幅∝z/√n』を軸に整理する。",
+      "similar_patterns": [
+       "黒本2024_IIB_第3回_D3_Q4"
+      ],
+      "diagnosis_method": "(A)『R±z√(R(1−R)/n) に数値を代入せよ』(計算)、(B)『幅を1/4にするには n を何倍にするか』(概念)、(C)『z=0.49 の信頼度』(表の読み)を別々に出す。Aが誤り → 計算能力の不足、Bが誤り → 公式の意味の理解不足、Cが誤り → 公式の意味の理解不足(両側)。",
+      "mastery_check_ideas": [
+       "【初見】R=0.3,n=100 の95%信頼区間。√(0.21/100)=0.0458、1.96×0.0458=0.0898 → 0.210≦p≦0.390(検算済み)",
+       "【初見・逆算】同じ設定で幅を1/4倍にするには n を何倍に(16倍=1600)、n を変えず z を 0.49 にすると信頼度は約38%(2×0.1879)"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択",
+      "条件整理",
+      "計算省略"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表(analysis/kuro/黒本2024_IIB_第4回.md)で全マーク一致(黒本の正解表p.60-61)。正答率・配点は黒本の表から。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "黒本2024_IIB_第4回_D4",
+   "no": 4,
+   "sub": null,
+   "title": "数列:和と一般項、打ち消し合う和、連立漸化式(増殖モデル)",
+   "units": [
+    "IIBC.sequence"
+   ],
+   "points": 20,
+   "recommended_time_sec": 720,
+   "structure": {
+    "dependencies": [],
+    "independent": [
+     "Q1",
+     "Q2"
+    ],
+    "solvable_without_prev": [
+     "Q1",
+     "Q2"
+    ],
+    "recovery": [
+     {
+      "at": "Q1",
+      "how": "x_n の式が出なくても n=2,3 を直接 S₂−S₁=2,S₃−S₂=6−... で作り、x_n=2^{n−1}−1 を推測して選ぶ"
+     }
+    ],
+    "high_value": [
+     "Q1(ア〜ウ)",
+     "Q2(ス〜ツ)"
+    ],
+    "low_efficiency": [
+     "Q2(ネ〜ハ。正答率18.6%)"
+    ],
+    "solve_order": [
+     "Q1",
+     "Q2(ス〜ツ)",
+     "Q2(テ以降)"
+    ],
+    "chain_risk": "Q1 と Q2 は独立で連鎖しない。Q1 内では x_n を誤るとカ〜シが全滅、Q2 内では a₂,b₂ を誤ると以降が全滅する。"
+   },
+   "questions": [
+    {
+     "id": "黒本2024_IIB_第4回_D4_Q1",
+     "marks": [
+      "ア",
+      "イ",
+      "ウ",
+      "エ",
+      "オ",
+      "カ",
+      "キ",
+      "ク",
+      "ケ",
+      "コ",
+      "サ",
+      "シ"
+     ],
+     "answers": {
+      "ア": "0",
+      "イ": "2",
+      "ウ^{n−エ}−オ": "2^{n−1}−1",
+      "カ−(キ/ク)^{n−ケ}": "2−(1/2)^{n−1}",
+      "(コ^n−サ)/(コ^n−シ)": "(2^n−2)/(2^n−1)"
+     },
+     "points": 8,
+     "accuracy_rate": 79,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2024 黒本 数学ⅡB 第4回(河合塾 共通テスト予想問題・全統プレ共通テスト'22) 第4問 〔1〕 ア〜シ",
+      "unit": "IIBC.sequence",
+      "related_units": [],
+      "prerequisites": [
+       "a_n=S_n−S_{n−1}(n≧2)と a₁=S₁",
+       "等比数列の和",
+       "部分分数・階差の打ち消し(望遠鏡)"
+      ],
+      "formulas": [
+       "a_n=S_n−S_{n−1}",
+       "等比数列の和 a(1−rⁿ)/(1−r)",
+       "1/x_k−1/x_{k+1} の和は端の項のみ残る"
+      ],
+      "theorems": [],
+      "difficulty": "B標準",
+      "standard_solution": "S_n=2ⁿ−n−1。x₁=S₁=2−1−1=0(ア=0)。n≧2 で x_n=S_n−S_{n−1}(イ=②)=(2ⁿ−n−1)−(2^{n−1}−n)=2^{n−1}−1(ウ^{n−エ}−オ=2^{n−1}−1。n=1 でも 0 で成立)。Σ_{k=1}^n 1/(x_k+1)=Σ(1/2)^{k−1}=2−(1/2)^{n−1}(カ−(キ/ク)^{n−ケ}=2−(1/2)^{n−1})。Σ_{k=2}^n(1/x_k−1/x_{k+1})=1/x₂−1/x_{n+1}=1−1/(2ⁿ−1)=(2ⁿ−2)/(2ⁿ−1)(コ=2,サ=2,シ=1)。",
+      "efficient_solution": "n=1 は S₁ をそのまま。n≧2 の差は 2ⁿ−2^{n−1}=2^{n−1}、−n−1+n=−1。和は初項1、公比1/2、項数n の等比数列。打ち消しは最初と最後だけ書く。検算 n=2:左辺 1/x₂−1/x₃=1−1/3=2/3、右辺 (4−2)/(4−1)=2/3。",
+      "alt_solutions": [
+       "x_n=2^{n−1}−1 を最初から階差と見て Σx_k から S_n を逆確認"
+      ],
+      "focus_points": [
+       "S_n=2ⁿ−n−1",
+       "k=2 から始まる和(x₁=0 で 1/x₁ が定義されない)",
+       "打ち消し合う和",
+       "解答欄が 2−(1/2)^{n−1}(項数 n の等比和)"
+      ],
+      "thought_process": "和 S_n と一般項 → x_n=S_n−S_{n−1}。ただし n≧2、n=1 は別に x₁=S₁。計算して x_n=2^{n−1}−1 が n=1 でも成立。x_k+1=2^{k−1} → 1/(x_k+1)=(1/2)^{k−1} の等比数列の和。k=2 から始まる和は x₁=0 を避けるため。1/x_k−1/x_{k+1} は望遠鏡で端のみ。",
+      "why_formula": "S_n から x_n を出すには差を取るしかない(n=1 の注意つき)。Σ1/(x_k+1) は x_k+1 が等比で簡単に揃う。望遠鏡和は端の2項だけで計算が終わる。",
+      "formula_triggers": [
+       "『S_n=… が与えられた』→ a_n=S_n−S_{n−1}(n≧2),a₁=S₁",
+       "1/(x_k+1) → x_k+1 が等比",
+       "『1/x_k−1/x_{k+1} の和』→ 打ち消し合い"
+      ],
+      "guidance_intent": "和と一般項の関係(n=1 を別扱い)、等比和、望遠鏡和の3つの型を一通り確認させる。",
+      "use_previous": "なし(最初の設問)。ウの結果 x_n を以降で使う。",
+      "skippable_calc": [
+       "n=2 の代入で検算",
+       "望遠鏡は端のみ書く"
+      ],
+      "unnecessary_values": [
+       "中間項の具体値"
+      ],
+      "choice_methods": [
+       "イ: S_n−S_{n−1}(②)。①S_{n−1}−S_n は符号が逆で負の値になる"
+      ],
+      "time_tips": [
+       {
+        "tip": "n=2 を代入して検算",
+        "conditions": "一般項・和の式を出した後",
+        "exceptions": "n=1 で式が成立しない場合は別扱い",
+        "risk": "検算を省いて項数を n 項と誤る"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ケ",
+        "wrong": "n",
+        "thinking": "等比和の項数を n−1 とずらし 2−(1/2)^n とする(ケ=0)"
+       },
+       {
+        "mark": "イ",
+        "wrong": "① S_{n−1}−S_n",
+        "thinking": "符号の逆を選ぶ"
+       },
+       {
+        "mark": "コ・サ・シ",
+        "wrong": "(1/x₁ から始める)",
+        "thinking": "k=1 から始めて 1/x₁ が定義できず破綻"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "等比和の項数のずれ",
+        "category": "計算能力の不足"
+       },
+       {
+        "cause": "n=1 の別扱い・定義域の見落とし",
+        "category": "条件整理能力の不足"
+       },
+       {
+        "cause": "符号の逆",
+        "category": "基礎知識不足"
+       }
+      ],
+      "inefficient_correct": [
+       "Σ1/(x_k+1) を n=1,2,3 から推測する"
+      ],
+      "skills_needed": [
+       "seq-s7",
+       "seq-s5"
+      ],
+      "recommended_time": {
+       "sec": 300,
+       "reason": "ア〜ウ2分、カ〜ケ1分、コ〜シ2分。"
+      },
+      "skip_criteria": "ア〜ウは必ず取る(正答率79〜91%)。カ〜シは2分で取れなければ飛ばす。",
+      "application": "和→一般項、等比和、望遠鏡和は数列の定番。n=1 の別扱いと n=2 検算を習慣化する。",
+      "similar_patterns": [
+       "黒本2024_IIB_第3回_D4_Q1",
+       "seq-s5"
+      ],
+      "diagnosis_method": "(A)『S_n から x_n を求めよ(n=1 を含む)』(基礎)、(B)『Σ_{k=1}^n 1/(x_k+1)』(等比和)、(C)『Σ_{k=2}^n(1/x_k−1/x_{k+1})』(望遠鏡)を別々に出す。Aが誤り → 基礎知識不足、Bが誤り → 計算能力の不足、Cが誤り → 条件整理能力の不足。",
+      "mastery_check_ideas": [
+       "【初見】S_n=3ⁿ−2n−1。x₁=0、x_n=2·3^{n−1}−2、Σ_{k=1}^n 1/(x_k+2)=(3/4)(1−3^{−n})(n=5 で 0.7469 一致、検算済み)",
+       "【初見・望遠鏡】Σ_{k=2}^n(1/x_k−1/x_{k+1})=1/4−1/(2·3ⁿ−2)(n=5 で 0.2479 一致)"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択",
+      "計算省略",
+      "条件整理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表(analysis/kuro/黒本2024_IIB_第4回.md)で全マーク一致(黒本の正解表p.60-61)。正答率・配点は黒本の表から。"
+     }
+    },
+    {
+     "id": "黒本2024_IIB_第4回_D4_Q2",
+     "marks": [
+      "ス",
+      "セ",
+      "ソ",
+      "タ",
+      "チ",
+      "ツ",
+      "テ",
+      "ト",
+      "ナ",
+      "ニ",
+      "ヌ",
+      "ネ",
+      "ノ",
+      "ハ"
+     ],
+     "answers": {
+      "ス": "6",
+      "セソ": "10",
+      "タ": "2",
+      "チ,ツ": "2,3",
+      "テ,ト": "5,4",
+      "ナ": "4",
+      "ニヌ": "−2",
+      "(ネ^n+ノ)/ハ": "(4^n+2)/3"
+     },
+     "points": 12,
+     "accuracy_rate": 45,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2024 黒本 数学ⅡB 第4回(河合塾 共通テスト予想問題・全統プレ共通テスト'22) 第4問 〔2〕 ス〜ハ",
+      "unit": "IIBC.sequence",
+      "related_units": [],
+      "prerequisites": [
+       "文章モデルを連立漸化式に翻訳",
+       "連立漸化式 → 1文字消去 → 3項間漸化式",
+       "a_{n+2}−4a_{n+1}=a_{n+1}−4a_n",
+       "a_{n+1}=pa_n+q 型の解法"
+      ],
+      "formulas": [
+       "a_{n+1}=2a_n+b_n,b_{n+1}=2a_n+3b_n",
+       "a_{n+2}−5a_{n+1}+4a_n=0(特性解 1,4)",
+       "a_{n+1}=4a_n−2 → a_n−2/3=(4/3)·4^{n−1}"
+      ],
+      "theorems": [],
+      "difficulty": "B〜C",
+      "standard_solution": "A1個→A2個+B2個、B1個→A1個+B3個。n時間後の個数 a_n,b_n。a_{n+1}=2a_n+b_n(A は A から2個、B から1個)、b_{n+1}=2a_n+3b_n(B は A から2個、B から3個)。a₁=2,b₁=2、a₂=2·2+2=6(ス=6)、b₂=2·2+3·2=10(セソ=10)。b_n=a_{n+1}−2a_n(タ=2)を b_{n+1}=2a_n+3b_n に代入 → a_{n+2}−2a_{n+1}=2a_n+3(a_{n+1}−2a_n) → a_{n+2}−5a_{n+1}+4a_n=0。a_{n+2}−4a_{n+1}=a_{n+1}−4a_n→ c_n=a_{n+1}−4a_n は一定=c₁=a₂−4a₁=6−8=−2(ナ=4,ニヌ=−2。チ,ツ=2,3 とテ,ト=5,4 は途中式の穴埋めで、原本の位置の対応は未確認)。a_{n+1}=4a_n−2 → a_n−2/3=4(a_{n−1}−2/3)=…=(4/3)·4^{n−1} → a_n=(4^n+2)/3(ネ=4,ノ=2,ハ=3)。",
+      "efficient_solution": "a₃=2·6+10=22 を先に出し (4³+2)/3=22 で検算。c_n=a_{n+1}−4a_n は a₂−4a₁=−2 のみ。特性方程式 x²−5x+4=0 → x=1,4 から『4倍の一定』を見抜く。",
+      "alt_solutions": [
+       "行列で A=[[2,1],[2,3]] の固有値 1,4 を使う(範囲外)"
+      ],
+      "focus_points": [
+       "『Aは2個のAと2個のBに』『BはA1個とB3個に』",
+       "A1個・B0個から開始",
+       "『a₁,b₁』『a₂,b₂』の表",
+       "太郎『{b_n} を消去』"
+      ],
+      "thought_process": "文章を表にする:A1個 → (A,B)=(2,2)、B1個 → (1,3)。n時間後 (a_n,b_n) のとき A の個数は 2a_n+1·b_n、B の個数は 2a_n+3b_n。A1個・B0個から始めて1時間後 a₁=2,b₁=2。a₂=2·2+2=6、b₂=2·2+3·2=10。b_n を消去:a_{n+1}=2a_n+b_n → b_n=a_{n+1}−2a_n。これを b_{n+1} に代入 → 3項間。特性方程式 x²−5x+4=0(1,4)なので a_{n+2}−4a_{n+1}=1·(a_{n+1}−4a_n) の形 → c_n は一定。",
+      "why_formula": "連立漸化式は1文字を消去して3項間にし、特性解の片方(4)で変形すると『c_n=一定』になる。特性解 1 のほうを使うと c_n は等比数列 4^{n−1} 倍にならず難しくなる。",
+      "formula_triggers": [
+       "『2種類が互いに変化』→ 連立漸化式 a_{n+1},b_{n+1}",
+       "『b_n を消去』→ b_n=a_{n+1}−2a_n",
+       "3項間漸化式 → 特性方程式 x²−5x+4=0",
+       "a_{n+1}=pa_n+q → α=pα+q"
+      ],
+      "guidance_intent": "現象を連立漸化式に翻訳し、1文字消去して一般項を求める一連の流れを体験させる。",
+      "use_previous": "a₁=2,b₁=2 から a₂,b₂ を作り、a₂−4a₁=−2 で c_n を決める。",
+      "skippable_calc": [
+       "a₃=22 の検算",
+       "c_n は a₂−4a₁ だけ"
+      ],
+      "unnecessary_values": [
+       "b_n の一般項(a_n だけ求める)"
+      ],
+      "choice_methods": [
+       "ネ・ノ・ハ: n=1 を代入して a₁=2 になる (4¹+2)/3=2 を確認"
+      ],
+      "time_tips": [
+       {
+        "tip": "a₃=22 を直接作って公式で検算",
+        "conditions": "漸化式の係数が小さい整数",
+        "exceptions": "複雑な係数のときは検算が重い",
+        "risk": "検算を省いて符号を誤る"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "チ",
+        "wrong": "1",
+        "thinking": "b_{n+1}=a_n+3b_n(Bを生むのはAから2個)の係数を取り違える"
+       },
+       {
+        "mark": "ネ〜ハ",
+        "wrong": "(4ⁿ−2)/3",
+        "thinking": "符号ミス(a₁で検算すれば防げる)"
+       },
+       {
+        "mark": "ナ",
+        "wrong": "1",
+        "thinking": "c_n が一定であることに気づかず公比1の等比数列としてしまう"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "文章モデルを式に翻訳する立式ミス",
+        "category": "立式能力の不足"
+       },
+       {
+        "cause": "特性方程式の解の選択",
+        "category": "公式選択能力の不足"
+       },
+       {
+        "cause": "符号ミス",
+        "category": "計算能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "a_n を実験的に a₁〜a₅ まで書いて推測"
+      ],
+      "skills_needed": [
+       "seq-s14",
+       "seq-s1"
+      ],
+      "recommended_time": {
+       "sec": 480,
+       "reason": "立式2分、3項間3分、一般項3分。ス〜ツは1分で取れる。"
+      },
+      "skip_criteria": "ス〜ツ(文章の翻訳)は2分で取る。後半は形式が典型なので流れに乗る。ネ〜ハは検算してからマーク。",
+      "application": "2種類の個体が互いに増殖する問題は連立漸化式。1文字消去と3項間は定番。",
+      "similar_patterns": [
+       "seq-s14",
+       "IIBC.sequence の『連立漸化式』パターン"
+      ],
+      "diagnosis_method": "(A)『文章から a_{n+1},b_{n+1} を立式せよ』(立式)、(B)『b_n を消去して3項間にせよ』(計算)、(C)『a_{n+1}=4a_n−2 を解け』(型)を別々に出す。Aが誤り → 立式能力の不足、Bが誤り → 計算能力の不足、Cが誤り → 公式選択能力の不足。",
+      "mastery_check_ideas": [
+       "【初見】a_{n+1}=2a_n+b_n,b_{n+1}=a_n+2b_n,a₁=1,b₁=0。a_n=(3^{n−1}+1)/2(n=1..5 で 1,2,5,14,41,122 と一致、検算済み)",
+       "【初見・立式のみ】『A1個→A1個+B2個,B1個→A2個+B1個』の連立漸化式を書け"
+      ]
+     },
+     "strategy_tags": [
+      "誘導利用",
+      "公式選択",
+      "計算省略"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表(analysis/kuro/黒本2024_IIB_第4回.md)で全マーク一致(黒本の正解表p.60-61)。正答率・配点は黒本の表から。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "黒本2024_IIB_第4回_D5",
+   "no": 5,
+   "sub": null,
+   "title": "空間ベクトル:平面と直線の交点・三角形の内外、回転する点と内積の符号",
+   "units": [
+    "IIBC.vector"
+   ],
+   "points": 20,
+   "recommended_time_sec": 720,
+   "structure": {
+    "dependencies": [],
+    "independent": [
+     "Q1",
+     "Q2"
+    ],
+    "solvable_without_prev": [
+     "Q1",
+     "Q2"
+    ],
+    "recovery": [
+     {
+      "at": "Q2",
+      "how": "ト〜ニの成分が出なければ θ=60° で Q を具体的に作り QB·QC>0 を確認してハだけ取る"
+     }
+    ],
+    "high_value": [
+     "Q1(ア〜ク)",
+     "Q2(ツ)"
+    ],
+    "low_efficiency": [
+     "Q2(ト〜ヌネ。正答率2〜10%)",
+     "Q1(コ〜タ。正答率19%)"
+    ],
+    "solve_order": [
+     "Q1(ア〜ケ)",
+     "Q2(ツ,テ)",
+     "Q1(コ〜チ)",
+     "Q2(ハ)",
+     "Q2(ト〜ヌネ)"
+    ],
+    "chain_risk": "Q1 は内分比を誤ると D,E 以降の全マークが崩れる。Q2 は OQ の成分を誤ると ヌネ・ノ・ハまで連鎖するが、ハだけは具体値で取れる。"
+   },
+   "questions": [
+    {
+     "id": "黒本2024_IIB_第4回_D5_Q1",
+     "marks": [
+      "ア",
+      "イ",
+      "ウ",
+      "エ",
+      "オ",
+      "カ",
+      "キ",
+      "ク",
+      "ケ",
+      "コ",
+      "サ",
+      "シ",
+      "ス",
+      "セ",
+      "ソ",
+      "タ",
+      "チ"
+     ],
+     "answers": {
+      "ア": "2",
+      "イ/ウ,エ/オ": "1/3,2/3",
+      "(カ,キ,0)": "(2,2,0)",
+      "ク": "1",
+      "ケ": "1",
+      "コサ/シ": "−1/7",
+      "ス/セ": "6/7",
+      "ソ/タ": "6/7",
+      "チ": "2"
+     },
+     "points": 12,
+     "accuracy_rate": 40,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2024 黒本 数学ⅡB 第4回(河合塾 共通テスト予想問題・全統プレ共通テスト'22) 第5問 (1) ア〜チ",
+      "unit": "IIBC.vector",
+      "related_units": [],
+      "prerequisites": [
+       "長方形のベクトル OC=OA+OB",
+       "内分点の位置ベクトル",
+       "平面 OCE 上の点 OP=sOC+tOE",
+       "直線 OB+ku",
+       "三角形の内部の条件 s>0,t>0,s+t<1"
+      ],
+      "formulas": [
+       "OD=(nOA+mOB)/(m+n)(AD:DB=m:n)",
+       "OP=sOC+tOE(平面)",
+       "OP=OB+ku(直線)",
+       "三角形内部 ⇔ s>0,t>0,s+t<1"
+      ],
+      "theorems": [],
+      "difficulty": "B標準",
+      "standard_solution": "O原点、A(6,0,0)、B(0,3,0)、長方形 OACB → OC=OA+OB(ア=②)=(6,3,0)。D は AB を 2:1 に内分 → OD=(1·OA+2·OB)/3=(1/3)OA+(2/3)OB(イ/ウ,エ/オ=1/3,2/3)=(2,2,0)。E(2,2,2)(カ,キ=2,2)。平面 OCE 上の点 P は OP=sOC+tOE(ク=①)。直線 ℓ 上の点は OP=OB+ku(ケ=①)。成分比較:s(6,3,0)+t(2,2,2)=(0,3,0)+k(1,−2,2) → z:2t=2k → t=k。x:6s+2t=k → 6s=−k → s=−k/6。y:3s+2t=3−2k → −k/2+2k=3−2k → (7/2)k=3 → k=6/7、s=−1/7、t=6/7(コサ/シ=−1/7,ス/セ=6/7,ソ/タ=6/7)。s<0 なので P は △OCE の外部(チ=②)。",
+      "efficient_solution": "z成分 2t=2k から t=k を先に決める → x成分で s=−k/6 → y成分で k を求める。内分は『Aから2、Bから1』ではなく AD:DB=2:1 で OD=(1·OA+2·OB)/3(近い方の係数が大きい)。内部判定は s,t の符号だけ見る。",
+      "alt_solutions": [
+       "平面 OCE の方程式を作って直線の式を代入する(法線ベクトルの外積が必要で重い)"
+      ],
+      "focus_points": [
+       "『長方形 OACB』→ OC=OA+OB",
+       "『AB を 2:1 に内分』",
+       "E(カ,キ,2) と D の関係(Dの真上)",
+       "平面と直線の交点 P",
+       "s<0 の意味(三角形の外部)"
+      ],
+      "thought_process": "長方形 → 対角線 OC は OA+OB。内分点 D=(OA+2OB)/3 → (2,2,0)。E は D の真上に z=2 の点。『平面 OCE 上の点 P』→ O から2ベクトル OC,OE の1次結合 sOC+tOE。『直線 ℓ 上の点』→ OB+ku。2通りの表示を等しいとおいて係数比較(z→x→y の順に解く)。三角形の内部の条件は s>0,t>0,s+t<1。s<0 なので外部。",
+      "why_formula": "2つの表示を比較して連立するのは、空間の交点問題の標準。z成分から t=k がすぐ出るので連立が単純になる。",
+      "formula_triggers": [
+       "『平面 OCE 上の点』→ OP=sOC+tOE",
+       "『直線 ℓ 上』→ 通る点+実数倍",
+       "『長方形』→ OC=OA+OB",
+       "『内分』→ 係数は近い方が大きい",
+       "『内部か外部か』→ s,t の符号と s+t"
+      ],
+      "guidance_intent": "平面と直線の交点を、2通りの表示の係数比較で求め、その係数から位置関係(三角形の内・外)を判断させる。",
+      "use_previous": "なし(最初の設問)。",
+      "skippable_calc": [
+       "z成分から t=k",
+       "内部判定は s の符号だけ"
+      ],
+      "unnecessary_values": [
+       "平面 OCE の方程式",
+       "|OC| などの長さ"
+      ],
+      "choice_methods": [
+       "ア: 長方形 OACB の対角線 OC=OA+OB(②)。差を取る選択肢は消去",
+       "ク・ケ: 『sOC+tOE』『OB+ku』の形を選ぶ(通る点が OB であること)"
+      ],
+      "time_tips": [
+       {
+        "tip": "z→x→y の順で係数比較",
+        "conditions": "z成分に未知数が少ない形のとき",
+        "exceptions": "全成分に未知数が入るときは連立方程式",
+        "risk": "順序を間違えて計算量が増える"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "イ/ウ,エ/オ",
+        "wrong": "2/3,1/3",
+        "thinking": "内分比を逆にし D(4,1,0) とする"
+       },
+       {
+        "mark": "ケ",
+        "wrong": "⓪(1/2)OB+ku など",
+        "thinking": "直線の通る点を誤る"
+       },
+       {
+        "mark": "チ",
+        "wrong": "① 内部",
+        "thinking": "s<0 を見落として内部とする"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "内分比の係数の対応ミス",
+        "category": "基礎知識不足"
+       },
+       {
+        "cause": "三角形の内部判定の条件を知らない",
+        "category": "基礎知識不足"
+       },
+       {
+        "cause": "成分比較の計算ミス",
+        "category": "計算能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "平面の方程式を作って直線の式を代入する"
+      ],
+      "skills_needed": [
+       "vec-s1",
+       "vec-s5"
+      ],
+      "recommended_time": {
+       "sec": 420,
+       "reason": "長方形・内分1分、交点4分、判定1分。"
+      },
+      "skip_criteria": "ア〜クは3分で取る。コサ〜ソタ(正答率19%)は計算量が多いので時間がなければ飛ばして(2)へ。",
+      "application": "平面と直線の交点は係数比較。内部・外部の判定は係数の符号。",
+      "similar_patterns": [
+       "IIBC.vector の『平面と直線の交点・三角形の内外』パターン"
+      ],
+      "diagnosis_method": "(A)『AB を 2:1 に内分する点』(内分)、(B)『s(6,3,0)+t(2,2,2)=(k,3−2k,2k) を解け』(連立)、(C)『s,t の符号から内外を判定』(判定)を別々に出す。Aが誤り → 基礎知識不足、Bが誤り → 計算能力の不足、Cが誤り → 基礎知識不足。",
+      "mastery_check_ideas": [
+       "【初見】A(6,0,0),B(0,3,0),AB を 1:2 に内分する D=(4,1,0)、E(4,1,2)、ℓ: OB+ku(u=(1,−2,2))。平面 OCE との交点で k=2,s=−1,t=2 → s<0 なので外部(検算済み)",
+       "【初見・判定】s=1/2,t=1/2 のとき P は △OCE の内部か(s+t=1 で辺上)"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択",
+      "条件整理",
+      "誘導利用"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表(analysis/kuro/黒本2024_IIB_第4回.md)で全マーク一致(黒本の正解表p.60-61)。正答率・配点は黒本の表から。"
+     }
+    },
+    {
+     "id": "黒本2024_IIB_第4回_D5_Q2",
+     "marks": [
+      "ツ",
+      "テ",
+      "ト",
+      "ナ",
+      "ニ",
+      "ヌ",
+      "ネ",
+      "ノ",
+      "ハ"
+     ],
+     "answers": {
+      "ツ": "5",
+      "テ": "1",
+      "ト,ナ": "1,0",
+      "ニ": "5",
+      "ヌネ": "34",
+      "ノ": "4",
+      "ハ": "0"
+     },
+     "points": 8,
+     "accuracy_rate": 6.7,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2024 黒本 数学ⅡB 第4回(河合塾 共通テスト予想問題・全統プレ共通テスト'22) 第5問 (2) ツ〜ハ",
+      "unit": "IIBC.vector",
+      "related_units": [
+       "IIBC.trig"
+      ],
+      "prerequisites": [
+       "正射影の長さ |OQ|cosθ",
+       "成分表示(OH=cosθ·OC)",
+       "sin²θ=1−cos²θ",
+       "内積の符号と角(鋭角・鈍角)"
+      ],
+      "formulas": [
+       "OH=|OQ|cosθ",
+       "QB·QC の符号 → ∠BQC",
+       "sin²θ=(1−cosθ)(1+cosθ)"
+      ],
+      "theorems": [],
+      "difficulty": "C難",
+      "standard_solution": "m=4:A(4,0,0)、B(0,3,0)、C(4,3,0)。|OC|=√(16+9)=5(ツ=5)。平面 α は z軸と C を含む。Q は |OQ|=5、∠COQ=θ、z座標>0。H は OC 上の垂線の足 → OH=|OQ|cosθ=5cosθ で |OC|=5 なので OH=cosθ·OC(テ=①)=(4cosθ,3cosθ,0)。QH は z方向で長さ 5sinθ → OQ=OH+HQ=(4cosθ,3cosθ,5sinθ)(ト=①4cosθ,ナ=⓪3cosθ,ニ=⑤5sinθ)。QB=(−4cosθ,3−3cosθ,−5sinθ)、QC=(4−4cosθ,3−3cosθ,−5sinθ)。QB·QC=−16cosθ(1−cosθ)+9(1−cosθ)²+25sin²θ=(1−cosθ){−16cosθ+9(1−cosθ)+25(1+cosθ)}=(1−cosθ)(34)=34(1−cosθ)(ヌネ=34,ノ=④ cosθ)。0°<θ<90° では cosθ<1 なので正 → ∠BQC はつねに鋭角(ハ=⓪)。",
+      "efficient_solution": "平面 α は『OC 方向+z 方向』の鉛直な平面。Q=(5cosθ)(OC方向単位ベクトル)+(5sinθ)(z方向単位)=(4cosθ,3cosθ,5sinθ)。内積は (1−cosθ) でくくるのが鍵:sin²θ=(1−cosθ)(1+cosθ)。検算 θ=60° で Q=(2,1.5,5√3/2)、QB·QC=17>0(34×0.5)。",
+      "alt_solutions": [
+       "θ=60° など具体値でハだけ判断する(内積の符号)"
+      ],
+      "focus_points": [
+       "m=4 で OC=5(3-4-5)",
+       "平面 α は z軸と C を含む",
+       "QH⊥OC",
+       "解答欄ヌネ(1−ノ) の形 → (1−cosθ) でくくる",
+       "QB·QC の符号"
+      ],
+      "thought_process": "C(4,3,0) だから |OC|=5。Q は『OC を軸にした鉛直方向に傾いた点』で |OQ|=5。H=Q の OC への正射影 → OH=5cosθ、OC 長 5 なので OH=cosθ·OC。QH は z方向(平面 α が鉛直)で長さ 5sinθ。OQ の成分は H の成分+(0,0,5sinθ)。内積は QB·QC をまとめると (1−cosθ) でくくれる(θ→0 で Q→C、内積→0 と整合)。0<cosθ<1 で正 → 鋭角。",
+      "why_formula": "座標をそのまま θ で表せば内積の符号が因数分解で一発。角度を調べるのに余弦定理や余弦の式 cos∠=… を使うと符号以外の計算が重い。",
+      "formula_triggers": [
+       "『垂線の足 H』→ 正射影 OH=|OQ|cosθ",
+       "『∠BQC が鋭角か鈍角か』→ 内積の符号",
+       "『sin² と cos』が混ざる内積 → (1−cosθ) でくくる",
+       "θ→0 で Q→C → 内積→0 の検算"
+      ],
+      "guidance_intent": "回転する点 Q の座標を三角関数で表し、内積の符号から角の種類を判定する、空間+三角関数の融合問題。",
+      "use_previous": "(1)とは独立(m が別の値)。(1)の OC=OA+OB の見方は再利用できる。",
+      "skippable_calc": [
+       "内積は (1−cosθ) でくくるだけ",
+       "検算は θ=60° の具体値"
+      ],
+      "unnecessary_values": [
+       "|QB|,|QC| の長さ",
+       "cos∠BQC の具体値"
+      ],
+      "choice_methods": [
+       "テ: OH=(cosθ)OC(①)。|OC|=|OQ| なので係数は cosθ。④・⓪(1/cosθ,5cosθ など)は長さと係数の混同",
+       "ハ: θ=60° の具体値で QB·QC=17>0 を計算して ⓪ を選ぶ"
+      ],
+      "time_tips": [
+       {
+        "tip": "θ=60° を代入して内積の符号を直接計算",
+        "conditions": "ハだけ答えればよいとき",
+        "exceptions": "ヌネ,ノ(式の形)を答える必要があるとき",
+        "risk": "具体値だけでは式のマークを取れない"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "テ",
+        "wrong": "④(1/cosθ)など",
+        "thinking": "OH=(1/cosθ)OC や (5cosθ)OC と長さと係数を混同"
+       },
+       {
+        "mark": "ト・ナ・ニ",
+        "wrong": "(5cosθ,0,5sinθ)",
+        "thinking": "Q を xz 平面上と誤認(α は OC を含む平面)"
+       },
+       {
+        "mark": "ヌネ",
+        "wrong": "(展開ミス)",
+        "thinking": "9(1−cosθ)² を 9(1−cos²θ) とする"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "正射影と成分表示の理解不足",
+        "category": "図形的思考力の不足"
+       },
+       {
+        "cause": "平面 α の位置関係の読解ミス",
+        "category": "問題文の読解不足"
+       },
+       {
+        "cause": "内積展開の計算ミス",
+        "category": "計算能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "余弦定理で ∠BQC の cos を計算する"
+      ],
+      "skills_needed": [
+       "vec-s9",
+       "vec-s14",
+       "trig-s12"
+      ],
+      "recommended_time": {
+       "sec": 420,
+       "reason": "成分決定3分、内積3分、判定1分。ト〜ニ・ヌネの正答率2〜10%。"
+      },
+      "skip_criteria": "ツは30秒で取る。テは2分。ト〜ヌネは正答率が非常に低く、時間がなければ ハだけ θ=60° で判断してマーク。",
+      "application": "回転・動く点の成分を三角関数で表し、内積の符号で角を判定する問題は空間ベクトルの応用で出る。因数分解 (1−cosθ) と検算(θ→0)が鍵。",
+      "similar_patterns": [
+       "IIBC.vector の『動く点と内積の符号』パターン"
+      ],
+      "diagnosis_method": "(A)『|OC|』(計算)、(B)『Q の成分表示』(図形的思考)、(C)『QB·QC を cosθ で表し因数分解』(計算)、(D)『符号から角の種類』(判定)を別々に出す。Bが誤り → 図形的思考力の不足、Cが誤り → 計算能力の不足、Dが誤り → 基礎知識不足。",
+      "mastery_check_ideas": [
+       "【初見】A(3,0,0),B(0,4,0),C(3,4,0)、|OC|=5。Q=(3cosθ,4cosθ,5sinθ)、QB·QC=41(1−cosθ)>0 で ∠BQC はつねに鋭角(sympyで検算済み)",
+       "【初見・検算】θ=60° で Q=(1.5,2,5√3/2)、QB·QC=20.5(=41×0.5)を数値で確認"
+      ]
+     },
+     "strategy_tags": [
+      "図形的処理",
+      "条件整理",
+      "見切り",
+      "計算省略"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答照合表(analysis/kuro/黒本2024_IIB_第4回.md)で全マーク一致(黒本の正解表p.60-61)。正答率・配点は黒本の表から。"
+     }
+    }
+   ]
+  }
+ ]
+}
