@@ -411,32 +411,61 @@ async function make(kind,o){
  if(JOB?.state==='run'){note('いま別の問題を作っています。ホームで進み具合を確かめられます。');return}
  const sample=await window.claude?.use?.('sample');
  if(!sample){note('この画面では Claude を呼び出せません(claude.ai で開いてください)。AIなしで作る方法は使えます。');return}
- const subj=S.settings.subj;let req,schema=P.schema_items,title;
- const sk=o.skills||[];
- if(kind==='diag'){title=`${subjName(subj)} 診断テスト`;req=fillT(P.diag,{subject:subjName(subj),skills:sk.map(s=>`  ${s} ${sname(s)}(重要度${META.skills[s].imp})`).join('\n'),count:o.count||sk.length,minutes:o.minutes||30})}
- if(kind==='follow'){const r=Math.max(...sk.map(s=>(S.dg[s]?.r||1)))+1;o.round=r;title=`追加診断 第${r}回(最大5回)`;req=fillT(P.follow,{round:r,skills:sk.map(s=>`  ${s} ${sname(s)}: ${S.dg[s]?S.dg[s].log.map(x=>`第${x.r}回 ${x.ok?'○':'×'}${x.c?'('+x.c+')':''}`).join('、'):'—'}`).join('\n'),candidates:[...new Set(sk.flatMap(candidates))].join('・')})}
- if(kind==='print'){title=`苦手克服プリント ${uname(o.unit)}`;schema=P.schema_print;req=fillT(P.print,{unit:uname(o.unit),example_count:Math.min(3,Math.max(2,sk.length)),item_count:5,skills:sk.map(s=>`  ${s} ${sname(s)}: ${ST[state(s)]}${S.dg[s]?.done?' / '+S.dg[s].res:''}`).join('\n'),causes:o.causes||'—'})}
- if(kind==='time'){title=`時短特化「${o.tag}」`;req=fillT(P.time,{tag:o.tag,count:6,slow:o.slow||'  (指定なし)',unit:o.unit?uname(o.unit):subjName(subj)+'の全単元',tips:(META.tips[o.tag]||[]).slice(0,8).map(t=>`  - ${t.tip}(条件: ${t.when||'—'} / 危険: ${t.risk||'—'})`).join('\n')})}
- if(kind==='cause'){title=`誤りの型「${CKL[o.cause]||o.cause}」特化`;req=fillT(P.cause,{cause:CKL[o.cause]||o.cause,count:6,skills:sk.map(s=>`  ${s} ${sname(s)}`).join('\n')})}
+ const subj=S.settings.subj,sk=o.skills||[];let schema=P.schema_items,title;
+ const chunk=(L,n)=>{const r=[];for(let i=0;i<L.length;i+=n)r.push(L.slice(i,i+n));return r.length?r:[[]]};
+ const total=o.count||sk.length;
+ const reqFor=(ps,cnt)=>{
+  if(kind==='diag')return fillT(P.diag,{subject:subjName(subj),skills:ps.map(s=>`  ${s} ${sname(s)}(重要度${META.skills[s].imp})`).join('\n'),count:cnt,minutes:o.minutes||30});
+  if(kind==='follow')return fillT(P.follow,{round:o.round,skills:ps.map(s=>`  ${s} ${sname(s)}: ${S.dg[s]?S.dg[s].log.map(x=>`第${x.r}回 ${x.ok?'○':'×'}${x.c?'('+x.c+')':''}`).join('、'):'—'}`).join('\n'),candidates:[...new Set(ps.flatMap(candidates))].join('・')});
+  if(kind==='print')return fillT(P.print,{unit:uname(o.unit),example_count:Math.min(3,Math.max(2,ps.length)),item_count:5,skills:ps.map(s=>`  ${s} ${sname(s)}: ${ST[state(s)]}${S.dg[s]?.done?' / '+S.dg[s].res:''}`).join('\n'),causes:o.causes||'—'});
+  if(kind==='time')return fillT(P.time,{tag:o.tag,count:cnt,slow:o.slow||'  (指定なし)',unit:o.unit?uname(o.unit):subjName(subj)+'の全単元',tips:(META.tips[o.tag]||[]).slice(0,8).map(t=>`  - ${t.tip}(条件: ${t.when||'—'} / 危険: ${t.risk||'—'})`).join('\n')});
+  if(kind==='cause')return fillT(P.cause,{cause:CKL[o.cause]||o.cause,count:cnt,skills:ps.map(s=>`  ${s} ${sname(s)}`).join('\n')});
+ };
+ /* 1回の依頼を小さくする(長い返事が途中で切れたり時間切れになるのを防ぐ) */
+ let parts;
+ if(kind==='diag'){parts=chunk(sk,4).map(c=>({sk:c,cnt:Math.max(1,Math.round(total*c.length/Math.max(1,sk.length)))}))}
+ else if(kind==='follow'){o.round=Math.max(...sk.map(s=>(S.dg[s]?.r||1)))+1;parts=chunk(sk,2).map(c=>({sk:c,cnt:c.length*3}))}
+ else if(kind==='print')parts=[{sk,cnt:Math.min(3,Math.max(2,sk.length))+5}];
+ else parts=[{sk,cnt:3},{sk,cnt:3}];
+ if(kind==='diag')title=`${subjName(subj)} 診断テスト`;
+ if(kind==='follow')title=`追加診断 第${o.round}回(最大5回)`;
+ if(kind==='print'){title=`苦手克服プリント ${uname(o.unit)}`;schema=P.schema_print}
+ if(kind==='time')title=`時短特化「${o.tag}」`;
+ if(kind==='cause')title=`誤りの型「${CKL[o.cause]||o.cause}」特化`;
  await loadDeep();
- const prompt=fillT(P.common,{subject:subjName(subj),request:req,material:material(sk.length?sk:unitsOf(subj).flatMap(u=>META.units[u].skills.filter(s=>META.skills[s].imp==='A')).slice(0,12)),record:record(sk),schema});
+ const N=parts.reduce((a,x)=>a+x.cnt,0);
  JOB={state:'run',title,what:'依頼を送りました',time:'',pct:2,reports:[]};jobDlg();
+ S.jl=(S.jl||[]).slice(-9);const lg={t:Date.now(),kind,title,st:'run',parts:parts.length,ok:0};S.jl.push(lg);flush();
  ctl=new AbortController();let calls=0;
- const N=kind==='print'?Math.min(3,Math.max(2,sk.length))+5:kind==='follow'?Math.min(12,sk.length*3):kind==='diag'?(o.count||sk.length):6;
- const t0=Date.now(),PG=prog(N,kind,t0);let txt='';const upd=()=>PG.show(txt,calls);JOB.abort=()=>ctl.abort();let tk=0;const timer=setInterval(()=>{tk++;if(tk%12===0)PG.report(txt,calls);else upd()},5000);upd();
+ const t0=Date.now(),PG=prog(N,kind,t0);let prev='',txt='';const upd=()=>PG.show(prev+txt,calls);JOB.abort=()=>ctl.abort();let tk=0;
+ const timer=setInterval(()=>{tk++;if(tk%12===0){PG.report(prev+txt,calls);lg.el=Math.round((Date.now()-t0)/1000);lg.what=JOB?.what;flush()}else upd()},5000);upd();
  const tools=[{name:'calc',description:'数式を計算して数値を返す。使えるもの: 数字、+ - * / ^ ( )、sqrt abs sin cos tan(ラジアン) log(自然対数) log10 log2 exp pi comb(n,r) perm(n,r) fact(n)。',inputSchema:{type:'object',properties:{expr:{type:'string',description:'計算する式'}},required:['expr']},execute:({expr})=>{calls++;upd();try{return{value:calc(expr)}}catch(e){return{error:e.message}}}}];
- try{
-  const r=await sample.json(prompt,{modelTier:'complex',tools,signal:ctl.signal,cache:false,onText:({text})=>{txt=text;upd()}});
-  clearInterval(timer);{const per=(Date.now()-t0)/1000/N;S.gs={per:Math.round(S.gs?.per?(S.gs.per+per)/2:per)}}
-  const items=(r.items||[]).map(x=>({...x,choices:x.choices?.length?x.choices:null}));
-  const good=items.filter(checkItem),bad=items.length-good.length;
-  if(!good.length)throw{code:'empty'};
-  const set={title:r.title||title,kind,items:good,dropped:bad,round:o.round,unit:o.unit,tag:o.tag,cause:o.cause,diagFor:kind==='follow'?sk:null,ukey:o.ukey||null};
-  if(kind==='print')Object.assign(set,{summary:r.summary||'',examples:r.examples||[],kskills:r.skills||[]});
-  JOB.state='done';const showing=$('#dlg').open&&$('#pgt');finishSet(set,!!showing);JOB.setId=set.id;JOB.n=set.items.length;renderJob();
- }catch(e){clearInterval(timer);if(e?.name==='AbortError'||e?.code==='aborted'){JOB=null;renderJob();return}
-  const msg={rate_limited:'混み合っています。少し時間をおいてもう一度押してください。',not_granted:'Claude の利用が許可されていません。',invalid_json:'返ってきた内容を読み取れませんでした。もう一度押してください。',empty:'正しく確かめられた問題がありませんでした。もう一度押してください。',prompt_too_large:'依頼が長すぎました。範囲を狭めてください。'}[e?.code]||'うまく作れませんでした。もう一度押してください。';
-  JOB.state='err';JOB.msg=msg;renderJob();if($('#dlg').open&&$('#pgt'))$('#dlg-body').innerHTML=`<p>${esc(msg)}</p>`}
+ const good=[];let bad=0,r0=null,lastErr=null;
+ for(let i=0;i<parts.length;i++){
+  const pt=parts[i];
+  const prompt=fillT(P.common,{subject:subjName(subj),request:reqFor(pt.sk,pt.cnt)+(parts.length>1?`\n(この依頼は全${parts.length}回に分けた${i+1}回目です。ほかの回と同じ問題にならないようにしてください。)`:''),material:material(pt.sk.length?pt.sk:unitsOf(subj).flatMap(u=>META.units[u].skills.filter(s=>META.skills[s].imp==='A')).slice(0,8)),record:record(pt.sk),schema});
+  try{
+   const r=await sample.json(prompt,{modelTier:S.settings.tier||'default',tools,signal:ctl.signal,cache:false,onText:({text})=>{txt=text;upd()}});
+   r0=r0||r;const items=(r?.items||[]).map(x=>({...x,choices:x.choices?.length?x.choices:null}));
+   const g=items.filter(checkItem);good.push(...g);bad+=items.length-g.length;lg.ok=i+1;
+  }catch(e){
+   if(e?.code==='cancelled'||e?.name==='AbortError'){clearInterval(timer);lg.st='stop';flush();JOB=null;renderJob();return}
+   lastErr=e;lg.err={code:e?.code||String(e?.name||'?'),msg:String(e?.message||'').slice(0,300),len:e?.text?.length||0,tail:(e?.text||'').slice(-300),at:i+1};flush();
+   if(!['invalid_json','empty_completion','upstream_error'].includes(e?.code))break;
+  }
+  prev+=txt;txt='';
+ }
+ clearInterval(timer);lg.el=Math.round((Date.now()-t0)/1000);
+ if(good.length){const per=(Date.now()-t0)/1000/Math.max(1,N);S.gs={per:Math.round(S.gs?.per?(S.gs.per+per)/2:per)}}
+ if(!good.length){
+  const e=lastErr||{code:'empty'};lg.st='err';if(!lastErr)lg.err={code:'empty',msg:`返ってきた ${bad} 問がすべて答えの確認に通りませんでした`};flush();
+  const msg={rate_limited:'混み合っているか、Claude の使用量の上限に達しています。少し時間をおいてもう一度押してください。',not_granted:'このページが Claude を使うことが許可されていません。ページ右上の権限の設定で許可してください。',sampling_disabled:'このアカウントでは Claude を呼び出せません。',session_expired:'ログインし直してください。',invalid_json:'返ってきた内容が途中で切れたか、読み取れませんでした。もう一度押してください。',empty:'作られた問題がすべて答えの確認に通りませんでした。もう一度押してください。',empty_completion:'Claude から返事がありませんでした。もう一度押してください。',prompt_too_large:'依頼が長すぎました。範囲を狭めてください。',tools_unavailable:'この画面では計算ツールを使えません。',upstream_error:'通信が途中で切れました。もう一度押してください。',refused:'Claude が依頼を断りました。'}[e?.code]||'うまく作れませんでした。もう一度押してください。';
+  const det=`エラーの種類: ${e?.code||e?.name||'不明'}${e?.message?' / '+String(e.message).slice(0,200):''}`;
+  JOB.state='err';JOB.msg=msg+'('+det+')';renderJob();if($('#dlg').open&&$('#pgt'))$('#dlg-body').innerHTML=`<p>${esc(msg)}</p><p class="muted">${esc(det)}</p>`;return}
+ lg.st=lastErr?'part':'ok';lg.n=good.length;lg.drop=bad;flush();
+ const set={title:r0?.title||title,kind,items:good,dropped:bad,round:o.round,unit:o.unit,tag:o.tag,cause:o.cause,diagFor:kind==='follow'?sk:null,ukey:o.ukey||null};
+ if(kind==='print')Object.assign(set,{summary:r0?.summary||'',examples:r0?.examples||[],kskills:r0?.skills||[]});
+ JOB.state='done';const showing=$('#dlg').open&&$('#pgt');finishSet(set,!!showing);JOB.setId=set.id;JOB.n=set.items.length;renderJob();
 }
 /* 作成の進み具合(作成画面とホームに表示。1分ごとに報告) */
 let JOB=null;
