@@ -1279,7 +1279,7 @@
     "IIBC.statistics.P14"
    ],
    "skills": [
-    "IIBC.statistics.S01"
+    "IIBC.statistics.S13"
    ]
   },
   "IIB_2017_本試_D5_Q4": {
@@ -1287,7 +1287,7 @@
     "IIBC.statistics.P14"
    ],
    "skills": [
-    "IIBC.statistics.S01",
+    "IIBC.statistics.S13",
     "IIBC.statistics.S03"
    ]
   },
@@ -1451,7 +1451,9 @@
     "IIBC.statistics.P09"
    ],
    "skills": [
-    "IIBC.statistics.S01"
+    "IIBC.statistics.S06",
+    "IIBC.statistics.S11",
+    "IIBC.statistics.S15"
    ]
   },
   "IIB_2020_本試_D5_Q1": {
@@ -1609,7 +1611,7 @@
     "IIBC.statistics.P14"
    ],
    "skills": [
-    "IIBC.statistics.S03"
+    "IIBC.statistics.S13"
    ]
   },
   "IIB_2022_本試_D3_Q4": {
@@ -1617,6 +1619,7 @@
     "IIBC.statistics.P14"
    ],
    "skills": [
+    "IIBC.statistics.S13",
     "IIBC.statistics.S03"
    ]
   },
