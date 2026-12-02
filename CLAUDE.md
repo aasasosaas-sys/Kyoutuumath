@@ -30,3 +30,9 @@
 - Drive コネクタで取得できる PDF は 10MB まで。
 - 同時に動かせるサブエージェントは20人まで。一度に大量に起動すると失敗するので、4人ずつ起動する。
 - サブエージェント同士で scratchpad を共有しているので、作業用ファイルは専用のサブフォルダに置かせる。
+
+## アプリ(2026-12-02 Artifact 方式に決定)
+- 本体 `app/index.html`、問題データ `app/bank.json`・`app/meta.json`(`python3 tools/build_bank.py` で生成)。
+- 公開先: claude.ai の非公開 Artifact https://claude.ai/artifact/XGgbhXKvPpcTTLXcF4WTHh (更新は同じファイルパスで Artifact publish、files に bank.json と meta.json)。
+- 機能: db(学習記録・本人専用)、user、sample(AI面談・類題。ユーザーのプラン内)、downloads(JSON書き出し)。見た目は「共テ記録」を再現しなくてよい(ユーザー指示)。
+- 自動採点の問題は index.html の GENS(数値を毎回変える型)。それ以外は分析データの確認問題を自己採点。
