@@ -1,0 +1,867 @@
+{
+ "schema_version": 1,
+ "exam_id": "IIB_2019_追試",
+ "source": {
+  "type": "past",
+  "year": 2019,
+  "subject": "IIB",
+  "session": "追試",
+  "curriculum": "旧",
+  "duplicate_of": null,
+  "drive_file_ids": [
+   "16kypv63H2TKzm5cuDqkifQcYLcYxUJzq"
+  ],
+  "average_score": null,
+  "average_score_note": "追試験の平均点は公表されていない。drive_file_ids は解答PDFのみ(問題PDFは見つからなかった)。第1問・第2問必答、第3〜5問から2問選択。"
+ },
+ "daimon": [
+  {
+   "id": "IIB_2019_追試_D1_1",
+   "no": 1,
+   "sub": "〔1〕",
+   "title": "図形と方程式:円の方程式と原点から引いた接線(推定)",
+   "units": [
+    "IIBC.coord_geometry"
+   ],
+   "points": 15,
+   "recommended_time_sec": 540,
+   "structure": {
+    "dependencies": [],
+    "independent": [],
+    "solvable_without_prev": [],
+    "recovery": [],
+    "high_value": [],
+    "low_efficiency": [],
+    "solve_order": [
+     "〔1〕全体"
+    ],
+    "chain_risk": "問題文がないため依存関係は不明。ア〜カで接線の傾き 3/4 を求め、キ以降(−4/3 など)がそれを使うと推定される。配点内訳(〔1〕〔2〕の15点ずつ)は未確認の推定。"
+   },
+   "questions": [
+    {
+     "id": "IIB_2019_追試_D1_1_Q1",
+     "marks": [
+      "アイウ",
+      "エ",
+      "オカ",
+      "キクケ",
+      "コサシ",
+      "スセソ"
+     ],
+     "answers": {
+      "アイウ": "6,2,9(円 x²+y²−6x−2y+9=0)",
+      "エ": "0",
+      "オカ": "3/4",
+      "キクケ": "−4/3",
+      "コサシ": "7,4,2",
+      "スセソ": "−3/4"
+     },
+     "points": 15,
+     "accuracy_rate": null,
+     "ocr_uncertain": true,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2019年度 大学入試センター試験 数学Ⅱ・数学B 追試験 第1問〔1〕(解答表のみ・OCR不確実)",
+      "unit": "IIBC.coord_geometry",
+      "related_units": [
+       "IIBC.coord_geometry"
+      ],
+      "prerequisites": [
+       "円の標準形",
+       "点と直線の距離"
+      ],
+      "formulas": [
+       "(x−a)²+(y−b)²=r²",
+       "d=|am+...|/√(…)"
+      ],
+      "theorems": [
+       "接線と半径は垂直"
+      ],
+      "difficulty": "問題文なし(解答表のみ)",
+      "standard_solution": "(推定・解答表と整合)円 x²+y²−6x−2y+9=0 を平方完成して (x−3)²+(y−1)²=1(中心(3,1)、半径1)。原点を通る直線 y=mx との距離 |3m−1|/√(m²+1)=1 を2乗して 8m²−6m=0、m=0, 3/4(エ=0、オカ=3/4)。接線に垂直な直線の傾きは −4/3(キクケ=−4/3)。",
+      "efficient_solution": "(推定)x軸(y=0)は中心のy座標1=半径なので接線と即断し、もう1本だけ距離の式で m=3/4 を出す。",
+      "alt_solutions": [
+       "問題文なし(解答表のみ)"
+      ],
+      "focus_points": [
+       "問題文なし(解答表のみ)"
+      ],
+      "thought_process": "(推定)円の式が x²+y²+…=0 の形 → 平方完成して中心と半径を確定 → 原点を通る接線の傾きを聞かれたら y=mx とおき「中心と直線の距離=半径」を立てる(判別式は計算が重い)→ 2乗して 8m²−6m=0 → m=0, 3/4。",
+      "why_formula": "(推定)接線の傾きを求めるとき、連立して判別式=0 とすると9m²…の2次式が出て計算が重い。中心(3,1)と半径1が分かっているので、点と直線の距離の公式の方が短い。",
+      "formula_triggers": [
+       "(推定)円の方程式+「原点を通る接線」→ 中心と直線の距離=半径"
+      ],
+      "guidance_intent": "(推定)円の中心・半径を確定させてから、接線の傾きを求めさせる。",
+      "use_previous": "(推定)キ以降は前の接線の傾き 3/4 を使うと思われる。",
+      "skippable_calc": [
+       "(推定)2乗した式で定数項1が両辺で消えるので、因数分解 m(8m−6)=0 だけで済む"
+      ],
+      "unnecessary_values": [
+       "問題文なし(解答表のみ)"
+      ],
+      "choice_methods": [
+       "問題文なし(解答表のみ)"
+      ],
+      "time_tips": [
+       {
+        "tip": "問題文なし(解答表のみ)",
+        "conditions": "問題文なし(解答表のみ)",
+        "exceptions": "問題文なし(解答表のみ)",
+        "risk": "問題文なし(解答表のみ)"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "オカ",
+        "wrong": "(推定)−3/4 または 4/3",
+        "thinking": "|3m−1| の絶対値を外すときの符号ミス、または傾きと垂直な傾きの混同"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "(推定)平方完成で中心を (−3,−1) とする符号ミス",
+        "category": "計算能力の不足"
+       },
+       {
+        "cause": "(推定)垂直な傾きの符号付け忘れ(4/3 とする)",
+        "category": "公式の暗記不足"
+       }
+      ],
+      "inefficient_correct": [
+       "問題文なし(解答表のみ)"
+      ],
+      "skills_needed": [],
+      "recommended_time": {
+       "sec": 540,
+       "reason": "配点と目安時間から推定(問題文がないため根拠は弱い)"
+      },
+      "skip_criteria": "問題文なし(解答表のみ)",
+      "application": "(推定)点を通る円の接線の傾きは、中心と直線の距離=半径で求める。",
+      "similar_patterns": [],
+      "diagnosis_method": "問題文なし(解答表のみ)",
+      "mastery_check_ideas": [
+       "(推定の類題)円 x²+y²−8x−2y+16=0 に原点から引いた接線の傾きを求めよ。中心(4,1)、半径1、|4m−1|/√(m²+1)=1 → 15m²−8m=0 → 答え m=0, 8/15。"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択",
+      "図形的処理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "問題PDFがなく解答表(OCR)のみ。2段組みの表が崩れており、マークと正解の対応は不確実。コサシ・スセソと問題文の対応は不明。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "IIB_2019_追試_D1_2",
+   "no": 1,
+   "sub": "〔2〕",
+   "title": "指数・対数関数:対数の値と置き換え(推定)",
+   "units": [
+    "IIBC.exp_log"
+   ],
+   "points": 15,
+   "recommended_time_sec": 540,
+   "structure": {
+    "dependencies": [],
+    "independent": [],
+    "solvable_without_prev": [],
+    "recovery": [],
+    "high_value": [],
+    "low_efficiency": [],
+    "solve_order": [
+     "〔2〕全体"
+    ],
+    "chain_risk": "問題文がないため依存関係は不明。〔1〕とは独立と推定。"
+   },
+   "questions": [
+    {
+     "id": "IIB_2019_追試_D1_2_Q1",
+     "marks": [
+      "タチ",
+      "ツ",
+      "テト",
+      "ナ",
+      "ニヌネ",
+      "ノ",
+      "ハヒ"
+     ],
+     "answers": {
+      "タチ": "log₂タ=log₂1、log₂チ=log₂2",
+      "ツ": "7",
+      "テト": "テr+ト=3r+1",
+      "ナ": "2",
+      "ニヌネ": "0,0,4",
+      "ノ": "3",
+      "ハヒ": "11"
+     },
+     "points": 15,
+     "accuracy_rate": null,
+     "ocr_uncertain": true,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2019年度 大学入試センター試験 数学Ⅱ・数学B 追試験 第1問〔2〕(解答表のみ・OCR不確実)",
+      "unit": "IIBC.exp_log",
+      "related_units": [
+       "IIBC.exp_log"
+      ],
+      "prerequisites": [
+       "問題文なし(解答表のみ)"
+      ],
+      "formulas": [
+       "問題文なし(解答表のみ)"
+      ],
+      "theorems": [
+       "問題文なし(解答表のみ)"
+      ],
+      "difficulty": "問題文なし(解答表のみ)",
+      "standard_solution": "問題文なし(解答表のみ)",
+      "efficient_solution": "問題文なし(解答表のみ)",
+      "alt_solutions": [
+       "問題文なし(解答表のみ)"
+      ],
+      "focus_points": [
+       "問題文なし(解答表のみ)"
+      ],
+      "thought_process": "問題文なし(解答表のみ)",
+      "why_formula": "問題文なし(解答表のみ)",
+      "formula_triggers": [
+       "問題文なし(解答表のみ)"
+      ],
+      "guidance_intent": "問題文なし(解答表のみ)",
+      "use_previous": "問題文なし(解答表のみ)",
+      "skippable_calc": [
+       "問題文なし(解答表のみ)"
+      ],
+      "unnecessary_values": [
+       "問題文なし(解答表のみ)"
+      ],
+      "choice_methods": [
+       "問題文なし(解答表のみ)"
+      ],
+      "time_tips": [
+       {
+        "tip": "問題文なし(解答表のみ)",
+        "conditions": "問題文なし(解答表のみ)",
+        "exceptions": "問題文なし(解答表のみ)",
+        "risk": "問題文なし(解答表のみ)"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "問題文なし(解答表のみ)",
+        "wrong": "問題文なし(解答表のみ)",
+        "thinking": "問題文なし(解答表のみ)"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "問題文なし(解答表のみ)",
+        "category": "問題文なし(解答表のみ)"
+       }
+      ],
+      "inefficient_correct": [
+       "問題文なし(解答表のみ)"
+      ],
+      "skills_needed": [],
+      "recommended_time": {
+       "sec": 540,
+       "reason": "配点と目安時間から推定(問題文がないため根拠は弱い)"
+      },
+      "skip_criteria": "問題文なし(解答表のみ)",
+      "application": "問題文なし(解答表のみ)",
+      "similar_patterns": [],
+      "diagnosis_method": "問題文なし(解答表のみ)",
+      "mastery_check_ideas": [
+       "問題文なし(解答表のみ)"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "問題PDFがなく解答表(OCR)のみ。2段組みの表が崩れており、マークと正解の対応は不確実。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "IIB_2019_追試_D2",
+   "no": 2,
+   "sub": null,
+   "title": "微分・積分:3次関数の接線・極値・面積(推定)",
+   "units": [
+    "IIBC.differential",
+    "IIBC.integral"
+   ],
+   "points": 30,
+   "recommended_time_sec": 1080,
+   "structure": {
+    "dependencies": [],
+    "independent": [],
+    "solvable_without_prev": [],
+    "recovery": [],
+    "high_value": [],
+    "low_efficiency": [],
+    "solve_order": [
+     "第2問全体"
+    ],
+    "chain_risk": "問題文がないため依存関係は不明。接線→極値→面積の順と推定。"
+   },
+   "questions": [
+    {
+     "id": "IIB_2019_追試_D2_Q1",
+     "marks": [
+      "ア",
+      "イウ",
+      "エオカ",
+      "キ",
+      "クケ",
+      "コサ",
+      "シ",
+      "ス",
+      "セ",
+      "ソタ",
+      "ネノ,ハ,ヒフ,ヘホ"
+     ],
+     "answers": {
+      "ア": "0",
+      "イウ": "−3",
+      "エオカ": "3,3,2",
+      "キ": "0",
+      "クケ": "−3",
+      "コサ": "−1",
+      "シ": "1",
+      "ス": "3",
+      "セ": "1",
+      "ソタ": "7/6(?)",
+      "ネノ,ハ,ヒフ,ヘホ": "17,3,20,−7"
+     },
+     "points": 30,
+     "accuracy_rate": null,
+     "ocr_uncertain": true,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2019年度 大学入試センター試験 数学Ⅱ・数学B 追試験 第2問(解答表のみ・OCR不確実)",
+      "unit": "IIBC.differential",
+      "related_units": [
+       "IIBC.integral"
+      ],
+      "prerequisites": [
+       "問題文なし(解答表のみ)"
+      ],
+      "formulas": [
+       "問題文なし(解答表のみ)"
+      ],
+      "theorems": [
+       "問題文なし(解答表のみ)"
+      ],
+      "difficulty": "問題文なし(解答表のみ)",
+      "standard_solution": "問題文なし(解答表のみ)",
+      "efficient_solution": "問題文なし(解答表のみ)",
+      "alt_solutions": [
+       "問題文なし(解答表のみ)"
+      ],
+      "focus_points": [
+       "問題文なし(解答表のみ)"
+      ],
+      "thought_process": "問題文なし(解答表のみ)",
+      "why_formula": "問題文なし(解答表のみ)",
+      "formula_triggers": [
+       "問題文なし(解答表のみ)"
+      ],
+      "guidance_intent": "問題文なし(解答表のみ)",
+      "use_previous": "問題文なし(解答表のみ)",
+      "skippable_calc": [
+       "問題文なし(解答表のみ)"
+      ],
+      "unnecessary_values": [
+       "問題文なし(解答表のみ)"
+      ],
+      "choice_methods": [
+       "問題文なし(解答表のみ)"
+      ],
+      "time_tips": [
+       {
+        "tip": "問題文なし(解答表のみ)",
+        "conditions": "問題文なし(解答表のみ)",
+        "exceptions": "問題文なし(解答表のみ)",
+        "risk": "問題文なし(解答表のみ)"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "問題文なし(解答表のみ)",
+        "wrong": "問題文なし(解答表のみ)",
+        "thinking": "問題文なし(解答表のみ)"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "問題文なし(解答表のみ)",
+        "category": "問題文なし(解答表のみ)"
+       }
+      ],
+      "inefficient_correct": [
+       "問題文なし(解答表のみ)"
+      ],
+      "skills_needed": [],
+      "recommended_time": {
+       "sec": 1080,
+       "reason": "配点と目安時間から推定(問題文がないため根拠は弱い)"
+      },
+      "skip_criteria": "問題文なし(解答表のみ)",
+      "application": "問題文なし(解答表のみ)",
+      "similar_patterns": [],
+      "diagnosis_method": "問題文なし(解答表のみ)",
+      "mastery_check_ideas": [
+       "問題文なし(解答表のみ)"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "問題PDFがなく解答表(OCR)のみ。2段組みの表が崩れており、マークと正解の対応は不確実。ソタ=7/6 はOCRに『?』付きで不確実。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "IIB_2019_追試_D3",
+   "no": 3,
+   "sub": null,
+   "title": "数列:一般項・和・漸化式(推定・選択問題)",
+   "units": [
+    "IIBC.sequence"
+   ],
+   "points": 20,
+   "recommended_time_sec": 720,
+   "structure": {
+    "dependencies": [],
+    "independent": [],
+    "solvable_without_prev": [],
+    "recovery": [],
+    "high_value": [],
+    "low_efficiency": [],
+    "solve_order": [
+     "第3問全体"
+    ],
+    "chain_risk": "問題文がないため依存関係は不明。選択問題(第3〜5問から2問)。"
+   },
+   "questions": [
+    {
+     "id": "IIB_2019_追試_D3_Q1",
+     "marks": [
+      "アイウ",
+      "エオ",
+      "カ",
+      "キクケ",
+      "コ",
+      "サシス",
+      "セソ",
+      "ナニ",
+      "ヌネノ"
+     ],
+     "answers": {
+      "アイウ": "−52",
+      "エオ": "4,2",
+      "カ": "2",
+      "キクケ": "3,2,1",
+      "コ": "5",
+      "サシス": "2,6,8",
+      "セソ": "13",
+      "ナニ": "−2",
+      "ヌネノ": "428"
+     },
+     "points": 20,
+     "accuracy_rate": null,
+     "ocr_uncertain": true,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2019年度 大学入試センター試験 数学Ⅱ・数学B 追試験 第3問(解答表のみ・OCR不確実)",
+      "unit": "IIBC.sequence",
+      "related_units": [
+       "IIBC.sequence"
+      ],
+      "prerequisites": [
+       "問題文なし(解答表のみ)"
+      ],
+      "formulas": [
+       "問題文なし(解答表のみ)"
+      ],
+      "theorems": [
+       "問題文なし(解答表のみ)"
+      ],
+      "difficulty": "問題文なし(解答表のみ)",
+      "standard_solution": "問題文なし(解答表のみ)",
+      "efficient_solution": "問題文なし(解答表のみ)",
+      "alt_solutions": [
+       "問題文なし(解答表のみ)"
+      ],
+      "focus_points": [
+       "問題文なし(解答表のみ)"
+      ],
+      "thought_process": "問題文なし(解答表のみ)",
+      "why_formula": "問題文なし(解答表のみ)",
+      "formula_triggers": [
+       "問題文なし(解答表のみ)"
+      ],
+      "guidance_intent": "問題文なし(解答表のみ)",
+      "use_previous": "問題文なし(解答表のみ)",
+      "skippable_calc": [
+       "問題文なし(解答表のみ)"
+      ],
+      "unnecessary_values": [
+       "問題文なし(解答表のみ)"
+      ],
+      "choice_methods": [
+       "問題文なし(解答表のみ)"
+      ],
+      "time_tips": [
+       {
+        "tip": "問題文なし(解答表のみ)",
+        "conditions": "問題文なし(解答表のみ)",
+        "exceptions": "問題文なし(解答表のみ)",
+        "risk": "問題文なし(解答表のみ)"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "問題文なし(解答表のみ)",
+        "wrong": "問題文なし(解答表のみ)",
+        "thinking": "問題文なし(解答表のみ)"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "問題文なし(解答表のみ)",
+        "category": "問題文なし(解答表のみ)"
+       }
+      ],
+      "inefficient_correct": [
+       "問題文なし(解答表のみ)"
+      ],
+      "skills_needed": [],
+      "recommended_time": {
+       "sec": 720,
+       "reason": "配点と目安時間から推定(問題文がないため根拠は弱い)"
+      },
+      "skip_criteria": "問題文なし(解答表のみ)",
+      "application": "問題文なし(解答表のみ)",
+      "similar_patterns": [],
+      "diagnosis_method": "問題文なし(解答表のみ)",
+      "mastery_check_ideas": [
+       "問題文なし(解答表のみ)"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "問題PDFがなく解答表(OCR)のみ。2段組みの表が崩れており、マークと正解の対応は不確実。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "IIB_2019_追試_D4",
+   "no": 4,
+   "sub": null,
+   "title": "空間ベクトル:成分・内積・垂直・面積(推定・選択問題)",
+   "units": [
+    "IIBC.vector"
+   ],
+   "points": 20,
+   "recommended_time_sec": 720,
+   "structure": {
+    "dependencies": [],
+    "independent": [],
+    "solvable_without_prev": [],
+    "recovery": [],
+    "high_value": [],
+    "low_efficiency": [],
+    "solve_order": [
+     "第4問全体"
+    ],
+    "chain_risk": "問題文がないため依存関係は不明。選択問題。新課程では数学Cの範囲。"
+   },
+   "questions": [
+    {
+     "id": "IIB_2019_追試_D4_Q1",
+     "marks": [
+      "ア√イ",
+      "ウ√エ",
+      "(オ,カ,キク)",
+      "(ケコ,サ)",
+      "シ",
+      "ス",
+      "(セ,ソ,タチ)",
+      "ツ",
+      "√テ/トナ"
+     ],
+     "answers": {
+      "ア√イ": "3√5",
+      "ウ√エ": "3√5",
+      "(オ,カ,キク)": "(6,6,−3)",
+      "(ケコ,サ)": "(2,−1,2)",
+      "シ": "0",
+      "ス": "2",
+      "(セ,ソ,タチ)": "(8,2,−7)",
+      "ツ": "6",
+      "√テ/トナ": "6,85 など(不確実)"
+     },
+     "points": 20,
+     "accuracy_rate": null,
+     "ocr_uncertain": true,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2019年度 大学入試センター試験 数学Ⅱ・数学B 追試験 第4問(解答表のみ・OCR不確実)",
+      "unit": "IIBC.vector",
+      "related_units": [
+       "IIBC.vector"
+      ],
+      "prerequisites": [
+       "問題文なし(解答表のみ)"
+      ],
+      "formulas": [
+       "問題文なし(解答表のみ)"
+      ],
+      "theorems": [
+       "問題文なし(解答表のみ)"
+      ],
+      "difficulty": "問題文なし(解答表のみ)",
+      "standard_solution": "(推定・数値の整合のみ確認)(2,−1,2) と (6,6,−3) の内積は 12−6−6=0 で垂直。大きさは 3 と 9。具体的な設問は不明。",
+      "efficient_solution": "問題文なし(解答表のみ)",
+      "alt_solutions": [
+       "問題文なし(解答表のみ)"
+      ],
+      "focus_points": [
+       "問題文なし(解答表のみ)"
+      ],
+      "thought_process": "問題文なし(解答表のみ)",
+      "why_formula": "問題文なし(解答表のみ)",
+      "formula_triggers": [
+       "問題文なし(解答表のみ)"
+      ],
+      "guidance_intent": "問題文なし(解答表のみ)",
+      "use_previous": "問題文なし(解答表のみ)",
+      "skippable_calc": [
+       "問題文なし(解答表のみ)"
+      ],
+      "unnecessary_values": [
+       "問題文なし(解答表のみ)"
+      ],
+      "choice_methods": [
+       "問題文なし(解答表のみ)"
+      ],
+      "time_tips": [
+       {
+        "tip": "問題文なし(解答表のみ)",
+        "conditions": "問題文なし(解答表のみ)",
+        "exceptions": "問題文なし(解答表のみ)",
+        "risk": "問題文なし(解答表のみ)"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "問題文なし(解答表のみ)",
+        "wrong": "問題文なし(解答表のみ)",
+        "thinking": "問題文なし(解答表のみ)"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "問題文なし(解答表のみ)",
+        "category": "問題文なし(解答表のみ)"
+       }
+      ],
+      "inefficient_correct": [
+       "問題文なし(解答表のみ)"
+      ],
+      "skills_needed": [],
+      "recommended_time": {
+       "sec": 720,
+       "reason": "配点と目安時間から推定(問題文がないため根拠は弱い)"
+      },
+      "skip_criteria": "問題文なし(解答表のみ)",
+      "application": "問題文なし(解答表のみ)",
+      "similar_patterns": [],
+      "diagnosis_method": "問題文なし(解答表のみ)",
+      "mastery_check_ideas": [
+       "問題文なし(解答表のみ)"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "問題PDFがなく解答表(OCR)のみ。2段組みの表が崩れており、マークと正解の対応は不確実。設問内容は不明。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "IIB_2019_追試_D5",
+   "no": 5,
+   "sub": null,
+   "title": "確率分布と統計的な推測:二項分布・正規近似・95%信頼区間(推定・選択問題)",
+   "units": [
+    "IIBC.statistics"
+   ],
+   "points": 20,
+   "recommended_time_sec": 720,
+   "structure": {
+    "dependencies": [],
+    "independent": [],
+    "solvable_without_prev": [],
+    "recovery": [],
+    "high_value": [],
+    "low_efficiency": [],
+    "solve_order": [
+     "第5問全体"
+    ],
+    "chain_risk": "問題文がないため依存関係は不明。選択問題。"
+   },
+   "questions": [
+    {
+     "id": "IIB_2019_追試_D5_Q1",
+     "marks": [
+      "アイ",
+      "ウエ",
+      "オ.カキ",
+      "クケ",
+      "コ",
+      "サ.シ",
+      "ス.セソ",
+      "タ",
+      "チツ",
+      "テトナ",
+      "ニ",
+      "ヌ"
+     ],
+     "answers": {
+      "アイ": "95",
+      "ウエ": "20",
+      "オ.カキ": "0.25",
+      "クケ": "40(%)",
+      "コ": "1",
+      "サ.シ": "1.9",
+      "ス.セソ": "1.71",
+      "タ": "2",
+      "チツ": "95",
+      "テトナ": "103",
+      "ニ": "8",
+      "ヌ": "6"
+     },
+     "points": 20,
+     "accuracy_rate": null,
+     "ocr_uncertain": true,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2019年度 大学入試センター試験 数学Ⅱ・数学B 追試験 第5問(解答表のみ・OCR不確実)",
+      "unit": "IIBC.statistics",
+      "related_units": [
+       "IIBC.statistics"
+      ],
+      "prerequisites": [
+       "問題文なし(解答表のみ)"
+      ],
+      "formulas": [
+       "問題文なし(解答表のみ)"
+      ],
+      "theorems": [
+       "問題文なし(解答表のみ)"
+      ],
+      "difficulty": "問題文なし(解答表のみ)",
+      "standard_solution": "問題文なし(解答表のみ)",
+      "efficient_solution": "問題文なし(解答表のみ)",
+      "alt_solutions": [
+       "問題文なし(解答表のみ)"
+      ],
+      "focus_points": [
+       "問題文なし(解答表のみ)"
+      ],
+      "thought_process": "問題文なし(解答表のみ)",
+      "why_formula": "問題文なし(解答表のみ)",
+      "formula_triggers": [
+       "問題文なし(解答表のみ)"
+      ],
+      "guidance_intent": "問題文なし(解答表のみ)",
+      "use_previous": "問題文なし(解答表のみ)",
+      "skippable_calc": [
+       "問題文なし(解答表のみ)"
+      ],
+      "unnecessary_values": [
+       "問題文なし(解答表のみ)"
+      ],
+      "choice_methods": [
+       "問題文なし(解答表のみ)"
+      ],
+      "time_tips": [
+       {
+        "tip": "問題文なし(解答表のみ)",
+        "conditions": "問題文なし(解答表のみ)",
+        "exceptions": "問題文なし(解答表のみ)",
+        "risk": "問題文なし(解答表のみ)"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "問題文なし(解答表のみ)",
+        "wrong": "問題文なし(解答表のみ)",
+        "thinking": "問題文なし(解答表のみ)"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "問題文なし(解答表のみ)",
+        "category": "問題文なし(解答表のみ)"
+       }
+      ],
+      "inefficient_correct": [
+       "問題文なし(解答表のみ)"
+      ],
+      "skills_needed": [],
+      "recommended_time": {
+       "sec": 720,
+       "reason": "配点と目安時間から推定(問題文がないため根拠は弱い)"
+      },
+      "skip_criteria": "問題文なし(解答表のみ)",
+      "application": "問題文なし(解答表のみ)",
+      "similar_patterns": [],
+      "diagnosis_method": "問題文なし(解答表のみ)",
+      "mastery_check_ideas": [
+       "問題文なし(解答表のみ)"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "問題PDFがなく解答表(OCR)のみ。2段組みの表が崩れており、マークと正解の対応は不確実。"
+     }
+    }
+   ]
+  }
+ ]
+}
