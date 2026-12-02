@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ダンプカー コレクション</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@600&display=swap" rel="stylesheet">
+<style>
+/* ===== 色・基本 ===== */
+:root{
+  --bg:#08090b; --panel:#111318; --panel2:#161920; --line:#252930; --text:#ebe7df; --muted:#9b978e;
+  --gold:#c8a35a; --gold2:#ead49d; --lock:#5d6068;
+  --hl:0; --mk:0; --wl:0; --bl:0; --bc:0; --tl:0; --gauge:0; --sg:0;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans JP",system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;background:radial-gradient(120% 70% at 50% 0%,#15181e 0%,#08090b 60%)}
+.app{max-width:980px;margin:0 auto;padding:14px 16px 40px}
+/* ===== 見出し ===== */
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:4px 2px 12px}
+.kicker{font-size:11px;letter-spacing:.2em;color:var(--gold)}
+h1{font-family:"Shippori Mincho",serif;font-weight:600;font-size:26px;margin:2px 0 0;letter-spacing:.06em}
+.lvname{font-size:13px;color:var(--muted);text-align:right;line-height:1.5}
+.lvname b{display:block;color:var(--gold2);font-weight:500;font-size:15px}
+/* ===== 段階タブ ===== */
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px}
+.tab{appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:10px;padding:8px 2px 7px;min-height:52px;cursor:pointer;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:border-color .2s,background .2s,color .2s}
+.tab .n{font-size:14px;font-weight:700;letter-spacing:.04em}
+.tab .s{font-size:10.5px}
+.tab[aria-selected="true"]{border-color:var(--gold);color:var(--text);background:linear-gradient(180deg,#1d1a12,#13120e)}
+.tab[aria-selected="true"] .n{color:var(--gold2)}
+.tab:focus-visible,.act:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+/* ===== 展示ケース ===== */
+.case{position:relative;border-radius:18px;overflow:hidden;border:1px solid #23262c;
+  background:radial-gradient(90% 75% at 50% 18%,#262a31 0%,#14161b 45%,#0a0b0d 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),inset 0 -40px 80px rgba(0,0,0,.55),0 20px 50px rgba(0,0,0,.5)}
+.case::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,.045) 0%,rgba(255,255,255,0) 22%,rgba(255,255,255,0) 70%,rgba(255,255,255,.025) 78%,rgba(255,255,255,0) 86%)}
+#scene{display:block;width:100%;height:auto;aspect-ratio:4/3;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#scene .part{cursor:pointer}
+.fx{mix-blend-mode:screen;pointer-events:none}
+.hl{opacity:var(--hl)} .mk{opacity:var(--mk)} .wl{opacity:var(--wl)} .bl{opacity:var(--bl)} .tl{opacity:var(--tl)} .gauge{opacity:var(--gauge)}
+.bedlit{opacity:calc(var(--bl) * .34);mix-blend-mode:screen}
+.sglow{opacity:calc(var(--sg) * .9)}
+.belt.run{animation:belt .5s linear infinite}
+@keyframes belt{to{stroke-dashoffset:-14}}
+.breath{animation:breath 3.2s ease-in-out infinite}
+@keyframes breath{0%,100%{opacity:.45}50%{opacity:1}}
+.reduce .breath,.reduce .belt.run{animation:none}
+.toast{position:absolute;left:50%;bottom:14px;transform:translate(-50%,10px);opacity:0;pointer-events:none;
+  background:rgba(14,15,18,.88);border:1px solid #3a3a34;color:var(--text);font-size:13px;padding:8px 14px;border-radius:999px;
+  transition:opacity .25s,transform .25s;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;letter-spacing:.1em}
+.caption{position:absolute;left:14px;top:12px;font-size:11px;color:#8d8a82;letter-spacing:.12em;pointer-events:none}
+.caption b{color:#cbb27a;font-weight:500}
+/* ===== 説明 ===== */
+.desc{margin:12px 2px 10px;font-size:13.5px;line-height:1.75;color:#c9c5bc}
+/* ===== 動作ボタン ===== */
+.actions{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.act{appearance:none;font:inherit;text-align:left;cursor:pointer;min-height:58px;padding:9px 12px;border-radius:12px;
+  border:1px solid var(--line);background:linear-gradient(180deg,var(--panel2),var(--panel));color:var(--text);
+  display:flex;flex-direction:column;justify-content:center;gap:2px;transition:border-color .2s,transform .12s,background .2s}
+.act:active{transform:scale(.98)}
+.act .t{font-size:14px;font-weight:500}
+.act .s{font-size:11px;color:var(--muted)}
+.act.on{border-color:#8b7440;background:linear-gradient(180deg,#221e14,#15130e)}
+.act.on .t{color:var(--gold2)}
+.act.new{border-color:#5b4b2a}
+.act.new .t::after{content:"新";font-size:10px;margin-left:6px;padding:1px 5px;border-radius:4px;background:#6b5526;color:#f6e7bf;vertical-align:2px}
+.act.locked{cursor:default;color:var(--lock);background:#0e0f12;border-style:dashed}
+.act.locked .t{color:#6e7078;display:flex;align-items:center;gap:6px}
+.act.locked .s{color:#8a7a55}
+.act.locked svg{width:13px;height:13px;flex:none}
+/* ===== 設定 ===== */
+.opts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px;font-size:13px;color:var(--muted)}
+.sw{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:40px}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw span{width:38px;height:22px;border-radius:99px;background:#2a2d33;position:relative;transition:background .2s;flex:none}
+.sw span::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#bdb9b0;transition:transform .2s}
+.sw input:checked+span{background:#7a6532}
+.sw input:checked+span::after{transform:translateX(16px);background:#f1dfb0}
+.sw input:focus-visible+span{outline:2px solid var(--gold2);outline-offset:2px}
+@media (max-width:520px){
+  h1{font-size:22px}
+  .tab .s{font-size:9.5px}
+  .actions{grid-template-columns:1fr 1fr}
+  .act{min-height:56px;padding:8px 10px}
+  .act .t{font-size:13px}
+  .act .s{font-size:10.5px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="head">
+    <div>
+      <div class="kicker">コレクション No.01</div>
+      <h1>ダンプカー</h1>
+    </div>
+    <div class="lvname" id="lvName"></div>
+  </header>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="進化の段階"></nav>
+  <div class="case" id="case">
+    <svg id="scene" viewBox="-160 -500 840 630" role="img" aria-label="ダンプカーの展示">
+      <defs id="defs"></defs>
+      <defs id="dyn"></defs>
+      <g id="bgL"></g>
+      <g id="root">
+        <g id="shadowL"></g>
+        <g id="poolL" class="fx"></g>
+        <g id="partsL"></g>
+        <g id="fxL" class="fx"></g>
+      </g>
+      <g id="pivotL" pointer-events="none"></g>
+      <rect id="beaconWash" x="-400" y="-900" width="1800" height="1400" fill="url(#g-wash)" opacity="0" class="fx" pointer-events="none"/>
+    </svg>
+    <div class="caption" id="caption"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="loading" id="loading">素材を生成しています…</div>
+  </div>
+  <p class="desc" id="lvDesc"></p>
+  <section class="actions" id="actions" aria-label="触れる機能"></section>
+  <footer class="opts">
+    <label class="sw"><input type="checkbox" id="optRM"><span></span>アニメーションを減らす</label>
+    <label class="sw"><input type="checkbox" id="optPV"><span></span>回転軸を表示(リグ確認)</label>
+  </footer>
+</div>
+<script>
+'use strict';
+/* =========================================================================
+   ダンプカー(キャラID: dump_truck) — コードで描くコレクションキャラクター
+   方式: 正射影の小さな3D描画器。車体を3Dの面・円柱・車輪で組み、
+         各面を「面ローカル座標 → 画面」のアフィン行列を持つ <g> として描く。
+         こうすると錆・木目などのテクスチャが面に貼り付いたまま動き、
+         動かすときは transform 属性の更新だけで済む。
+   座標(ワールド): X=車の前(0)→後ろ(590)、Y=上(地面0)、Z=手前(車の左側,+)/奥(-)。単位はおよそ cm。
+   ========================================================================= */
+
+/* ---------- 1. 数学とカメラ ---------- */
+const DEG = Math.PI / 180;
+const CAM = { yaw: 35, pitch: 22 };     // 正面寄りから左へ約35°、見下ろし約22°
+let R_, U_, D_, L_, LR_, H_, LS_;       // 画面右・画面上・カメラ方向・主光源・輪郭光・ハーフベクトル・影用光
+const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const mul = (a, s) => [a[0] * s, a[1] * s, a[2] * s];
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const vlen = a => Math.hypot(a[0], a[1], a[2]);
+const norm = a => { const l = vlen(a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const fx = v => Math.round(v * 100) / 100;
+
+function setupCamera() {
+  const f = CAM.yaw * DEG, p = CAM.pitch * DEG;
+  // 側面の法線(+Z)から前(-X)へ yaw 回した方向から、pitch だけ見下ろす
+  D_ = [-Math.sin(f) * Math.cos(p), Math.sin(p), Math.cos(f) * Math.cos(p)];
+  R_ = [Math.cos(f), 0, Math.sin(f)];
+  U_ = [Math.sin(p) * Math.sin(f), Math.cos(p), -Math.sin(p) * Math.cos(f)];
+  // 主光源: 左上前方
+  L_ = norm(add(add(mul(R_, -0.3), mul(U_, 0.7)), mul(D_, 1.0)));
+  // 輪郭光: 右後方から弱く
+  LR_ = norm(add(add(mul(R_, 0.8), mul(U_, 0.3)), mul(D_, -0.5)));
+  H_ = norm(add(L_, D_));
+  LS_ = norm([-0.42, 1, 0.22]);            // 床の影を落とす向き(やや真上寄り)
+}
+const pl = v => [dot(v, R_), -dot(v, U_)];  // 3D → 画面(正射影, 原点共有)
+
+// 3x3 行列 + 平行移動
+const I3 = [1, 0, 0, 0, 1, 0, 0, 0, 1];
+function mm(a, b) { const r = new Array(9); for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) r[i * 3 + j] = a[i * 3] * b[j] + a[i * 3 + 1] * b[3 + j] + a[i * 3 + 2] * b[6 + j]; return r; }
+function mv(m, v) { return [m[0] * v[0] + m[1] * v[1] + m[2] * v[2], m[3] * v[0] + m[4] * v[1] + m[5] * v[2], m[6] * v[0] + m[7] * v[1] + m[8] * v[2]]; }
+function mT(m) { return [m[0], m[3], m[6], m[1], m[4], m[7], m[2], m[5], m[8]]; }
+function rotM(axis, a) {
+  const [x, y, z] = norm(axis), c = Math.cos(a), s = Math.sin(a), t = 1 - c;
+  return [t * x * x + c, t * x * y - s * z, t * x * z + s * y, t * x * y + s * z, t * y * y + c, t * y * z - s * x, t * x * z - s * y, t * y * z + s * x, t * z * z + c];
+}
+const XID = () => ({ m: I3.slice(), t: [0, 0, 0] });
+const xfp = (T, p) => add(mv(T.m, p), T.t);
+const compose = (A, B) => ({ m: mm(A.m, B.m), t: add(mv(A.m, B.t), A.t) });
+function pivotRot(pivot, axis, ang, trans) { const R = rotM(axis, ang); return { m: R, t: add(sub(pivot, mv(R, pivot)), trans || [0, 0, 0]) }; }
+function scaleAbout(pivot, s) { const m = [s[0], 0, 0, 0, s[1], 0, 0, 0, s[2]]; return { m, t: sub(pivot, mv(m, pivot)) }; }
+const transl = t => ({ m: I3.slice(), t });
+
+function hull(P) {
+  P = P.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const lo = [], up = [];
+  for (const p of P) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); }
+  for (let i = P.length - 1; i >= 0; i--) { const p = P[i]; while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop(); up.push(p); }
+  up.pop(); lo.pop(); return lo.concat(up);
+}
+const polyD = pts => 'M' + pts.map(p => fx(p[0]) + ' ' + fx(p[1])).join('L') + 'Z';
+function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); if (attrs) for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+const $ = s => document.querySelector(s);
+
+/* ---------- 2. テクスチャ(SVG フィルタ feTurbulence 等で生成し、1回だけ画像に焼き付ける) ---------- */
+// 色行列: ノイズのチャンネル ch を base±amp/2 の色に写す
+const cm = (b, a, ch = 0) => { const row = v => { const r = [0, 0, 0, 0, (v - a * 0.5).toFixed(3)]; r[ch] = a; return r.join(' '); }; return `${row(b[0])} ${row(b[1])} ${row(b[2])} 0 0 0 0 1`; };
+const turb = (id, f, o, s, t = 'fractalNoise') => `<feTurbulence type="${t}" baseFrequency="${f}" numOctaves="${o}" seed="${s}" stitchTiles="stitch" result="${id}"/>`;
+const bumpL = (inp, ss, res = 'bm', elv = 50) => `<feDiffuseLighting in="${inp}" surfaceScale="${ss}" diffuseConstant="1.18" lighting-color="#fff" result="${res}"><feDistantLight azimuth="225" elevation="${elv}"/></feDiffuseLighting>`;
+const mulB = (c, b, k2 = 0.12) => `<feComposite in="${c}" in2="${b}" operator="arithmetic" k1="1" k2="${k2}" k3="0" k4="0"/>`;
+const paint = (base, amp = 0.08, bs = 0.5, seed = 3, fine = '0.85') =>
+  turb('b', '0.02', 3, seed) + turb('n', fine, 2, seed + 7) + `<feColorMatrix in="b" values="${cm(base, amp)}" result="c"/>` + bumpL('n', bs) + mulB('c', 'bm');
+// 錆びた鋼板: 灰色の地+錆の斑(しきい値で切った大きなノイズ)+細かな凹凸
+const rustTex = (steel, thrA, thrB, seed) =>
+  turb('big', '0.013', 5, seed) + turb('mid', '0.1', 3, seed + 5) + turb('fine', '0.6', 2, seed + 1) +
+  `<feColorMatrix in="big" values="${cm(steel, 0.42, 1)}" result="steel"/>` +
+  `<feComposite in="big" in2="mid" operator="arithmetic" k2="0.62" k3="0.38" result="mix"/>` +
+  `<feColorMatrix in="mix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  ${-thrA} 0 0 0 ${thrB}" result="mask"/>` +
+  `<feColorMatrix in="mid" values="${cm([.47, .22, .11], .55, 2)}" result="rc"/>` +
+  `<feComposite in="rc" in2="mask" operator="in" result="rust"/>` +
+  `<feColorMatrix in="mix" values="0 0 0 0 .2  0 0 0 0 .09  0 0 0 0 .05  ${-thrA * 1.4} 0 0 0 ${thrB * 1.4 - 1.25}" result="mask2"/>` +
+  `<feComposite in="rust" in2="steel" operator="over" result="c1"/>` +
+  `<feComposite in="mask2" in2="c1" operator="over" result="col"/>` +
+  bumpL('fine', 1.5) + mulB('col', 'bm', 0.14);
+function carbonOver() {
+  let s = '';
+  for (let i = 0; i < 32; i++) for (let j = 0; j < 32; j++) {
+    const o = Math.floor((i + j) / 2) % 2;
+    s += `<rect x="${i * 8}" y="${j * 8}" width="8" height="8" fill="url(#${o ? 'ch' : 'cv'})"/>`;
+  }
+  return s;
+}
+const TEX = {
+  rust:   { c: '#77797b', f: rustTex([.50, .51, .52], 15, 7.35, 4) },
+  rustH:  { c: '#5d4a3e', f: rustTex([.40, .39, .38], 14, 7.6, 9) },
+  wood:   { c: '#6f5c46', f: turb('g', '0.006 0.11', 4, 3) + turb('fib', '0.02 0.6', 2, 8) + turb('k', '0.04', 2, 12) +
+            `<feColorMatrix in="g" values="${cm([.47, .40, .31], .6)}" result="w"/>` +
+            `<feColorMatrix in="fib" values="0 0 0 0 .16 0 0 0 0 .12 0 0 0 0 .08 1.8 0 0 0 -.82" result="dk"/>` +
+            `<feComposite in="dk" in2="w" operator="over" result="c0"/>` +
+            `<feColorMatrix in="k" values="0 0 0 0 .55 0 0 0 0 .55 0 0 0 0 .55 0 9 0 0 -5.1" result="grey"/>` +
+            `<feComposite in="grey" in2="c0" operator="over" result="c1"/>` +
+            `<feColorMatrix in="c1" type="saturate" values="0.62" result="c2"/>` + bumpL('fib', 2.6) + mulB('c2', 'bm', 0.16) },
+  yellow: { c: '#e2a81f', f: paint([.90, .66, .12], .07, .45, 3) },
+  yellowW:{ c: '#c9961f', f: paint([.80, .59, .13], .12, .6, 5) + `<feColorMatrix result="p"/>` + turb('s', '0.004 0.5', 2, 4) +
+            `<feColorMatrix in="s" values="0 0 0 0 .42 0 0 0 0 .40 0 0 0 0 .37 14 0 0 0 -8.6" result="sc"/>` + `<feComposite in="sc" in2="p" operator="over"/>` },
+  deep:   { c: '#c98a0b', f: paint([.80, .52, .06], .07, .45, 6) },
+  gun:    { c: '#3c4047', f: paint([.25, .27, .30], .07, .5, 8, '0.95') },
+  matte:  { c: '#4d5056', f: paint([.31, .32, .34], .06, .9, 11) },
+  dsteel: { c: '#26282b', f: paint([.15, .16, .17], .05, .7, 13) },
+  rubber: { c: '#1b1c1e', f: paint([.10, .10, .11], .04, .9, 14, '0.9') },
+  rubberW:{ c: '#2a2928', f: paint([.17, .165, .16], .14, 1.1, 15, '0.8') },
+  resin:  { c: '#161719', f: paint([.08, .085, .09], .03, 1.4, 16, '0.95') },
+  brushed:{ c: '#b9bec4', f: turb('h', '0.003 0.9', 2, 6) + turb('b', '0.02', 2, 2) + `<feColorMatrix in="h" values="${cm([.74, .76, .79], .24)}" result="c0"/>` +
+            `<feColorMatrix in="b" values="${cm([.0, .0, .0], .0)} " result="z"/>` + bumpL('h', .6) + mulB('c0', 'bm', .1) },
+  carbon: { c: '#111214', f: '', defs: `<linearGradient id="ch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2f35"/><stop offset=".45" stop-color="#15171a"/><stop offset="1" stop-color="#08090a"/></linearGradient><linearGradient id="cv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1f2226"/><stop offset=".5" stop-color="#0c0d0f"/><stop offset="1" stop-color="#22252a"/></linearGradient>`, over: carbonOver() },
+  tarp:   { c: '#2e3a2d', f: turb('n', '0.9', 2, 21) + turb('b', '0.03', 3, 22) + `<feColorMatrix in="b" values="${cm([.19, .23, .18], .12)}" result="c"/>` + bumpL('n', 1.8) + mulB('c', 'bm', .15),
+            over: (() => { let s = ''; for (let i = 0; i < 256; i += 4) s += `<path d="M${i} 0V256M0 ${i}H256" stroke="#000" stroke-opacity=".13" stroke-width="1"/>`; return s; })() },
+  gravel: { c: '#7a746b', f: turb('g', '0.16', 3, 5) + turb('g2', '0.05', 2, 7) + `<feColorMatrix in="g" values="${cm([.52, .50, .47], .75)}" result="c0"/>` +
+            `<feColorMatrix in="g2" values="0 0 0 0 .42 0 0 0 0 .32 0 0 0 0 .22 6 0 0 0 -3.1" result="t"/>` + `<feComposite in="t" in2="c0" operator="over" result="c1"/>` +
+            bumpL('g', 5, 'bm', 42) + mulB('c1', 'bm', .05) },
+  alu:    { c: '#b4b9bf', f: paint([.72, .74, .77], .05, .35, 23, '0.95') },
+  cast:   { c: '#868b91', f: paint([.52, .54, .57], .14, 1.6, 24, '0.5') },
+  brass:  { c: '#b08d3c', f: paint([.72, .56, .26], .1, .4, 25) },
+  seat:   { c: '#26272a', f: paint([.15, .15, .16], .05, 1.2, 26, '0.7') },
+  inner:  { c: '#1c1d20', f: paint([.11, .115, .12], .05, .8, 27) },
+  steelP: { c: '#9da2a7', f: paint([.62, .64, .66], .07, .5, 28) },
+  red:    { c: '#8a1d16', f: paint([.56, .10, .07], .08, .5, 29) },
+};
+function bakeOne(def) {
+  return new Promise(res => {
+    const s = 256;
+    const filt = def.f ? `<filter id="f" x="0" y="0" width="${s}" height="${s}" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">${def.f}</filter>` : '';
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}" viewBox="0 0 ${s} ${s}"><defs>${def.defs || ''}${filt}</defs><rect width="${s}" height="${s}" fill="${def.c}" ${def.f ? 'filter="url(#f)"' : ''}/>${def.over || ''}</svg>`;
+    const url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    const img = new Image();
+    img.onload = () => { try { const cv = document.createElement('canvas'); cv.width = cv.height = s; cv.getContext('2d').drawImage(img, 0, 0); res(cv.toDataURL('image/png')); } catch (e) { res(url); } };
+    img.onerror = () => res(null);
+    img.src = url;
+  });
+}
+async function bakeTextures() {
+  const defs = $('#defs');
+  const T = 128; // 1タイル = ワールド 128 単位
+  await Promise.all(Object.entries(TEX).map(async ([k, def]) => {
+    const p = el('pattern', { id: 't-' + k, patternUnits: 'userSpaceOnUse', width: T, height: T }, defs);
+    el('rect', { width: T, height: T, fill: def.c }, p);
+    const im = el('image', { width: T, height: T, preserveAspectRatio: 'none' }, p);
+    const url = await bakeOne(def);
+    if (url) im.setAttribute('href', url);
+  }));
+}
+</script>
+</body>
+</html>
