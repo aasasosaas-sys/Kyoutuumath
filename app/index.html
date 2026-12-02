@@ -1,0 +1,459 @@
+<title>共テ数学 攻略ノート</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: 受験勉強の道具。落ち着いて、毎日開ける
+   IDEA 共通テストのマークシート。朱色の罫と塗りつぶしたマーク
+   PICTURE スキルマップ:単元ごとに全スキルをマーク欄のように並べ、状態で塗る
+   COLOUR 白い用紙、墨、朱 #d2462a が主、鉛筆の灰、正解の緑と要注意の黄を少し
+   TYPE Zen Kaku Gothic New(見出し)+ BIZ UDPGothic(本文)
+   LAYOUT PC: 上に残り日数と今日やること、下に大きなスキルマップ。スマホ: 縦に積む */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16110f);--paper:light-dark(#fff6f2,#221916);--ink:light-dark(#1b1817,#f3ece8);--sub:light-dark(#5f5753,#b9aea8);--line:light-dark(#efc2b6,#5a3a31);--shu:light-dark(#d2462a,#ff7a5c);--shu2:light-dark(#fbe3dc,#3a221c);--ok:light-dark(#1f8a5b,#4fd497);--warn:light-dark(#c98a00,#f2c04a);--bad:light-dark(#b3261e,#ff6b61);--mid:light-dark(#e6a23c,#d9953a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "BIZ UDPGothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zen Kaku Gothic New",sans-serif;line-height:1.15;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(22px,3vw,28px)}h2{font-size:clamp(22px,3.4vw,32px);margin-bottom:12px}h3{font-size:18px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:2px solid var(--shu)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+.hd{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:10px}
+.hd h1 span{color:var(--shu)}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav button{border:0;background:none;color:var(--sub);font:inherit;font-weight:700;padding:8px 12px;border-radius:8px;cursor:pointer;min-height:40px}
+nav button[aria-current=true]{background:var(--shu);color:#fff}
+main{padding-block:20px 60px}
+section[hidden]{display:none}
+button.b{font:inherit;font-weight:700;border:2px solid var(--shu);background:var(--shu);color:#fff;border-radius:10px;padding:9px 16px;cursor:pointer;min-height:44px}
+button.g{font:inherit;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:7px 12px;cursor:pointer;min-height:40px}
+button.b:hover{filter:brightness(1.08)}button.g:hover{border-color:var(--shu)}
+button:disabled{opacity:.45;cursor:default}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px;margin-bottom:22px}
+.count{display:flex;flex-direction:column;justify-content:space-between;background:var(--shu);color:#fff;border-radius:14px;padding:18px}
+.count b{font:900 clamp(56px,9vw,88px)/1 "Zen Kaku Gothic New";letter-spacing:-.03em}
+.todo{display:grid;gap:8px}
+.todo li{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;list-style:none}
+.todo ul{margin:0;padding:0;display:grid;gap:8px}
+.map{display:grid;gap:14px}
+.unit{display:grid;grid-template-columns:11em minmax(0,1fr);gap:12px;align-items:start}
+.unit .nm{font-weight:700;font-size:14px;line-height:1.35}
+.unit .nm small{display:block;color:var(--sub);font-weight:400}
+.cells{display:flex;flex-wrap:wrap;gap:5px}
+.cell{width:26px;height:34px;border-radius:13px;border:2px solid var(--shu);background:var(--bg);cursor:pointer;padding:0}
+.cell.C{width:20px;height:28px;opacity:.85}
+.cell:hover,.cell:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
+.st0{background:var(--bg)}.st1{background:var(--ok);border-color:var(--ok)}.st2{background:color-mix(in srgb,var(--ok) 55%,var(--bg));border-color:var(--ok)}
+.st3{background:var(--mid);border-color:var(--mid)}.st4{background:color-mix(in srgb,var(--shu) 40%,var(--bg))}.st5{background:var(--shu)}.st6{background:var(--bad);border-color:var(--ink)}.st7{background:color-mix(in srgb,var(--ok) 25%,var(--bg));border-color:var(--ok)}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;font-size:13px;color:var(--sub);margin:8px 0 14px}
+.legend i{display:inline-block;width:12px;height:16px;border-radius:6px;border:2px solid var(--shu);vertical-align:-3px;margin-right:4px}
+.seg{display:inline-flex;border:2px solid var(--shu);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:var(--bg);color:var(--shu);font:inherit;font-weight:700;padding:7px 16px;cursor:pointer;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--shu);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:20px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer;min-height:36px}
+.chip[aria-pressed=true]{background:var(--shu2);border-color:var(--shu);font-weight:700}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.stack{display:grid;gap:16px}
+input[type=range]{accent-color:var(--shu);width:min(420px,100%)}
+input[type=text],input[type=date],textarea{font:inherit;font-size:16px;border:1.5px solid var(--sub);border-radius:10px;padding:9px 12px;background:var(--bg);color:var(--ink);width:100%}
+.exam{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+.timer{position:sticky;top:calc(env(safe-area-inset-top,0px) + 62px);z-index:4;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 14px;margin-bottom:14px}
+.timer b{font:900 28px/1 "Zen Kaku Gothic New";font-variant-numeric:tabular-nums}
+.timer.over b{color:var(--shu)}
+.qbox{min-height:280px}
+.qtext{font-size:18px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0 16px}
+.tag{display:inline-block;font-size:13px;color:var(--sub);border:1px solid var(--line);border-radius:6px;padding:1px 8px;margin:0 6px 4px 0}
+.sheet{display:grid;gap:6px;max-height:70vh;overflow:auto}
+.mk{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:4px 8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:6px 8px;background:var(--bg)}
+.mk.on{border:2px solid var(--shu);background:var(--shu2)}
+.mk button{grid-column:2;justify-self:start;min-height:36px;padding:5px 12px;font-size:14px}
+.mk .no{grid-row:span 2;font:900 18px "Zen Kaku Gothic New";color:var(--shu);text-align:center}
+.mk .s{font-size:13px;line-height:1.3}.mk .s small{color:var(--sub)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:5px;margin-right:4px;background:var(--line)}
+.dot.a{background:var(--ok)}.dot.k{background:var(--mid)}
+.res{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
+.res .ans{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:15px;margin:8px 0}
+.res .ans dt{color:var(--sub)}.res .ans dd{margin:0;overflow-wrap:anywhere}
+.okng{display:flex;gap:6px;flex-wrap:wrap}
+.okng button[aria-pressed=true].o{background:var(--ok);border-color:var(--ok);color:#fff}
+.okng button[aria-pressed=true].x{background:var(--bad);border-color:var(--bad);color:#fff}
+.tl{display:grid;gap:3px;margin:10px 0}
+.tl .r{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:6px;align-items:center;font-size:13px}
+.tl .bar{position:relative;height:14px;background:var(--paper);border-radius:4px}
+.tl .bar span{position:absolute;top:0;bottom:0;background:var(--shu);border-radius:3px;min-width:2px}
+.tl .bar span.chg{background:var(--ink);width:2px!important}
+.tip{border-left:4px solid var(--shu);background:var(--paper);border-radius:0 10px 10px 0;padding:10px 14px}
+.tip p{margin:4px 0}.tip small{color:var(--sub)}
+.muted{color:var(--sub);font-size:14px}
+.big{font:900 clamp(40px,7vw,64px)/1 "Zen Kaku Gothic New";color:var(--shu)}
+dialog{border:2px solid var(--shu);border-radius:14px;background:var(--bg);color:var(--ink);max-width:min(640px,92vw);width:100%;padding:18px}
+dialog::backdrop{background:rgb(0 0 0/.4)}
+.chat{display:grid;gap:8px;max-height:50vh;overflow:auto;margin:10px 0}
+.chat div{padding:8px 12px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.chat .u{background:var(--shu2);justify-self:end}.chat .c{background:var(--paper);border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+.scroll{overflow-x:auto}
+@media(max-width:860px){.top,.exam{grid-template-columns:minmax(0,1fr)}.unit{grid-template-columns:minmax(0,1fr);gap:4px}.sheet{max-height:none}}
+@media(max-width:600px){nav{flex-wrap:nowrap;overflow-x:auto;margin-left:0;width:100%}nav button{flex:none}.hd{gap:6px}nav button{padding:6px 8px;font-size:14px}.qtext{font-size:17px}}
+@media(prefers-reduced-motion:no-preference){.cell{transition:transform .15s}.cell:hover{transform:scale(1.12)}}
+</style>
+
+<header><div class="wrap hd"><h1>共テ数学 <span>攻略ノート</span></h1>
+<nav id="nav"><button data-v="home">ホーム</button><button data-v="setup">診断</button><button data-v="tips">時短スキル</button><button data-v="log">記録</button><button data-v="set">設定</button></nav></div></header>
+
+<main class="wrap">
+<p id="loading" class="muted">問題データを読み込んでいます…</p>
+
+<section id="v-home" hidden>
+ <div class="top">
+  <div class="count"><div>本番まで</div><div><b id="days">—</b> 日</div><div id="examdate" class="muted" style="color:#fff;opacity:.85"></div></div>
+  <div class="panel"><div class="row" style="justify-content:space-between"><h3>今日やること</h3>
+   <div class="row"><button class="g" id="ai-open">AI面談</button><button class="g" id="weak-text">弱点を Claude に送る文章</button></div></div>
+   <div class="todo" style="margin-top:10px"><ul id="todo"></ul></div></div>
+ </div>
+ <div class="row" style="justify-content:space-between"><h2>スキルマップ</h2><div class="seg" id="subj-home"></div></div>
+ <div class="legend" id="legend"></div>
+ <div class="map" id="map"></div>
+</section>
+
+<section id="v-setup" hidden>
+ <h2>単元別の診断テスト</h2>
+ <div class="stack panel">
+  <div class="row"><b>科目</b><div class="seg" id="subj-setup"></div></div>
+  <div><b>単元</b> <button class="g" id="all-units" style="margin-left:8px">全部選ぶ</button><div class="chips" id="units" style="margin-top:8px"></div></div>
+  <div><b>時間 <span id="min-l">40</span> 分</b><br><input type="range" id="min" min="30" max="70" step="5" value="40"></div>
+  <div class="row"><button class="b" id="start">診断を始める</button><span class="muted" id="setup-note"></span></div>
+ </div>
+ <p class="muted">重要度の高いスキルから1問ずつ選びます。答え合わせのとき、自動採点できない問題は自分で○×をつけます。解説は、苦手の原因を絞る追加診断が終わってから開きます。</p>
+</section>
+
+<section id="v-exam" hidden>
+ <div class="timer" id="timer"><span id="exam-title"></span><b id="clock">00:00</b><button class="b" id="finish" style="background:var(--bg);color:var(--shu)">終了して答え合わせ</button></div>
+ <div class="exam">
+  <div class="panel qbox" id="qbox"></div>
+  <div><h3 style="margin-bottom:8px">マークシート</h3><div class="sheet" id="sheet"></div></div>
+ </div>
+</section>
+
+<section id="v-grade" hidden></section>
+<section id="v-tips" hidden><h2>時短スキル</h2><p class="muted">過去問・黒本の分析から集めた時間短縮のコツ。使える条件と、使い方を誤ったときの危険も一緒に覚えます。</p><div class="chips" id="tip-tags" style="margin:12px 0"></div><div class="stack" id="tip-list"></div></section>
+<section id="v-log" hidden><h2>記録</h2><div id="log"></div></section>
+<section id="v-set" hidden>
+ <h2>設定</h2>
+ <div class="stack panel">
+  <label>本番の日付<br><input type="date" id="exam-date" style="max-width:240px"></label>
+  <div class="row"><button class="g" id="export">記録を書き出す(JSON)</button><label class="g" style="border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer">記録を読み込む<input type="file" id="import" accept=".json" hidden></label></div>
+  <div class="row"><button class="g" id="unhide">除外した問題を元に戻す</button><span class="muted" id="set-note"></span></div>
+  <p class="muted" id="store-note"></p>
+ </div>
+</section>
+</main>
+
+<dialog id="dlg"><div id="dlg-body"></div><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="g" id="dlg-close">閉じる</button></div></dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let BANK=[],META=null;
+const ST=['未測定','定着確認済み','克服確認済み','対策中','苦手の可能性あり','苦手の可能性が高い','複数の診断で苦手を確認','正答あり(要確認)'];
+const CAUSES=['計算ミス','公式・知識があいまい','方針が立たなかった','問題文・誘導の読み違い','条件・範囲の見落とし','時間が足りなかった','勘で答えた'];
+let S={v:1,settings:{date:'2027-01-16',subj:'IA'},sk:{},hidden:{},sessions:[]};
+let SESS={};// id -> full session(イベント記録つき)
+let cur=null,tick=null,view='home';
+
+/* ---------- 保存(db があれば db、なければこのブラウザ) ---------- */
+let db=null,uid=null,saving=false,dirty=false;
+const LKEY='kyotsu-math-v1';
+function saveLocal(){try{localStorage.setItem(LKEY,JSON.stringify({S,SESS}))}catch(e){}}
+async function flush(){
+ if(!db||!uid){saveLocal();return}
+ if(saving){dirty=true;return}
+ saving=true;dirty=false;
+ try{await db.doc(`data/users/${uid}/main`).set({kind:'main',t:Date.now(),json:JSON.stringify(S)})}catch(e){$('#store-note').textContent='保存に失敗しました: '+(e.code||e.message)}
+ saving=false;saveLocal();if(dirty)flush();
+}
+async function saveSession(s){
+ SESS[s.id]=s;saveLocal();
+ if(db&&uid){try{await db.doc(`data/users/${uid}/s_${s.id}`).set({kind:'session',t:s.t,json:JSON.stringify(s)})}catch(e){}}
+}
+async function initStore(){
+ try{const l=JSON.parse(localStorage.getItem(LKEY)||'null');if(l){S=Object.assign(S,l.S);SESS=l.SESS||{}}}catch(e){}
+ const c=window.claude;if(!c?.use){$('#store-note').textContent='記録はこのブラウザだけに保存しています。';return}
+ const [d,u]=await Promise.all([c.use('db'),c.use('user')]);
+ if(!d||!u){$('#store-note').textContent='記録はこのブラウザだけに保存しています。';return}
+ const id=await u.id().catch(()=>null);if(!id)return;
+ db=d;uid=id;
+ const to=setTimeout(()=>{$('#store-note').textContent='保存先の読み込みに時間がかかっています。'},10000);
+ try{
+  const m=await db.doc(`data/users/${uid}/main`).get();clearTimeout(to);
+  if(m.exists){const r=JSON.parse(m.data().json);if((r.sessions||[]).length>=(S.sessions||[]).length)S=Object.assign(S,r)}
+  $('#store-note').textContent='記録は claude.ai のアプリ用データベースに保存しています(あなた専用)。';
+  flush();render();
+ }catch(e){clearTimeout(to);$('#store-note').textContent='データベースを読めませんでした。このブラウザに保存します。'}
+}
+async function loadSession(id){
+ if(SESS[id])return SESS[id];
+ if(db&&uid){try{const d=await db.doc(`data/users/${uid}/s_${id}`).get();if(d.exists)return SESS[id]=JSON.parse(d.data().json)}catch(e){}}
+ return null;
+}
+
+/* ---------- 自動で数値を変えて作る問題(トークン0) ---------- */
+let seed=Date.now()%2147483647||7;
+const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const ri=(a,b)=>a+Math.floor(rnd()*(b-a+1));
+const pick=a=>a[Math.floor(rnd()*a.length)];
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const fr=(n,d)=>{if(d<0){n=-n;d=-d}const g=gcd(n,d)||1;n/=g;d/=g;return d===1?String(n):`${n}/${d}`};
+const sg=n=>n<0?`−${-n}`:`+${n}`;
+const poly=(cs,v='x')=>{let s='';cs.forEach(([c,p],i)=>{if(!c)return;const a=Math.abs(c),sgn=c<0?'−':(s?'+':'');const co=(a===1&&p>0)?'':a;s+=sgn+co+(p===0?'':p===1?v:v+(p===2?'²':'³'))});return s||'0'};
+const C=(n,r)=>{let x=1;for(let i=0;i<r;i++)x=x*(n-i)/(i+1);return Math.round(x)};
+const GENS=[
+ {sk:'IA.quadratic.S01',f(){const a=pick([1,2,-1,-2,3]),p=ri(-5,5),q=ri(-9,9);return{q:`y=${poly([[a,2],[-2*a*p,1],[a*p*p+q,0]])} の頂点の座標を求めよ。`,a:`${p},${q}`,fmt:'x座標,y座標'}}},
+ {sk:'IA.quadratic.S05',f(){const p=ri(-3,6),m=ri(-2,2),n=m+ri(2,5),c=ri(-6,6);const f=x=>x*x-2*p*x+c;const mn=p<m?f(m):p>n?f(n):f(p);return{q:`f(x)=${poly([[1,2],[-2*p,1],[c,0]])} の ${m}≦x≦${n} における最小値を求めよ。`,a:String(mn)}}},
+ {sk:'IA.probability.S12',f(){const k=ri(3,11);let c=0;for(let i=1;i<=6;i++)for(let j=1;j<=6;j++)if(i+j===k)c++;return{q:`2個のさいころを同時に投げるとき、出た目の和が ${k} になる確率を求めよ。`,a:fr(c,36),fmt:'分数は a/b'}}},
+ {sk:'IA.probability.S01',f(){const n=ri(2,4);return{q:`1個のさいころを ${n} 回投げるとき、少なくとも1回 6 の目が出る確率を求めよ。`,a:fr(6**n-5**n,6**n),fmt:'分数は a/b'}}},
+ {sk:'IA.probability.S02',f(){const n=ri(3,5),r=ri(1,n-1);return{q:`1個のさいころを ${n} 回投げるとき、3 の倍数の目がちょうど ${r} 回出る確率を求めよ。`,a:fr(C(n,r)*2**(n-r),3**n),fmt:'分数は a/b'}}},
+ {sk:'IA.probability.S03',f(){const r=ri(3,6),w=ri(2,5),N=r+w;return{q:`赤玉 ${r} 個、白玉 ${w} 個が入った袋から、玉を1個ずつ2回、戻さずに取り出す。2回目が赤玉であったとき、1回目も赤玉である条件付き確率を求めよ。`,a:fr(r-1,N-1),fmt:'分数は a/b'}}},
+ {sk:'IA.counting.S02',f(){const n=ri(5,7),k=ri(2,3);return{q:`男子 ${n} 人、女子 ${k+1} 人の中から3人を選ぶ。少なくとも1人女子が含まれる選び方は何通りか。`,a:String(C(n+k+1,3)-C(n,3))}}},
+ {sk:'IA.geometry_metric.S01',f(){const t=pick([[60,3,8,7],[60,5,8,7],[60,5,21,19],[60,7,15,13],[120,3,5,7],[120,7,8,13],[120,5,16,19]]);return{q:`△ABC で AB=${t[1]}、AC=${t[2]}、∠A=${t[0]}° のとき、BC の長さを求めよ。`,a:String(t[3])}}},
+ {sk:'IA.geometry_metric.S03',f(){const c=pick([[3,5,4],[4,5,3],[5,13,12],[12,13,5]]),b=ri(2,9),cc=ri(2,9);return{q:`△ABC で AB=${cc}、AC=${b}、cos∠BAC=${c[0]}/${c[1]} のとき、△ABC の面積を求めよ。`,a:fr(b*cc*c[2],2*c[1]),fmt:'分数は a/b'}}},
+ {sk:'IA.data.S01',f(){const n=ri(7,11);const d=[];for(let i=0;i<n;i++)d.push(ri(10,60));const s=[...d].sort((a,b)=>a-b);const med=a=>a.length%2?a[(a.length-1)/2]:(a[a.length/2-1]+a[a.length/2])/2;const lo=s.slice(0,Math.floor(n/2));return{q:`次の ${n} 個のデータの第1四分位数を求めよ。\n${d.join(', ')}`,a:String(med(lo))}}},
+ {sk:'IA.data.S14',f(){let d;do{d=[ri(1,9),ri(1,9),ri(1,9),ri(1,9),ri(1,9)]}while(d.reduce((a,b)=>a+b)%5);const m=d.reduce((a,b)=>a+b)/5,v=d.reduce((a,b)=>a+(b-m)**2,0)/5;return{q:`5個のデータ ${d.join(', ')} の分散を求めよ。`,a:fr(Math.round(v*5),5),fmt:'分数は a/b'}}},
+ {sk:'IIBC.exp_log.S01',f(){const t=pick([[4,2],[8,2],[9,3],[27,3],[16,2],[25,5]]);const m=ri(1,6);const base=t[0],k=Math.round(Math.log(base)/Math.log(t[1]));return{q:`log${sub(base)} ${t[1]**m} の値を求めよ。`,a:fr(m,k),fmt:'分数は a/b'}}},
+ {sk:'IIBC.exp_log.S06',f(){const n=ri(20,70);return{q:`log₁₀2=0.3010 とする。2^${n} は何桁の整数か。`,a:String(Math.floor(n*0.3010)+1)}}},
+ {sk:'IIBC.sequence.S02',f(){const a=ri(-5,9),d=ri(2,7),n=ri(10,30);return{q:`初項 ${a}、公差 ${d} の等差数列の初項から第 ${n} 項までの和を求めよ。`,a:String(n*(2*a+(n-1)*d)/2)}}},
+ {sk:'IIBC.sequence.S05',f(){const n=ri(8,20);return{q:`Σ[k=1→${n}] k(k+1) の値を求めよ。`,a:String(n*(n+1)*(n+2)/3)}}},
+ {sk:'IIBC.sequence.S11',f(){const p=pick([2,3]),q=ri(1,5),a1=ri(1,4);let a=a1;for(let i=1;i<8;i++)a=p*a+q;return{q:`a₁=${a1}、aₙ₊₁=${p}aₙ+${q} で定まる数列の第8項 a₈ を求めよ。`,a:String(a)}}},
+ {sk:'IIBC.vector.S08',f(){const s=ri(1,4),t=ri(1,4),u=ri(-3,3),p=ri(1,3),q=pick([-2,-1,1,2]);return{q:`|a⃗|=${s}、|b⃗|=${t}、a⃗・b⃗=${u} のとき、|${p===1?'':p}a⃗${q<0?'−':'+'}${Math.abs(q)===1?'':Math.abs(q)}b⃗|² の値を求めよ。`,a:String(p*p*s*s+2*p*q*u+q*q*t*t)}}},
+ {sk:'IIBC.vector.S07',f(){const a=[ri(-4,4),ri(-4,4)],b=[ri(-4,4),ri(-4,4)];return{q:`a⃗=(${a}), b⃗=(${b}) のとき、内積 a⃗・b⃗ を求めよ。`,a:String(a[0]*b[0]+a[1]*b[1])}}},
+ {sk:'IIBC.differential.S02',f(){let al,be;do{al=ri(-3,2);be=al+ri(1,4)}while((al+be)%2);const c=ri(-5,5);const f=x=>x**3-1.5*(al+be)*x*x+3*al*be*x+c;return{q:`f(x)=${poly([[1,3],[-1.5*(al+be),2],[3*al*be,1],[c,0]])} の極大値を求めよ。`,a:String(f(al))}}},
+ {sk:'IIBC.differential.S12',f(){const p=ri(-4,4),q=ri(-5,5),t=ri(-3,3);const m=2*t+p,n=(t*t+p*t+q)-m*t;return{q:`曲線 y=${poly([[1,2],[p,1],[q,0]])} 上の点 (${t}, ${t*t+p*t+q}) における接線を y=mx+n と表すとき、m, n を求めよ。`,a:`${m},${n}`,fmt:'m,n'}}},
+ {sk:'IIBC.integral.S01',f(){const al=ri(-4,1),be=al+ri(1,5);return{q:`放物線 y=${poly([[1,2],[-(al+be),1],[al*be,0]])} と x 軸で囲まれた部分の面積を求めよ。`,a:fr((be-al)**3,6),fmt:'分数は a/b'}}},
+ {sk:'IIBC.trig.S01',f(){const t=pick([[3,4,5],[4,3,5],[5,12,13],[12,5,13],[8,15,17]]);return{q:`y=${t[0]}sinθ+${t[1]}cosθ(θ は実数)の最大値を求めよ。`,a:String(t[2])}}},
+ {sk:'IIBC.trig.S16',f(){const t=pick([['sin(5π/6)','1/2'],['cos(2π/3)','-1/2'],['tan(3π/4)','-1'],['sin(7π/6)','-1/2'],['cos(5π/3)','1/2'],['tan(4π/3)','√3'],['sin(3π/2)','-1']]);return{q:`${t[0]} の値を求めよ。`,a:t[1],fmt:'√ は √、分数は a/b'}}},
+ {sk:'IIBC.statistics.S06',f(){const t=pick([[100,1,2],[400,1,2],[144,1,2],[225,1,5],[400,1,5],[900,1,10]]);const n=t[0],p=t[1]/t[2];return{q:`確率変数 X が二項分布 B(${n}, ${t[1]}/${t[2]}) に従うとき、X の平均と標準偏差を求めよ。`,a:`${n*p},${Math.round(Math.sqrt(n*p*(1-p)))}`,fmt:'平均,標準偏差'}}},
+ {sk:'IIBC.statistics.S10',f(){const m=ri(5,12)*10,s=pick([5,10,15]),k=pick([1,2]);const v={1:'0.1587',2:'0.0228'}[k];return{q:`X が正規分布 N(${m}, ${s}²) に従うとき、P(X≧${m+k*s}) を求めよ。ただし P(0≦Z≦1)=0.3413、P(0≦Z≦2)=0.4772 とする。`,a:v}}},
+];
+function sub(n){return String(n).replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[d])}
+const GBY={};GENS.forEach((g,i)=>{(GBY[g.sk]=GBY[g.sk]||[]).push(i)});
+function makeGen(i){const g=GENS[i];const r=g.f();return{id:'g'+i+'_'+Math.floor(rnd()*1e6),gen:true,u:g.sk.split('.').slice(0,2).join('.'),sk:[g.sk],q:r.q,a:r.a,fmt:r.fmt||'',sec:150}}
+const norm=s=>String(s??'').normalize('NFKC').replace(/[\s()()]/g,'').replace(/[−ー–—]/g,'-').replace(/、/g,',').replace(/^\+/,'');
+const same=(x,y)=>{x=norm(x);y=norm(y);if(x===y)return true;const xs=x.split(','),ys=y.split(',');return xs.length===ys.length&&xs.every((v,i)=>{const p=t=>{if(/^-?\d+\/\d+$/.test(t)){const[a,b]=t.split('/');return a/b}return Number(t)};const a=p(v),b=p(ys[i]);return isFinite(a)&&isFinite(b)&&Math.abs(a-b)<1e-9})};
+
+/* ---------- スキルの状態(ルールで判定。AIは使わない) ---------- */
+function state(id){
+ const h=S.sk[id]?.h||[];if(!h.length)return 0;
+ const last=h[h.length-1],prev=h[h.length-2];
+ const missSess=new Set(h.filter(r=>!r.ok).map(r=>r.sid)).size;
+ const l3=h.slice(-3),okSess=new Set(l3.filter(r=>r.ok).map(r=>r.sid)).size;
+ if(l3.length===3&&l3.every(r=>r.ok)&&okSess>=2)return h.some(r=>!r.ok)?2:1;
+ if(!last.ok){if(missSess>=2)return 6;if(prev&&!prev.ok)return 5;return 4}
+ if(h.some(r=>!r.ok))return 3;
+ return 7;
+}
+const isWeak=st=>st>=4&&st<=6;
+
+/* ---------- 画面 ---------- */
+function go(v){view=v;document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='v-'+v);document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v||(v==='exam'||v==='grade')&&b.dataset.v==='setup'));render()}
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(cur&&!cur.done){if(!cur.warned){cur.warned=1;$('#exam-title').textContent='受験中です。もう一度押すと中断して移動します';return}stopExam(false)}go(b.dataset.v)};
+function seg(el,cb){el.innerHTML=['IA','IIBC'].map(s=>`<button aria-pressed="${S.settings.subj===s}" data-s="${s}">数学${s==='IA'?'IA':'IIBC'}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;S.settings.subj=b.dataset.s;flush();cb()}}
+const unitsOf=subj=>Object.keys(META.units).filter(u=>u.startsWith(subj+'.'));
+const uname=u=>META.units[u]?.name||u;
+const sname=id=>META.skills[id]?.n||id;
+
+function render(){if(!META)return;({home:rHome,setup:rSetup,tips:rTips,log:rLog,set:rSet}[view]||(()=>{}))()}
+
+function rHome(){
+ const d=new Date(S.settings.date+'T00:00:00'),n=Math.ceil((d-new Date().setHours(0,0,0,0))/864e5);
+ $('#days').textContent=isFinite(n)?Math.max(n,0):'—';$('#examdate').textContent=`${S.settings.date.replace(/-/g,'/')}(設定で変更)`;
+ seg($('#subj-home'),rHome);
+ $('#legend').innerHTML=[0,7,1,2,3,4,5,6].map(i=>`<span><i class="st${i}"></i>${ST[i]}</span>`).join('')+'<span>大きい欄=重要度A・B、小さい欄=C</span>';
+ $('#map').innerHTML=unitsOf(S.settings.subj).map(u=>{const ids=META.units[u].skills;const w=ids.filter(i=>isWeak(state(i))).length,m=ids.filter(i=>state(i)).length;
+  return`<div class="unit"><div class="nm">${esc(uname(u))}<small>測定 ${m}/${ids.length}・苦手 ${w}</small></div><div class="cells">${ids.map(i=>`<button class="cell st${state(i)} ${META.skills[i].imp==='C'?'C':''}" data-sk="${esc(i)}" title="${esc(sname(i))}" aria-label="${esc(sname(i))}:${ST[state(i)]}"></button>`).join('')}</div></div>`}).join('');
+ $('#map').onclick=e=>{const b=e.target.closest('.cell');if(b)skillDlg(b.dataset.sk)};
+ const all=unitsOf(S.settings.subj).flatMap(u=>META.units[u].skills);
+ const weak=all.filter(i=>isWeak(state(i))).sort((a,b)=>state(b)-state(a));
+ const unmeasA=all.filter(i=>!state(i)&&META.skills[i].imp==='A');
+ const now=Date.now(),review=all.filter(i=>{const st=state(i);const h=S.sk[i]?.h;return(st===3||st===7)&&h&&now-h[h.length-1].t>3*864e5});
+ const items=[];
+ if(weak.length)items.push([`苦手スキル ${weak.length} 個の追加診断(解説なしで原因を絞る)`,()=>startExam({skills:weak.slice(0,8),min:20,title:'追加診断'})]);
+ if(review.length)items.push([`3日以上あいた「対策中・要確認」スキルの確認 ${review.length} 個`,()=>startExam({skills:review.slice(0,8),min:20,title:'定着の確認'})]);
+ if(unmeasA.length)items.push([`まだ測っていない重要度Aのスキル ${unmeasA.length} 個`,()=>startExam({skills:unmeasA.slice(0,10),min:30,title:'未測定スキルの診断'})]);
+ if(!items.length)items.push(['全範囲の診断テストを受ける',()=>go('setup')]);
+ $('#todo').innerHTML=items.map((t,i)=>`<li><span>${esc(t[0])}</span><button class="b" data-i="${i}">始める</button></li>`).join('');
+ $('#todo').onclick=e=>{const b=e.target.closest('button');if(b)items[b.dataset.i][1]()};
+}
+
+function skillDlg(id){
+ const s=META.skills[id],h=S.sk[id]?.h||[];
+ const n=BANK.filter(b=>b.sk.includes(id)&&!S.hidden[b.id]).length+(GBY[id]?1:0);
+ $('#dlg-body').innerHTML=`<p class="muted">${esc(uname(s.u))}・重要度 ${esc(s.imp)}・新課程での出現 ${s.c} 問</p><h3>${esc(s.n)}</h3><p>${esc(s.d)}</p><p><b>状態:</b> ${ST[state(id)]}${h.length?`(記録 ${h.length} 回: ${h.slice(-8).map(r=>r.ok?'○':'×').join(' ')})`:''}</p>${h.some(r=>r.c)?`<p class="muted">これまでの原因: ${esc([...new Set(h.filter(r=>r.c).map(r=>r.c))].join('、'))}</p>`:''}<div class="row"><button class="b" id="d-test" ${n?'':'disabled'}>このスキルを診断(${n}問から)</button><button class="g" id="d-ai">AIに類題を作ってもらう</button></div><div id="d-out" style="margin-top:10px"></div>`;
+ $('#dlg').showModal();
+ $('#d-test').onclick=()=>{$('#dlg').close();startExam({skills:[id],min:15,title:'スキル診断',per:4})};
+ $('#d-ai').onclick=()=>aiProblem(id);
+}
+$('#dlg-close').onclick=()=>$('#dlg').close();
+
+/* ---------- 診断の設定と出題 ---------- */
+let selUnits=new Set();
+function rSetup(){
+ seg($('#subj-setup'),()=>{selUnits.clear();rSetup()});
+ const us=unitsOf(S.settings.subj);
+ $('#units').innerHTML=us.map(u=>`<button class="chip" aria-pressed="${selUnits.has(u)}" data-u="${u}">${esc(uname(u))}</button>`).join('');
+ $('#units').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;selUnits.has(b.dataset.u)?selUnits.delete(b.dataset.u):selUnits.add(b.dataset.u);rSetup()};
+ $('#all-units').onclick=()=>{us.forEach(u=>selUnits.add(u));rSetup()};
+ $('#min').oninput=()=>$('#min-l').textContent=$('#min').value;
+ $('#start').disabled=!selUnits.size;$('#setup-note').textContent=selUnits.size?'':'単元を1つ以上選んでください';
+ $('#start').onclick=()=>{const sk=[...selUnits].flatMap(u=>META.units[u].skills);startExam({skills:sk,min:+$('#min').value,title:'単元別診断'})};
+}
+function itemFor(id,used){
+ const bank=BANK.filter(b=>b.sk.includes(id)&&!used.has(b.id)&&!S.hidden[b.id]);
+ const done=new Set(Object.values(SESS).flatMap(s=>s.items.map(x=>x.src||x.id)));
+ const fresh=bank.filter(b=>!done.has(b.id));
+ if(GBY[id]&&(rnd()<.5||!bank.length))return makeGen(pick(GBY[id]));
+ const pool=fresh.length?fresh:bank;return pool.length?pool[Math.floor(rnd()*pool.length)]:null;
+}
+function startExam({skills,min,title,per=1}){
+ const imp={A:0,B:1,C:2};
+ const order=[...new Set(skills)].filter(i=>META.skills[i]).sort((a,b)=>(imp[META.skills[a].imp]-imp[META.skills[b].imp])||(rnd()-.5));
+ const budget=min*60,used=new Set(),items=[];let t=0;
+ for(let r=0;r<per;r++)for(const id of order){if(t>=budget)break;const it=itemFor(id,used);if(!it)continue;used.add(it.id);items.push({...it,src:it.id,target:id});t+=it.sec}
+ if(!items.length){$('#setup-note').textContent='この条件で出せる問題がありません';return}
+ cur={id:Date.now().toString(36),t:Date.now(),title,subj:S.settings.subj,min,items,ans:{},ev:[],active:null,start:performance.now(),done:false};
+ log('start',null);go('exam');openItem(0);
+ clearInterval(tick);tick=setInterval(clock,500);clock();
+}
+const el=()=>Math.round((performance.now()-cur.start)/1000);
+function log(type,i,extra){cur.ev.push({s:el(),type,i,...extra})}
+function clock(){if(!cur)return;const r=cur.min*60-el(),a=Math.abs(r);$('#clock').textContent=(r<0?'+':'')+String(Math.floor(a/60)).padStart(2,'0')+':'+String(a%60).padStart(2,'0');$('#timer').classList.toggle('over',r<0)}
+function openItem(i){
+ if(cur.active===i)return;
+ if(cur.active!=null)log('leave',cur.active,{answered:cur.ans[cur.active]!=null});
+ cur.active=i;log('open',i);rExam();
+}
+function rExam(){
+ $('#exam-title').textContent=`${cur.title}(${cur.items.length}問・${cur.min}分)`;
+ const i=cur.active,it=cur.items[i];
+ const visits=cur.ev.filter(e=>e.type==='open'&&e.i===i).length;
+ $('#qbox').innerHTML=`<div class="row" style="justify-content:space-between"><span class="big" style="font-size:36px">第${i+1}問</span><span class="muted">${visits>1?`${visits}回目の取り組み`:''}</span></div><div><span class="tag">${esc(uname(it.u))}</span><span class="tag">${esc(sname(it.target))}</span></div><div class="qtext" id="qt"></div><label class="muted" for="ans">答え${it.fmt?`(${esc(it.fmt)})`:''}</label><div class="row" style="flex-wrap:nowrap;margin-top:4px"><input type="text" id="ans" autocomplete="off"><button class="b" id="rec">記録</button></div><div class="row" style="margin-top:12px;justify-content:space-between"><button class="g" id="skip">飛ばして次へ</button><button class="g" id="bad">問題文が不完全なので除外</button></div>`;
+ $('#qt').textContent=it.q;$('#ans').value=cur.ans[i]??'';
+ const rec=()=>{const v=$('#ans').value.trim();if(!v)return;const old=cur.ans[i];if(old===v)return;cur.ans[i]=v;log(old==null?'answer':'change',i,{v});next()};
+ $('#rec').onclick=rec;$('#ans').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)rec()};
+ $('#skip').onclick=()=>{log('skip',i);next()};
+ $('#bad').onclick=()=>{S.hidden[it.src]=1;it.excluded=true;log('exclude',i);flush();next()};
+ $('#sheet').innerHTML=cur.items.map((x,j)=>{const a=cur.ans[j]!=null,v=cur.ev.some(e=>e.type==='open'&&e.i===j);return`<div class="mk ${j===i?'on':''}"><span class="no">${j+1}</span><span class="s"><span class="dot ${a?'a':v?'k':''}"></span>${x.excluded?'(除外)':a?esc(cur.ans[j]):v?'手をつけた':'未着手'}<br><small>${esc(sname(x.target))}</small></span><button class="g" data-j="${j}" ${x.excluded?'disabled':''}>この問題に取り組む</button></div>`}).join('');
+ $('#sheet').onclick=e=>{const b=e.target.closest('button');if(b)openItem(+b.dataset.j)};
+ if(matchMedia('(min-width:861px)').matches)$('#ans').focus({preventScroll:true});
+}
+function next(){const n=cur.items.length;for(let k=1;k<=n;k++){const j=(cur.active+k)%n;if(cur.ans[j]==null&&!cur.items[j].excluded)return openItem(j)}rExam()}
+$('#finish').onclick=()=>stopExam(true);
+function stopExam(grade){
+ clearInterval(tick);if(!cur)return;if(cur.active!=null)log('leave',cur.active);log('finish',null);cur.total=el();cur.done=true;
+ if(!grade){cur=null;return}
+ cur.items.forEach((it,i)=>{if(it.gen)it.ok=cur.ans[i]!=null&&same(cur.ans[i],it.a)});
+ go('grade');rGrade();
+}
+
+/* ---------- 答え合わせ ---------- */
+function timeOn(i){let s=0,o=null;cur.ev.forEach(e=>{if(e.type==='open'&&e.i===i)o=e.s;else if((e.type==='leave'||e.type==='finish')&&o!=null&&(e.i===i||e.type==='finish')){s+=e.s-o;o=null}});return s}
+function rGrade(){
+ const v=$('#v-grade');
+ v.innerHTML=`<h2>答え合わせ:${esc(cur.title)}</h2><p class="muted">自動採点できない問題は、自分の答えと正答を見比べて ○ か × を選びます。× のときは、いちばん近い原因も選んでください。解説はまだ出しません(追加診断で原因を絞ってから開きます)。</p><div class="stack" id="glist"></div><div class="row" style="margin-top:16px"><button class="b" id="commit">結果を確定する</button><span class="muted" id="gnote"></span></div>`;
+ $('#glist').innerHTML=cur.items.map((it,i)=>{if(it.excluded)return'';const t=timeOn(i);return`<div class="res" data-i="${i}"><div class="row" style="justify-content:space-between"><b>第${i+1}問 <span class="tag">${esc(sname(it.target))}</span></b><span class="muted">${Math.floor(t/60)}分${t%60}秒${cur.ev.filter(e=>e.type==='change'&&e.i===i).length?'・答えを変更あり':''}</span></div><div class="qtext" style="font-size:16px;margin:6px 0"></div><dl class="ans"><dt>あなた</dt><dd class="y"></dd><dt>正答</dt><dd class="c"></dd></dl>${it.gen?`<b style="color:var(${it.ok?'--ok':'--bad'})">${it.ok?'○ 正解(自動採点)':'× 不正解(自動採点)'}</b>`:`<div class="okng"><button class="g o" data-ok="1" aria-pressed="${it.ok===true}">○ 合っていた</button><button class="g x" data-ok="0" aria-pressed="${it.ok===false}">× 違った</button></div>`}<div class="chips cause" style="margin-top:8px" ${it.ok===false?'':'hidden'}>${CAUSES.map(c=>`<button class="chip" data-c="${esc(c)}" aria-pressed="${it.cause===c}">${esc(c)}</button>`).join('')}</div></div>`}).join('');
+ document.querySelectorAll('#glist .res').forEach(r=>{const it=cur.items[r.dataset.i];r.querySelector('.qtext').textContent=it.q;r.querySelector('.y').textContent=cur.ans[r.dataset.i]??'(無答)';r.querySelector('.c').textContent=it.a});
+ $('#glist').onclick=e=>{const b=e.target.closest('button');if(!b)return;const it=cur.items[b.closest('.res').dataset.i];if(b.dataset.ok!=null){it.ok=b.dataset.ok==='1';if(it.ok)it.cause=null}else if(b.dataset.c)it.cause=b.dataset.c;rGrade()};
+ $('#commit').onclick=commit;
+}
+function commit(){
+ const todo=cur.items.filter(it=>!it.excluded&&it.ok==null);
+ if(todo.length){$('#gnote').textContent=`あと ${todo.length} 問、○×をつけてください`;return}
+ const sid=cur.id;
+ cur.items.forEach((it,i)=>{if(it.excluded)return;const sec=timeOn(i);it.sk.forEach(id=>{const o=S.sk[id]=S.sk[id]||{h:[]};o.h.push({t:Date.now(),ok:it.ok,sec,c:it.cause||null,sid});if(o.h.length>20)o.h.splice(0,o.h.length-20)})});
+ const g=cur.items.filter(x=>!x.excluded),ok=g.filter(x=>x.ok).length;
+ const sum={id:sid,t:cur.t,title:cur.title,subj:cur.subj,n:g.length,ok,total:cur.total,min:cur.min};
+ S.sessions.unshift(sum);if(S.sessions.length>200)S.sessions.length=200;
+ const full={...sum,items:cur.items.map(({id,src,u,sk,target,q,a,gen,ok,cause,excluded})=>({id,src,u,sk,target,q,a,gen,ok,cause,excluded})),ans:cur.ans,ev:cur.ev};
+ saveSession(full);flush();
+ const weak=[...new Set(g.filter(x=>!x.ok).map(x=>x.target))];
+ cur=null;
+ $('#v-grade').innerHTML=`<h2>結果</h2><p><span class="big">${ok}</span> / ${g.length} 問 正解</p>${weak.length?`<h3 style="margin:14px 0 6px">間違えたスキル</h3><ul>${weak.map(w=>`<li>${esc(sname(w))} — ${ST[state(w)]}</li>`).join('')}</ul><div class="row"><button class="b" id="follow">解説なしの追加診断に進む(${weak.length}スキル)</button><button class="g" id="tohome">ホームへ</button></div><p class="muted">追加診断では、同じスキルを別の問題で測り、知識・方針・計算のどこで止まるかを切り分けます。</p>`:`<p>全問正解です。</p><button class="g" id="tohome">ホームへ</button>`}<h3 style="margin:18px 0 6px">取り組みの流れ</h3><div id="tl"></div>`;
+ drawTL($('#tl'),full);
+ $('#tohome').onclick=()=>go('home');
+ if(weak.length)$('#follow').onclick=()=>startExam({skills:weak,min:Math.min(40,weak.length*6),title:'追加診断',per:2});
+}
+function drawTL(box,s){
+ const T=Math.max(s.total||1,1),rows={};let o={};
+ s.ev.forEach(e=>{if(e.type==='open')o[e.i]=e.s;if((e.type==='leave'||e.type==='finish')){for(const k in o){if(e.type==='finish'||+k===e.i){(rows[k]=rows[k]||[]).push([o[k],e.s]);delete o[k]}}}if(e.type==='change')(rows[e.i]=rows[e.i]||[]).push(['chg',e.s])});
+ box.innerHTML=`<div class="tl">${s.items.map((it,i)=>`<div class="r"><span>${i+1}</span><div class="bar">${(rows[i]||[]).map(r=>r[0]==='chg'?`<span class="chg" style="left:${r[1]/T*100}%" title="答えを変更"></span>`:`<span style="left:${r[0]/T*100}%;width:${(r[1]-r[0])/T*100}%"></span>`).join('')}</div></div>`).join('')}</div><p class="muted">横軸は経過時間(全体 ${Math.floor(T/60)}分${T%60}秒)。朱色が取り組んでいた時間、黒い線は答えを変えた時点。行き来・飛ばし・見直しの様子が分かります。</p>`;
+}
+
+/* ---------- 時短スキル ---------- */
+let tipTag=null;
+function rTips(){
+ const tags=Object.keys(META.tips);tipTag=tipTag||tags[0];
+ $('#tip-tags').innerHTML=tags.map(t=>`<button class="chip" aria-pressed="${t===tipTag}" data-t="${esc(t)}">${esc(t)}(${META.tips[t].length})</button>`).join('');
+ $('#tip-tags').onclick=e=>{const b=e.target.closest('.chip');if(b){tipTag=b.dataset.t;rTips()}};
+ $('#tip-list').innerHTML=META.tips[tipTag].map((x,i)=>`<div class="tip" data-i="${i}"><p class="t"></p><p><small>使える条件:</small> <span class="w"></span></p><p><small>誤用の危険:</small> <span class="k"></span></p><small class="s"></small></div>`).join('');
+ document.querySelectorAll('#tip-list .tip').forEach(d=>{const x=META.tips[tipTag][d.dataset.i];d.querySelector('.t').textContent=x.tip;d.querySelector('.w').textContent=x.when||'—';d.querySelector('.k').textContent=x.risk||'—';d.querySelector('.s').textContent='出典: '+x.src.replace(/_/g,' ')})
+}
+
+/* ---------- 記録 ---------- */
+function rLog(){
+ const L=S.sessions;
+ if(!L.length){$('#log').innerHTML='<p class="muted">まだ記録がありません。「診断」から始めると、ここに結果と取り組みの流れが残ります。</p>';return}
+ $('#log').innerHTML=`<div class="scroll"><table><thead><tr><th>日時</th><th>内容</th><th>正解</th><th>時間</th><th></th></tr></thead><tbody>${L.map((s,i)=>`<tr><td>${new Date(s.t).toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}</td><td>${esc(s.title)}(${s.subj})</td><td>${s.ok}/${s.n}</td><td>${Math.round((s.total||0)/60)}分</td><td><button class="g" data-i="${i}">流れ</button></td></tr>`).join('')}</tbody></table></div><div id="log-d" style="margin-top:14px"></div>`;
+ $('#log').onclick=async e=>{const b=e.target.closest('button[data-i]');if(!b)return;const s=await loadSession(L[b.dataset.i].id);const d=$('#log-d');if(!s){d.textContent='詳しい記録が見つかりません';return}d.innerHTML=`<h3>${esc(s.title)}</h3><div></div>`;drawTL(d.lastChild,s)};
+}
+
+/* ---------- 設定 ---------- */
+function rSet(){
+ $('#exam-date').value=S.settings.date;$('#exam-date').onchange=e=>{if(e.target.value){S.settings.date=e.target.value;flush()}};
+ $('#unhide').onclick=()=>{const n=Object.keys(S.hidden).length;S.hidden={};flush();$('#set-note').textContent=`${n} 問を戻しました`};
+ $('#export').onclick=async()=>{const dl=await window.claude?.use?.('downloads');const data=JSON.stringify({S,SESS},null,1);if(!dl){$('#set-note').textContent='この画面では書き出しが使えません';return}try{await dl.save({filename:`kyotsu_math_${new Date().toISOString().slice(0,10)}.json`,data});$('#set-note').textContent='書き出しました'}catch(e){$('#set-note').textContent='書き出しを取りやめました'}};
+ $('#import').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const r=JSON.parse(await f.text());if(!r.S?.sk)throw 0;S=r.S;SESS=r.SESS||{};flush();Object.values(SESS).forEach(saveSession);$('#set-note').textContent='読み込みました'}catch(x){$('#set-note').textContent='このファイルは読み込めません'}};
+}
+
+/* ---------- Claude を使う機能(押したときだけ。あなたのプランの使用量を使う) ---------- */
+function weakSummary(){
+ const subj=S.settings.subj,all=unitsOf(subj).flatMap(u=>META.units[u].skills);
+ const w=all.filter(i=>isWeak(state(i))).map(i=>{const h=S.sk[i].h;const c=[...new Set(h.filter(r=>r.c).map(r=>r.c))];return`- ${uname(META.skills[i].u)}/${sname(i)}:${ST[state(i)]}(${h.map(r=>r.ok?'○':'×').join('')}${c.length?'、原因: '+c.join('・'):''})`});
+ const m=all.filter(i=>state(i)).length;
+ return`数学${subj}の学習状況(共通テスト)\n測定済みスキル ${m}/${all.length}\n苦手なスキル:\n${w.join('\n')||'- まだなし'}\n最近の診断: ${S.sessions.slice(0,5).map(s=>`${s.title} ${s.ok}/${s.n}`).join('、')||'なし'}`;
+}
+$('#weak-text').onclick=async()=>{
+ const t=`共通テスト数学の苦手対策を手伝ってください。次の状況から、原因の見立てと、今週やるべきことを3つ、日本語で平易に教えてください。\n\n${weakSummary()}`;
+ $('#dlg-body').innerHTML='<h3>Claude に送る文章</h3><textarea id="wt" rows="12"></textarea><div class="row" style="margin-top:8px"><button class="b" id="cp">コピー</button><span class="muted" id="cpn"></span></div>';
+ $('#wt').value=t;$('#dlg').showModal();
+ $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText($('#wt').value);$('#cpn').textContent='コピーしました'}catch(e){$('#wt').select();$('#cpn').textContent='選択したので、長押しかCtrl+Cでコピーしてください'}};
+};
+let chat=[];
+$('#ai-open').onclick=async()=>{
+ $('#dlg-body').innerHTML='<h3>AI面談</h3><p class="muted">今の学習記録をもとに Claude と相談します。あなたの Claude の使用量を使います(API の追加料金はかかりません)。</p><div class="chat" id="chat"></div><form id="cf" class="row" style="flex-wrap:nowrap"><input type="text" id="cin" placeholder="例: 確率がいつも時間切れになる"><button class="b">送る</button></form><p class="muted" id="cn"></p>';
+ $('#dlg').showModal();const box=$('#chat');
+ const draw=()=>{box.innerHTML='';chat.forEach(m=>{const d=document.createElement('div');d.className=m.role==='user'?'u':'c';d.textContent=m.role==='user'?m.show:m.content;box.append(d)});box.scrollTop=1e9};draw();
+ $('#cf').onsubmit=async e=>{e.preventDefault();const v=$('#cin').value.trim();if(!v)return;const sample=await window.claude?.use?.('sample');if(!sample){$('#cn').textContent='この画面では AI 面談が使えません';return}
+  const sys=`あなたは共通テスト数学の個別指導の先生です。生徒は日本語しか読めません。平易な日本語で、短く具体的に答えます。解き方を全部教える前に、どこでつまずいたかを質問で確かめます。\n\n${weakSummary()}`;
+  chat.push({role:'user',content:(chat.length?'':sys+'\n\n生徒: ')+v,show:v});const a={role:'assistant',content:'考えています…'};draw();$('#cin').value='';
+  try{const r=await sample(chat.map(({role,content})=>({role,content})),{cache:false,onText:({text})=>{a.content=text;if(!chat.includes(a))chat.push(a);draw()}});a.content=r.text;if(!chat.includes(a))chat.push(a);draw()}catch(x){chat.pop();$('#cn').textContent=x.code==='rate_limited'?'混み合っています。少し待ってから送ってください':x.code==='not_granted'?'AI の利用が許可されていません':'うまく返事がもらえませんでした'}};
+};
+async function aiProblem(id){
+ const out=$('#d-out'),sample=await window.claude?.use?.('sample');if(!sample){out.textContent='この画面では使えません';return}
+ const s=META.skills[id];const ex=BANK.filter(b=>b.sk.includes(id)).slice(0,2).map(b=>`問: ${b.q} 答: ${b.a}`).join('\n');
+ out.textContent='作っています…(あなたの Claude の使用量を使います)';
+ try{const r=await sample.json(`共通テスト数学の「${s.n}」(${s.d})だけを測る短い問題を1問、日本語で作ってください。数値を変えた初見の問題にし、答えは必ず検算してください。参考:\n${ex}\n\nJSON で {"q":"問題文","a":"答え(数値は a/b や √ で)","hint":"つまずきやすい点"} の形だけを返してください。`,{modelTier:'default'});
+  if(!r?.q)throw 0;out.innerHTML='<div class="res"><div class="qtext" style="font-size:16px"></div><details><summary>答えを見る</summary><p class="a"></p><p class="muted h"></p></details></div>';out.querySelector('.qtext').textContent=r.q;out.querySelector('.a').textContent='答え: '+r.a;out.querySelector('.h').textContent=r.hint||''}
+ catch(x){out.textContent=x?.code==='rate_limited'?'混み合っています。少し待ってください':'作れませんでした'}
+}
+
+/* ---------- 起動 ---------- */
+(async()=>{
+ try{const [b,m]=await Promise.all([fetch('bank.json').then(r=>r.json()),fetch('meta.json').then(r=>r.json())]);BANK=b;META=m}catch(e){$('#loading').textContent='問題データを読み込めませんでした。ページを開き直してください。';return}
+ $('#loading').remove();
+ try{const l=JSON.parse(localStorage.getItem(LKEY)||'null');if(l){S=Object.assign(S,l.S);SESS=l.SESS||{}}}catch(e){}
+ go('home');initStore();
+})();
+}
+</script>
