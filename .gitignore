@@ -1,0 +1,8 @@
+# 原本PDF・ページ画像・個人の学習記録はリポジトリに入れない
+*.pdf
+*.png
+*.jpg
+kuro/
+raw/
+personal/
+.env*
