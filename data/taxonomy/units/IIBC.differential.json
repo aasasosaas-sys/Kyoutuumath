@@ -1,0 +1,2137 @@
+{
+ "unit": "IIBC.differential",
+ "name": "数Ⅱ 微分",
+ "skills": [
+  {
+   "id": "IIBC.differential.S01",
+   "name": "導関数の計算・微分係数の定義",
+   "description": "多項式を項ごとに微分する。平均変化率の極限として微分係数・導関数を捉える。",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [],
+   "cross_skills": [
+    "X.calc_accuracy"
+   ],
+   "aliases": [],
+   "diagnostic_idea": "3次式 f(x) の f′(x) と f′(a) の値だけを答えさせる。"
+  },
+  {
+   "id": "IIBC.differential.S02",
+   "name": "f′ の符号変化で極大・極小を判定する",
+   "description": "f′=0 の根の左右の符号で増減表を作る。x³ の係数が正なら小さい根が極大、負なら逆。極値でない点も見分ける。",
+   "kind": "知識",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.differential.S01"
+   ],
+   "cross_skills": [
+    "X.graph_thinking"
+   ],
+   "aliases": [
+    "calc-m1",
+    "NEW:導関数が 0 でも符号が変わらない点は極値でない(グラフ選択)",
+    "NEW:3次関数の極大・極小を f' の零点と x³ の係数で判定する",
+    "NEW:3次関数の係数の符号から極大・極小の順を即決",
+    "NEW:3次関数の極大は小さい方の根(係数が正のとき)"
+   ],
+   "diagnostic_idea": "f′(x)=3(x−1)(x−3) と x³ の係数の符号だけ与え、どちらが極大かを答えさせる。"
+  },
+  {
+   "id": "IIBC.differential.S03",
+   "name": "極値の条件から係数を決める",
+   "description": "「x=a で極値」は f′(a)=0(必要条件)。極値の値の条件と合わせて係数を決め、f′ の符号変化で十分性を確かめる。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.differential.S01",
+    "IIBC.differential.S02"
+   ],
+   "cross_skills": [
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "calc-s4",
+    "calc-m6",
+    "NEW:必要条件で出た候補を g' の符号変化でふるう"
+   ],
+   "diagnostic_idea": "f(x)=x³+ax²+bx が x=1,3 で極値をとる a,b を求めさせる。"
+  },
+  {
+   "id": "IIBC.differential.S04",
+   "name": "因数分解形のまま極値・極値の差を計算する",
+   "description": "f′=3a(x−α)(x−β) のとき極値の差は |a|(β−α)³/2。展開せず因数分解形・定数置換で代入し、差の関数の最大値も整った形で出す。",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.differential.S02"
+   ],
+   "cross_skills": [
+    "X.calc_accuracy",
+    "X.reuse_previous"
+   ],
+   "aliases": [
+    "calc-s11",
+    "NEW:3次関数の極値の差を (β−α)³/2 で先に立てて展開を検算に回す",
+    "NEW:t=p+1 の代入で f(t)−3pt を (p+1)t²=t³ とまとめる",
+    "NEW:差の関数 L(t) を因数分解の形のまま保って最大値を代入する",
+    "NEW:根号の値を代入するときは a²=定数 で次数を下げる"
+   ],
+   "diagnostic_idea": "f(x)=x³−3x² の極大値と極小値の差を1行で出させる。"
+  },
+  {
+   "id": "IIBC.differential.S05",
+   "name": "3次関数のグラフの概形を選ぶ",
+   "description": "x³ の係数の符号・y切片・極値の符号・原点での傾きの3点チェックで選択肢を消去する。",
+   "kind": "読解",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.differential.S02"
+   ],
+   "cross_skills": [
+    "X.choice_elimination",
+    "X.graph_thinking"
+   ],
+   "aliases": [
+    "calc-m10",
+    "x-elimination",
+    "NEW:g' が偶関数 ⇔ g−g(0) が奇関数(原点対称)、g' の凸性 ⇔ g の最高次の係数の符号"
+   ],
+   "diagnostic_idea": "f(x)=x³/3−2x²+3x の3つのグラフ候補から、極値の符号だけで選ばせる。"
+  },
+  {
+   "id": "IIBC.differential.S06",
+   "name": "方程式の実数解の個数をグラフで数える",
+   "description": "f(x)=0 や f(x)=k の実数解の個数を、極大値・極小値の符号、定数分離した y=k との交点で判定する。y切片も確認する。",
+   "kind": "発想",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.differential.S02",
+    "IIBC.differential.S04"
+   ],
+   "cross_skills": [
+    "X.graph_thinking",
+    "X.case_split"
+   ],
+   "aliases": [
+    "NEW:3次関数の極値の符号で実数解の個数を判定",
+    "NEW:既知の根をもつ3次方程式の因数分解(前2項・後2項でくくる)",
+    "NEW:3次方程式の重解と解の和(x²の係数)から残りの解を即答する",
+    "NEW:定数分離で実数解の個数をグラフの交点として数える"
+   ],
+   "diagnostic_idea": "f(x)=x³−3x+k の異なる実数解が3個になる k の範囲を答えさせる。"
+  },
+  {
+   "id": "IIBC.differential.S07",
+   "name": "f′=0 の解の位置(解の配置)を条件にする",
+   "description": "極値の位置や符号を f′=0 の解の位置関係に言い換え、判別式・端点での f′ の符号・軸の位置で条件を立てる。",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.differential.S03"
+   ],
+   "cross_skills": [
+    "X.check_conditions",
+    "X.graph_thinking"
+   ],
+   "aliases": [
+    "NEW:解の配置(端点の符号)"
+   ],
+   "diagnostic_idea": "f′(x)=0 が x>1 に異なる2解をもつ条件を3つ挙げさせる。"
+  },
+  {
+   "id": "IIBC.differential.S08",
+   "name": "区間つきの最大・最小(端点と極値の比較)",
+   "description": "極値点が区間内か確認し、端点の値と比べる。区間が動くときは極値点が区間に入る位置で場合分けする。範囲外の極値を採用しない。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.differential.S02"
+   ],
+   "cross_skills": [
+    "X.case_split",
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "calc-m4",
+    "NEW:容積の最大は因数分解形に代入し定義域外の極値を捨てる",
+    "NEW:区間つきの最小値は端点が極大点なら極小値だけを見る"
+   ],
+   "diagnostic_idea": "区間 t≦x≦t+1 の最大値が端点でとれるための t の範囲を答えさせる。"
+  },
+  {
+   "id": "IIBC.differential.S09",
+   "name": "不等式をすべての x で成り立たせる(差の関数の最小)",
+   "description": "f(x)≧g(x) を F=f−g の最小値≧0 に直す。区間の端で最小になる場合は極小値だけを見る。",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.differential.S08"
+   ],
+   "cross_skills": [
+    "X.back_solve",
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "NEW:区間で常に f≧0 は区間内の最小値≧0 に言い換える",
+    "NEW:不等式 f(x)≧g(x) を差の関数 F=f−g の最小値≧0 に直す"
+   ],
+   "diagnostic_idea": "x≧0 で x³−3x+2≧0 が成り立つことを最小値で示させる。"
+  },
+  {
+   "id": "IIBC.differential.S10",
+   "name": "x²(k−x) 型の最大(2k/3)",
+   "description": "容積・体積が x²(k−x) 型に帰着する最大問題。最大点 x=2k/3、値 4k³/27。定義域外の候補は捨てる。",
+   "kind": "知識",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.differential.S02"
+   ],
+   "cross_skills": [
+    "X.modeling"
+   ],
+   "aliases": [
+    "calc-s5"
+   ],
+   "diagnostic_idea": "0<x<12 で V=πx²(12−x) の最大点だけを答えさせる。"
+  },
+  {
+   "id": "IIBC.differential.S11",
+   "name": "文章題を1文字の関数に立式する",
+   "description": "容積・面積・周の長さなどを断面図・展開図から1文字 x で表し、定義域(正の条件)も立てる。折り返しは合同を使う。",
+   "kind": "読解",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.differential.S01"
+   ],
+   "cross_skills": [
+    "X.modeling",
+    "X.graph_thinking"
+   ],
+   "aliases": [
+    "IA-QF-S9",
+    "explog-s1",
+    "NEW:周の長さが与えられた二等辺三角形の辺・高さ・面積を文字で表す",
+    "NEW:折り返し図形の共通部分は全体からはみ出しを引く",
+    "NEW:√ を含む量は 2 乗して多項式の増減に帰着させる",
+    "NEW:2つの関数の因数分解形を比べて定数倍の関係を見抜く",
+    "NEW:展開図から寸法を1文字で表して容積の関数を作る"
+   ],
+   "diagnostic_idea": "展開図の寸法を x で表し、箱の容積 V(x) と x の範囲だけを答えさせる。"
+  },
+  {
+   "id": "IIBC.differential.S12",
+   "name": "接点が分かっている接線を作る",
+   "description": "y=f′(a)(x−a)+f(a) で接線を一発で出す。y切片での接線は定数項と1次の係数を読むだけ。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.differential.S01"
+   ],
+   "cross_skills": [
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "calc-s2",
+    "NEW:接点の x 座標が与えられたら y=f'(a)(x−a)+f(a) で一発"
+   ],
+   "diagnostic_idea": "f(x)=x³−3x²+2x+1 の x=0 での接線を式だけで答えさせる。"
+  },
+  {
+   "id": "IIBC.differential.S13",
+   "name": "接線と曲線の差・もう一つの交点",
+   "description": "曲線−接線は (x−接点)² を因数にもつ。x³ の係数が1なら3解の和=−(x² の係数)で残りの解を即答する。",
+   "kind": "発想",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.differential.S12"
+   ],
+   "cross_skills": [
+    "X.reuse_previous",
+    "X.calc_speed"
+   ],
+   "aliases": [
+    "calc-s3",
+    "NEW:接線と曲線の差が (x−接点)² を因数にもつことを使う",
+    "NEW:2曲線の共有点を連立して1文字消去する",
+    "NEW:係数和0の3次式は (p−1) で因数分解"
+   ],
+   "diagnostic_idea": "y=x³−3x²+2 の x=2 での接線が再び交わる点を3解の和で出させる。"
+  },
+  {
+   "id": "IIBC.differential.S14",
+   "name": "差の関数の増減で最大を求める(線分の長さ・距離)",
+   "description": "曲線と接線(直線)の差 L(t) を作り、L′ の符号と因数分解形から最大点・最大値を出す。接点では差の微分が0。",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.differential.S13"
+   ],
+   "cross_skills": [
+    "X.reuse_previous",
+    "X.graph_thinking"
+   ],
+   "aliases": [
+    "NEW:L'(t) を f'(t)−(接線の傾き) の符号反転で作る"
+   ],
+   "diagnostic_idea": "f(x)−(接線) を因数分解形で書き、0<x<3 の最大点を出させる。"
+  },
+  {
+   "id": "IIBC.differential.S15",
+   "name": "接線の y 切片・定点を通る直線",
+   "description": "接線の y 切片は f(t)−t f′(t)。切片が定数なら接線は定点を通る。",
+   "kind": "知識",
+   "importance": "C",
+   "depends_on": [
+    "IIBC.differential.S12"
+   ],
+   "cross_skills": [
+    "X.back_solve"
+   ],
+   "aliases": [
+    "NEW:接線のy切片は f(t)−t f'(t)",
+    "NEW:接線のy切片が定数になる=定点を通ることに気づく",
+    "NEW:切片を f(t)−t·f'(t) で一発で出す"
+   ],
+   "diagnostic_idea": "y=x³ の x=t での接線の y 切片を t で表させる。"
+  },
+  {
+   "id": "IIBC.differential.S16",
+   "name": "曲線外の点から引ける接線の本数",
+   "description": "接点を t とおいた接線に点を代入して t の方程式にし、k=φ(t) と定数分離して実数解の個数を数える。判別式や図で判断する。「3次なら3本」と決めつけない。",
+   "kind": "発想",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.differential.S12",
+    "IIBC.differential.S06"
+   ],
+   "cross_skills": [
+    "X.graph_thinking",
+    "X.case_split"
+   ],
+   "aliases": [
+    "calc-s9",
+    "calc-m9",
+    "NEW:曲線外の点から引ける接線の本数を判別式の符号や図で判断する",
+    "NEW:接点を t とおいた接線の式に通る点を代入"
+   ],
+   "diagnostic_idea": "点 (2,k) から y=x³−3x に3本の接線が引ける k の範囲を答えさせる。"
+  },
+  {
+   "id": "IIBC.differential.S17",
+   "name": "2曲線が接する・共通接線の条件",
+   "description": "接点で値と微分係数が一致。共通接線は接点を別文字 s,t で置く、または一方の接線をつくり他方と判別式=0。2次式どうしなら差を a(x−t)² とおく。",
+   "kind": "発想",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.differential.S12"
+   ],
+   "cross_skills": [
+    "X.reuse_previous",
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "calc-s14",
+    "NEW:2曲線の共通接線(接点を s, t と別文字で置く)",
+    "NEW:共通接線は一方の接線を作り他方と判別式=0",
+    "NEW:「傾き m の接点がただ一つ」⇔ g'(x)=m が重解"
+   ],
+   "diagnostic_idea": "y=2x² と y=−2x²+4px+q が x=1 で接する p,q を求めさせる。"
+  },
+  {
+   "id": "IIBC.differential.S18",
+   "name": "平行移動・対称移動と3次関数の形",
+   "description": "平行移動で極値点も同じだけずれる。形の不変量(k=3a²−b など)を係数比較で出し、同形の曲線を判定する。",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.differential.S02"
+   ],
+   "cross_skills": [
+    "X.symmetry",
+    "X.reuse_previous"
+   ],
+   "aliases": [
+    "NEW:平行移動すると極値点も同じだけずれる",
+    "NEW:3次関数の平行移動による形の不変量(k=3a²−b)を係数比較で出す",
+    "NEW:平行移動の不変量(極値点間のずれ)で極値を移す",
+    "NEW:平行移動の不変量(k=3a²−b)で同形の3次関数を判定する",
+    "NEW:直線 y=c に関する対称移動 (a,b)→(a,2c−b)"
+   ],
+   "diagnostic_idea": "f(x−p)+q の展開から x² の係数と1次の係数を比べさせる。"
+  },
+  {
+   "id": "IIBC.differential.S19",
+   "name": "対称性・代入和で係数を決める",
+   "description": "f(a)=f(−a) や f(1)+f(−1) で奇数次を消して偶数次の係数を取り出す。零点と最高次係数から多項式を直接書く。",
+   "kind": "手順",
+   "importance": "C",
+   "depends_on": [
+    "IIBC.differential.S01"
+   ],
+   "cross_skills": [
+    "X.symmetry",
+    "X.calc_speed"
+   ],
+   "aliases": [
+    "NEW:y軸対称な2点を通る3次関数の係数決定(f(a)=f(−a))",
+    "NEW:f(1)+f(−1) で奇数次を消して偶数次の係数を取り出す"
+   ],
+   "diagnostic_idea": "f(x)=x³+px²+qx+r で f(1)+f(−1) から p と r の関係を出させる。"
+  },
+  {
+   "id": "IIBC.differential.S20",
+   "name": "絶対値を含む関数を区間ごとの式に分ける",
+   "description": "符号が変わる点で場合分けして絶対値を外し、各区間で微分・接線を考える。",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [],
+   "cross_skills": [
+    "X.case_split"
+   ],
+   "aliases": [
+    "NEW:絶対値を含む関数を区間ごとの式に分ける"
+   ],
+   "diagnostic_idea": "g(x)=|x|(x+1) を x≧0,x<0 の式で書かせる。"
+  },
+  {
+   "id": "IIBC.differential.S21",
+   "name": "接線・法線・なす角・点と直線の距離",
+   "description": "接線の傾きから法線(傾きの積 −1)、2直線のなす角、定点を通る直線を k でくくる、点と直線の距離、2円の位置関係を使う。",
+   "kind": "知識",
+   "importance": "C",
+   "depends_on": [
+    "IIBC.differential.S12"
+   ],
+   "cross_skills": [
+    "X.modeling"
+   ],
+   "aliases": [
+    "geo-s4",
+    "geo-s6",
+    "geo-s8",
+    "NEW:2直線のなす角は tanθ=|(m₂−m₁)/(1+m₁m₂)|"
+   ],
+   "diagnostic_idea": "傾き 2 の直線の法線の傾きを答えさせる。"
+  },
+  {
+   "id": "IIBC.differential.S22",
+   "name": "座標から三角形の面積・線分の長さを出す",
+   "description": "座標を図に書き込み、水平・鉛直の線分の長さと外積・底辺×高さで三角形の面積を t の式にする。",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [],
+   "cross_skills": [
+    "X.graph_thinking"
+   ],
+   "aliases": [
+    "vec-s8",
+    "NEW:座標を図に書き込み、符号に注意して水平・鉛直の線分の長さを出す"
+   ],
+   "diagnostic_idea": "3点の座標から三角形の面積を t の式で表させる。"
+  },
+  {
+   "id": "IIBC.differential.S23",
+   "name": "誘導を一般化・条件変更に使う",
+   "description": "前問の計算が何に依存したかを並べ、条件が変わったときの結論の変化を判断する。",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.differential.S04"
+   ],
+   "cross_skills": [
+    "X.reuse_previous"
+   ],
+   "aliases": [
+    "x-generalize"
+   ],
+   "diagnostic_idea": "条件が1つ変わった問題で、前問の結論を使える部分を選ばせる。"
+  },
+  {
+   "id": "IIBC.differential.S24",
+   "name": "計算の正確さ・最後の仕上げ・時間配分",
+   "description": "展開・通分・係数の誤りを防ぎ、重い計算に時間をかけすぎず最後の代入まで確実にやり切る。",
+   "kind": "速度",
+   "importance": "B",
+   "depends_on": [],
+   "cross_skills": [
+    "X.calc_accuracy",
+    "X.skip_judgment"
+   ],
+   "aliases": [
+    "calc-m5",
+    "calc-m8",
+    "x-lastmark"
+   ],
+   "diagnostic_idea": "展開と代入だけの計算を時間制限つきで解かせる。"
+  },
+  {
+   "id": "IIBC.differential.S25",
+   "name": "命題・条件の必要十分(包含・反例)の判定",
+   "description": "条件を区間にして包含で必要・十分を判定し、反例は 0・負の数・端点から探す。",
+   "kind": "読解",
+   "importance": "C",
+   "depends_on": [],
+   "cross_skills": [
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "IA-NL-S5",
+    "IA-NL-S6"
+   ],
+   "diagnostic_idea": "x の範囲どうしの包含で必要条件か十分条件かを答えさせる。"
+  },
+  {
+   "id": "IIBC.differential.S26",
+   "name": "相加相乗・有理化など他単元の道具",
+   "description": "積が一定の2項の和は相加相乗、有理化など、微分の問題中で使う他単元の計算道具。",
+   "kind": "知識",
+   "importance": "C",
+   "depends_on": [],
+   "cross_skills": [
+    "X.calc_speed"
+   ],
+   "aliases": [
+    "eq-s6",
+    "IA-NL-S2"
+   ],
+   "diagnostic_idea": "積が定数の2項の和の最小値を答えさせる。"
+  },
+  {
+   "id": "IIBC.differential.S27",
+   "name": "面積・定積分の基本が誘導に混じる",
+   "description": "微分単元の大問の後半で出る面積の1/6公式・上下判定・積分で定義された関数・面積=0の条件(積分単元の基本スキルを参照)。",
+   "kind": "知識",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.integral.S01"
+   ],
+   "cross_skills": [
+    "X.reuse_previous"
+   ],
+   "aliases": [
+    "calc-s1",
+    "calc-s6",
+    "calc-s7",
+    "calc-s8"
+   ],
+   "diagnostic_idea": "放物線と直線で囲まれる面積を1/6公式で出させる。"
+  }
+ ],
+ "patterns": [
+  {
+   "id": "IIBC.differential.P01",
+   "name": "3次関数の極値・増減(導関数を因数分解して極大・極小)",
+   "description": "3次関数の導関数を因数分解し、増減と極大・極小の値を求める基本型。",
+   "typical_flow": "導関数 → 因数分解 → 増減表 → 極大・極小(x³ の係数で左右を判断)→ 値を代入",
+   "key_skills": [
+    "IIBC.differential.S01",
+    "IIBC.differential.S02",
+    "IIBC.differential.S04"
+   ],
+   "frequency_note": "本試・追試・黒本のほぼ毎回の冒頭。新課程でも必ず1問以上",
+   "question_ids": [
+    "IIBC_2025_本試_D3_Q1",
+    "IIBC_2025_本試_D3_Q3",
+    "IIBC_2026_本試_D3_Q1",
+    "IIBC_2026_追試_D3_Q1",
+    "IIB_2017_追試_D2_Q1",
+    "IIB_2017_追試_D2_Q2",
+    "IIB_2018_追試_D2_Q6",
+    "IIB_2019_追試_D2_Q1",
+    "IIB_2020_追試_D2_Q3",
+    "IIB_2022_本試_D2_1_Q1",
+    "IIB_2023_本試_D2_1_Q1",
+    "黒本2023_IIB_第1回_D2_Q1",
+    "黒本2024_IIB_第1回_D2_1_Q1",
+    "黒本2024_IIB_第2回_D2_1_Q1",
+    "黒本2025_IIBC_第2回_D3_1_Q1",
+    "黒本2025_IIBC_第4回_D3_Q1"
+   ]
+  },
+  {
+   "id": "IIBC.differential.P02",
+   "name": "極値の条件から係数を決定",
+   "description": "「x=a で極値」「極値が m」などから f′(a)=0 と値の条件で係数を決める。",
+   "typical_flow": "f′(a)=0 → 値の条件 → 連立 → f′ の符号変化で確認",
+   "key_skills": [
+    "IIBC.differential.S03",
+    "IIBC.differential.S02",
+    "IIBC.differential.S19"
+   ],
+   "frequency_note": "2017追試・2019本試・黒本で頻出",
+   "question_ids": [
+    "IIB_2018_追試_D2_Q5",
+    "IIB_2019_本試_D2_Q1",
+    "IIB_2022_追試_D2_Q1",
+    "黒本2024_IIB_第5回_D2_Q1",
+    "黒本2024_IIB_第5回_D2_Q3",
+    "黒本2026_IIBC_第2回_D3_2_Q1",
+    "黒本2026_IIBC_第2回_D3_2_Q3"
+   ]
+  },
+  {
+   "id": "IIBC.differential.P03",
+   "name": "3次関数のグラフの選択(概形)",
+   "description": "選択肢のグラフから、係数の符号・y切片・極値の符号で正しいものを選ぶ。",
+   "typical_flow": "3点チェック(x³の符号・f(0)・極値の符号)→ 消去",
+   "key_skills": [
+    "IIBC.differential.S05",
+    "IIBC.differential.S02"
+   ],
+   "frequency_note": "新課程(2026本試・2025本試)で出題。選択肢消去型",
+   "question_ids": [
+    "IIBC_2025_本試_D3_Q4",
+    "IIBC_2025_追試_D3_Q3",
+    "IIBC_2026_本試_D3_Q2",
+    "IIBC_2026_本試_D3_Q4"
+   ]
+  },
+  {
+   "id": "IIBC.differential.P04",
+   "name": "3次方程式の実数解の個数",
+   "description": "f(x)=k や f(x)=0 の実数解の個数を、グラフ・極値の符号・定数分離で数える。",
+   "typical_flow": "定数分離 → y=k との交点 → 極大値・極小値で場合分け",
+   "key_skills": [
+    "IIBC.differential.S06",
+    "IIBC.differential.S02",
+    "IIBC.differential.S07"
+   ],
+   "frequency_note": "2017追試・2022本試・黒本2024第2回・2025第4回",
+   "question_ids": [
+    "IIB_2017_追試_D2_Q3",
+    "IIB_2017_追試_D2_Q6",
+    "IIB_2022_本試_D2_1_Q2",
+    "IIB_2022_本試_D2_1_Q3",
+    "黒本2023_IIB_第4回_D2_Q4",
+    "黒本2024_IIB_第2回_D2_1_Q2",
+    "黒本2024_IIB_第3回_D2_Q3",
+    "黒本2025_IIBC_第4回_D3_Q2"
+   ]
+  },
+  {
+   "id": "IIBC.differential.P05",
+   "name": "区間つき・区間が動く最大・最小",
+   "description": "区間が固定または動くときの最大・最小を端点と極値の比較で求める。",
+   "typical_flow": "極値点が区間内か確認 → 端点と比較 → 動く区間は場合分け",
+   "key_skills": [
+    "IIBC.differential.S08",
+    "IIBC.differential.S02"
+   ],
+   "frequency_note": "2024追試・黒本2024第1回",
+   "question_ids": [
+    "IIB_2024_追試_D2_Q1",
+    "IIB_2024_追試_D2_Q2",
+    "黒本2024_IIB_第1回_D2_1_Q2"
+   ]
+  },
+  {
+   "id": "IIBC.differential.P06",
+   "name": "文章題(容積・図形)の最大",
+   "description": "箱・円柱・折り返し図形などを1文字で立式して最大にする。x²(k−x) 型に帰着することが多い。",
+   "typical_flow": "断面図・展開図 → 1文字で立式 → 微分 → 定義域内の極値を採用",
+   "key_skills": [
+    "IIBC.differential.S11",
+    "IIBC.differential.S10",
+    "IIBC.differential.S04"
+   ],
+   "frequency_note": "2016追試・2023本試・2023追試・黒本2026第1回(実用的な題材)",
+   "question_ids": [
+    "IIB_2016_追試_D2_Q1",
+    "IIB_2016_追試_D2_Q2",
+    "IIB_2016_追試_D2_Q3",
+    "IIB_2023_本試_D2_1_Q1",
+    "IIB_2023_本試_D2_1_Q2",
+    "IIB_2023_追試_D2_1_Q1",
+    "IIB_2023_追試_D2_1_Q2",
+    "IIB_2023_追試_D2_1_Q3",
+    "黒本2026_IIBC_第1回_D3_1_Q1",
+    "黒本2026_IIBC_第1回_D3_1_Q2"
+   ]
+  },
+  {
+   "id": "IIBC.differential.P07",
+   "name": "接線の方程式と接線・曲線のもう一つの交点",
+   "description": "接点が分かっている接線を作り、曲線との差が (x−接点)² を含むことから他の交点を出す。",
+   "typical_flow": "接線の式 → 差を因数分解 → 解の和でもう一つの交点",
+   "key_skills": [
+    "IIBC.differential.S12",
+    "IIBC.differential.S13",
+    "IIBC.differential.S14"
+   ],
+   "frequency_note": "2021本試・2026追試・黒本2025第1回",
+   "question_ids": [
+    "IIBC_2026_追試_D3_Q2",
+    "IIB_2015_追試_D2_Q1",
+    "IIB_2017_追試_D2_Q4",
+    "IIB_2017_追試_D2_Q5",
+    "IIB_2018_追試_D2_Q7",
+    "IIB_2019_追試_D2_Q1",
+    "IIB_2020_追試_D2_Q1",
+    "IIB_2021_本試_D2_Q1",
+    "IIB_2021_本試_D2_Q3",
+    "IIB_2021_本試_D2_Q4",
+    "黒本2023_IIB_第3回_D2_Q3",
+    "黒本2024_IIB_第1回_D2_2_Q1",
+    "黒本2024_IIB_第4回_D2_Q1",
+    "黒本2025_IIBC_第1回_D3_1_Q1",
+    "黒本2026_IIBC_第1回_D3_2_Q1"
+   ]
+  },
+  {
+   "id": "IIBC.differential.P08",
+   "name": "曲線外の点から引ける接線(本数)",
+   "description": "接点を t とおいて通る点を代入し、t の方程式の実数解の個数で接線の本数を判断する。",
+   "typical_flow": "接点 t → 接線の式 → 点を代入 → k=φ(t) と定数分離 → グラフで本数",
+   "key_skills": [
+    "IIBC.differential.S16",
+    "IIBC.differential.S06",
+    "IIBC.differential.S12"
+   ],
+   "frequency_note": "2017本試・黒本2023第4・5回・2025第2回・2026第3回。黒本で頻出",
+   "question_ids": [
+    "IIB_2017_本試_D2_Q1",
+    "黒本2023_IIB_第4回_D2_Q1",
+    "黒本2023_IIB_第4回_D2_Q2",
+    "黒本2023_IIB_第4回_D2_Q4",
+    "黒本2023_IIB_第5回_D2_Q2",
+    "黒本2023_IIB_第5回_D2_Q3",
+    "黒本2023_IIB_第5回_D2_Q4",
+    "黒本2024_IIB_第3回_D2_Q2",
+    "黒本2024_IIB_第3回_D2_Q3",
+    "黒本2025_IIBC_第2回_D3_1_Q2",
+    "黒本2025_IIBC_第2回_D3_1_Q3",
+    "黒本2026_IIBC_第3回_D3_1_Q1"
+   ]
+  },
+  {
+   "id": "IIBC.differential.P09",
+   "name": "共通接線・2曲線が接する条件",
+   "description": "2曲線の共通接線を接点を別文字で立てる、または接する条件(値と傾きの一致)で係数を決める。",
+   "typical_flow": "接点 s,t → 傾き・切片の2条件 → 連立",
+   "key_skills": [
+    "IIBC.differential.S17",
+    "IIBC.differential.S12",
+    "IIBC.differential.S13"
+   ],
+   "frequency_note": "2018追試・2020本試・2020追試・黒本2023第2回・2024第4回・2025第4回",
+   "question_ids": [
+    "IIB_2018_追試_D2_Q1",
+    "IIB_2018_追試_D2_Q2",
+    "IIB_2018_追試_D2_Q3",
+    "IIB_2019_本試_D2_Q3",
+    "IIB_2020_本試_D2_Q1",
+    "IIB_2020_本試_D2_Q2",
+    "黒本2023_IIB_第2回_D2_Q1",
+    "黒本2023_IIB_第2回_D2_Q2",
+    "黒本2024_IIB_第4回_D2_Q2"
+   ]
+  },
+  {
+   "id": "IIBC.differential.P10",
+   "name": "平行移動・同形3次関数",
+   "description": "平行移動で一致する3次関数の判定や、不変量 k=3a²−b を使う問題。",
+   "typical_flow": "h(x)=(x−p)³−k(x−p)+q の係数比較 → 不変量 → 選択",
+   "key_skills": [
+    "IIBC.differential.S18",
+    "IIBC.differential.S02"
+   ],
+   "frequency_note": "2022追試に集中(出ると複数小問)",
+   "question_ids": [
+    "IIB_2022_追試_D2_Q1",
+    "IIB_2022_追試_D2_Q3",
+    "IIB_2022_追試_D2_Q4",
+    "IIB_2022_追試_D2_Q5",
+    "黒本2023_IIB_第5回_D2_Q1",
+    "黒本2024_IIB_第4回_D2_Q4"
+   ]
+  },
+  {
+   "id": "IIBC.differential.P11",
+   "name": "不等式が常に成り立つ条件(差の関数の最小)",
+   "description": "区間でつねに f≧g を、差 F=f−g の最小値≧0 に直して条件を求める。",
+   "typical_flow": "差 F → 増減 → 区間端で最小か確認 → 条件",
+   "key_skills": [
+    "IIBC.differential.S09",
+    "IIBC.differential.S08"
+   ],
+   "frequency_note": "黒本2023第1回・2026第4回",
+   "question_ids": [
+    "黒本2023_IIB_第1回_D2_Q2",
+    "黒本2026_IIBC_第4回_D3_1_Q1",
+    "黒本2026_IIBC_第4回_D3_1_Q2"
+   ]
+  },
+  {
+   "id": "IIBC.differential.P12",
+   "name": "微分係数の定義・接線の傾きと法線・なす角",
+   "description": "微分係数の定義、接線に垂直な直線、2直線のなす角などの基本誘導。",
+   "typical_flow": "平均変化率 → 極限 → 傾き → 直線の式",
+   "key_skills": [
+    "IIBC.differential.S01",
+    "IIBC.differential.S21",
+    "IIBC.differential.S12"
+   ],
+   "frequency_note": "2015本試・黒本2023第2回(旧課程中心)",
+   "question_ids": [
+    "IIB_2015_本試_D2_Q1",
+    "IIB_2015_本試_D2_Q2",
+    "黒本2023_IIB_第2回_D2_Q2"
+   ]
+  },
+  {
+   "id": "IIBC.differential.P13",
+   "name": "接線と曲線の差・線分の長さの最大",
+   "description": "曲線と接線の差を関数 L(t) とし、増減から最大を求める。",
+   "typical_flow": "L(t) を因数分解形で → L′ の符号 → 最大点・最大値",
+   "key_skills": [
+    "IIBC.differential.S14",
+    "IIBC.differential.S13",
+    "IIBC.differential.S04"
+   ],
+   "frequency_note": "黒本2025第1回・2021本試",
+   "question_ids": [
+    "IIB_2021_本試_D2_Q4",
+    "黒本2025_IIBC_第1回_D3_1_Q2"
+   ]
+  },
+  {
+   "id": "IIBC.differential.P14",
+   "name": "微分で面積・長さの関数の増減を調べる(積分との融合)",
+   "description": "前半で出した接線・極値を使い、後半の面積 S(a) の最小などに接続する大問。",
+   "typical_flow": "微分の結果を再利用 → 面積の式 → 微分して最大・最小",
+   "key_skills": [
+    "IIBC.differential.S27",
+    "IIBC.differential.S24",
+    "IIBC.differential.S23"
+   ],
+   "frequency_note": "2015〜2020本試・追試。積分の誘導が混在",
+   "question_ids": [
+    "IIB_2015_本試_D2_Q4",
+    "IIB_2015_追試_D2_Q7",
+    "IIB_2020_本試_D2_Q6",
+    "黒本2024_IIB_第2回_D2_2_Q3",
+    "黒本2025_IIBC_第2回_D3_2_Q2"
+   ]
+  },
+  {
+   "id": "IIBC.differential.P15",
+   "name": "導関数の零点の位置(解の配置)から条件を作る",
+   "description": "極値の位置・符号を f′=0 の解の位置関係に直す。",
+   "typical_flow": "f′=0 → 判別式・端点での f′ の符号・軸の位置",
+   "key_skills": [
+    "IIBC.differential.S07",
+    "IIBC.differential.S02"
+   ],
+   "frequency_note": "2017追試・黒本2025第3回",
+   "question_ids": [
+    "IIB_2017_追試_D2_Q6",
+    "黒本2025_IIBC_第3回_D3_1_Q1",
+    "黒本2025_IIBC_第3回_D3_1_Q2"
+   ]
+  },
+  {
+   "id": "IIBC.differential.P16",
+   "name": "条件変更・一般化への誘導",
+   "description": "前問の計算が依存する条件を並べ、変えたときの結論を判断する。",
+   "typical_flow": "前問の依存条件を列挙 → 変更の影響を判定",
+   "key_skills": [
+    "IIBC.differential.S23",
+    "IIBC.differential.S11"
+   ],
+   "frequency_note": "2023追試・黒本2023第3回(会話文含む)",
+   "question_ids": [
+    "IIB_2023_追試_D2_1_Q3"
+   ]
+  },
+  {
+   "id": "IIBC.differential.P17",
+   "name": "座標・図形(接線の切片・三角形の面積・対称点)を絡める",
+   "description": "接線の切片や定点・三角形の面積を関数の最大に結びつける。",
+   "typical_flow": "座標を図に書き込む → 長さ・面積 → 微分",
+   "key_skills": [
+    "IIBC.differential.S15",
+    "IIBC.differential.S22",
+    "IIBC.differential.S19"
+   ],
+   "frequency_note": "2017本試・黒本2023第5回・2024第5回",
+   "question_ids": [
+    "IIB_2017_本試_D2_Q2",
+    "黒本2023_IIB_第4回_D2_Q2",
+    "黒本2023_IIB_第5回_D2_Q7",
+    "黒本2023_IIB_第5回_D2_Q8",
+    "黒本2024_IIB_第5回_D2_Q2"
+   ]
+  },
+  {
+   "id": "IIBC.differential.P18",
+   "name": "絶対値を含む関数の接線・グラフ",
+   "description": "絶対値を外して区間ごとの式にし、接線の条件を考える。",
+   "typical_flow": "区間ごとに式を分ける → 各区間で微分・接線",
+   "key_skills": [
+    "IIBC.differential.S20",
+    "IIBC.differential.S12"
+   ],
+   "frequency_note": "2021追試。新課程では出題なし",
+   "question_ids": [
+    "IIB_2021_追試_D2_2_Q1"
+   ]
+  },
+  {
+   "id": "IIBC.differential.P19",
+   "name": "2曲線が接する条件で係数を決める",
+   "description": "値と微分係数の一致(差が a(x−t)²)で放物線・3次関数の係数を決める。",
+   "typical_flow": "接点で値=値・傾き=傾き → 連立 → 係数",
+   "key_skills": [
+    "IIBC.differential.S17",
+    "IIBC.differential.S12"
+   ],
+   "frequency_note": "2018本試・2020追試・黒本2024第4回・2025第4回",
+   "question_ids": [
+    "IIB_2018_本試_D2_1_Q1",
+    "IIB_2020_追試_D2_Q2",
+    "黒本2025_IIBC_第4回_D3_Q3"
+   ]
+  },
+  {
+   "id": "IIBC.differential.P20",
+   "name": "極値の差・極値を使った量(接線・円との結合)",
+   "description": "極値の差を (β−α)³/2 で先に立て、接線や円の条件に結びつける。",
+   "typical_flow": "f′ の2根 → 極値の差の公式 → 条件に代入",
+   "key_skills": [
+    "IIBC.differential.S04",
+    "IIBC.differential.S02"
+   ],
+   "frequency_note": "黒本2023第3回",
+   "question_ids": [
+    "黒本2023_IIB_第3回_D2_Q1"
+   ]
+  },
+  {
+   "id": "IIBC.differential.P21",
+   "name": "接線の傾きが与えられた接点(g′=m)の条件",
+   "description": "傾き m の接点がただ一つ ⇔ g′(x)=m が重解。必要条件で出た候補を符号変化でふるう。",
+   "typical_flow": "g′=m → 判別式0 → 候補 → 十分性確認",
+   "key_skills": [
+    "IIBC.differential.S17",
+    "IIBC.differential.S03"
+   ],
+   "frequency_note": "黒本2026第2回",
+   "question_ids": [
+    "黒本2026_IIBC_第2回_D3_2_Q2"
+   ]
+  }
+ ],
+ "question_map": {
+  "IIBC_2025_本試_D3_Q1": {
+   "patterns": [
+    "IIBC.differential.P01"
+   ],
+   "skills": [
+    "IIBC.differential.S02",
+    "IIBC.differential.S01",
+    "X.graph_thinking",
+    "X.calc_accuracy"
+   ]
+  },
+  "IIBC_2025_本試_D3_Q3": {
+   "patterns": [
+    "IIBC.differential.P01"
+   ],
+   "skills": [
+    "IIBC.differential.S02",
+    "IIBC.differential.S01",
+    "X.graph_thinking",
+    "X.calc_accuracy"
+   ]
+  },
+  "IIBC_2025_本試_D3_Q4": {
+   "patterns": [
+    "IIBC.differential.P03"
+   ],
+   "skills": [
+    "IIBC.differential.S02",
+    "IIBC.differential.S05",
+    "X.graph_thinking",
+    "X.choice_elimination"
+   ]
+  },
+  "IIBC_2025_追試_D3_Q3": {
+   "patterns": [
+    "IIBC.differential.P03"
+   ],
+   "skills": [
+    "IIBC.differential.S02",
+    "IIBC.differential.S27",
+    "X.graph_thinking",
+    "X.reuse_previous"
+   ]
+  },
+  "IIBC_2026_本試_D3_Q1": {
+   "patterns": [
+    "IIBC.differential.P01"
+   ],
+   "skills": [
+    "IIBC.differential.S02",
+    "IIBC.differential.S04",
+    "X.graph_thinking",
+    "X.calc_accuracy"
+   ]
+  },
+  "IIBC_2026_本試_D3_Q2": {
+   "patterns": [
+    "IIBC.differential.P03"
+   ],
+   "skills": [
+    "IIBC.differential.S05",
+    "IIBC.differential.S02",
+    "X.choice_elimination",
+    "X.graph_thinking"
+   ]
+  },
+  "IIBC_2026_本試_D3_Q4": {
+   "patterns": [
+    "IIBC.differential.P03"
+   ],
+   "skills": [
+    "IIBC.differential.S05",
+    "IIBC.differential.S02",
+    "X.choice_elimination",
+    "X.graph_thinking"
+   ]
+  },
+  "IIBC_2026_追試_D3_Q1": {
+   "patterns": [
+    "IIBC.differential.P01"
+   ],
+   "skills": [
+    "IIBC.differential.S02",
+    "IIBC.differential.S01",
+    "X.graph_thinking",
+    "X.calc_accuracy"
+   ]
+  },
+  "IIBC_2026_追試_D3_Q2": {
+   "patterns": [
+    "IIBC.differential.P07"
+   ],
+   "skills": [
+    "IIBC.differential.S13",
+    "IIBC.differential.S12",
+    "X.reuse_previous",
+    "X.calc_accuracy"
+   ]
+  },
+  "IIB_2015_本試_D2_Q1": {
+   "patterns": [
+    "IIBC.differential.P12"
+   ],
+   "skills": [
+    "IIBC.differential.S17",
+    "IIBC.differential.S01",
+    "X.reuse_previous",
+    "X.calc_accuracy"
+   ]
+  },
+  "IIB_2015_本試_D2_Q2": {
+   "patterns": [
+    "IIBC.differential.P12"
+   ],
+   "skills": [
+    "IIBC.differential.S21",
+    "IIBC.differential.S01",
+    "X.modeling",
+    "X.calc_accuracy"
+   ]
+  },
+  "IIB_2015_本試_D2_Q4": {
+   "patterns": [
+    "IIBC.differential.P14"
+   ],
+   "skills": [
+    "IIBC.differential.S02",
+    "IIBC.differential.S27",
+    "X.graph_thinking",
+    "X.reuse_previous"
+   ]
+  },
+  "IIB_2015_追試_D2_Q1": {
+   "patterns": [
+    "IIBC.differential.P07"
+   ],
+   "skills": [
+    "IIBC.differential.S12",
+    "IIBC.differential.S13",
+    "X.calc_accuracy",
+    "X.reuse_previous"
+   ]
+  },
+  "IIB_2015_追試_D2_Q7": {
+   "patterns": [
+    "IIBC.differential.P14"
+   ],
+   "skills": [
+    "IIBC.differential.S02",
+    "IIBC.differential.S27",
+    "X.graph_thinking",
+    "X.reuse_previous"
+   ]
+  },
+  "IIB_2016_追試_D2_Q1": {
+   "patterns": [
+    "IIBC.differential.P06"
+   ],
+   "skills": [
+    "IIBC.differential.S11",
+    "IIBC.differential.S10",
+    "X.modeling"
+   ]
+  },
+  "IIB_2016_追試_D2_Q2": {
+   "patterns": [
+    "IIBC.differential.P06"
+   ],
+   "skills": [
+    "IIBC.differential.S10",
+    "IIBC.differential.S11",
+    "X.modeling"
+   ]
+  },
+  "IIB_2016_追試_D2_Q3": {
+   "patterns": [
+    "IIBC.differential.P06"
+   ],
+   "skills": [
+    "IIBC.differential.S10",
+    "IIBC.differential.S27",
+    "IIBC.differential.S11",
+    "X.modeling",
+    "X.reuse_previous"
+   ]
+  },
+  "IIB_2017_本試_D2_Q1": {
+   "patterns": [
+    "IIBC.differential.P08"
+   ],
+   "skills": [
+    "IIBC.differential.S16",
+    "IIBC.differential.S17",
+    "X.graph_thinking",
+    "X.reuse_previous"
+   ]
+  },
+  "IIB_2017_本試_D2_Q2": {
+   "patterns": [
+    "IIBC.differential.P17"
+   ],
+   "skills": [
+    "IIBC.differential.S02",
+    "IIBC.differential.S10",
+    "X.graph_thinking",
+    "X.modeling"
+   ]
+  },
+  "IIB_2017_追試_D2_Q1": {
+   "patterns": [
+    "IIBC.differential.P01"
+   ],
+   "skills": [
+    "IIBC.differential.S02",
+    "IIBC.differential.S01",
+    "X.graph_thinking",
+    "X.calc_accuracy"
+   ]
+  },
+  "IIB_2017_追試_D2_Q2": {
+   "patterns": [
+    "IIBC.differential.P01"
+   ],
+   "skills": [
+    "IIBC.differential.S02",
+    "IIBC.differential.S01",
+    "X.graph_thinking",
+    "X.calc_accuracy"
+   ]
+  },
+  "IIB_2017_追試_D2_Q3": {
+   "patterns": [
+    "IIBC.differential.P04"
+   ],
+   "skills": [
+    "IIBC.differential.S06",
+    "IIBC.differential.S02",
+    "X.graph_thinking"
+   ]
+  },
+  "IIB_2017_追試_D2_Q4": {
+   "patterns": [
+    "IIBC.differential.P07"
+   ],
+   "skills": [
+    "IIBC.differential.S12",
+    "IIBC.differential.S13",
+    "X.calc_accuracy",
+    "X.reuse_previous"
+   ]
+  },
+  "IIB_2017_追試_D2_Q5": {
+   "patterns": [
+    "IIBC.differential.P07"
+   ],
+   "skills": [
+    "IIBC.differential.S12",
+    "IIBC.differential.S17",
+    "X.calc_accuracy",
+    "X.reuse_previous"
+   ]
+  },
+  "IIB_2017_追試_D2_Q6": {
+   "patterns": [
+    "IIBC.differential.P04",
+    "IIBC.differential.P15"
+   ],
+   "skills": [
+    "IIBC.differential.S07",
+    "IIBC.differential.S27",
+    "X.check_conditions",
+    "X.reuse_previous"
+   ]
+  },
+  "IIB_2018_本試_D2_1_Q1": {
+   "patterns": [
+    "IIBC.differential.P19"
+   ],
+   "skills": [
+    "IIBC.differential.S17",
+    "IIBC.differential.S12",
+    "X.reuse_previous",
+    "X.calc_accuracy"
+   ]
+  },
+  "IIB_2018_追試_D2_Q1": {
+   "patterns": [
+    "IIBC.differential.P09"
+   ],
+   "skills": [
+    "IIBC.differential.S13",
+    "IIBC.differential.S17",
+    "X.reuse_previous"
+   ]
+  },
+  "IIB_2018_追試_D2_Q2": {
+   "patterns": [
+    "IIBC.differential.P09"
+   ],
+   "skills": [
+    "IIBC.differential.S17",
+    "IIBC.differential.S12",
+    "X.reuse_previous",
+    "X.calc_accuracy"
+   ]
+  },
+  "IIB_2018_追試_D2_Q3": {
+   "patterns": [
+    "IIBC.differential.P09"
+   ],
+   "skills": [
+    "IIBC.differential.S17",
+    "IIBC.differential.S26",
+    "X.reuse_previous",
+    "X.calc_speed"
+   ]
+  },
+  "IIB_2018_追試_D2_Q5": {
+   "patterns": [
+    "IIBC.differential.P02"
+   ],
+   "skills": [
+    "IIBC.differential.S03",
+    "IIBC.differential.S19",
+    "X.check_conditions",
+    "X.symmetry"
+   ]
+  },
+  "IIB_2018_追試_D2_Q6": {
+   "patterns": [
+    "IIBC.differential.P01"
+   ],
+   "skills": [
+    "IIBC.differential.S02",
+    "IIBC.differential.S26",
+    "X.graph_thinking",
+    "X.calc_speed"
+   ]
+  },
+  "IIB_2018_追試_D2_Q7": {
+   "patterns": [
+    "IIBC.differential.P07"
+   ],
+   "skills": [
+    "IIBC.differential.S13",
+    "IIBC.differential.S06",
+    "X.reuse_previous",
+    "X.graph_thinking"
+   ]
+  },
+  "IIB_2019_本試_D2_Q1": {
+   "patterns": [
+    "IIBC.differential.P02"
+   ],
+   "skills": [
+    "IIBC.differential.S03",
+    "IIBC.differential.S02",
+    "X.check_conditions",
+    "X.graph_thinking"
+   ]
+  },
+  "IIB_2019_本試_D2_Q3": {
+   "patterns": [
+    "IIBC.differential.P09"
+   ],
+   "skills": [
+    "IIBC.differential.S13",
+    "IIBC.differential.S17",
+    "IIBC.differential.S27",
+    "IIBC.differential.S24",
+    "X.reuse_previous"
+   ]
+  },
+  "IIB_2019_追試_D2_Q1": {
+   "patterns": [
+    "IIBC.differential.P01",
+    "IIBC.differential.P07"
+   ],
+   "skills": [
+    "IIBC.differential.S01",
+    "IIBC.differential.S02",
+    "X.calc_accuracy",
+    "X.graph_thinking"
+   ]
+  },
+  "IIB_2020_本試_D2_Q1": {
+   "patterns": [
+    "IIBC.differential.P09"
+   ],
+   "skills": [
+    "IIBC.differential.S17",
+    "IIBC.differential.S12",
+    "X.reuse_previous",
+    "X.calc_accuracy"
+   ]
+  },
+  "IIB_2020_本試_D2_Q2": {
+   "patterns": [
+    "IIBC.differential.P09"
+   ],
+   "skills": [
+    "IIBC.differential.S17",
+    "IIBC.differential.S13",
+    "X.reuse_previous"
+   ]
+  },
+  "IIB_2020_本試_D2_Q6": {
+   "patterns": [
+    "IIBC.differential.P14"
+   ],
+   "skills": [
+    "IIBC.differential.S02",
+    "IIBC.differential.S27",
+    "X.graph_thinking",
+    "X.reuse_previous"
+   ]
+  },
+  "IIB_2020_追試_D2_Q1": {
+   "patterns": [
+    "IIBC.differential.P07"
+   ],
+   "skills": [
+    "IIBC.differential.S17",
+    "IIBC.differential.S21",
+    "X.reuse_previous",
+    "X.modeling"
+   ]
+  },
+  "IIB_2020_追試_D2_Q2": {
+   "patterns": [
+    "IIBC.differential.P19"
+   ],
+   "skills": [
+    "IIBC.differential.S17",
+    "IIBC.differential.S12",
+    "X.reuse_previous",
+    "X.calc_accuracy"
+   ]
+  },
+  "IIB_2020_追試_D2_Q3": {
+   "patterns": [
+    "IIBC.differential.P01"
+   ],
+   "skills": [
+    "IIBC.differential.S02",
+    "IIBC.differential.S04",
+    "X.graph_thinking",
+    "X.calc_accuracy"
+   ]
+  },
+  "IIB_2021_本試_D2_Q1": {
+   "patterns": [
+    "IIBC.differential.P07"
+   ],
+   "skills": [
+    "IIBC.differential.S02",
+    "IIBC.differential.S12",
+    "IIBC.differential.S05",
+    "X.graph_thinking",
+    "X.calc_accuracy"
+   ]
+  },
+  "IIB_2021_本試_D2_Q3": {
+   "patterns": [
+    "IIBC.differential.P07"
+   ],
+   "skills": [
+    "IIBC.differential.S02",
+    "IIBC.differential.S12",
+    "X.graph_thinking",
+    "X.calc_accuracy"
+   ]
+  },
+  "IIB_2021_本試_D2_Q4": {
+   "patterns": [
+    "IIBC.differential.P07",
+    "IIBC.differential.P13"
+   ],
+   "skills": [
+    "IIBC.differential.S02",
+    "IIBC.differential.S10",
+    "IIBC.differential.S12",
+    "IIBC.differential.S13",
+    "X.graph_thinking",
+    "X.modeling"
+   ]
+  },
+  "IIB_2021_追試_D2_2_Q1": {
+   "patterns": [
+    "IIBC.differential.P18"
+   ],
+   "skills": [
+    "IIBC.differential.S20",
+    "IIBC.differential.S21",
+    "X.case_split",
+    "X.modeling"
+   ]
+  },
+  "IIB_2022_本試_D2_1_Q1": {
+   "patterns": [
+    "IIBC.differential.P01"
+   ],
+   "skills": [
+    "IIBC.differential.S02",
+    "IIBC.differential.S01",
+    "X.graph_thinking",
+    "X.calc_accuracy"
+   ]
+  },
+  "IIB_2022_本試_D2_1_Q2": {
+   "patterns": [
+    "IIBC.differential.P04"
+   ],
+   "skills": [
+    "IIBC.differential.S02",
+    "IIBC.differential.S13",
+    "IIBC.differential.S06",
+    "X.graph_thinking",
+    "X.reuse_previous"
+   ]
+  },
+  "IIB_2022_本試_D2_1_Q3": {
+   "patterns": [
+    "IIBC.differential.P04"
+   ],
+   "skills": [
+    "IIBC.differential.S02",
+    "IIBC.differential.S25",
+    "X.graph_thinking",
+    "X.check_conditions"
+   ]
+  },
+  "IIB_2022_追試_D2_Q1": {
+   "patterns": [
+    "IIBC.differential.P02",
+    "IIBC.differential.P10"
+   ],
+   "skills": [
+    "IIBC.differential.S03",
+    "IIBC.differential.S18",
+    "X.check_conditions",
+    "X.symmetry"
+   ]
+  },
+  "IIB_2022_追試_D2_Q3": {
+   "patterns": [
+    "IIBC.differential.P10"
+   ],
+   "skills": [
+    "IIBC.differential.S02",
+    "IIBC.differential.S18",
+    "X.graph_thinking",
+    "X.symmetry"
+   ]
+  },
+  "IIB_2022_追試_D2_Q4": {
+   "patterns": [
+    "IIBC.differential.P10"
+   ],
+   "skills": [
+    "IIBC.differential.S02",
+    "IIBC.differential.S04",
+    "IIBC.differential.S18",
+    "X.graph_thinking",
+    "X.calc_accuracy"
+   ]
+  },
+  "IIB_2022_追試_D2_Q5": {
+   "patterns": [
+    "IIBC.differential.P10"
+   ],
+   "skills": [
+    "IIBC.differential.S02",
+    "IIBC.differential.S18",
+    "IIBC.differential.S05",
+    "X.graph_thinking",
+    "X.symmetry"
+   ]
+  },
+  "IIB_2023_本試_D2_1_Q1": {
+   "patterns": [
+    "IIBC.differential.P01",
+    "IIBC.differential.P06"
+   ],
+   "skills": [
+    "IIBC.differential.S02",
+    "IIBC.differential.S10",
+    "X.graph_thinking",
+    "X.modeling"
+   ]
+  },
+  "IIB_2023_本試_D2_1_Q2": {
+   "patterns": [
+    "IIBC.differential.P06"
+   ],
+   "skills": [
+    "IIBC.differential.S02",
+    "IIBC.differential.S10",
+    "IIBC.differential.S23",
+    "X.graph_thinking",
+    "X.modeling"
+   ]
+  },
+  "IIB_2023_追試_D2_1_Q1": {
+   "patterns": [
+    "IIBC.differential.P06"
+   ],
+   "skills": [
+    "IIBC.differential.S02",
+    "IIBC.differential.S08",
+    "X.graph_thinking",
+    "X.case_split"
+   ]
+  },
+  "IIB_2023_追試_D2_1_Q2": {
+   "patterns": [
+    "IIBC.differential.P06"
+   ],
+   "skills": [
+    "IIBC.differential.S11",
+    "IIBC.differential.S23",
+    "X.modeling",
+    "X.reuse_previous"
+   ]
+  },
+  "IIB_2023_追試_D2_1_Q3": {
+   "patterns": [
+    "IIBC.differential.P06",
+    "IIBC.differential.P16"
+   ],
+   "skills": [
+    "IIBC.differential.S23",
+    "IIBC.differential.S11",
+    "X.reuse_previous",
+    "X.modeling"
+   ]
+  },
+  "IIB_2024_追試_D2_Q1": {
+   "patterns": [
+    "IIBC.differential.P05"
+   ],
+   "skills": [
+    "IIBC.differential.S02",
+    "IIBC.differential.S08",
+    "X.graph_thinking",
+    "X.case_split"
+   ]
+  },
+  "IIB_2024_追試_D2_Q2": {
+   "patterns": [
+    "IIBC.differential.P05"
+   ],
+   "skills": [
+    "IIBC.differential.S10",
+    "IIBC.differential.S08",
+    "X.modeling",
+    "X.case_split"
+   ]
+  },
+  "黒本2023_IIB_第1回_D2_Q1": {
+   "patterns": [
+    "IIBC.differential.P01"
+   ],
+   "skills": [
+    "IIBC.differential.S02",
+    "IIBC.differential.S01",
+    "X.graph_thinking",
+    "X.calc_accuracy"
+   ]
+  },
+  "黒本2023_IIB_第1回_D2_Q2": {
+   "patterns": [
+    "IIBC.differential.P11"
+   ],
+   "skills": [
+    "IIBC.differential.S02",
+    "IIBC.differential.S09",
+    "IIBC.differential.S13",
+    "X.graph_thinking",
+    "X.back_solve"
+   ]
+  },
+  "黒本2023_IIB_第2回_D2_Q1": {
+   "patterns": [
+    "IIBC.differential.P09"
+   ],
+   "skills": [
+    "IIBC.differential.S17",
+    "IIBC.differential.S12",
+    "X.reuse_previous",
+    "X.calc_accuracy"
+   ]
+  },
+  "黒本2023_IIB_第2回_D2_Q2": {
+   "patterns": [
+    "IIBC.differential.P09",
+    "IIBC.differential.P12"
+   ],
+   "skills": [
+    "IIBC.differential.S02",
+    "IIBC.differential.S21",
+    "X.graph_thinking",
+    "X.modeling"
+   ]
+  },
+  "黒本2023_IIB_第3回_D2_Q1": {
+   "patterns": [
+    "IIBC.differential.P20"
+   ],
+   "skills": [
+    "IIBC.differential.S02",
+    "IIBC.differential.S04",
+    "X.graph_thinking",
+    "X.calc_accuracy"
+   ]
+  },
+  "黒本2023_IIB_第3回_D2_Q3": {
+   "patterns": [
+    "IIBC.differential.P07"
+   ],
+   "skills": [
+    "IIBC.differential.S17",
+    "IIBC.differential.S21",
+    "IIBC.differential.S04",
+    "X.reuse_previous",
+    "X.modeling"
+   ]
+  },
+  "黒本2023_IIB_第4回_D2_Q1": {
+   "patterns": [
+    "IIBC.differential.P08"
+   ],
+   "skills": [
+    "IIBC.differential.S21",
+    "IIBC.differential.S16",
+    "X.modeling",
+    "X.graph_thinking"
+   ]
+  },
+  "黒本2023_IIB_第4回_D2_Q2": {
+   "patterns": [
+    "IIBC.differential.P08",
+    "IIBC.differential.P17"
+   ],
+   "skills": [
+    "IIBC.differential.S16",
+    "IIBC.differential.S21",
+    "IIBC.differential.S05",
+    "IIBC.differential.S15",
+    "X.graph_thinking",
+    "X.modeling"
+   ]
+  },
+  "黒本2023_IIB_第4回_D2_Q4": {
+   "patterns": [
+    "IIBC.differential.P08",
+    "IIBC.differential.P04"
+   ],
+   "skills": [
+    "IIBC.differential.S16",
+    "IIBC.differential.S13",
+    "IIBC.differential.S05",
+    "X.graph_thinking",
+    "X.reuse_previous"
+   ]
+  },
+  "黒本2023_IIB_第5回_D2_Q1": {
+   "patterns": [
+    "IIBC.differential.P10"
+   ],
+   "skills": [
+    "IIBC.differential.S13",
+    "IIBC.differential.S18",
+    "X.reuse_previous",
+    "X.symmetry"
+   ]
+  },
+  "黒本2023_IIB_第5回_D2_Q2": {
+   "patterns": [
+    "IIBC.differential.P08"
+   ],
+   "skills": [
+    "IIBC.differential.S16",
+    "IIBC.differential.S06",
+    "X.graph_thinking"
+   ]
+  },
+  "黒本2023_IIB_第5回_D2_Q3": {
+   "patterns": [
+    "IIBC.differential.P08"
+   ],
+   "skills": [
+    "IIBC.differential.S16",
+    "IIBC.differential.S06",
+    "X.graph_thinking"
+   ]
+  },
+  "黒本2023_IIB_第5回_D2_Q4": {
+   "patterns": [
+    "IIBC.differential.P08"
+   ],
+   "skills": [
+    "IIBC.differential.S16",
+    "IIBC.differential.S06",
+    "X.graph_thinking"
+   ]
+  },
+  "黒本2023_IIB_第5回_D2_Q7": {
+   "patterns": [
+    "IIBC.differential.P17"
+   ],
+   "skills": [
+    "IIBC.differential.S10",
+    "IIBC.differential.S22",
+    "X.modeling",
+    "X.graph_thinking"
+   ]
+  },
+  "黒本2023_IIB_第5回_D2_Q8": {
+   "patterns": [
+    "IIBC.differential.P17"
+   ],
+   "skills": [
+    "IIBC.differential.S10",
+    "IIBC.differential.S15",
+    "X.modeling",
+    "X.back_solve"
+   ]
+  },
+  "黒本2024_IIB_第1回_D2_1_Q1": {
+   "patterns": [
+    "IIBC.differential.P01"
+   ],
+   "skills": [
+    "IIBC.differential.S02",
+    "IIBC.differential.S01",
+    "X.graph_thinking",
+    "X.calc_accuracy"
+   ]
+  },
+  "黒本2024_IIB_第1回_D2_1_Q2": {
+   "patterns": [
+    "IIBC.differential.P05"
+   ],
+   "skills": [
+    "IIBC.differential.S02",
+    "IIBC.differential.S08",
+    "IIBC.differential.S05",
+    "X.graph_thinking",
+    "X.case_split"
+   ]
+  },
+  "黒本2024_IIB_第1回_D2_2_Q1": {
+   "patterns": [
+    "IIBC.differential.P07"
+   ],
+   "skills": [
+    "IIBC.differential.S12",
+    "IIBC.differential.S24",
+    "X.calc_accuracy"
+   ]
+  },
+  "黒本2024_IIB_第2回_D2_1_Q1": {
+   "patterns": [
+    "IIBC.differential.P01"
+   ],
+   "skills": [
+    "IIBC.differential.S02",
+    "IIBC.differential.S05",
+    "X.graph_thinking",
+    "X.choice_elimination"
+   ]
+  },
+  "黒本2024_IIB_第2回_D2_1_Q2": {
+   "patterns": [
+    "IIBC.differential.P04"
+   ],
+   "skills": [
+    "IIBC.differential.S02",
+    "IIBC.differential.S05",
+    "X.graph_thinking",
+    "X.choice_elimination"
+   ]
+  },
+  "黒本2024_IIB_第2回_D2_2_Q3": {
+   "patterns": [
+    "IIBC.differential.P14"
+   ],
+   "skills": [
+    "IIBC.differential.S10",
+    "IIBC.differential.S27",
+    "IIBC.differential.S08",
+    "IIBC.differential.S24",
+    "X.modeling",
+    "X.reuse_previous"
+   ]
+  },
+  "黒本2024_IIB_第3回_D2_Q2": {
+   "patterns": [
+    "IIBC.differential.P08"
+   ],
+   "skills": [
+    "IIBC.differential.S16",
+    "IIBC.differential.S13",
+    "IIBC.differential.S17",
+    "X.graph_thinking",
+    "X.reuse_previous"
+   ]
+  },
+  "黒本2024_IIB_第3回_D2_Q3": {
+   "patterns": [
+    "IIBC.differential.P04",
+    "IIBC.differential.P08"
+   ],
+   "skills": [
+    "IIBC.differential.S02",
+    "IIBC.differential.S16",
+    "IIBC.differential.S06",
+    "X.graph_thinking"
+   ]
+  },
+  "黒本2024_IIB_第4回_D2_Q1": {
+   "patterns": [
+    "IIBC.differential.P07"
+   ],
+   "skills": [
+    "IIBC.differential.S17",
+    "IIBC.differential.S12",
+    "X.reuse_previous",
+    "X.calc_accuracy"
+   ]
+  },
+  "黒本2024_IIB_第4回_D2_Q2": {
+   "patterns": [
+    "IIBC.differential.P09"
+   ],
+   "skills": [
+    "IIBC.differential.S17",
+    "IIBC.differential.S12",
+    "X.reuse_previous",
+    "X.calc_accuracy"
+   ]
+  },
+  "黒本2024_IIB_第4回_D2_Q4": {
+   "patterns": [
+    "IIBC.differential.P10"
+   ],
+   "skills": [
+    "IIBC.differential.S18",
+    "IIBC.differential.S02",
+    "X.symmetry",
+    "X.graph_thinking"
+   ]
+  },
+  "黒本2024_IIB_第5回_D2_Q1": {
+   "patterns": [
+    "IIBC.differential.P02"
+   ],
+   "skills": [
+    "IIBC.differential.S19",
+    "IIBC.differential.S03",
+    "X.symmetry",
+    "X.check_conditions"
+   ]
+  },
+  "黒本2024_IIB_第5回_D2_Q2": {
+   "patterns": [
+    "IIBC.differential.P17"
+   ],
+   "skills": [
+    "IIBC.differential.S12",
+    "IIBC.differential.S15",
+    "IIBC.differential.S22",
+    "X.calc_accuracy",
+    "X.back_solve"
+   ]
+  },
+  "黒本2024_IIB_第5回_D2_Q3": {
+   "patterns": [
+    "IIBC.differential.P02"
+   ],
+   "skills": [
+    "IIBC.differential.S03",
+    "IIBC.differential.S02",
+    "X.check_conditions",
+    "X.graph_thinking"
+   ]
+  },
+  "黒本2025_IIBC_第1回_D3_1_Q1": {
+   "patterns": [
+    "IIBC.differential.P07"
+   ],
+   "skills": [
+    "IIBC.differential.S02",
+    "IIBC.differential.S13",
+    "IIBC.differential.S12",
+    "X.graph_thinking",
+    "X.reuse_previous"
+   ]
+  },
+  "黒本2025_IIBC_第1回_D3_1_Q2": {
+   "patterns": [
+    "IIBC.differential.P13"
+   ],
+   "skills": [
+    "IIBC.differential.S13",
+    "IIBC.differential.S12",
+    "IIBC.differential.S04",
+    "IIBC.differential.S14",
+    "X.reuse_previous",
+    "X.calc_accuracy"
+   ]
+  },
+  "黒本2025_IIBC_第2回_D3_1_Q1": {
+   "patterns": [
+    "IIBC.differential.P01"
+   ],
+   "skills": [
+    "IIBC.differential.S02",
+    "IIBC.differential.S05",
+    "X.graph_thinking",
+    "X.choice_elimination"
+   ]
+  },
+  "黒本2025_IIBC_第2回_D3_1_Q2": {
+   "patterns": [
+    "IIBC.differential.P08"
+   ],
+   "skills": [
+    "IIBC.differential.S16",
+    "IIBC.differential.S13",
+    "IIBC.differential.S15",
+    "X.graph_thinking",
+    "X.reuse_previous"
+   ]
+  },
+  "黒本2025_IIBC_第2回_D3_1_Q3": {
+   "patterns": [
+    "IIBC.differential.P08"
+   ],
+   "skills": [
+    "IIBC.differential.S16",
+    "IIBC.differential.S05",
+    "IIBC.differential.S24",
+    "X.graph_thinking",
+    "X.choice_elimination"
+   ]
+  },
+  "黒本2025_IIBC_第2回_D3_2_Q2": {
+   "patterns": [
+    "IIBC.differential.P14"
+   ],
+   "skills": [
+    "IIBC.differential.S02",
+    "IIBC.differential.S04",
+    "X.graph_thinking",
+    "X.calc_accuracy"
+   ]
+  },
+  "黒本2025_IIBC_第3回_D3_1_Q1": {
+   "patterns": [
+    "IIBC.differential.P15"
+   ],
+   "skills": [
+    "IIBC.differential.S02",
+    "IIBC.differential.S05",
+    "X.graph_thinking",
+    "X.choice_elimination"
+   ]
+  },
+  "黒本2025_IIBC_第3回_D3_1_Q2": {
+   "patterns": [
+    "IIBC.differential.P15"
+   ],
+   "skills": [
+    "IIBC.differential.S02",
+    "IIBC.differential.S16",
+    "X.graph_thinking"
+   ]
+  },
+  "黒本2025_IIBC_第4回_D3_Q1": {
+   "patterns": [
+    "IIBC.differential.P01"
+   ],
+   "skills": [
+    "IIBC.differential.S02",
+    "IIBC.differential.S01",
+    "X.graph_thinking",
+    "X.calc_accuracy"
+   ]
+  },
+  "黒本2025_IIBC_第4回_D3_Q2": {
+   "patterns": [
+    "IIBC.differential.P04"
+   ],
+   "skills": [
+    "IIBC.differential.S02",
+    "IIBC.differential.S17",
+    "IIBC.differential.S12",
+    "X.graph_thinking",
+    "X.reuse_previous"
+   ]
+  },
+  "黒本2025_IIBC_第4回_D3_Q3": {
+   "patterns": [
+    "IIBC.differential.P19"
+   ],
+   "skills": [
+    "IIBC.differential.S17",
+    "IIBC.differential.S12",
+    "X.reuse_previous",
+    "X.calc_accuracy"
+   ]
+  },
+  "黒本2026_IIBC_第1回_D3_1_Q1": {
+   "patterns": [
+    "IIBC.differential.P06"
+   ],
+   "skills": [
+    "IIBC.differential.S11",
+    "IIBC.differential.S10",
+    "X.modeling"
+   ]
+  },
+  "黒本2026_IIBC_第1回_D3_1_Q2": {
+   "patterns": [
+    "IIBC.differential.P06"
+   ],
+   "skills": [
+    "IIBC.differential.S02",
+    "IIBC.differential.S10",
+    "X.graph_thinking",
+    "X.modeling"
+   ]
+  },
+  "黒本2026_IIBC_第1回_D3_2_Q1": {
+   "patterns": [
+    "IIBC.differential.P07"
+   ],
+   "skills": [
+    "IIBC.differential.S12",
+    "IIBC.differential.S13",
+    "X.calc_accuracy",
+    "X.reuse_previous"
+   ]
+  },
+  "黒本2026_IIBC_第2回_D3_2_Q1": {
+   "patterns": [
+    "IIBC.differential.P02"
+   ],
+   "skills": [
+    "IIBC.differential.S03",
+    "IIBC.differential.S02",
+    "X.check_conditions",
+    "X.graph_thinking"
+   ]
+  },
+  "黒本2026_IIBC_第2回_D3_2_Q2": {
+   "patterns": [
+    "IIBC.differential.P21"
+   ],
+   "skills": [
+    "IIBC.differential.S17",
+    "IIBC.differential.S16",
+    "X.reuse_previous",
+    "X.graph_thinking"
+   ]
+  },
+  "黒本2026_IIBC_第2回_D3_2_Q3": {
+   "patterns": [
+    "IIBC.differential.P02"
+   ],
+   "skills": [
+    "IIBC.differential.S03",
+    "IIBC.differential.S02",
+    "X.check_conditions",
+    "X.graph_thinking"
+   ]
+  },
+  "黒本2026_IIBC_第3回_D3_1_Q1": {
+   "patterns": [
+    "IIBC.differential.P08"
+   ],
+   "skills": [
+    "IIBC.differential.S16",
+    "IIBC.differential.S06",
+    "X.graph_thinking"
+   ]
+  },
+  "黒本2026_IIBC_第4回_D3_1_Q1": {
+   "patterns": [
+    "IIBC.differential.P11"
+   ],
+   "skills": [
+    "IIBC.differential.S09",
+    "IIBC.differential.S08",
+    "X.back_solve",
+    "X.case_split"
+   ]
+  },
+  "黒本2026_IIBC_第4回_D3_1_Q2": {
+   "patterns": [
+    "IIBC.differential.P11"
+   ],
+   "skills": [
+    "IIBC.differential.S02",
+    "IIBC.differential.S08",
+    "X.graph_thinking",
+    "X.case_split"
+   ]
+  }
+ }
+}

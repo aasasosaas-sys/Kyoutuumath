@@ -1,0 +1,1779 @@
+{
+ "unit": "IIBC.exp_log",
+ "name": "指数関数・対数関数",
+ "skills": [
+  {
+   "id": "IIBC.exp_log.S01",
+   "name": "底の変換と対数の定義",
+   "description": "log_a b=log_c b/log_c a、log_a b=t ⇔ a^t=b、log の和・差・定数倍。底をそろえる向きを間違えない。",
+   "kind": "知識",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "explog-s1",
+    "x-elimination",
+    "explog-m1",
+    "x-generalize",
+    "NEW:底の異なる対数は X=log₂x で2次不等式に帰着"
+   ],
+   "diagnostic_idea": "log₄8 を log₂ で表して値を求めさせる。"
+  },
+  {
+   "id": "IIBC.exp_log.S02",
+   "name": "t=a^x の置き換えで2次式にする",
+   "description": "4^x=(2^x)²、2^(x+1)=2·2^x などで t=2^x の2次方程式・不等式に直し、t>0 を確認する。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.exp_log.S03"
+   ],
+   "cross_skills": [
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "explog-s2",
+    "x-elimination"
+   ],
+   "diagnostic_idea": "4^x−3·2^x+2=0 を t=2^x の方程式にして解かせる。"
+  },
+  {
+   "id": "IIBC.exp_log.S03",
+   "name": "指数法則と定数の暗算",
+   "description": "4=2²、8^(5/6)=2^(5/2)、512=2⁹ など底をそろえる、a·2^x=2^(x+log₂a)。",
+   "kind": "知識",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [
+    "X.calc_speed"
+   ],
+   "aliases": [
+    "explog-m2",
+    "NEW:定数 512=2⁹ や 16=2⁴ を暗記して因数分解を暗算する",
+    "explog-m12"
+   ],
+   "diagnostic_idea": "(1/4)^x·8 を 2 の指数だけの形に直させる。"
+  },
+  {
+   "id": "IIBC.exp_log.S04",
+   "name": "真数条件・底の条件の確認",
+   "description": "log の真数>0、底>0 かつ ≠1 を最初に宣言し、解を絞る。",
+   "kind": "知識",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.exp_log.S01"
+   ],
+   "cross_skills": [
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "explog-s5",
+    "explog-m3"
+   ],
+   "diagnostic_idea": "log₂(x−1)+log₂(x−3)=3 の定義域を先に答えさせる。"
+  },
+  {
+   "id": "IIBC.exp_log.S05",
+   "name": "底と1の大小で不等号の向きを決める",
+   "description": "底>1 なら向きそのまま、0<底<1 なら逆。底が変数なら場合分け。",
+   "kind": "知識",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.exp_log.S04"
+   ],
+   "cross_skills": [
+    "X.case_split",
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "explog-s7",
+    "explog-m4",
+    "IA-NL-S5",
+    "x-generalize",
+    "NEW:底が変数の対数不等式は底と1の大小で場合分け",
+    "x-elimination"
+   ],
+   "diagnostic_idea": "log_{1/2}x>2 を解かせる(向きの反転)。"
+  },
+  {
+   "id": "IIBC.exp_log.S06",
+   "name": "常用対数で桁数・最高位の数字を求める",
+   "description": "N=10^(整数+小数部分)、桁数=整数部分+1、最高位は小数部分から表で。log₁₀2,log₁₀3 から他の値を作る。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.exp_log.S01"
+   ],
+   "cross_skills": [
+    "X.estimation"
+   ],
+   "aliases": [
+    "explog-s3",
+    "NEW:5=10/2 と見て常用対数を log₁₀2 で表す",
+    "NEW:+小さな数で桁数が変わるかは一の位の繰り上がりだけで判定する"
+   ],
+   "diagnostic_idea": "log₁₀3=0.4771 を使い 3^50 の桁数を答えさせる。"
+  },
+  {
+   "id": "IIBC.exp_log.S07",
+   "name": "常用対数表の読み方と小数部分の逆引き",
+   "description": "a×10^n に分けて表を引く、小数部分から真数を逆引きする、負の指数の整数・小数部分。",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.exp_log.S06"
+   ],
+   "cross_skills": [
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "explog-s12",
+    "x-lastmark",
+    "NEW:常用対数表の引き方(真数を a×10^n に分ける)"
+   ],
+   "diagnostic_idea": "log₁₀x=2.2175 で、表の 0.2175 に近い値から x の上位2桁を答えさせる。"
+  },
+  {
+   "id": "IIBC.exp_log.S08",
+   "name": "対数の値の評価と大小比較",
+   "description": "log₂3≒1.585 などで対数を評価、係数を指数に移して整数の大小に帰着、無理数・分数は2乗して比べる。",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.exp_log.S01"
+   ],
+   "cross_skills": [
+    "X.estimation"
+   ],
+   "aliases": [
+    "explog-s4",
+    "NEW:対数の大小は係数を指数に移して整数の大小に帰着させる",
+    "NEW:無理数と分数の大小は2乗して比べる"
+   ],
+   "diagnostic_idea": "log₂3 と 3/2 の大小を 2 乗または指数に直して比べさせる。"
+  },
+  {
+   "id": "IIBC.exp_log.S09",
+   "name": "両辺の対数をとって式を整理する",
+   "description": "x^(log x)=…、連立指数方程式、積の条件の最小問題で、対数をとって和・1次式にする。",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.exp_log.S01"
+   ],
+   "cross_skills": [],
+   "aliases": [
+    "explog-s6",
+    "NEW:条件付き最小の問題を対数をとって 1 変数の和の形にする"
+   ],
+   "diagnostic_idea": "x^(log₃x)=81x の両辺の底3の対数をとらせる。"
+  },
+  {
+   "id": "IIBC.exp_log.S10",
+   "name": "対数をとって1次式にする(片対数・モデル)",
+   "description": "y=c·a^x の両辺の対数で Y=log y が x の1次式、傾き・切片・「半分になる幅」を読む。",
+   "kind": "発想",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.exp_log.S01",
+    "IIBC.exp_log.S09"
+   ],
+   "cross_skills": [
+    "X.modeling",
+    "X.graph_thinking"
+   ],
+   "aliases": [
+    "explog-s9",
+    "NEW:積・商の不等式を対数で1次不等式に直す",
+    "NEW:指数関数を対数でとって傾き=−log c、切片=log N と読む",
+    "x-elimination"
+   ],
+   "diagnostic_idea": "y=100·(1/2)^x の log₁₀y を x の1次式で表し、傾きを答えさせる。"
+  },
+  {
+   "id": "IIBC.exp_log.S11",
+   "name": "a^x+a^(−x) の対称式と2解の割り当て",
+   "description": "t=a^x+a^(−x) の2乗で a^(2x)+a^(−2x)、和と積で対称式、x≦y から X≦Y。",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.exp_log.S03"
+   ],
+   "cross_skills": [
+    "X.symmetry"
+   ],
+   "aliases": [
+    "explog-s8",
+    "eq-s8",
+    "x-elimination",
+    "NEW:x≦y を X≦Y に言い換えて2解の割り当てを決める"
+   ],
+   "diagnostic_idea": "2^x+2^(−x)=3 のとき 4^x+4^(−x) を求めさせる。"
+  },
+  {
+   "id": "IIBC.exp_log.S12",
+   "name": "相加平均・相乗平均で最小値を求める",
+   "description": "積が定数の2項の和に分けて等号条件も確認。分母を u とおいて u+k/u に直す。",
+   "kind": "発想",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.exp_log.S02"
+   ],
+   "cross_skills": [
+    "X.check_conditions",
+    "X.back_solve"
+   ],
+   "aliases": [
+    "eq-s6",
+    "NEW:等号条件から最小値を与える変数値を復元する",
+    "eq-s9",
+    "NEW:分数式の最小値は分母をuとおき u+定数/u の相加相乗に直す"
+   ],
+   "diagnostic_idea": "2^x+4·2^(−x) の最小値と等号成立の x を答えさせる。"
+  },
+  {
+   "id": "IIBC.exp_log.S13",
+   "name": "置き換え後の解の個数(1対1・1対2対応)",
+   "description": "t の1つの値に対する x の個数(s=(x−2)²+4 など)、2次方程式の解の配置、重解・判別式。",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.exp_log.S02"
+   ],
+   "cross_skills": [
+    "X.case_split",
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "explog-s10",
+    "NEW:判別式と重解の公式を指数方程式に適用する",
+    "NEW:2次方程式の解の配置(正の解の個数を積と和の符号で数える)",
+    "NEW:同じ式を s と置いて s の範囲を先に確定する",
+    "NEW:置き換えの対応(t>2 なら x 2個、t=2 なら x 1個)を重みにして交点を数える"
+   ],
+   "diagnostic_idea": "t=2^x の方程式の正の解が1つだけになる条件を答えさせる。"
+  },
+  {
+   "id": "IIBC.exp_log.S14",
+   "name": "AB>0 型の指数不等式を因数分解で解く",
+   "description": "6^x−9·2^x−3^(x+1)+27>0 のように (2^x−3)(3^x−9)>0 と因数分解し、同符号2通りで解く。",
+   "kind": "発想",
+   "importance": "C",
+   "depends_on": [
+    "IIBC.exp_log.S02"
+   ],
+   "cross_skills": [
+    "X.case_split"
+   ],
+   "aliases": [
+    "explog-s11"
+   ],
+   "diagnostic_idea": "ab−9a−3b+27 を因数分解させ、ab>… の不等式を2通りに分けさせる。"
+  },
+  {
+   "id": "IIBC.exp_log.S15",
+   "name": "整数解の個数を値で挟む",
+   "description": "log₂3<x<log₂k の中に整数が何個あるかを、2のべきで評価して決める。境界の吟味。",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.exp_log.S08"
+   ],
+   "cross_skills": [
+    "X.check_conditions",
+    "X.estimation"
+   ],
+   "aliases": [
+    "explog-s13",
+    "explog-m8",
+    "NEW:kᵐ⁻⁴=4 の整数解列挙(k=2, m=6 / k=4, m=5)から候補を絞る",
+    "x-elimination"
+   ],
+   "diagnostic_idea": "log₂5<n<log₂k を満たす整数 n がちょうど2個となる k の範囲を答えさせる。"
+  },
+  {
+   "id": "IIBC.exp_log.S16",
+   "name": "「初めて超える・下回る」n を求める",
+   "description": "2^10≒10^3、log₁₀2 で n を評価、桁数条件 10^11≦2^n<10^12 から n の範囲。",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.exp_log.S06"
+   ],
+   "cross_skills": [
+    "X.estimation"
+   ],
+   "aliases": [
+    "explog-s14",
+    "seq-s12"
+   ],
+   "diagnostic_idea": "(0.9)^n<0.1 を満たす最小の n を log₁₀3 から求めさせる。"
+  },
+  {
+   "id": "IIBC.exp_log.S17",
+   "name": "指数・対数関数のグラフの読み(平行移動・対称・逆関数・定点)",
+   "description": "y=a^x と y=log_a x の関係、(1/2)^x=2^(−x) の対称、定点、a·2^x の平行移動。",
+   "kind": "知識",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.exp_log.S01"
+   ],
+   "cross_skills": [
+    "X.graph_thinking"
+   ],
+   "aliases": [
+    "NEW:対数関数のグラフを定点・平行移動で見分ける",
+    "NEW:a·2^x=2^(x+log₂a) と読んで平行移動を判定する"
+   ],
+   "diagnostic_idea": "y=4·2^x のグラフを y=2^x の何軸方向の平行移動か答えさせる。"
+  },
+  {
+   "id": "IIBC.exp_log.S18",
+   "name": "グラフ上の点の条件を式にする(内分点・連立)",
+   "description": "対数グラフ上の点 P(p,log₂p) などの内分点を座標で処理して、p,q の関係式を立てる。",
+   "kind": "手順",
+   "importance": "C",
+   "depends_on": [
+    "IIBC.exp_log.S17"
+   ],
+   "cross_skills": [
+    "X.reuse_previous"
+   ],
+   "aliases": [
+    "geo-s5"
+   ],
+   "diagnostic_idea": "y=log₂x 上の2点の内分点が y=… 上にある条件を式にさせる。"
+  },
+  {
+   "id": "IIBC.exp_log.S19",
+   "name": "背理法による無理数の証明(log₂3 など)",
+   "description": "有理数と仮定し 2^p=3^q のような整数の等式で偶奇・素因数の矛盾を導く。",
+   "kind": "発想",
+   "importance": "C",
+   "depends_on": [
+    "IIBC.exp_log.S01"
+   ],
+   "cross_skills": [],
+   "aliases": [
+    "NEW:背理法で有理数と仮定し整数の等式に直して偶奇・素因数で矛盾を作る"
+   ],
+   "diagnostic_idea": "log₂3=p/q と仮定すると 2^p=3^q になることを示させる。"
+  },
+  {
+   "id": "IIBC.exp_log.S20",
+   "name": "増加・減少モデルを式にして対数で解く",
+   "description": "毎日 r 倍・半減期 T・冷却モデルを、a·r^n=b や 2^(−x/T) に立式し、対数で n や a を求める。",
+   "kind": "読解",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.exp_log.S01",
+    "IIBC.exp_log.S06"
+   ],
+   "cross_skills": [
+    "X.modeling",
+    "X.reading_dialogue"
+   ],
+   "aliases": [
+    "NEW:半減期 h(x)=2^(−x/T) で (1/2)ⁿ になる時間は nT"
+   ],
+   "diagnostic_idea": "毎日1.1倍に増える量が100倍になる日数を、常用対数表で求めさせる。"
+  },
+  {
+   "id": "IIBC.exp_log.S21",
+   "name": "置き換えた2次関数の最大・最小(軸・範囲)",
+   "description": "t=2^x の範囲 t≧2 などの上で、上に凸/下に凸の2次関数を平方完成して端点・頂点を比べる。放物線の対称性で同じ高さの点を折り返す。",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.exp_log.S02"
+   ],
+   "cross_skills": [
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "IIBC-NEW:放物線の軸からの距離で同じ高さの点を折り返す"
+   ],
+   "diagnostic_idea": "y=−t²+16t−48 の 2≦t≦2^k での最小値を決めさせる。"
+  }
+ ],
+ "patterns": [
+  {
+   "id": "IIBC.exp_log.P01",
+   "name": "常用対数で桁数・最高位",
+   "description": "N の桁数と最高位の数字を常用対数と(表)から求める。",
+   "typical_flow": "log₁₀N=整数+小数部分→桁数=整数部分+1→小数部分を表で逆引きして最高位",
+   "key_skills": [
+    "IIBC.exp_log.S06",
+    "IIBC.exp_log.S07",
+    "IIBC.exp_log.S01"
+   ],
+   "frequency_note": "新課程でも2025本試D2・黒本2026第2,4回で常用対数表つきで出題。毎回のように出る。",
+   "question_ids": [
+    "IIBC_2025_本試_D2_Q3",
+    "IIBC_2025_本試_D2_Q4",
+    "IIB_2021_追試_D1_1_Q1",
+    "IIB_2021_追試_D1_1_Q2",
+    "IIB_2023_追試_D1_2_Q1",
+    "黒本2024_IIB_第4回_D1_2_Q1",
+    "黒本2025_IIBC_第1回_D2_Q2",
+    "黒本2026_IIBC_第2回_D2_Q1",
+    "黒本2026_IIBC_第2回_D2_Q2",
+    "黒本2026_IIBC_第2回_D2_Q4",
+    "黒本2026_IIBC_第4回_D2_Q3",
+    "黒本2026_IIBC_第4回_D2_Q4"
+   ]
+  },
+  {
+   "id": "IIBC.exp_log.P02",
+   "name": "増加・減少モデルと常用対数表",
+   "description": "水草・細胞・半減期・冷却・薬包紙などの指数モデルを立式し、対数で値を求める。",
+   "typical_flow": "毎回 r 倍→a·r^n=b→常用対数→表で値を読む→逆算",
+   "key_skills": [
+    "IIBC.exp_log.S20",
+    "IIBC.exp_log.S07",
+    "IIBC.exp_log.S06"
+   ],
+   "frequency_note": "2025本試D2(水草)で出題。黒本2024第4回・2025第4回D2・2026第2回でも。新課程の最頻出型。",
+   "question_ids": [
+    "IIBC_2025_本試_D2_Q1",
+    "IIBC_2025_本試_D2_Q2",
+    "IIBC_2025_本試_D2_Q3",
+    "IIBC_2025_本試_D2_Q4",
+    "IIB_2023_追試_D1_2_Q1",
+    "IIB_2023_追試_D1_2_Q2",
+    "黒本2023_IIB_第1回_D1_2_Q1",
+    "黒本2024_IIB_第4回_D1_2_Q1",
+    "黒本2024_IIB_第4回_D1_2_Q2",
+    "黒本2025_IIBC_第4回_D2_2_Q1",
+    "黒本2026_IIBC_第2回_D2_Q1",
+    "黒本2026_IIBC_第2回_D2_Q2",
+    "黒本2026_IIBC_第2回_D2_Q3",
+    "黒本2026_IIBC_第2回_D2_Q4"
+   ]
+  },
+  {
+   "id": "IIBC.exp_log.P03",
+   "name": "片対数・対数をとって1次式にする",
+   "description": "y=c·a^x の対数をとると直線になることを使い、傾きと切片や半分になる幅を読む。対数をとった1次不等式の領域も。",
+   "typical_flow": "両辺の対数→Y が x の1次式→傾き・切片→予測",
+   "key_skills": [
+    "IIBC.exp_log.S10",
+    "IIBC.exp_log.S09",
+    "IIBC.exp_log.S01"
+   ],
+   "frequency_note": "黒本2023第3回・2026第4回・2023追・2026追で出題。新課程の読解・データ寄りの型。",
+   "question_ids": [
+    "IIBC_2025_本試_D2_Q1",
+    "IIBC_2026_追試_D2_Q1",
+    "IIBC_2026_追試_D2_Q2",
+    "IIB_2015_本試_D1_2_Q1",
+    "IIB_2023_追試_D1_2_Q2",
+    "黒本2023_IIB_第3回_D1_2_Q1",
+    "黒本2023_IIB_第3回_D1_2_Q2",
+    "黒本2023_IIB_第3回_D1_2_Q3",
+    "黒本2024_IIB_第4回_D1_2_Q2",
+    "黒本2025_IIBC_第4回_D2_2_Q1",
+    "黒本2026_IIBC_第4回_D2_Q1",
+    "黒本2026_IIBC_第4回_D2_Q2",
+    "黒本2026_IIBC_第4回_D2_Q3",
+    "黒本2026_IIBC_第4回_D2_Q4"
+   ]
+  },
+  {
+   "id": "IIBC.exp_log.P04",
+   "name": "t=a^x の置き換え(指数方程式・不等式)",
+   "description": "2^x=t と置いて2次方程式・不等式にし、t>0 の範囲で解く。",
+   "typical_flow": "底をそろえる→t と置く→2次式→t>0→x に戻す(不等式は底の大小で向き)",
+   "key_skills": [
+    "IIBC.exp_log.S02",
+    "IIBC.exp_log.S03",
+    "IIBC.exp_log.S04"
+   ],
+   "frequency_note": "毎回のように出る基本型。2020追・2016本・黒本2023第1回・2024第1回・2025第4回。",
+   "question_ids": [
+    "IIB_2015_追試_D1_1_Q1",
+    "IIB_2016_本試_D1_1_Q3",
+    "IIB_2017_追試_D1_2_Q3",
+    "IIB_2017_追試_D1_2_Q4",
+    "IIB_2018_本試_D1_2_Q2",
+    "IIB_2018_追試_D1_2_Q1",
+    "IIB_2020_追試_D1_1_Q1",
+    "IIB_2020_追試_D1_1_Q2",
+    "IIB_2020_追試_D1_1_Q3",
+    "黒本2023_IIB_第1回_D1_2_Q1",
+    "黒本2023_IIB_第1回_D1_2_Q2",
+    "黒本2023_IIB_第2回_D1_2_Q1",
+    "黒本2023_IIB_第5回_D1_1_Q1",
+    "黒本2023_IIB_第5回_D1_1_Q2",
+    "黒本2023_IIB_第5回_D1_1_Q3",
+    "黒本2024_IIB_第1回_D1_1_Q1",
+    "黒本2024_IIB_第1回_D1_1_Q2",
+    "黒本2024_IIB_第1回_D1_1_Q3",
+    "黒本2024_IIB_第3回_D1_2_Q2",
+    "黒本2025_IIBC_第2回_D2_Q2",
+    "黒本2025_IIBC_第4回_D2_1_Q1"
+   ]
+  },
+  {
+   "id": "IIBC.exp_log.P05",
+   "name": "置き換えた方程式の解の個数",
+   "description": "t の2次方程式の正の解の個数や、s=x²−4x+8 経由で x の個数を数える。",
+   "typical_flow": "置換→t の範囲→2次方程式の解の配置→x の個数への換算",
+   "key_skills": [
+    "IIBC.exp_log.S13",
+    "IIBC.exp_log.S02",
+    "IIBC.exp_log.S04"
+   ],
+   "frequency_note": "2018追・黒本2023第1,2回。対応数(1対1・1対2)の見落としが失点源。",
+   "question_ids": [
+    "IIB_2018_本試_D1_2_Q2",
+    "IIB_2018_追試_D1_2_Q1",
+    "IIB_2018_追試_D1_2_Q2",
+    "IIB_2018_追試_D1_2_Q3",
+    "IIB_2018_追試_D1_2_Q4",
+    "黒本2023_IIB_第1回_D1_2_Q2",
+    "黒本2023_IIB_第2回_D1_2_Q1",
+    "黒本2023_IIB_第2回_D1_2_Q2",
+    "黒本2023_IIB_第2回_D1_2_Q3"
+   ]
+  },
+  {
+   "id": "IIBC.exp_log.P06",
+   "name": "AB>0 型の指数不等式",
+   "description": "2変数の指数不等式を (a−3)(b−9)>0 と因数分解し、同符号2通りで解く。",
+   "typical_flow": "置換 a=2^x, b=3^x→因数分解→2通りに分ける→x に戻す",
+   "key_skills": [
+    "IIBC.exp_log.S14",
+    "IIBC.exp_log.S02",
+    "IIBC.exp_log.S05"
+   ],
+   "frequency_note": "黒本2023第5回。新課程の発展問題として出うる。",
+   "question_ids": [
+    "黒本2023_IIB_第5回_D1_1_Q1",
+    "黒本2023_IIB_第5回_D1_1_Q2",
+    "黒本2023_IIB_第5回_D1_1_Q3"
+   ]
+  },
+  {
+   "id": "IIBC.exp_log.P07",
+   "name": "底の変換と対数方程式・不等式",
+   "description": "底の異なる対数を1つの底にそろえ、真数条件を確認して解く。",
+   "typical_flow": "底をそろえる→X=log₂x の置換→真数条件→解",
+   "key_skills": [
+    "IIBC.exp_log.S01",
+    "IIBC.exp_log.S04",
+    "IIBC.exp_log.S05"
+   ],
+   "frequency_note": "2016本・2019本・2024追・黒本2023第4回・2024第2回。基本の基本。",
+   "question_ids": [
+    "IIB_2015_追試_D1_1_Q2",
+    "IIB_2016_本試_D1_1_Q1",
+    "IIB_2016_本試_D1_1_Q3",
+    "IIB_2016_追試_D1_1_Q1",
+    "IIB_2017_追試_D1_2_Q1",
+    "IIB_2017_追試_D1_2_Q2",
+    "IIB_2018_追試_D1_2_Q4",
+    "IIB_2019_本試_D1_2_Q1",
+    "IIB_2019_本試_D1_2_Q2",
+    "IIB_2019_追試_D1_2_Q1",
+    "IIB_2023_本試_D1_2_Q1",
+    "IIB_2024_追試_D1_1_Q1",
+    "IIB_2024_追試_D1_2_Q1",
+    "IIB_2024_追試_D1_2_Q2",
+    "黒本2023_IIB_第2回_D1_2_Q1",
+    "黒本2023_IIB_第4回_D1_1_Q1",
+    "黒本2023_IIB_第4回_D1_1_Q2",
+    "黒本2024_IIB_第2回_D1_2_Q1",
+    "黒本2024_IIB_第2回_D1_2_Q2",
+    "黒本2024_IIB_第5回_D1_2_Q1",
+    "黒本2025_IIBC_第2回_D2_Q1",
+    "黒本2026_IIBC_第3回_D2_Q1",
+    "黒本2026_IIBC_第3回_D2_Q2"
+   ]
+  },
+  {
+   "id": "IIBC.exp_log.P08",
+   "name": "底の大小・変数の場合分け",
+   "description": "底>1 と 0<底<1 で向きが変わる、底が変数なら底と1の大小で場合分け。",
+   "typical_flow": "底の大小判定→不等号の向き→境界の吟味",
+   "key_skills": [
+    "IIBC.exp_log.S05",
+    "IIBC.exp_log.S04"
+   ],
+   "frequency_note": "2022本・2024本・黒本2026第3回。向きの反転が最頻出ミス。",
+   "question_ids": [
+    "IIB_2017_追試_D1_2_Q1",
+    "IIB_2018_本試_D1_2_Q1",
+    "IIB_2018_本試_D1_2_Q2",
+    "IIB_2022_本試_D1_2_Q1",
+    "IIB_2022_本試_D1_2_Q2",
+    "IIB_2022_本試_D1_2_Q3",
+    "IIB_2022_本試_D1_2_Q4",
+    "IIB_2024_本試_D1_1_Q2",
+    "IIB_2024_追試_D1_2_Q2",
+    "黒本2024_IIB_第2回_D1_2_Q2",
+    "黒本2026_IIBC_第3回_D2_Q1",
+    "黒本2026_IIBC_第3回_D2_Q2",
+    "黒本2026_IIBC_第3回_D2_Q3",
+    "黒本2026_IIBC_第3回_D2_Q4"
+   ]
+  },
+  {
+   "id": "IIBC.exp_log.P09",
+   "name": "逆数ペア a^x+a^(−x) と対称式",
+   "description": "和 t=a^x+a^(−x) の2乗で2乗和、差と和を併用、和と積で対称式から2解を決める。",
+   "typical_flow": "逆数の積=1→和の2乗→対称式→2次方程式→x≦y の割り当て",
+   "key_skills": [
+    "IIBC.exp_log.S11",
+    "IIBC.exp_log.S12",
+    "IIBC.exp_log.S02"
+   ],
+   "frequency_note": "2017追・2020本・2021本・黒本2024第5回。",
+   "question_ids": [
+    "IIB_2017_追試_D1_2_Q3",
+    "IIB_2017_追試_D1_2_Q4",
+    "IIB_2020_本試_D1_2_Q1",
+    "IIB_2021_本試_D1_2_Q1",
+    "IIB_2021_本試_D1_2_Q2",
+    "IIB_2021_本試_D1_2_Q3",
+    "黒本2024_IIB_第5回_D1_2_Q1",
+    "黒本2024_IIB_第5回_D1_2_Q2"
+   ]
+  },
+  {
+   "id": "IIBC.exp_log.P10",
+   "name": "相加相乗平均で最小値(指数・対数)",
+   "description": "積が定数の2項に分け AM-GM で最小値、等号条件を確認。",
+   "typical_flow": "積が定数と気づく→AM-GM→等号条件→範囲に入るか確認",
+   "key_skills": [
+    "IIBC.exp_log.S12",
+    "IIBC.exp_log.S09",
+    "IIBC.exp_log.S02"
+   ],
+   "frequency_note": "2015本・2016追・黒本2023第4回・2024第3回・2025第2回。",
+   "question_ids": [
+    "IIB_2015_本試_D1_2_Q2",
+    "IIB_2016_追試_D1_1_Q1",
+    "IIB_2016_追試_D1_1_Q2",
+    "IIB_2021_本試_D1_2_Q1",
+    "黒本2023_IIB_第4回_D1_1_Q2",
+    "黒本2024_IIB_第3回_D1_2_Q1",
+    "黒本2024_IIB_第3回_D1_2_Q2",
+    "黒本2025_IIBC_第2回_D2_Q3"
+   ]
+  },
+  {
+   "id": "IIBC.exp_log.P11",
+   "name": "グラフ・逆関数・平行移動",
+   "description": "y=a^x と対数関数の関係、対称、平行移動、グラフ上の点の内分点。",
+   "typical_flow": "グラフの性質から選択肢を絞る→式で確認",
+   "key_skills": [
+    "IIBC.exp_log.S17",
+    "IIBC.exp_log.S18",
+    "IIBC.exp_log.S03"
+   ],
+   "frequency_note": "2016本・2017本・2024本・黒本2024第1回・2025第2回。選択肢の消去が効く。",
+   "question_ids": [
+    "IIB_2016_本試_D1_1_Q1",
+    "IIB_2016_本試_D1_1_Q2",
+    "IIB_2017_本試_D1_2_Q1",
+    "IIB_2017_本試_D1_2_Q2",
+    "IIB_2017_本試_D1_2_Q3",
+    "IIB_2020_追試_D1_1_Q2",
+    "IIB_2021_本試_D1_2_Q3",
+    "IIB_2024_本試_D1_1_Q1",
+    "黒本2024_IIB_第1回_D1_1_Q1",
+    "黒本2025_IIBC_第2回_D2_Q1",
+    "黒本2025_IIBC_第2回_D2_Q2"
+   ]
+  },
+  {
+   "id": "IIBC.exp_log.P12",
+   "name": "対数の大小比較と評価",
+   "description": "係数を指数に移す、2乗して比べる、log₂3≒1.585 で評価、(log M)² と log M² の比較。",
+   "typical_flow": "同じ種類にそろえる→整数の大小に帰着→評価",
+   "key_skills": [
+    "IIBC.exp_log.S08",
+    "IIBC.exp_log.S01",
+    "IIBC.exp_log.S05"
+   ],
+   "frequency_note": "黒本2025第1回・2026第3回・2022本・2015追。",
+   "question_ids": [
+    "IIB_2015_追試_D1_1_Q2",
+    "IIB_2020_本試_D1_2_Q2",
+    "IIB_2022_本試_D1_2_Q1",
+    "IIB_2022_本試_D1_2_Q2",
+    "IIB_2022_本試_D1_2_Q3",
+    "IIB_2022_本試_D1_2_Q4",
+    "黒本2023_IIB_第5回_D1_1_Q3",
+    "黒本2025_IIBC_第1回_D2_Q1",
+    "黒本2025_IIBC_第1回_D2_Q2",
+    "黒本2026_IIBC_第3回_D2_Q1",
+    "黒本2026_IIBC_第3回_D2_Q2",
+    "黒本2026_IIBC_第3回_D2_Q3",
+    "黒本2026_IIBC_第3回_D2_Q4"
+   ]
+  },
+  {
+   "id": "IIBC.exp_log.P13",
+   "name": "整数解の個数・初めて超える n",
+   "description": "対数の値を整数で挟んで個数を数える、2^10≒10^3 や log で n の範囲を決める。",
+   "typical_flow": "不等式を log の範囲に→整数を数える→境界吟味",
+   "key_skills": [
+    "IIBC.exp_log.S15",
+    "IIBC.exp_log.S16",
+    "IIBC.exp_log.S08"
+   ],
+   "frequency_note": "黒本2024第1回Q3・第2回・2025第1回Q2・2020本・2015追。",
+   "question_ids": [
+    "IIB_2015_追試_D1_1_Q2",
+    "IIB_2020_本試_D1_2_Q2",
+    "黒本2023_IIB_第1回_D1_2_Q2",
+    "黒本2023_IIB_第3回_D1_2_Q3",
+    "黒本2023_IIB_第5回_D1_1_Q3",
+    "黒本2024_IIB_第1回_D1_1_Q3",
+    "黒本2024_IIB_第2回_D1_2_Q1",
+    "黒本2024_IIB_第2回_D1_2_Q2",
+    "黒本2025_IIBC_第1回_D2_Q2",
+    "黒本2025_IIBC_第4回_D2_2_Q1"
+   ]
+  },
+  {
+   "id": "IIBC.exp_log.P14",
+   "name": "対数の定義と無理数の証明",
+   "description": "log の値を定義に戻し、背理法で log₂3 が無理数を示す。",
+   "typical_flow": "定義→2^(p/q)=3→整数の等式→偶奇で矛盾",
+   "key_skills": [
+    "IIBC.exp_log.S19",
+    "IIBC.exp_log.S01"
+   ],
+   "frequency_note": "2023本試。論証型として新課程でも出うる。",
+   "question_ids": [
+    "IIB_2023_本試_D1_2_Q1",
+    "IIB_2023_本試_D1_2_Q2"
+   ]
+  },
+  {
+   "id": "IIBC.exp_log.P15",
+   "name": "指数・対数の連立方程式と対数をとる整理",
+   "description": "x^(log x) や連立式の両辺の対数をとって1次・2次に直す。",
+   "typical_flow": "対数をとる→和・積を1次式→連立→真数条件",
+   "key_skills": [
+    "IIBC.exp_log.S09",
+    "IIBC.exp_log.S01",
+    "IIBC.exp_log.S04"
+   ],
+   "frequency_note": "2015本・2015追・2018本・2019本・2020本Q2。",
+   "question_ids": [
+    "IIB_2015_本試_D1_2_Q1",
+    "IIB_2015_本試_D1_2_Q2",
+    "IIB_2015_追試_D1_1_Q1",
+    "IIB_2015_追試_D1_1_Q2",
+    "IIB_2016_追試_D1_1_Q1",
+    "IIB_2018_本試_D1_2_Q1",
+    "IIB_2019_本試_D1_2_Q1",
+    "IIB_2019_本試_D1_2_Q2",
+    "IIB_2020_本試_D1_2_Q2",
+    "IIB_2020_追試_D1_1_Q3",
+    "黒本2024_IIB_第5回_D1_2_Q2"
+   ]
+  },
+  {
+   "id": "IIBC.exp_log.P16",
+   "name": "定数 a を含む対数・指数方程式の解の個数(グラフ)",
+   "description": "a を含む方程式を定数分離し、y=a と y=f(x) の共有点で解の個数を決める。",
+   "typical_flow": "置換→t の範囲→定数分離→グラフ→個数",
+   "key_skills": [
+    "IIBC.exp_log.S13",
+    "IIBC.exp_log.S02",
+    "IIBC.exp_log.S17"
+   ],
+   "frequency_note": "新課程でまだ出ていないが、置き換え(P05)の発展として共通テストで出うる(根拠:2018追・黒本2023第2回の解の個数)。",
+   "question_ids": []
+  }
+ ],
+ "question_map": {
+  "IIBC_2025_本試_D2_Q1": {
+   "patterns": [
+    "IIBC.exp_log.P02",
+    "IIBC.exp_log.P03"
+   ],
+   "skills": [
+    "IIBC.exp_log.S10",
+    "IIBC.exp_log.S07",
+    "IIBC.exp_log.S20"
+   ]
+  },
+  "IIBC_2025_本試_D2_Q2": {
+   "patterns": [
+    "IIBC.exp_log.P02"
+   ],
+   "skills": [
+    "IIBC.exp_log.S10",
+    "IIBC.exp_log.S20"
+   ]
+  },
+  "IIBC_2025_本試_D2_Q3": {
+   "patterns": [
+    "IIBC.exp_log.P01",
+    "IIBC.exp_log.P02"
+   ],
+   "skills": [
+    "IIBC.exp_log.S01",
+    "IIBC.exp_log.S07",
+    "IIBC.exp_log.S20"
+   ]
+  },
+  "IIBC_2025_本試_D2_Q4": {
+   "patterns": [
+    "IIBC.exp_log.P01",
+    "IIBC.exp_log.P02"
+   ],
+   "skills": [
+    "IIBC.exp_log.S07",
+    "IIBC.exp_log.S06"
+   ]
+  },
+  "IIBC_2026_追試_D2_Q1": {
+   "patterns": [
+    "IIBC.exp_log.P03"
+   ],
+   "skills": [
+    "IIBC.exp_log.S01",
+    "IIBC.exp_log.S05"
+   ]
+  },
+  "IIBC_2026_追試_D2_Q2": {
+   "patterns": [
+    "IIBC.exp_log.P03"
+   ],
+   "skills": [
+    "IIBC.exp_log.S10"
+   ]
+  },
+  "IIB_2015_本試_D1_2_Q1": {
+   "patterns": [
+    "IIBC.exp_log.P03",
+    "IIBC.exp_log.P15"
+   ],
+   "skills": [
+    "IIBC.exp_log.S10",
+    "IIBC.exp_log.S01"
+   ]
+  },
+  "IIB_2015_本試_D1_2_Q2": {
+   "patterns": [
+    "IIBC.exp_log.P10",
+    "IIBC.exp_log.P15"
+   ],
+   "skills": [
+    "IIBC.exp_log.S12",
+    "IIBC.exp_log.S01",
+    "IIBC.exp_log.S02"
+   ]
+  },
+  "IIB_2015_追試_D1_1_Q1": {
+   "patterns": [
+    "IIBC.exp_log.P04",
+    "IIBC.exp_log.P15"
+   ],
+   "skills": [
+    "IIBC.exp_log.S01",
+    "IIBC.exp_log.S02",
+    "IIBC.exp_log.S04",
+    "IIBC.exp_log.S09"
+   ]
+  },
+  "IIB_2015_追試_D1_1_Q2": {
+   "patterns": [
+    "IIBC.exp_log.P07",
+    "IIBC.exp_log.P12",
+    "IIBC.exp_log.P13",
+    "IIBC.exp_log.P15"
+   ],
+   "skills": [
+    "IIBC.exp_log.S08",
+    "IIBC.exp_log.S04",
+    "IIBC.exp_log.S15"
+   ]
+  },
+  "IIB_2016_本試_D1_1_Q1": {
+   "patterns": [
+    "IIBC.exp_log.P07",
+    "IIBC.exp_log.P11"
+   ],
+   "skills": [
+    "IIBC.exp_log.S01"
+   ]
+  },
+  "IIB_2016_本試_D1_1_Q2": {
+   "patterns": [
+    "IIBC.exp_log.P11"
+   ],
+   "skills": [
+    "IIBC.exp_log.S01",
+    "IIBC.exp_log.S17",
+    "X.choice_elimination"
+   ]
+  },
+  "IIB_2016_本試_D1_1_Q3": {
+   "patterns": [
+    "IIBC.exp_log.P04",
+    "IIBC.exp_log.P07"
+   ],
+   "skills": [
+    "IIBC.exp_log.S02",
+    "IIBC.exp_log.S04",
+    "IIBC.exp_log.S21"
+   ]
+  },
+  "IIB_2016_追試_D1_1_Q1": {
+   "patterns": [
+    "IIBC.exp_log.P07",
+    "IIBC.exp_log.P10",
+    "IIBC.exp_log.P15"
+   ],
+   "skills": [
+    "IIBC.exp_log.S01",
+    "IIBC.exp_log.S09"
+   ]
+  },
+  "IIB_2016_追試_D1_1_Q2": {
+   "patterns": [
+    "IIBC.exp_log.P10"
+   ],
+   "skills": [
+    "IIBC.exp_log.S12",
+    "IIBC.exp_log.S01"
+   ]
+  },
+  "IIB_2017_本試_D1_2_Q1": {
+   "patterns": [
+    "IIBC.exp_log.P11"
+   ],
+   "skills": [
+    "IIBC.exp_log.S18",
+    "IIBC.exp_log.S04",
+    "IIBC.exp_log.S17"
+   ]
+  },
+  "IIB_2017_本試_D1_2_Q2": {
+   "patterns": [
+    "IIBC.exp_log.P11"
+   ],
+   "skills": [
+    "IIBC.exp_log.S01",
+    "IIBC.exp_log.S04"
+   ]
+  },
+  "IIB_2017_本試_D1_2_Q3": {
+   "patterns": [
+    "IIBC.exp_log.P11"
+   ],
+   "skills": [
+    "IIBC.exp_log.S04",
+    "IIBC.exp_log.S18"
+   ]
+  },
+  "IIB_2017_追試_D1_2_Q1": {
+   "patterns": [
+    "IIBC.exp_log.P07",
+    "IIBC.exp_log.P08"
+   ],
+   "skills": [
+    "IIBC.exp_log.S04",
+    "IIBC.exp_log.S05"
+   ]
+  },
+  "IIB_2017_追試_D1_2_Q2": {
+   "patterns": [
+    "IIBC.exp_log.P07"
+   ],
+   "skills": [
+    "IIBC.exp_log.S01"
+   ]
+  },
+  "IIB_2017_追試_D1_2_Q3": {
+   "patterns": [
+    "IIBC.exp_log.P04",
+    "IIBC.exp_log.P09"
+   ],
+   "skills": [
+    "IIBC.exp_log.S02",
+    "IIBC.exp_log.S11"
+   ]
+  },
+  "IIB_2017_追試_D1_2_Q4": {
+   "patterns": [
+    "IIBC.exp_log.P04",
+    "IIBC.exp_log.P09"
+   ],
+   "skills": [
+    "IIBC.exp_log.S02",
+    "IIBC.exp_log.S11"
+   ]
+  },
+  "IIB_2018_本試_D1_2_Q1": {
+   "patterns": [
+    "IIBC.exp_log.P08",
+    "IIBC.exp_log.P15"
+   ],
+   "skills": [
+    "IIBC.exp_log.S09",
+    "IIBC.exp_log.S04",
+    "IIBC.exp_log.S05"
+   ]
+  },
+  "IIB_2018_本試_D1_2_Q2": {
+   "patterns": [
+    "IIBC.exp_log.P04",
+    "IIBC.exp_log.P05",
+    "IIBC.exp_log.P08"
+   ],
+   "skills": [
+    "IIBC.exp_log.S09",
+    "IIBC.exp_log.S05",
+    "IIBC.exp_log.S02"
+   ]
+  },
+  "IIB_2018_追試_D1_2_Q1": {
+   "patterns": [
+    "IIBC.exp_log.P04",
+    "IIBC.exp_log.P05"
+   ],
+   "skills": [
+    "IIBC.exp_log.S02",
+    "IIBC.exp_log.S13"
+   ]
+  },
+  "IIB_2018_追試_D1_2_Q2": {
+   "patterns": [
+    "IIBC.exp_log.P05"
+   ],
+   "skills": [
+    "IIBC.exp_log.S02",
+    "IIBC.exp_log.S13"
+   ]
+  },
+  "IIB_2018_追試_D1_2_Q3": {
+   "patterns": [
+    "IIBC.exp_log.P05"
+   ],
+   "skills": [
+    "IIBC.exp_log.S13",
+    "IIBC.exp_log.S02"
+   ]
+  },
+  "IIB_2018_追試_D1_2_Q4": {
+   "patterns": [
+    "IIBC.exp_log.P05",
+    "IIBC.exp_log.P07"
+   ],
+   "skills": [
+    "IIBC.exp_log.S02",
+    "IIBC.exp_log.S01",
+    "IIBC.exp_log.S04"
+   ]
+  },
+  "IIB_2019_本試_D1_2_Q1": {
+   "patterns": [
+    "IIBC.exp_log.P07",
+    "IIBC.exp_log.P15"
+   ],
+   "skills": [
+    "IIBC.exp_log.S01",
+    "IIBC.exp_log.S04"
+   ]
+  },
+  "IIB_2019_本試_D1_2_Q2": {
+   "patterns": [
+    "IIBC.exp_log.P07",
+    "IIBC.exp_log.P15"
+   ],
+   "skills": [
+    "IIBC.exp_log.S02",
+    "IIBC.exp_log.S04",
+    "IIBC.exp_log.S03",
+    "IIBC.exp_log.S05",
+    "IIBC.exp_log.S15"
+   ]
+  },
+  "IIB_2019_追試_D1_2_Q1": {
+   "patterns": [
+    "IIBC.exp_log.P07"
+   ],
+   "skills": [
+    "IIBC.exp_log.S01",
+    "IIBC.exp_log.S02",
+    "IIBC.exp_log.S04"
+   ]
+  },
+  "IIB_2020_本試_D1_2_Q1": {
+   "patterns": [
+    "IIBC.exp_log.P09"
+   ],
+   "skills": [
+    "IIBC.exp_log.S11"
+   ]
+  },
+  "IIB_2020_本試_D1_2_Q2": {
+   "patterns": [
+    "IIBC.exp_log.P12",
+    "IIBC.exp_log.P13",
+    "IIBC.exp_log.P15"
+   ],
+   "skills": [
+    "IIBC.exp_log.S01",
+    "IIBC.exp_log.S15",
+    "IIBC.exp_log.S09"
+   ]
+  },
+  "IIB_2020_追試_D1_1_Q1": {
+   "patterns": [
+    "IIBC.exp_log.P04"
+   ],
+   "skills": [
+    "IIBC.exp_log.S02",
+    "IIBC.exp_log.S08",
+    "IIBC.exp_log.S21"
+   ]
+  },
+  "IIB_2020_追試_D1_1_Q2": {
+   "patterns": [
+    "IIBC.exp_log.P04",
+    "IIBC.exp_log.P11"
+   ],
+   "skills": [
+    "IIBC.exp_log.S02",
+    "IIBC.exp_log.S08",
+    "IIBC.exp_log.S21"
+   ]
+  },
+  "IIB_2020_追試_D1_1_Q3": {
+   "patterns": [
+    "IIBC.exp_log.P04",
+    "IIBC.exp_log.P15"
+   ],
+   "skills": [
+    "IIBC.exp_log.S01",
+    "IIBC.exp_log.S08"
+   ]
+  },
+  "IIB_2021_本試_D1_2_Q1": {
+   "patterns": [
+    "IIBC.exp_log.P09",
+    "IIBC.exp_log.P10"
+   ],
+   "skills": [
+    "IIBC.exp_log.S02",
+    "IIBC.exp_log.S11",
+    "IIBC.exp_log.S12"
+   ]
+  },
+  "IIB_2021_本試_D1_2_Q2": {
+   "patterns": [
+    "IIBC.exp_log.P09"
+   ],
+   "skills": [
+    "IIBC.exp_log.S11",
+    "IIBC.exp_log.S12"
+   ]
+  },
+  "IIB_2021_本試_D1_2_Q3": {
+   "patterns": [
+    "IIBC.exp_log.P09",
+    "IIBC.exp_log.P11"
+   ],
+   "skills": [
+    "IIBC.exp_log.S11",
+    "X.choice_elimination"
+   ]
+  },
+  "IIB_2021_追試_D1_1_Q1": {
+   "patterns": [
+    "IIBC.exp_log.P01"
+   ],
+   "skills": [
+    "IIBC.exp_log.S06"
+   ]
+  },
+  "IIB_2021_追試_D1_1_Q2": {
+   "patterns": [
+    "IIBC.exp_log.P01"
+   ],
+   "skills": [
+    "IIBC.exp_log.S06",
+    "IIBC.exp_log.S07"
+   ]
+  },
+  "IIB_2022_本試_D1_2_Q1": {
+   "patterns": [
+    "IIBC.exp_log.P08",
+    "IIBC.exp_log.P12"
+   ],
+   "skills": [
+    "IIBC.exp_log.S01",
+    "IIBC.exp_log.S05"
+   ]
+  },
+  "IIB_2022_本試_D1_2_Q2": {
+   "patterns": [
+    "IIBC.exp_log.P08",
+    "IIBC.exp_log.P12"
+   ],
+   "skills": [
+    "IIBC.exp_log.S01"
+   ]
+  },
+  "IIB_2022_本試_D1_2_Q3": {
+   "patterns": [
+    "IIBC.exp_log.P08",
+    "IIBC.exp_log.P12"
+   ],
+   "skills": [
+    "IIBC.exp_log.S05",
+    "IIBC.exp_log.S01"
+   ]
+  },
+  "IIB_2022_本試_D1_2_Q4": {
+   "patterns": [
+    "IIBC.exp_log.P08",
+    "IIBC.exp_log.P12"
+   ],
+   "skills": [
+    "IIBC.exp_log.S05",
+    "IIBC.exp_log.S08",
+    "X.reuse_previous"
+   ]
+  },
+  "IIB_2023_本試_D1_2_Q1": {
+   "patterns": [
+    "IIBC.exp_log.P07",
+    "IIBC.exp_log.P14"
+   ],
+   "skills": [
+    "IIBC.exp_log.S01",
+    "IIBC.exp_log.S04"
+   ]
+  },
+  "IIB_2023_本試_D1_2_Q2": {
+   "patterns": [
+    "IIBC.exp_log.P14"
+   ],
+   "skills": [
+    "IIBC.exp_log.S01",
+    "IIBC.exp_log.S19",
+    "X.reuse_previous"
+   ]
+  },
+  "IIB_2023_追試_D1_2_Q1": {
+   "patterns": [
+    "IIBC.exp_log.P01",
+    "IIBC.exp_log.P02"
+   ],
+   "skills": [
+    "IIBC.exp_log.S06",
+    "IIBC.exp_log.S07"
+   ]
+  },
+  "IIB_2023_追試_D1_2_Q2": {
+   "patterns": [
+    "IIBC.exp_log.P02",
+    "IIBC.exp_log.P03"
+   ],
+   "skills": [
+    "IIBC.exp_log.S10",
+    "IIBC.exp_log.S07",
+    "IIBC.exp_log.S20"
+   ]
+  },
+  "IIB_2024_本試_D1_1_Q1": {
+   "patterns": [
+    "IIBC.exp_log.P11"
+   ],
+   "skills": [
+    "IIBC.exp_log.S01",
+    "IIBC.exp_log.S10",
+    "IIBC.exp_log.S17"
+   ]
+  },
+  "IIB_2024_本試_D1_1_Q2": {
+   "patterns": [
+    "IIBC.exp_log.P08"
+   ],
+   "skills": [
+    "IIBC.exp_log.S04",
+    "IIBC.exp_log.S05"
+   ]
+  },
+  "IIB_2024_追試_D1_1_Q1": {
+   "patterns": [
+    "IIBC.exp_log.P07"
+   ],
+   "skills": [
+    "IIBC.exp_log.S01"
+   ]
+  },
+  "IIB_2024_追試_D1_2_Q1": {
+   "patterns": [
+    "IIBC.exp_log.P07"
+   ],
+   "skills": [
+    "IIBC.exp_log.S01",
+    "IIBC.exp_log.S04"
+   ]
+  },
+  "IIB_2024_追試_D1_2_Q2": {
+   "patterns": [
+    "IIBC.exp_log.P07",
+    "IIBC.exp_log.P08"
+   ],
+   "skills": [
+    "IIBC.exp_log.S05",
+    "IIBC.exp_log.S04"
+   ]
+  },
+  "黒本2023_IIB_第1回_D1_2_Q1": {
+   "patterns": [
+    "IIBC.exp_log.P02",
+    "IIBC.exp_log.P04"
+   ],
+   "skills": [
+    "IIBC.exp_log.S02",
+    "IIBC.exp_log.S03",
+    "IIBC.exp_log.S20"
+   ]
+  },
+  "黒本2023_IIB_第1回_D1_2_Q2": {
+   "patterns": [
+    "IIBC.exp_log.P04",
+    "IIBC.exp_log.P05",
+    "IIBC.exp_log.P13"
+   ],
+   "skills": [
+    "IIBC.exp_log.S02",
+    "IIBC.exp_log.S15",
+    "IIBC.exp_log.S13"
+   ]
+  },
+  "黒本2023_IIB_第2回_D1_2_Q1": {
+   "patterns": [
+    "IIBC.exp_log.P04",
+    "IIBC.exp_log.P05",
+    "IIBC.exp_log.P07"
+   ],
+   "skills": [
+    "IIBC.exp_log.S01",
+    "IIBC.exp_log.S02",
+    "IIBC.exp_log.S13"
+   ]
+  },
+  "黒本2023_IIB_第2回_D1_2_Q2": {
+   "patterns": [
+    "IIBC.exp_log.P05"
+   ],
+   "skills": [
+    "IIBC.exp_log.S04",
+    "IIBC.exp_log.S13"
+   ]
+  },
+  "黒本2023_IIB_第2回_D1_2_Q3": {
+   "patterns": [
+    "IIBC.exp_log.P05"
+   ],
+   "skills": [
+    "IIBC.exp_log.S13",
+    "IIBC.exp_log.S02",
+    "IIBC.exp_log.S04"
+   ]
+  },
+  "黒本2023_IIB_第3回_D1_2_Q1": {
+   "patterns": [
+    "IIBC.exp_log.P03"
+   ],
+   "skills": [
+    "IIBC.exp_log.S10",
+    "IIBC.exp_log.S01"
+   ]
+  },
+  "黒本2023_IIB_第3回_D1_2_Q2": {
+   "patterns": [
+    "IIBC.exp_log.P03"
+   ],
+   "skills": [
+    "IIBC.exp_log.S10"
+   ]
+  },
+  "黒本2023_IIB_第3回_D1_2_Q3": {
+   "patterns": [
+    "IIBC.exp_log.P03",
+    "IIBC.exp_log.P13"
+   ],
+   "skills": [
+    "IIBC.exp_log.S10",
+    "IIBC.exp_log.S16",
+    "X.choice_elimination"
+   ]
+  },
+  "黒本2023_IIB_第4回_D1_1_Q1": {
+   "patterns": [
+    "IIBC.exp_log.P07"
+   ],
+   "skills": [
+    "IIBC.exp_log.S01",
+    "IIBC.exp_log.S04",
+    "IIBC.exp_log.S08"
+   ]
+  },
+  "黒本2023_IIB_第4回_D1_1_Q2": {
+   "patterns": [
+    "IIBC.exp_log.P07",
+    "IIBC.exp_log.P10"
+   ],
+   "skills": [
+    "IIBC.exp_log.S04",
+    "IIBC.exp_log.S12"
+   ]
+  },
+  "黒本2023_IIB_第5回_D1_1_Q1": {
+   "patterns": [
+    "IIBC.exp_log.P04",
+    "IIBC.exp_log.P06"
+   ],
+   "skills": [
+    "IIBC.exp_log.S14",
+    "IIBC.exp_log.S02"
+   ]
+  },
+  "黒本2023_IIB_第5回_D1_1_Q2": {
+   "patterns": [
+    "IIBC.exp_log.P04",
+    "IIBC.exp_log.P06"
+   ],
+   "skills": [
+    "IIBC.exp_log.S14",
+    "IIBC.exp_log.S02"
+   ]
+  },
+  "黒本2023_IIB_第5回_D1_1_Q3": {
+   "patterns": [
+    "IIBC.exp_log.P04",
+    "IIBC.exp_log.P06",
+    "IIBC.exp_log.P12",
+    "IIBC.exp_log.P13"
+   ],
+   "skills": [
+    "IIBC.exp_log.S14",
+    "IIBC.exp_log.S08"
+   ]
+  },
+  "黒本2024_IIB_第1回_D1_1_Q1": {
+   "patterns": [
+    "IIBC.exp_log.P04",
+    "IIBC.exp_log.P11"
+   ],
+   "skills": [
+    "IIBC.exp_log.S02",
+    "IIBC.exp_log.S03",
+    "IIBC.exp_log.S17"
+   ]
+  },
+  "黒本2024_IIB_第1回_D1_1_Q2": {
+   "patterns": [
+    "IIBC.exp_log.P04"
+   ],
+   "skills": [
+    "IIBC.exp_log.S02",
+    "IIBC.exp_log.S04",
+    "IIBC.exp_log.S03"
+   ]
+  },
+  "黒本2024_IIB_第1回_D1_1_Q3": {
+   "patterns": [
+    "IIBC.exp_log.P04",
+    "IIBC.exp_log.P13"
+   ],
+   "skills": [
+    "IIBC.exp_log.S15",
+    "X.choice_elimination"
+   ]
+  },
+  "黒本2024_IIB_第2回_D1_2_Q1": {
+   "patterns": [
+    "IIBC.exp_log.P07",
+    "IIBC.exp_log.P13"
+   ],
+   "skills": [
+    "IIBC.exp_log.S01",
+    "IIBC.exp_log.S03",
+    "IIBC.exp_log.S04"
+   ]
+  },
+  "黒本2024_IIB_第2回_D1_2_Q2": {
+   "patterns": [
+    "IIBC.exp_log.P07",
+    "IIBC.exp_log.P08",
+    "IIBC.exp_log.P13"
+   ],
+   "skills": [
+    "IIBC.exp_log.S05",
+    "IIBC.exp_log.S15"
+   ]
+  },
+  "黒本2024_IIB_第3回_D1_2_Q1": {
+   "patterns": [
+    "IIBC.exp_log.P10"
+   ],
+   "skills": [
+    "IIBC.exp_log.S01",
+    "IIBC.exp_log.S12"
+   ]
+  },
+  "黒本2024_IIB_第3回_D1_2_Q2": {
+   "patterns": [
+    "IIBC.exp_log.P04",
+    "IIBC.exp_log.P10"
+   ],
+   "skills": [
+    "IIBC.exp_log.S12",
+    "IIBC.exp_log.S02",
+    "IIBC.exp_log.S21"
+   ]
+  },
+  "黒本2024_IIB_第4回_D1_2_Q1": {
+   "patterns": [
+    "IIBC.exp_log.P01",
+    "IIBC.exp_log.P02"
+   ],
+   "skills": [
+    "IIBC.exp_log.S06",
+    "IIBC.exp_log.S08"
+   ]
+  },
+  "黒本2024_IIB_第4回_D1_2_Q2": {
+   "patterns": [
+    "IIBC.exp_log.P02",
+    "IIBC.exp_log.P03"
+   ],
+   "skills": [
+    "IIBC.exp_log.S10",
+    "IIBC.exp_log.S01",
+    "IIBC.exp_log.S08",
+    "IIBC.exp_log.S20"
+   ]
+  },
+  "黒本2024_IIB_第5回_D1_2_Q1": {
+   "patterns": [
+    "IIBC.exp_log.P07",
+    "IIBC.exp_log.P09"
+   ],
+   "skills": [
+    "IIBC.exp_log.S01"
+   ]
+  },
+  "黒本2024_IIB_第5回_D1_2_Q2": {
+   "patterns": [
+    "IIBC.exp_log.P09",
+    "IIBC.exp_log.P15"
+   ],
+   "skills": [
+    "IIBC.exp_log.S11",
+    "IIBC.exp_log.S01"
+   ]
+  },
+  "黒本2025_IIBC_第1回_D2_Q1": {
+   "patterns": [
+    "IIBC.exp_log.P12"
+   ],
+   "skills": [
+    "IIBC.exp_log.S08"
+   ]
+  },
+  "黒本2025_IIBC_第1回_D2_Q2": {
+   "patterns": [
+    "IIBC.exp_log.P01",
+    "IIBC.exp_log.P12",
+    "IIBC.exp_log.P13"
+   ],
+   "skills": [
+    "IIBC.exp_log.S06",
+    "IIBC.exp_log.S16"
+   ]
+  },
+  "黒本2025_IIBC_第2回_D2_Q1": {
+   "patterns": [
+    "IIBC.exp_log.P07",
+    "IIBC.exp_log.P11"
+   ],
+   "skills": [
+    "IIBC.exp_log.S01",
+    "IIBC.exp_log.S17",
+    "X.choice_elimination"
+   ]
+  },
+  "黒本2025_IIBC_第2回_D2_Q2": {
+   "patterns": [
+    "IIBC.exp_log.P04",
+    "IIBC.exp_log.P11"
+   ],
+   "skills": [
+    "IIBC.exp_log.S02",
+    "IIBC.exp_log.S01",
+    "IIBC.exp_log.S03",
+    "IIBC.exp_log.S17",
+    "X.choice_elimination"
+   ]
+  },
+  "黒本2025_IIBC_第2回_D2_Q3": {
+   "patterns": [
+    "IIBC.exp_log.P10"
+   ],
+   "skills": [
+    "IIBC.exp_log.S12",
+    "IIBC.exp_log.S11",
+    "IIBC.exp_log.S02"
+   ]
+  },
+  "黒本2025_IIBC_第4回_D2_1_Q1": {
+   "patterns": [
+    "IIBC.exp_log.P04"
+   ],
+   "skills": [
+    "IIBC.exp_log.S02"
+   ]
+  },
+  "黒本2025_IIBC_第4回_D2_2_Q1": {
+   "patterns": [
+    "IIBC.exp_log.P02",
+    "IIBC.exp_log.P03",
+    "IIBC.exp_log.P13"
+   ],
+   "skills": [
+    "IIBC.exp_log.S16",
+    "IIBC.exp_log.S10",
+    "IIBC.exp_log.S06",
+    "IIBC.exp_log.S20"
+   ]
+  },
+  "黒本2026_IIBC_第2回_D2_Q1": {
+   "patterns": [
+    "IIBC.exp_log.P01",
+    "IIBC.exp_log.P02"
+   ],
+   "skills": [
+    "IIBC.exp_log.S01",
+    "IIBC.exp_log.S06"
+   ]
+  },
+  "黒本2026_IIBC_第2回_D2_Q2": {
+   "patterns": [
+    "IIBC.exp_log.P01",
+    "IIBC.exp_log.P02"
+   ],
+   "skills": [
+    "IIBC.exp_log.S07",
+    "IIBC.exp_log.S06",
+    "IIBC.exp_log.S01"
+   ]
+  },
+  "黒本2026_IIBC_第2回_D2_Q3": {
+   "patterns": [
+    "IIBC.exp_log.P02"
+   ],
+   "skills": [
+    "IIBC.exp_log.S20"
+   ]
+  },
+  "黒本2026_IIBC_第2回_D2_Q4": {
+   "patterns": [
+    "IIBC.exp_log.P01",
+    "IIBC.exp_log.P02"
+   ],
+   "skills": [
+    "IIBC.exp_log.S07",
+    "IIBC.exp_log.S01",
+    "IIBC.exp_log.S20",
+    "X.skip_judgment"
+   ]
+  },
+  "黒本2026_IIBC_第3回_D2_Q1": {
+   "patterns": [
+    "IIBC.exp_log.P07",
+    "IIBC.exp_log.P08",
+    "IIBC.exp_log.P12"
+   ],
+   "skills": [
+    "IIBC.exp_log.S01"
+   ]
+  },
+  "黒本2026_IIBC_第3回_D2_Q2": {
+   "patterns": [
+    "IIBC.exp_log.P07",
+    "IIBC.exp_log.P08",
+    "IIBC.exp_log.P12"
+   ],
+   "skills": [
+    "IIBC.exp_log.S02",
+    "IIBC.exp_log.S04",
+    "IIBC.exp_log.S05"
+   ]
+  },
+  "黒本2026_IIBC_第3回_D2_Q3": {
+   "patterns": [
+    "IIBC.exp_log.P08",
+    "IIBC.exp_log.P12"
+   ],
+   "skills": [
+    "IIBC.exp_log.S05"
+   ]
+  },
+  "黒本2026_IIBC_第3回_D2_Q4": {
+   "patterns": [
+    "IIBC.exp_log.P08",
+    "IIBC.exp_log.P12"
+   ],
+   "skills": [
+    "IIBC.exp_log.S05",
+    "X.choice_elimination"
+   ]
+  },
+  "黒本2026_IIBC_第4回_D2_Q1": {
+   "patterns": [
+    "IIBC.exp_log.P03"
+   ],
+   "skills": [
+    "IIBC.exp_log.S10"
+   ]
+  },
+  "黒本2026_IIBC_第4回_D2_Q2": {
+   "patterns": [
+    "IIBC.exp_log.P03"
+   ],
+   "skills": [
+    "IIBC.exp_log.S10"
+   ]
+  },
+  "黒本2026_IIBC_第4回_D2_Q3": {
+   "patterns": [
+    "IIBC.exp_log.P01",
+    "IIBC.exp_log.P03"
+   ],
+   "skills": [
+    "IIBC.exp_log.S01",
+    "IIBC.exp_log.S07"
+   ]
+  },
+  "黒本2026_IIBC_第4回_D2_Q4": {
+   "patterns": [
+    "IIBC.exp_log.P01",
+    "IIBC.exp_log.P03"
+   ],
+   "skills": [
+    "IIBC.exp_log.S06",
+    "IIBC.exp_log.S07"
+   ]
+  }
+ }
+}

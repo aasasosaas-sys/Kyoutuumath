@@ -22,7 +22,7 @@
    "name": "1/z・商の実数化(共役を掛ける)",
    "description": "1/z=z̄/|z|²。商は分母の共役を掛けて実部・虚部に分ける。極形式なら絶対値は 1/r、偏角は −θ。(出題:新課程3問(本試1・追試0・黒本2)/全3問)",
    "kind": "手順",
-   "importance": "B",
+   "importance": "A",
    "depends_on": [
     "IIBC.complex_plane.S01"
    ],
@@ -41,7 +41,7 @@
    "name": "商 (γ−α)/(β−α) の絶対値・偏角から三角形の形を読む",
    "description": "絶対値=辺の比 AC/AB、偏角=∠BAC。1 なら二等辺、偏角 π/3 かつ 1 なら正三角形、偏角 π/2 なら直角。(出題:新課程5問(本試2・追試0・黒本3)/全5問)",
    "kind": "発想",
-   "importance": "B",
+   "importance": "A",
    "depends_on": [
     "IIBC.complex_plane.S01",
     "IIBC.complex_plane.S02"
@@ -111,7 +111,7 @@
    "name": "zz̄・z+z̄ の式を平方完成して円にする",
    "description": "zz̄−a z−ā z̄+k=0 は |z−a|²=|a|²−k。実軸対称・虚軸対称の式は中心が実軸・虚軸上。(出題:新課程3問(本試1・追試0・黒本2)/全3問)",
    "kind": "手順",
-   "importance": "B",
+   "importance": "A",
    "depends_on": [
     "IIBC.complex_plane.S01"
    ],

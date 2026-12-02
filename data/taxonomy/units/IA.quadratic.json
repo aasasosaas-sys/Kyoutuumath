@@ -1,0 +1,2238 @@
+{
+ "unit": "IA.quadratic",
+ "name": "二次関数",
+ "skills": [
+  {
+   "id": "IA.quadratic.S01",
+   "name": "平方完成で頂点・軸・最大最小を出す(文字係数含む)",
+   "description": "y=ax²+bx+c を平方完成して頂点・軸を求め、y=x²−2px+c のような文字係数でも頂点を即答する。符号ミスに注意する。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [
+    "X.calc_accuracy",
+    "X.graph_thinking"
+   ],
+   "aliases": [
+    "IA-QF-S1",
+    "IA-QF-M8"
+   ],
+   "diagnostic_idea": "y=x²−2ax+3a を平方完成させ、頂点の座標を a で答えさせる(区間は聞かない)。"
+  },
+  {
+   "id": "IA.quadratic.S02",
+   "name": "平行移動とグラフから係数の符号・形を読む",
+   "description": "平行移動の移動量と符号を取り違えず、グラフの凸の向き・軸・y切片・共有点から a,b,c の符号や和の関数の概形を読む。",
+   "kind": "知識",
+   "importance": "C",
+   "depends_on": [
+    "IA.quadratic.S01"
+   ],
+   "cross_skills": [
+    "X.graph_thinking"
+   ],
+   "aliases": [
+    "IA-QF-M2",
+    "NEW:2次関数のグラフから a, b, c の符号を読む",
+    "NEW:グラフの共有点での値から和の関数の概形を決める"
+   ],
+   "diagnostic_idea": "y=x²−4x+5 を x 方向に2、y 方向に−1 平行移動した式を答えさせる。"
+  },
+  {
+   "id": "IA.quadratic.S03",
+   "name": "2次不等式の解から因数分解形で係数を決める",
+   "description": "解が α<x<β のとき a(x−α)(x−β)<0 とおいて係数を決める。解の存在条件を判別式・頂点の位置で調べる。",
+   "kind": "手順",
+   "importance": "C",
+   "depends_on": [
+    "IA.quadratic.S01"
+   ],
+   "cross_skills": [
+    "X.reuse_previous"
+   ],
+   "aliases": [
+    "IA-QF-S2"
+   ],
+   "diagnostic_idea": "x²+bx+c<0 の解が −1<x<3 のとき b, c を求めさせる。"
+  },
+  {
+   "id": "IA.quadratic.S04",
+   "name": "軸・x切片・対称性から頂点を決める",
+   "description": "2つの x切片の中点が軸、頂点の高さは半分の距離の2乗に比例。値が等しい2点は軸に関して対称であることで、式を立てずに比較・決定する。",
+   "kind": "発想",
+   "importance": "A",
+   "depends_on": [
+    "IA.quadratic.S01"
+   ],
+   "cross_skills": [
+    "X.symmetry",
+    "X.graph_thinking"
+   ],
+   "aliases": [
+    "IA-QF-S3",
+    "IA-QF-M13",
+    "NEW:頂点の高さを比で処理して係数を求めない",
+    "NEW:対称性で軸を決め y=m(x²−p²) の1文字に置く",
+    "NEW:2次関数の値が等しい点は軸に関して対称(2次不等式を対称性で解く)",
+    "NEW:和 t=x₁+x₂ の置き換えと軸対称による比較"
+   ],
+   "diagnostic_idea": "x切片が −2 と 6 の放物線の軸と、頂点の x 座標を答えさせる。"
+  },
+  {
+   "id": "IA.quadratic.S05",
+   "name": "区間が固定・軸が動く最大最小(中央と軸の比較)",
+   "description": "定義域が固定で軸に文字を含むとき、軸が区間の左・中・右のどこにあるかで場合分けし、最小は軸の位置で、最大は区間の中央との比較で決める。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [
+    "IA.quadratic.S01"
+   ],
+   "cross_skills": [
+    "X.case_split",
+    "X.graph_thinking"
+   ],
+   "aliases": [
+    "IA-QF-S4",
+    "IA-QF-M1",
+    "IA-QF-M5"
+   ],
+   "diagnostic_idea": "0≦x≦4 で y=(x−a)²+1 の最小値と最大値を a の範囲で場合分けして答えさせる。"
+  },
+  {
+   "id": "IA.quadratic.S06",
+   "name": "区間が動く最大最小(区間が頂点を含むかで場合分け)",
+   "description": "区間 a≦x≦a+k が動くとき、頂点を含むか、左右どちらにあるかで場合分けし、各場合の最大最小を決める。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [
+    "IA.quadratic.S01",
+    "IA.quadratic.S05"
+   ],
+   "cross_skills": [
+    "X.case_split",
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "IA-QF-S5"
+   ],
+   "diagnostic_idea": "y=x²−2x で a≦x≦a+1 の最小値を a の範囲ごとに答えさせる。"
+  },
+  {
+   "id": "IA.quadratic.S07",
+   "name": "x² の係数が0の場合・判別式を先に調べる",
+   "description": "a=0 の場合を先に調べ、a≠0 で判別式 D の符号から実数解・共有点の個数を判断する。",
+   "kind": "知識",
+   "importance": "C",
+   "depends_on": [],
+   "cross_skills": [
+    "X.case_split",
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "IA-QF-S6",
+    "IA-QF-M7"
+   ],
+   "diagnostic_idea": "ax²+2x+1=0 の解の個数を a=0 と a≠0 に分けて答えさせる。"
+  },
+  {
+   "id": "IA.quadratic.S08",
+   "name": "利益は因数分解形のまま2根の中点で最大にする",
+   "description": "売上や利益を(価格−原価)×(個数)の形で立て、2根の中点を軸として最大を出す。展開せずに処理する。",
+   "kind": "発想",
+   "importance": "A",
+   "depends_on": [
+    "IA.quadratic.S01"
+   ],
+   "cross_skills": [
+    "X.modeling",
+    "X.calc_speed"
+   ],
+   "aliases": [
+    "IA-QF-S7"
+   ],
+   "diagnostic_idea": "1個 x 円で (200−x) 個売れる商品の売上の最大を、因数分解形のまま答えさせる。"
+  },
+  {
+   "id": "IA.quadratic.S09",
+   "name": "文章題を変数1つの式に立てる(単位・割合・固定費・定義域)",
+   "description": "価格・個数・原価・上乗せ・値引きなどを1つの変数で表す。固定費・原価の引き忘れ、割合の基準、単位換算、図形が成り立つ定義域に注意する。1次関数や2次関数を表・データから決める。",
+   "kind": "読解",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [
+    "X.modeling",
+    "X.reading_dialogue",
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "NEW:日常場面(停止距離)を2次関数でモデル化する",
+    "NEW:実データから1次関数を作り、積の最大を2次関数で求める",
+    "NEW:文章の『〜ごとに〜ずつ』から1次関数の傾きと切片を作る",
+    "NEW:文章題は変数を1つに絞って2次関数に立式する",
+    "NEW:モデル式の係数を2組のデータから連立方程式で決める",
+    "NEW:単位換算をしてから単調関数を上限値で評価する",
+    "NEW:文章題で図形が成り立つ条件から定義域を先に決める",
+    "NEW:扇形の弧長・面積を全円に対する割合で出し、面積の差を (R+r)(R−r) に因数分解する",
+    "IA-QF-M6",
+    "IA-QF-M9",
+    "IA-QF-M10",
+    "IA-QF-M12"
+   ],
+   "diagnostic_idea": "定価 x 円、仕入れ 120 円、x が 10 円上がると 5 個減る設定から、利益を x の式で立てさせる(最大は聞かない)。"
+  },
+  {
+   "id": "IA.quadratic.S10",
+   "name": "連立2次不等式を数直線で重ねる",
+   "description": "それぞれの2次不等式を因数分解して解を区間にし、数直線で共通部分を求める。文字係数の場合は大小で場合分けする。",
+   "kind": "手順",
+   "importance": "C",
+   "depends_on": [],
+   "cross_skills": [
+    "X.graph_thinking",
+    "X.case_split"
+   ],
+   "aliases": [
+    "IA-QF-S8"
+   ],
+   "diagnostic_idea": "x²−5x+4<0 と x²−x−2>0 の共通部分を数直線で求めさせる。"
+  },
+  {
+   "id": "IA.quadratic.S11",
+   "name": "形が変わる境目で場合分けして面積などを関数化する",
+   "description": "動く図形の共通部分や動点の三角形の面積を、形が変わる境で場合分けして区間ごとの2次関数に直し、区間ごとの最大を比べる。",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [
+    "IA.quadratic.S01",
+    "IA.quadratic.S13"
+   ],
+   "cross_skills": [
+    "X.case_split",
+    "X.graph_thinking",
+    "X.modeling"
+   ],
+   "aliases": [
+    "IA-QF-S9",
+    "IA-QF-M4",
+    "NEW:45°の折れ線は直角二等辺三角形の連鎖で長さを1変数に落とす"
+   ],
+   "diagnostic_idea": "動く正方形と固定三角形の重なり面積 S を、0≦x≦2 と 2≦x≦4 に分けて式で表させる。"
+  },
+  {
+   "id": "IA.quadratic.S12",
+   "name": "和と差で2変数の平方和を分離して最小・最大を出す",
+   "description": "x+y=一定 や a x²+b y² を、和と差・重みつき2乗和に直して1変数にする。和が一定の2数の積は等しいとき最大。",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [
+    "IA.quadratic.S01"
+   ],
+   "cross_skills": [
+    "X.back_solve",
+    "X.reuse_previous"
+   ],
+   "aliases": [
+    "IA-QF-S10",
+    "NEW:重みつき2乗和 ax²+b(L−x)² の軸は x=bL/(a+b)",
+    "NEW:和が一定の2数の積は等しいとき最大"
+   ],
+   "diagnostic_idea": "x+y=6 のとき x²+y² の最小値を、y=6−x で1変数にして求めさせる。"
+  },
+  {
+   "id": "IA.quadratic.S13",
+   "name": "区間で a<f(x)<b を最大・最小に分けて条件を作る",
+   "description": "「区間で常に不等式が成り立つ」を、最大<b かつ 最小>a に分け、パラメータを含む場合は端点・頂点の値で比べる。",
+   "kind": "発想",
+   "importance": "A",
+   "depends_on": [
+    "IA.quadratic.S05",
+    "IA.quadratic.S06"
+   ],
+   "cross_skills": [
+    "X.case_split",
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "IA-QF-S11",
+    "IA-QF-M11",
+    "NEW:区間での最大値≧0 を区間と {h≧0} の重なりに翻訳する",
+    "NEW:パラメータを含む値は範囲の両端で比べて大小が入れ替わるか確かめる",
+    "NEW:下に凸の放物線の頂点の y を、通る点の y で上から抑える"
+   ],
+   "diagnostic_idea": "0≦x≦2 で x²−2ax+1>0 が常に成り立つ a の範囲を求めさせる。"
+  },
+  {
+   "id": "IA.quadratic.S14",
+   "name": "絶対値を含む関数のグラフを場合分けで描く",
+   "description": "絶対値の符号で場合分けし、x² が打ち消し合う・2倍になる構造を読む。1次関数の区間での最小値は端点で決まる。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [
+    "X.case_split",
+    "X.graph_thinking"
+   ],
+   "aliases": [
+    "NEW:絶対値の符号で場合分けし x² が打ち消し/2倍になる構造を読む",
+    "NEW:1次関数の区間での最小値は端点で決まる(傾きの符号で場合分け)"
+   ],
+   "diagnostic_idea": "y=|x−1|+x² を x≧1 と x<1 に分けて式を書かせる。"
+  },
+  {
+   "id": "IA.quadratic.S15",
+   "name": "条件から放物線の式を決める(族・頂点形・逆算)",
+   "description": "2点を通る放物線を y=a(x−p)(x−q)+(直線) とおく、最大・最小の値から頂点と凸の向きを逆算する、内部の最大点を頂点とみなすなど、条件から式を決定する。",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [
+    "IA.quadratic.S01",
+    "IA.quadratic.S04"
+   ],
+   "cross_skills": [
+    "X.back_solve"
+   ],
+   "aliases": [
+    "NEW:2点を通る放物線の族を y=a(x−p)(x−q)+(直線) とおく",
+    "NEW:内部で最大・最小になる点を頂点とみなして頂点形で決定する",
+    "NEW:最大・最小の変化の仕方から頂点と凸の向きを逆算する"
+   ],
+   "diagnostic_idea": "2点 (1,2),(3,4) を通る放物線を、a を残した形で表させる。"
+  },
+  {
+   "id": "IA.quadratic.S16",
+   "name": "整数値の制約下の最大(頂点の両隣を計算)・多段階の最適化",
+   "description": "人数や個数が整数の制約のとき、頂点に近い2つの整数で値を比べる。前日の結果を代入して当日の関数を作る多段階の最大化。",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [
+    "IA.quadratic.S08",
+    "IA.quadratic.S09"
+   ],
+   "cross_skills": [
+    "X.reuse_previous",
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "NEW:整数値の制約下の最大は頂点の両隣を実際に計算し、差分で比較する",
+    "NEW:前日の値を代入して当日の2次関数を作る多段階の最大化"
+   ],
+   "diagnostic_idea": "頂点が x=7.4 のとき、整数 x の最大が x=7 か 8 かを実際に値を求めて決めさせる。"
+  },
+  {
+   "id": "IA.quadratic.S17",
+   "name": "置き換えた変数の範囲と解の個数の管理",
+   "description": "t=x² や t=x+1/x などとおいた t の範囲を忘れず、t の解と x の解の個数の対応を調べる。",
+   "kind": "手順",
+   "importance": "C",
+   "depends_on": [],
+   "cross_skills": [
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "IA-QF-M3",
+    "IA-NL-S10"
+   ],
+   "diagnostic_idea": "t=x² とおいた t の2次方程式の解 t=−1, 4 から x の実数解の個数を答えさせる。"
+  },
+  {
+   "id": "IA.quadratic.S18",
+   "name": "2つの2次方程式の共通解・次数下げ",
+   "description": "2つの方程式を辺々引いて x の次数を下げ、共通解を求める。",
+   "kind": "発想",
+   "importance": "C",
+   "depends_on": [
+    "IA.quadratic.S07"
+   ],
+   "cross_skills": [
+    "X.reuse_previous"
+   ],
+   "aliases": [
+    "NEW:2つの2次方程式の共通解は辺々引いて次数を下げる",
+    "x-elimination"
+   ],
+   "diagnostic_idea": "x²+px+q=0 と x²+qx+p=0 の共通解を、辺々引いて求めさせる。"
+  },
+  {
+   "id": "IA.quadratic.S19",
+   "name": "図形量(長さ・面積)を1変数の2次関数で表す",
+   "description": "外接円・長方形・扇形などで、辺の長さや面積を1つの変数で表し、定義域に注意して2次関数にする。余弦定理・面積公式で量を出す。",
+   "kind": "手順",
+   "importance": "C",
+   "depends_on": [
+    "IA.quadratic.S01"
+   ],
+   "cross_skills": [
+    "X.modeling",
+    "X.graph_thinking"
+   ],
+   "aliases": [
+    "IA-TR-S1",
+    "IA-TR-S3",
+    "IA-TR-S11"
+   ],
+   "diagnostic_idea": "周が20の長方形の面積を、一辺を x として2次関数で表し、x の範囲を答えさせる。"
+  },
+  {
+   "id": "IA.quadratic.S20",
+   "name": "数と式の技能(有理化・絶対値・符号・整数部分)を2次関数で使う",
+   "description": "2次関数の係数や区間の端が無理数のとき、有理化・整数部分・絶対値・符号条件を使って大小や値を処理する。",
+   "kind": "手順",
+   "importance": "C",
+   "depends_on": [],
+   "cross_skills": [
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "IA-NL-S2",
+    "IA-NL-S8",
+    "IA-NL-S3",
+    "IA-NL-S6",
+    "IA-NL-S11",
+    "IA-NL-S1"
+   ],
+   "diagnostic_idea": "端点が (√5−1)/2 のような区間の最小値を、有理化して計算させる。"
+  },
+  {
+   "id": "IA.quadratic.S21",
+   "name": "誘導(会話文・前問の利用・選択肢の形)に乗る",
+   "description": "会話文の方針指定を読み、前問の結果を使う。選択肢や解答欄の形から答えの形を逆算し、判断は数えて確かめる。",
+   "kind": "読解",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [
+    "X.reading_dialogue",
+    "X.reuse_previous",
+    "X.choice_elimination"
+   ],
+   "aliases": [
+    "IA-X1",
+    "IA-X2",
+    "IA-X5",
+    "IA-X7"
+   ],
+   "diagnostic_idea": "会話文の「軸に着目して」を読み取らせ、どの場合分けを指示しているかを答えさせる。"
+  }
+ ],
+ "patterns": [
+  {
+   "id": "IA.quadratic.P01",
+   "name": "頂点・軸・平行移動と文字係数の2次関数",
+   "description": "文字を含む頂点・平行移動・グラフの係数の読み取り・条件から係数決定の基本型。",
+   "typical_flow": "①平方完成 ②頂点・軸 ③平行移動・条件から係数 ④グラフ・不等式への応用",
+   "key_skills": [
+    "IA.quadratic.S01",
+    "IA.quadratic.S02",
+    "IA.quadratic.S03"
+   ],
+   "frequency_note": "第2問の冒頭に毎回近い形で出る。 [集計] 本試18問・追試4問・黒本2問(うち新課程2025年以降 0問)。",
+   "question_ids": [
+    "IA_2015_本試_D1_Q1",
+    "IA_2015_本試_D1_Q2",
+    "IA_2015_本試_D1_Q3",
+    "IA_2016_追試_D1_3_Q1",
+    "IA_2016_追試_D1_3_Q2",
+    "IA_2016_追試_D1_3_Q3",
+    "IA_2017_本試_D1_3_Q1",
+    "IA_2017_本試_D1_3_Q2",
+    "IA_2017_本試_D1_3_Q3",
+    "IA_2019_本試_D1_3_Q1",
+    "IA_2019_本試_D1_3_Q2",
+    "IA_2019_本試_D1_3_Q3",
+    "IA_2019_追試_D1_3_Q1",
+    "IA_2020_本試_D1_1_Q1",
+    "IA_2020_本試_D1_1_Q2",
+    "IA_2020_本試_D1_1_Q3",
+    "IA_2020_本試_D1_1_Q4",
+    "IA_2020_本試_D1_3_Q1",
+    "IA_2020_本試_D1_3_Q2",
+    "IA_2020_本試_D1_3_Q3",
+    "IA_2020_本試_D1_3_Q4",
+    "IA_2020_本試_D1_3_Q5",
+    "黒本2023_IA_第5回_D1_2_Q1",
+    "黒本2023_IA_第5回_D1_2_Q2"
+   ]
+  },
+  {
+   "id": "IA.quadratic.P02",
+   "name": "軸が動く・区間が動く最大・最小の場合分け",
+   "description": "軸または区間に文字があり、最大・最小を場合分けで決める型。",
+   "typical_flow": "①頂点を平方完成 ②区間との位置関係で場合分け ③各場合の最大最小 ④解の吟味",
+   "key_skills": [
+    "IA.quadratic.S05",
+    "IA.quadratic.S06"
+   ],
+   "frequency_note": "新課程の本試・追試でも主要な型。 [集計] 本試6問・追試5問・黒本0問(うち新課程2025年以降 4問)。",
+   "question_ids": [
+    "IA_2018_本試_D1_3_Q1",
+    "IA_2018_本試_D1_3_Q2",
+    "IA_2018_追試_D1_3_Q1",
+    "IA_2018_追試_D1_3_Q2",
+    "IA_2018_追試_D1_3_Q3",
+    "IA_2020_追試_D1_3_Q1",
+    "IA_2020_追試_D1_3_Q2",
+    "IA_2026_本試_D2_1_Q1",
+    "IA_2026_本試_D2_1_Q2",
+    "IA_2026_本試_D2_1_Q3",
+    "IA_2026_本試_D2_1_Q4"
+   ]
+  },
+  {
+   "id": "IA.quadratic.P03",
+   "name": "区間で常に成り立つ不等式の条件",
+   "description": "「ある区間で常に f(x)>0」などの条件を、最大・最小や頂点で調べて文字の範囲を決める型。",
+   "typical_flow": "①最小値を a で表す ②場合分け ③不等式を解く ④範囲で吟味",
+   "key_skills": [
+    "IA.quadratic.S14",
+    "IA.quadratic.S05",
+    "IA.quadratic.S06"
+   ],
+   "frequency_note": "難度が高く後半に出る。 [集計] 本試2問・追試0問・黒本3問(うち新課程2025年以降 0問)。",
+   "question_ids": [
+    "IA_2016_本試_D1_1_Q1",
+    "IA_2016_本試_D1_1_Q2",
+    "黒本2024_IA_第3回_D2_1_Q1",
+    "黒本2024_IA_第3回_D2_1_Q2",
+    "黒本2024_IA_第3回_D2_1_Q3"
+   ]
+  },
+  {
+   "id": "IA.quadratic.P04",
+   "name": "価格と利益(売上・利益の最大化)の文章題",
+   "description": "価格・個数・原価・上乗せ・固定費から利益を立て、最大・不等式で価格を決める型。",
+   "typical_flow": "①変数1つに ②利益=売上−費用(因数分解形) ③頂点で最大 ④定義域の吟味",
+   "key_skills": [
+    "IA.quadratic.S08",
+    "IA.quadratic.S09"
+   ],
+   "frequency_note": "新課程の第2問で文章題が毎年のように出る。 [集計] 本試0問・追試13問・黒本18問(うち新課程2025年以降 13問)。",
+   "question_ids": [
+    "IA_2021_追試_D2_1_Q1",
+    "IA_2021_追試_D2_1_Q2",
+    "IA_2021_追試_D2_1_Q3",
+    "IA_2023_追試_D2_1_Q1",
+    "IA_2023_追試_D2_1_Q2",
+    "IA_2023_追試_D2_1_Q3",
+    "IA_2023_追試_D2_1_Q4",
+    "IA_2023_追試_D2_1_Q5",
+    "IA_2023_追試_D2_1_Q6",
+    "IA_2026_追試_D2_1_Q1",
+    "IA_2026_追試_D2_1_Q2",
+    "IA_2026_追試_D2_1_Q3",
+    "IA_2026_追試_D2_1_Q4",
+    "黒本2023_IA_第1回_D2_1_Q1",
+    "黒本2023_IA_第1回_D2_1_Q2",
+    "黒本2024_IA_第4回_D2_1_Q1",
+    "黒本2024_IA_第4回_D2_1_Q2",
+    "黒本2024_IA_第4回_D2_1_Q3",
+    "黒本2024_IA_第5回_D2_1_Q1",
+    "黒本2024_IA_第5回_D2_1_Q2",
+    "黒本2024_IA_第5回_D2_1_Q3",
+    "黒本2024_IA_第5回_D2_1_Q4",
+    "黒本2025_IA_第1回_D2_1_Q1",
+    "黒本2025_IA_第1回_D2_1_Q2",
+    "黒本2025_IA_第1回_D2_1_Q3",
+    "黒本2025_IA_第2回_D2_1_Q1",
+    "黒本2025_IA_第2回_D2_1_Q2",
+    "黒本2025_IA_第2回_D2_1_Q3",
+    "黒本2026_IA_第3回_D2_1_Q1",
+    "黒本2026_IA_第3回_D2_1_Q2",
+    "黒本2026_IA_第3回_D2_1_Q3"
+   ]
+  },
+  {
+   "id": "IA.quadratic.P05",
+   "name": "放物線のモデル(軌道・噴水・実測データ)",
+   "description": "現実の動き(ボール・噴水・走り・培養・停止距離)を放物線で表し、条件から式を決めて最大・通過条件を調べる型。",
+   "typical_flow": "①座標設定 ②条件から式を決定 ③頂点・通過条件 ④不等式",
+   "key_skills": [
+    "IA.quadratic.S04",
+    "IA.quadratic.S15",
+    "IA.quadratic.S09"
+   ],
+   "frequency_note": "新課程で会話文つきの場面設定が増えている。 [集計] 本試11問・追試0問・黒本17問(うち新課程2025年以降 13問)。",
+   "question_ids": [
+    "IA_2021_本試_D2_1_Q1",
+    "IA_2021_本試_D2_1_Q2",
+    "IA_2023_本試_D2_2_Q1",
+    "IA_2023_本試_D2_2_Q2",
+    "IA_2023_本試_D2_2_Q3",
+    "IA_2023_本試_D2_2_Q4",
+    "IA_2023_本試_D2_2_Q5",
+    "IA_2025_本試_D2_1_Q1",
+    "IA_2025_本試_D2_1_Q2",
+    "IA_2025_本試_D2_1_Q3",
+    "IA_2025_本試_D2_1_Q4",
+    "黒本2023_IA_第4回_D2_1_Q1",
+    "黒本2023_IA_第4回_D2_1_Q2",
+    "黒本2023_IA_第4回_D2_1_Q3",
+    "黒本2023_IA_第5回_D1_3_Q1",
+    "黒本2023_IA_第5回_D1_3_Q2",
+    "黒本2024_IA_第1回_D2_1_Q1",
+    "黒本2024_IA_第1回_D2_1_Q2",
+    "黒本2024_IA_第1回_D2_1_Q3",
+    "黒本2026_IA_第1回_D2_1_Q1",
+    "黒本2026_IA_第1回_D2_1_Q2",
+    "黒本2026_IA_第1回_D2_1_Q3",
+    "黒本2026_IA_第1回_D2_1_Q4",
+    "黒本2026_IA_第1回_D2_1_Q5",
+    "黒本2026_IA_第4回_D2_1_Q1",
+    "黒本2026_IA_第4回_D2_1_Q2",
+    "黒本2026_IA_第4回_D2_1_Q3",
+    "黒本2026_IA_第4回_D2_1_Q4"
+   ]
+  },
+  {
+   "id": "IA.quadratic.P06",
+   "name": "動く図形の面積(場合分けとグラフ)",
+   "description": "動く長方形・三角形・動点の面積を、形の変わり目で場合分けして関数化し最大・最小を調べる型。",
+   "typical_flow": "①動きを図で追う ②境目で場合分け ③区間ごとの関数 ④グラフから最大",
+   "key_skills": [
+    "IA.quadratic.S12",
+    "IA.quadratic.S21"
+   ],
+   "frequency_note": "本試・黒本で時々出る後半の型。 [集計] 本試4問・追試3問・黒本9問(うち新課程2025年以降 3問)。",
+   "question_ids": [
+    "IA_2022_追試_D2_1_Q1",
+    "IA_2022_追試_D2_1_Q2",
+    "IA_2022_追試_D2_1_Q3",
+    "IA_2024_本試_D2_1_Q1",
+    "IA_2024_本試_D2_1_Q2",
+    "IA_2024_本試_D2_1_Q3",
+    "IA_2024_本試_D2_1_Q4",
+    "黒本2023_IA_第3回_D2_1_Q1",
+    "黒本2023_IA_第3回_D2_1_Q2",
+    "黒本2023_IA_第3回_D2_1_Q3",
+    "黒本2024_IA_第2回_D2_1_Q1",
+    "黒本2024_IA_第2回_D2_1_Q2",
+    "黒本2024_IA_第2回_D2_1_Q3",
+    "黒本2025_IA_第3回_D2_1_Q1",
+    "黒本2025_IA_第3回_D2_1_Q2",
+    "黒本2025_IA_第3回_D2_1_Q3"
+   ]
+  },
+  {
+   "id": "IA.quadratic.P07",
+   "name": "和と差の置換・図形量の最小(円・扇形・区画)",
+   "description": "周や和が一定の条件下で、和と差の置換・重みつき2乗和・定義域の確認を使って最小・最大を決める型。",
+   "typical_flow": "①1文字に置換 ②平方完成 ③定義域 ④パラメータ比較",
+   "key_skills": [
+    "IA.quadratic.S13",
+    "IA.quadratic.S21",
+    "IA.quadratic.S09"
+   ],
+   "frequency_note": "新課程で図形と融合して出る。 [集計] 本試2問・追試0問・黒本12問(うち新課程2025年以降 8問)。",
+   "question_ids": [
+    "IA_2022_本試_D1_3_Q3",
+    "IA_2022_本試_D1_3_Q4",
+    "黒本2023_IA_第2回_D2_1_Q1",
+    "黒本2023_IA_第2回_D2_1_Q2",
+    "黒本2023_IA_第2回_D2_1_Q3",
+    "黒本2023_IA_第2回_D2_1_Q4",
+    "黒本2025_IA_第4回_D2_1_Q1",
+    "黒本2025_IA_第4回_D2_1_Q2",
+    "黒本2025_IA_第4回_D2_1_Q3",
+    "黒本2025_IA_第4回_D2_1_Q4",
+    "黒本2025_IA_第4回_D2_1_Q5",
+    "黒本2026_IA_第2回_D2_1_Q1",
+    "黒本2026_IA_第2回_D2_1_Q2",
+    "黒本2026_IA_第2回_D2_1_Q3"
+   ]
+  },
+  {
+   "id": "IA.quadratic.P08",
+   "name": "2定点を通る放物線の族と頂点・不等式",
+   "description": "2点を通る放物線を族で表し、頂点の位置・不等式・x切片を調べる型。",
+   "typical_flow": "①y=a(x−p)(x−q)+直線 ②頂点・条件 ③a の範囲",
+   "key_skills": [
+    "IA.quadratic.S16",
+    "IA.quadratic.S01"
+   ],
+   "frequency_note": "旧課程の追試で出た型。 [集計] 本試0問・追試4問・黒本0問(うち新課程2025年以降 4問)。",
+   "question_ids": [
+    "IA_2025_追試_D2_1_Q1",
+    "IA_2025_追試_D2_1_Q2",
+    "IA_2025_追試_D2_1_Q3",
+    "IA_2025_追試_D2_1_Q4"
+   ]
+  },
+  {
+   "id": "IA.quadratic.P09",
+   "name": "判別式・係数0・共通解",
+   "description": "a=0 の場合や判別式、2つの2次方程式の共通解、置き換えを調べる型。",
+   "typical_flow": "①a=0 の場合 ②判別式 ③次数下げ ④解の個数",
+   "key_skills": [
+    "IA.quadratic.S07",
+    "IA.quadratic.S18",
+    "IA.quadratic.S19"
+   ],
+   "frequency_note": "新課程でも2次方程式・不等式の導入として登場。 [集計] 本試3問・追試2問・黒本0問(うち新課程2025年以降 0問)。",
+   "question_ids": [
+    "IA_2017_追試_D1_3_Q1",
+    "IA_2017_追試_D1_3_Q2",
+    "IA_2022_本試_D2_1_Q1",
+    "IA_2022_本試_D2_1_Q2",
+    "IA_2022_本試_D2_1_Q3"
+   ]
+  },
+  {
+   "id": "IA.quadratic.P10",
+   "name": "連立2次不等式の解と文字係数",
+   "description": "連立2次不等式を因数分解して数直線で重ね、文字係数の大小で場合分けする型。",
+   "typical_flow": "①各不等式を解く ②数直線で共通部分 ③文字の大小で場合分け",
+   "key_skills": [
+    "IA.quadratic.S10",
+    "IA.quadratic.S03"
+   ],
+   "frequency_note": "小問として出る。 [集計] 本試2問・追試0問・黒本0問(うち新課程2025年以降 0問)。",
+   "question_ids": [
+    "IA_2016_本試_D1_3_Q1",
+    "IA_2016_本試_D1_3_Q2"
+   ]
+  },
+  {
+   "id": "IA.quadratic.P11",
+   "name": "絶対値を含む関数のグラフ",
+   "description": "絶対値を場合分けして、グラフの形・最小値・交点の個数を調べる型。",
+   "typical_flow": "①場合分け ②各区間の式 ③グラフ ④個数・最小",
+   "key_skills": [
+    "IA.quadratic.S15"
+   ],
+   "frequency_note": "難度高めの追試・黒本で出る。 [集計] 本試0問・追試4問・黒本0問(うち新課程2025年以降 0問)。",
+   "question_ids": [
+    "IA_2024_追試_D2_1_Q1",
+    "IA_2024_追試_D2_1_Q2",
+    "IA_2024_追試_D2_1_Q3",
+    "IA_2024_追試_D2_1_Q4"
+   ]
+  },
+  {
+   "id": "IA.quadratic.P12",
+   "name": "整数制約・多段階の最適化",
+   "description": "人数・個数が整数、複数日・複数プランの比較で最大を決める型。",
+   "typical_flow": "①頂点付近の整数を計算 ②プランごとに関数 ③比較",
+   "key_skills": [
+    "IA.quadratic.S17",
+    "IA.quadratic.S08"
+   ],
+   "frequency_note": "新課程の文章題で増えている。 [集計] 本試0問・追試0問・黒本8問(うち新課程2025年以降 3問)。",
+   "question_ids": [
+    "黒本2023_IA_第1回_D2_1_Q1",
+    "黒本2023_IA_第1回_D2_1_Q2",
+    "黒本2024_IA_第4回_D2_1_Q1",
+    "黒本2024_IA_第4回_D2_1_Q2",
+    "黒本2024_IA_第4回_D2_1_Q3",
+    "黒本2025_IA_第1回_D2_1_Q1",
+    "黒本2025_IA_第1回_D2_1_Q2",
+    "黒本2025_IA_第1回_D2_1_Q3"
+   ]
+  },
+  {
+   "id": "IA.quadratic.P13",
+   "name": "2次不等式を使う現実場面(停止距離など)",
+   "description": "現実の量が条件を満たす範囲を、2次不等式から求める型。",
+   "typical_flow": "①式を立てる ②2次不等式 ③解の範囲を現実に解釈",
+   "key_skills": [
+    "IA.quadratic.S09",
+    "IA.quadratic.S03"
+   ],
+   "frequency_note": "新課程のモデル化問題。 [集計] 本試9問・追試3問・黒本6問(うち新課程2025年以降 0問)。",
+   "question_ids": [
+    "IA_2016_本試_D1_3_Q1",
+    "IA_2016_本試_D1_3_Q2",
+    "IA_2016_追試_D1_3_Q1",
+    "IA_2016_追試_D1_3_Q2",
+    "IA_2016_追試_D1_3_Q3",
+    "IA_2020_本試_D1_1_Q1",
+    "IA_2020_本試_D1_1_Q2",
+    "IA_2020_本試_D1_1_Q3",
+    "IA_2020_本試_D1_1_Q4",
+    "IA_2022_本試_D2_1_Q1",
+    "IA_2022_本試_D2_1_Q2",
+    "IA_2022_本試_D2_1_Q3",
+    "黒本2023_IA_第5回_D1_3_Q1",
+    "黒本2023_IA_第5回_D1_3_Q2",
+    "黒本2024_IA_第5回_D2_1_Q1",
+    "黒本2024_IA_第5回_D2_1_Q2",
+    "黒本2024_IA_第5回_D2_1_Q3",
+    "黒本2024_IA_第5回_D2_1_Q4"
+   ]
+  }
+ ],
+ "question_map": {
+  "IA_2015_本試_D1_Q1": {
+   "patterns": [
+    "IA.quadratic.P01"
+   ],
+   "skills": [
+    "IA.quadratic.S01",
+    "IA.quadratic.S02"
+   ]
+  },
+  "IA_2015_本試_D1_Q2": {
+   "patterns": [
+    "IA.quadratic.P01"
+   ],
+   "skills": [
+    "IA.quadratic.S06",
+    "IA.quadratic.S05",
+    "IA.quadratic.S02"
+   ]
+  },
+  "IA_2015_本試_D1_Q3": {
+   "patterns": [
+    "IA.quadratic.P01"
+   ],
+   "skills": [
+    "IA.quadratic.S03",
+    "IA.quadratic.S04",
+    "IA.quadratic.S02"
+   ]
+  },
+  "IA_2016_本試_D1_1_Q1": {
+   "patterns": [
+    "IA.quadratic.P03"
+   ],
+   "skills": [
+    "IA.quadratic.S14",
+    "IA.quadratic.S05"
+   ]
+  },
+  "IA_2016_本試_D1_1_Q2": {
+   "patterns": [
+    "IA.quadratic.P03"
+   ],
+   "skills": [
+    "IA.quadratic.S14",
+    "IA.quadratic.S13"
+   ]
+  },
+  "IA_2016_本試_D1_3_Q1": {
+   "patterns": [
+    "IA.quadratic.P10",
+    "IA.quadratic.P13"
+   ],
+   "skills": [
+    "IA.quadratic.S10",
+    "IA.quadratic.S03"
+   ]
+  },
+  "IA_2016_本試_D1_3_Q2": {
+   "patterns": [
+    "IA.quadratic.P10",
+    "IA.quadratic.P13"
+   ],
+   "skills": [
+    "IA.quadratic.S10",
+    "IA.quadratic.S20",
+    "IA.quadratic.S03"
+   ]
+  },
+  "IA_2016_追試_D1_3_Q1": {
+   "patterns": [
+    "IA.quadratic.P01",
+    "IA.quadratic.P13"
+   ],
+   "skills": [
+    "IA.quadratic.S01",
+    "IA.quadratic.S03"
+   ]
+  },
+  "IA_2016_追試_D1_3_Q2": {
+   "patterns": [
+    "IA.quadratic.P01",
+    "IA.quadratic.P13"
+   ],
+   "skills": [
+    "IA.quadratic.S01",
+    "IA.quadratic.S03"
+   ]
+  },
+  "IA_2016_追試_D1_3_Q3": {
+   "patterns": [
+    "IA.quadratic.P01",
+    "IA.quadratic.P13"
+   ],
+   "skills": [
+    "IA.quadratic.S03",
+    "IA.quadratic.S04"
+   ]
+  },
+  "IA_2017_本試_D1_3_Q1": {
+   "patterns": [
+    "IA.quadratic.P01"
+   ],
+   "skills": [
+    "IA.quadratic.S01",
+    "IA.quadratic.S02"
+   ]
+  },
+  "IA_2017_本試_D1_3_Q2": {
+   "patterns": [
+    "IA.quadratic.P01"
+   ],
+   "skills": [
+    "IA.quadratic.S01",
+    "IA.quadratic.S02"
+   ]
+  },
+  "IA_2017_本試_D1_3_Q3": {
+   "patterns": [
+    "IA.quadratic.P01"
+   ],
+   "skills": [
+    "IA.quadratic.S05",
+    "IA.quadratic.S17"
+   ]
+  },
+  "IA_2017_追試_D1_3_Q1": {
+   "patterns": [
+    "IA.quadratic.P09"
+   ],
+   "skills": [
+    "IA.quadratic.S07",
+    "IA.quadratic.S18"
+   ]
+  },
+  "IA_2017_追試_D1_3_Q2": {
+   "patterns": [
+    "IA.quadratic.P09"
+   ],
+   "skills": [
+    "IA.quadratic.S07",
+    "IA.quadratic.S18"
+   ]
+  },
+  "IA_2018_本試_D1_3_Q1": {
+   "patterns": [
+    "IA.quadratic.P02"
+   ],
+   "skills": [
+    "IA.quadratic.S05",
+    "IA.quadratic.S01",
+    "IA.quadratic.S06"
+   ]
+  },
+  "IA_2018_本試_D1_3_Q2": {
+   "patterns": [
+    "IA.quadratic.P02"
+   ],
+   "skills": [
+    "IA.quadratic.S05",
+    "IA.quadratic.S11",
+    "IA.quadratic.S01"
+   ]
+  },
+  "IA_2018_追試_D1_3_Q1": {
+   "patterns": [
+    "IA.quadratic.P02"
+   ],
+   "skills": [
+    "IA.quadratic.S03",
+    "IA.quadratic.S05"
+   ]
+  },
+  "IA_2018_追試_D1_3_Q2": {
+   "patterns": [
+    "IA.quadratic.P02"
+   ],
+   "skills": [
+    "IA.quadratic.S06",
+    "IA.quadratic.S05"
+   ]
+  },
+  "IA_2018_追試_D1_3_Q3": {
+   "patterns": [
+    "IA.quadratic.P02"
+   ],
+   "skills": [
+    "IA.quadratic.S06",
+    "IA.quadratic.S01"
+   ]
+  },
+  "IA_2019_本試_D1_3_Q1": {
+   "patterns": [
+    "IA.quadratic.P01"
+   ],
+   "skills": [
+    "IA.quadratic.S01",
+    "IA.quadratic.S02"
+   ]
+  },
+  "IA_2019_本試_D1_3_Q2": {
+   "patterns": [
+    "IA.quadratic.P01"
+   ],
+   "skills": [
+    "IA.quadratic.S01",
+    "IA.quadratic.S13",
+    "IA.quadratic.S02"
+   ]
+  },
+  "IA_2019_本試_D1_3_Q3": {
+   "patterns": [
+    "IA.quadratic.P01"
+   ],
+   "skills": [
+    "IA.quadratic.S01",
+    "IA.quadratic.S02"
+   ]
+  },
+  "IA_2019_追試_D1_3_Q1": {
+   "patterns": [
+    "IA.quadratic.P01"
+   ],
+   "skills": [
+    "IA.quadratic.S01",
+    "IA.quadratic.S13",
+    "IA.quadratic.S11"
+   ]
+  },
+  "IA_2020_本試_D1_1_Q1": {
+   "patterns": [
+    "IA.quadratic.P01",
+    "IA.quadratic.P13"
+   ],
+   "skills": [
+    "IA.quadratic.S03",
+    "IA.quadratic.S10",
+    "IA.quadratic.S22"
+   ]
+  },
+  "IA_2020_本試_D1_1_Q2": {
+   "patterns": [
+    "IA.quadratic.P01",
+    "IA.quadratic.P13"
+   ],
+   "skills": [
+    "IA.quadratic.S13",
+    "IA.quadratic.S20",
+    "IA.quadratic.S03",
+    "IA.quadratic.S22"
+   ]
+  },
+  "IA_2020_本試_D1_1_Q3": {
+   "patterns": [
+    "IA.quadratic.P01",
+    "IA.quadratic.P13"
+   ],
+   "skills": [
+    "IA.quadratic.S20",
+    "IA.quadratic.S10",
+    "IA.quadratic.S03",
+    "IA.quadratic.S22"
+   ]
+  },
+  "IA_2020_本試_D1_1_Q4": {
+   "patterns": [
+    "IA.quadratic.P01",
+    "IA.quadratic.P13"
+   ],
+   "skills": [
+    "IA.quadratic.S20",
+    "IA.quadratic.S03",
+    "IA.quadratic.S22"
+   ]
+  },
+  "IA_2020_本試_D1_3_Q1": {
+   "patterns": [
+    "IA.quadratic.P01"
+   ],
+   "skills": [
+    "IA.quadratic.S04",
+    "IA.quadratic.S01",
+    "IA.quadratic.S02"
+   ]
+  },
+  "IA_2020_本試_D1_3_Q2": {
+   "patterns": [
+    "IA.quadratic.P01"
+   ],
+   "skills": [
+    "IA.quadratic.S13",
+    "IA.quadratic.S10",
+    "IA.quadratic.S02"
+   ]
+  },
+  "IA_2020_本試_D1_3_Q3": {
+   "patterns": [
+    "IA.quadratic.P01"
+   ],
+   "skills": [
+    "IA.quadratic.S01",
+    "IA.quadratic.S04",
+    "IA.quadratic.S02"
+   ]
+  },
+  "IA_2020_本試_D1_3_Q4": {
+   "patterns": [
+    "IA.quadratic.P01"
+   ],
+   "skills": [
+    "IA.quadratic.S04",
+    "IA.quadratic.S02"
+   ]
+  },
+  "IA_2020_本試_D1_3_Q5": {
+   "patterns": [
+    "IA.quadratic.P01"
+   ],
+   "skills": [
+    "IA.quadratic.S20",
+    "IA.quadratic.S02"
+   ]
+  },
+  "IA_2020_追試_D1_3_Q1": {
+   "patterns": [
+    "IA.quadratic.P02"
+   ],
+   "skills": [
+    "IA.quadratic.S04",
+    "IA.quadratic.S06",
+    "IA.quadratic.S01"
+   ]
+  },
+  "IA_2020_追試_D1_3_Q2": {
+   "patterns": [
+    "IA.quadratic.P02"
+   ],
+   "skills": [
+    "IA.quadratic.S06",
+    "IA.quadratic.S05"
+   ]
+  },
+  "IA_2021_本試_D2_1_Q1": {
+   "patterns": [
+    "IA.quadratic.P05"
+   ],
+   "skills": [
+    "IA.quadratic.S21",
+    "IA.quadratic.S18",
+    "IA.quadratic.S09"
+   ]
+  },
+  "IA_2021_本試_D2_1_Q2": {
+   "patterns": [
+    "IA.quadratic.P05"
+   ],
+   "skills": [
+    "IA.quadratic.S04",
+    "IA.quadratic.S08",
+    "IA.quadratic.S21",
+    "IA.quadratic.S09"
+   ]
+  },
+  "IA_2021_追試_D2_1_Q1": {
+   "patterns": [
+    "IA.quadratic.P04"
+   ],
+   "skills": [
+    "IA.quadratic.S08",
+    "IA.quadratic.S21",
+    "IA.quadratic.S09"
+   ]
+  },
+  "IA_2021_追試_D2_1_Q2": {
+   "patterns": [
+    "IA.quadratic.P04"
+   ],
+   "skills": [
+    "IA.quadratic.S08",
+    "IA.quadratic.S04",
+    "IA.quadratic.S09"
+   ]
+  },
+  "IA_2021_追試_D2_1_Q3": {
+   "patterns": [
+    "IA.quadratic.P04"
+   ],
+   "skills": [
+    "IA.quadratic.S08",
+    "IA.quadratic.S10",
+    "IA.quadratic.S09"
+   ]
+  },
+  "IA_2022_本試_D1_3_Q3": {
+   "patterns": [
+    "IA.quadratic.P07"
+   ],
+   "skills": [
+    "IA.quadratic.S19",
+    "IA.quadratic.S01",
+    "IA.quadratic.S09",
+    "IA.quadratic.S13",
+    "IA.quadratic.S21"
+   ]
+  },
+  "IA_2022_本試_D1_3_Q4": {
+   "patterns": [
+    "IA.quadratic.P07"
+   ],
+   "skills": [
+    "IA.quadratic.S05",
+    "IA.quadratic.S06",
+    "IA.quadratic.S09",
+    "IA.quadratic.S13",
+    "IA.quadratic.S21"
+   ]
+  },
+  "IA_2022_本試_D2_1_Q1": {
+   "patterns": [
+    "IA.quadratic.P09",
+    "IA.quadratic.P13"
+   ],
+   "skills": [
+    "IA.quadratic.S21",
+    "IA.quadratic.S19",
+    "IA.quadratic.S03"
+   ]
+  },
+  "IA_2022_本試_D2_1_Q2": {
+   "patterns": [
+    "IA.quadratic.P09",
+    "IA.quadratic.P13"
+   ],
+   "skills": [
+    "IA.quadratic.S18",
+    "IA.quadratic.S17",
+    "IA.quadratic.S21",
+    "IA.quadratic.S19",
+    "IA.quadratic.S03"
+   ]
+  },
+  "IA_2022_本試_D2_1_Q3": {
+   "patterns": [
+    "IA.quadratic.P09",
+    "IA.quadratic.P13"
+   ],
+   "skills": [
+    "IA.quadratic.S01",
+    "IA.quadratic.S19",
+    "IA.quadratic.S03"
+   ]
+  },
+  "IA_2022_追試_D2_1_Q1": {
+   "patterns": [
+    "IA.quadratic.P06"
+   ],
+   "skills": [
+    "IA.quadratic.S05",
+    "IA.quadratic.S11",
+    "IA.quadratic.S12",
+    "IA.quadratic.S21"
+   ]
+  },
+  "IA_2022_追試_D2_1_Q2": {
+   "patterns": [
+    "IA.quadratic.P06"
+   ],
+   "skills": [
+    "IA.quadratic.S11",
+    "IA.quadratic.S21",
+    "IA.quadratic.S12"
+   ]
+  },
+  "IA_2022_追試_D2_1_Q3": {
+   "patterns": [
+    "IA.quadratic.P06"
+   ],
+   "skills": [
+    "IA.quadratic.S05",
+    "IA.quadratic.S06",
+    "IA.quadratic.S11",
+    "IA.quadratic.S12",
+    "IA.quadratic.S21"
+   ]
+  },
+  "IA_2023_本試_D2_2_Q1": {
+   "patterns": [
+    "IA.quadratic.P05"
+   ],
+   "skills": [
+    "IA.quadratic.S04",
+    "IA.quadratic.S01",
+    "IA.quadratic.S09"
+   ]
+  },
+  "IA_2023_本試_D2_2_Q2": {
+   "patterns": [
+    "IA.quadratic.P05"
+   ],
+   "skills": [
+    "IA.quadratic.S01",
+    "IA.quadratic.S09"
+   ]
+  },
+  "IA_2023_本試_D2_2_Q3": {
+   "patterns": [
+    "IA.quadratic.P05"
+   ],
+   "skills": [
+    "IA.quadratic.S04",
+    "IA.quadratic.S09"
+   ]
+  },
+  "IA_2023_本試_D2_2_Q4": {
+   "patterns": [
+    "IA.quadratic.P05"
+   ],
+   "skills": [
+    "IA.quadratic.S01",
+    "IA.quadratic.S19",
+    "IA.quadratic.S09"
+   ]
+  },
+  "IA_2023_本試_D2_2_Q5": {
+   "patterns": [
+    "IA.quadratic.P05"
+   ],
+   "skills": [
+    "IA.quadratic.S01",
+    "IA.quadratic.S09"
+   ]
+  },
+  "IA_2023_追試_D2_1_Q1": {
+   "patterns": [
+    "IA.quadratic.P04"
+   ],
+   "skills": [
+    "IA.quadratic.S01",
+    "IA.quadratic.S08",
+    "IA.quadratic.S09"
+   ]
+  },
+  "IA_2023_追試_D2_1_Q2": {
+   "patterns": [
+    "IA.quadratic.P04"
+   ],
+   "skills": [
+    "IA.quadratic.S08",
+    "IA.quadratic.S07",
+    "IA.quadratic.S09"
+   ]
+  },
+  "IA_2023_追試_D2_1_Q3": {
+   "patterns": [
+    "IA.quadratic.P04"
+   ],
+   "skills": [
+    "IA.quadratic.S08",
+    "IA.quadratic.S09"
+   ]
+  },
+  "IA_2023_追試_D2_1_Q4": {
+   "patterns": [
+    "IA.quadratic.P04"
+   ],
+   "skills": [
+    "IA.quadratic.S01",
+    "IA.quadratic.S08",
+    "IA.quadratic.S09"
+   ]
+  },
+  "IA_2023_追試_D2_1_Q5": {
+   "patterns": [
+    "IA.quadratic.P04"
+   ],
+   "skills": [
+    "IA.quadratic.S08",
+    "IA.quadratic.S21",
+    "IA.quadratic.S09"
+   ]
+  },
+  "IA_2023_追試_D2_1_Q6": {
+   "patterns": [
+    "IA.quadratic.P04"
+   ],
+   "skills": [
+    "IA.quadratic.S08",
+    "IA.quadratic.S21",
+    "IA.quadratic.S09"
+   ]
+  },
+  "IA_2024_本試_D2_1_Q1": {
+   "patterns": [
+    "IA.quadratic.P06"
+   ],
+   "skills": [
+    "IA.quadratic.S11",
+    "IA.quadratic.S12",
+    "IA.quadratic.S21"
+   ]
+  },
+  "IA_2024_本試_D2_1_Q2": {
+   "patterns": [
+    "IA.quadratic.P06"
+   ],
+   "skills": [
+    "IA.quadratic.S11",
+    "IA.quadratic.S05",
+    "IA.quadratic.S12",
+    "IA.quadratic.S21"
+   ]
+  },
+  "IA_2024_本試_D2_1_Q3": {
+   "patterns": [
+    "IA.quadratic.P06"
+   ],
+   "skills": [
+    "IA.quadratic.S11",
+    "IA.quadratic.S12",
+    "IA.quadratic.S21"
+   ]
+  },
+  "IA_2024_本試_D2_1_Q4": {
+   "patterns": [
+    "IA.quadratic.P06"
+   ],
+   "skills": [
+    "IA.quadratic.S11",
+    "IA.quadratic.S10",
+    "IA.quadratic.S12",
+    "IA.quadratic.S21"
+   ]
+  },
+  "IA_2024_追試_D2_1_Q1": {
+   "patterns": [
+    "IA.quadratic.P11"
+   ],
+   "skills": [
+    "IA.quadratic.S14",
+    "IA.quadratic.S01",
+    "IA.quadratic.S20",
+    "IA.quadratic.S15"
+   ]
+  },
+  "IA_2024_追試_D2_1_Q2": {
+   "patterns": [
+    "IA.quadratic.P11"
+   ],
+   "skills": [
+    "IA.quadratic.S06",
+    "IA.quadratic.S21",
+    "IA.quadratic.S15"
+   ]
+  },
+  "IA_2024_追試_D2_1_Q3": {
+   "patterns": [
+    "IA.quadratic.P11"
+   ],
+   "skills": [
+    "IA.quadratic.S14",
+    "IA.quadratic.S21",
+    "IA.quadratic.S15"
+   ]
+  },
+  "IA_2024_追試_D2_1_Q4": {
+   "patterns": [
+    "IA.quadratic.P11"
+   ],
+   "skills": [
+    "IA.quadratic.S14",
+    "IA.quadratic.S11",
+    "IA.quadratic.S21",
+    "IA.quadratic.S15"
+   ]
+  },
+  "IA_2025_本試_D2_1_Q1": {
+   "patterns": [
+    "IA.quadratic.P05"
+   ],
+   "skills": [
+    "IA.quadratic.S03",
+    "IA.quadratic.S04",
+    "IA.quadratic.S09"
+   ]
+  },
+  "IA_2025_本試_D2_1_Q2": {
+   "patterns": [
+    "IA.quadratic.P05"
+   ],
+   "skills": [
+    "IA.quadratic.S04",
+    "IA.quadratic.S09"
+   ]
+  },
+  "IA_2025_本試_D2_1_Q3": {
+   "patterns": [
+    "IA.quadratic.P05"
+   ],
+   "skills": [
+    "IA.quadratic.S04",
+    "IA.quadratic.S09"
+   ]
+  },
+  "IA_2025_本試_D2_1_Q4": {
+   "patterns": [
+    "IA.quadratic.P05"
+   ],
+   "skills": [
+    "IA.quadratic.S04",
+    "IA.quadratic.S21",
+    "IA.quadratic.S09"
+   ]
+  },
+  "IA_2025_追試_D2_1_Q1": {
+   "patterns": [
+    "IA.quadratic.P08"
+   ],
+   "skills": [
+    "IA.quadratic.S01",
+    "IA.quadratic.S16"
+   ]
+  },
+  "IA_2025_追試_D2_1_Q2": {
+   "patterns": [
+    "IA.quadratic.P08"
+   ],
+   "skills": [
+    "IA.quadratic.S03",
+    "IA.quadratic.S15",
+    "IA.quadratic.S16"
+   ]
+  },
+  "IA_2025_追試_D2_1_Q3": {
+   "patterns": [
+    "IA.quadratic.P08"
+   ],
+   "skills": [
+    "IA.quadratic.S13",
+    "IA.quadratic.S21",
+    "IA.quadratic.S16"
+   ]
+  },
+  "IA_2025_追試_D2_1_Q4": {
+   "patterns": [
+    "IA.quadratic.P08"
+   ],
+   "skills": [
+    "IA.quadratic.S15",
+    "IA.quadratic.S20",
+    "IA.quadratic.S21",
+    "IA.quadratic.S16"
+   ]
+  },
+  "IA_2026_本試_D2_1_Q1": {
+   "patterns": [
+    "IA.quadratic.P02"
+   ],
+   "skills": [
+    "IA.quadratic.S01",
+    "IA.quadratic.S05"
+   ]
+  },
+  "IA_2026_本試_D2_1_Q2": {
+   "patterns": [
+    "IA.quadratic.P02"
+   ],
+   "skills": [
+    "IA.quadratic.S01",
+    "IA.quadratic.S15"
+   ]
+  },
+  "IA_2026_本試_D2_1_Q3": {
+   "patterns": [
+    "IA.quadratic.P02"
+   ],
+   "skills": [
+    "IA.quadratic.S06",
+    "IA.quadratic.S15"
+   ]
+  },
+  "IA_2026_本試_D2_1_Q4": {
+   "patterns": [
+    "IA.quadratic.P02"
+   ],
+   "skills": [
+    "IA.quadratic.S13",
+    "IA.quadratic.S05"
+   ]
+  },
+  "IA_2026_追試_D2_1_Q1": {
+   "patterns": [
+    "IA.quadratic.P04"
+   ],
+   "skills": [
+    "IA.quadratic.S09",
+    "IA.quadratic.S08"
+   ]
+  },
+  "IA_2026_追試_D2_1_Q2": {
+   "patterns": [
+    "IA.quadratic.P04"
+   ],
+   "skills": [
+    "IA.quadratic.S04",
+    "IA.quadratic.S08",
+    "IA.quadratic.S09"
+   ]
+  },
+  "IA_2026_追試_D2_1_Q3": {
+   "patterns": [
+    "IA.quadratic.P04"
+   ],
+   "skills": [
+    "IA.quadratic.S08",
+    "IA.quadratic.S09"
+   ]
+  },
+  "IA_2026_追試_D2_1_Q4": {
+   "patterns": [
+    "IA.quadratic.P04"
+   ],
+   "skills": [
+    "IA.quadratic.S08",
+    "IA.quadratic.S04",
+    "IA.quadratic.S09"
+   ]
+  },
+  "黒本2023_IA_第1回_D2_1_Q1": {
+   "patterns": [
+    "IA.quadratic.P04",
+    "IA.quadratic.P12"
+   ],
+   "skills": [
+    "IA.quadratic.S08",
+    "IA.quadratic.S09",
+    "IA.quadratic.S17"
+   ]
+  },
+  "黒本2023_IA_第1回_D2_1_Q2": {
+   "patterns": [
+    "IA.quadratic.P04",
+    "IA.quadratic.P12"
+   ],
+   "skills": [
+    "IA.quadratic.S05",
+    "IA.quadratic.S11",
+    "IA.quadratic.S16",
+    "IA.quadratic.S08",
+    "IA.quadratic.S09",
+    "IA.quadratic.S17"
+   ]
+  },
+  "黒本2023_IA_第2回_D2_1_Q1": {
+   "patterns": [
+    "IA.quadratic.P07"
+   ],
+   "skills": [
+    "IA.quadratic.S09",
+    "IA.quadratic.S13",
+    "IA.quadratic.S21"
+   ]
+  },
+  "黒本2023_IA_第2回_D2_1_Q2": {
+   "patterns": [
+    "IA.quadratic.P07"
+   ],
+   "skills": [
+    "IA.quadratic.S11",
+    "IA.quadratic.S08",
+    "IA.quadratic.S09",
+    "IA.quadratic.S13",
+    "IA.quadratic.S21"
+   ]
+  },
+  "黒本2023_IA_第2回_D2_1_Q3": {
+   "patterns": [
+    "IA.quadratic.P07"
+   ],
+   "skills": [
+    "IA.quadratic.S01",
+    "IA.quadratic.S09",
+    "IA.quadratic.S13",
+    "IA.quadratic.S21"
+   ]
+  },
+  "黒本2023_IA_第2回_D2_1_Q4": {
+   "patterns": [
+    "IA.quadratic.P07"
+   ],
+   "skills": [
+    "IA.quadratic.S12",
+    "IA.quadratic.S09",
+    "IA.quadratic.S13",
+    "IA.quadratic.S21"
+   ]
+  },
+  "黒本2023_IA_第3回_D2_1_Q1": {
+   "patterns": [
+    "IA.quadratic.P06"
+   ],
+   "skills": [
+    "IA.quadratic.S08",
+    "IA.quadratic.S19",
+    "IA.quadratic.S12",
+    "IA.quadratic.S21"
+   ]
+  },
+  "黒本2023_IA_第3回_D2_1_Q2": {
+   "patterns": [
+    "IA.quadratic.P06"
+   ],
+   "skills": [
+    "IA.quadratic.S19",
+    "IA.quadratic.S11",
+    "IA.quadratic.S12",
+    "IA.quadratic.S21"
+   ]
+  },
+  "黒本2023_IA_第3回_D2_1_Q3": {
+   "patterns": [
+    "IA.quadratic.P06"
+   ],
+   "skills": [
+    "IA.quadratic.S11",
+    "IA.quadratic.S17",
+    "IA.quadratic.S12",
+    "IA.quadratic.S21"
+   ]
+  },
+  "黒本2023_IA_第4回_D2_1_Q1": {
+   "patterns": [
+    "IA.quadratic.P05"
+   ],
+   "skills": [
+    "IA.quadratic.S11",
+    "IA.quadratic.S08",
+    "IA.quadratic.S09"
+   ]
+  },
+  "黒本2023_IA_第4回_D2_1_Q2": {
+   "patterns": [
+    "IA.quadratic.P05"
+   ],
+   "skills": [
+    "IA.quadratic.S11",
+    "IA.quadratic.S13",
+    "IA.quadratic.S09"
+   ]
+  },
+  "黒本2023_IA_第4回_D2_1_Q3": {
+   "patterns": [
+    "IA.quadratic.P05"
+   ],
+   "skills": [
+    "IA.quadratic.S11",
+    "IA.quadratic.S13",
+    "IA.quadratic.S09"
+   ]
+  },
+  "黒本2023_IA_第5回_D1_2_Q1": {
+   "patterns": [
+    "IA.quadratic.P01"
+   ],
+   "skills": [
+    "IA.quadratic.S01",
+    "IA.quadratic.S02"
+   ]
+  },
+  "黒本2023_IA_第5回_D1_2_Q2": {
+   "patterns": [
+    "IA.quadratic.P01"
+   ],
+   "skills": [
+    "IA.quadratic.S02",
+    "IA.quadratic.S01"
+   ]
+  },
+  "黒本2023_IA_第5回_D1_3_Q1": {
+   "patterns": [
+    "IA.quadratic.P05",
+    "IA.quadratic.P13"
+   ],
+   "skills": [
+    "IA.quadratic.S09",
+    "IA.quadratic.S01",
+    "IA.quadratic.S03"
+   ]
+  },
+  "黒本2023_IA_第5回_D1_3_Q2": {
+   "patterns": [
+    "IA.quadratic.P05",
+    "IA.quadratic.P13"
+   ],
+   "skills": [
+    "IA.quadratic.S09",
+    "IA.quadratic.S10",
+    "IA.quadratic.S03"
+   ]
+  },
+  "黒本2024_IA_第1回_D2_1_Q1": {
+   "patterns": [
+    "IA.quadratic.P05"
+   ],
+   "skills": [
+    "IA.quadratic.S04",
+    "IA.quadratic.S01",
+    "IA.quadratic.S03",
+    "IA.quadratic.S09"
+   ]
+  },
+  "黒本2024_IA_第1回_D2_1_Q2": {
+   "patterns": [
+    "IA.quadratic.P05"
+   ],
+   "skills": [
+    "IA.quadratic.S01",
+    "IA.quadratic.S08",
+    "IA.quadratic.S09"
+   ]
+  },
+  "黒本2024_IA_第1回_D2_1_Q3": {
+   "patterns": [
+    "IA.quadratic.P05"
+   ],
+   "skills": [
+    "IA.quadratic.S08",
+    "IA.quadratic.S12",
+    "IA.quadratic.S21",
+    "IA.quadratic.S09"
+   ]
+  },
+  "黒本2024_IA_第2回_D2_1_Q1": {
+   "patterns": [
+    "IA.quadratic.P06"
+   ],
+   "skills": [
+    "IA.quadratic.S11",
+    "IA.quadratic.S12",
+    "IA.quadratic.S21",
+    "IA.quadratic.S17"
+   ]
+  },
+  "黒本2024_IA_第2回_D2_1_Q2": {
+   "patterns": [
+    "IA.quadratic.P06"
+   ],
+   "skills": [
+    "IA.quadratic.S11",
+    "IA.quadratic.S01",
+    "IA.quadratic.S12",
+    "IA.quadratic.S21",
+    "IA.quadratic.S17"
+   ]
+  },
+  "黒本2024_IA_第2回_D2_1_Q3": {
+   "patterns": [
+    "IA.quadratic.P06"
+   ],
+   "skills": [
+    "IA.quadratic.S13",
+    "IA.quadratic.S21",
+    "IA.quadratic.S12",
+    "IA.quadratic.S17"
+   ]
+  },
+  "黒本2024_IA_第3回_D2_1_Q1": {
+   "patterns": [
+    "IA.quadratic.P03"
+   ],
+   "skills": [
+    "IA.quadratic.S01",
+    "IA.quadratic.S14"
+   ]
+  },
+  "黒本2024_IA_第3回_D2_1_Q2": {
+   "patterns": [
+    "IA.quadratic.P03"
+   ],
+   "skills": [
+    "IA.quadratic.S01",
+    "IA.quadratic.S02",
+    "IA.quadratic.S14"
+   ]
+  },
+  "黒本2024_IA_第3回_D2_1_Q3": {
+   "patterns": [
+    "IA.quadratic.P03"
+   ],
+   "skills": [
+    "IA.quadratic.S06",
+    "IA.quadratic.S13",
+    "IA.quadratic.S14"
+   ]
+  },
+  "黒本2024_IA_第4回_D2_1_Q1": {
+   "patterns": [
+    "IA.quadratic.P04",
+    "IA.quadratic.P12"
+   ],
+   "skills": [
+    "IA.quadratic.S08",
+    "IA.quadratic.S09",
+    "IA.quadratic.S17"
+   ]
+  },
+  "黒本2024_IA_第4回_D2_1_Q2": {
+   "patterns": [
+    "IA.quadratic.P04",
+    "IA.quadratic.P12"
+   ],
+   "skills": [
+    "IA.quadratic.S01",
+    "IA.quadratic.S08",
+    "IA.quadratic.S09",
+    "IA.quadratic.S17"
+   ]
+  },
+  "黒本2024_IA_第4回_D2_1_Q3": {
+   "patterns": [
+    "IA.quadratic.P04",
+    "IA.quadratic.P12"
+   ],
+   "skills": [
+    "IA.quadratic.S08",
+    "IA.quadratic.S01",
+    "IA.quadratic.S21",
+    "IA.quadratic.S09",
+    "IA.quadratic.S17"
+   ]
+  },
+  "黒本2024_IA_第5回_D2_1_Q1": {
+   "patterns": [
+    "IA.quadratic.P04",
+    "IA.quadratic.P13"
+   ],
+   "skills": [
+    "IA.quadratic.S08",
+    "IA.quadratic.S09",
+    "IA.quadratic.S03"
+   ]
+  },
+  "黒本2024_IA_第5回_D2_1_Q2": {
+   "patterns": [
+    "IA.quadratic.P04",
+    "IA.quadratic.P13"
+   ],
+   "skills": [
+    "IA.quadratic.S08",
+    "IA.quadratic.S21",
+    "IA.quadratic.S09",
+    "IA.quadratic.S03"
+   ]
+  },
+  "黒本2024_IA_第5回_D2_1_Q3": {
+   "patterns": [
+    "IA.quadratic.P04",
+    "IA.quadratic.P13"
+   ],
+   "skills": [
+    "IA.quadratic.S08",
+    "IA.quadratic.S01",
+    "IA.quadratic.S09",
+    "IA.quadratic.S03"
+   ]
+  },
+  "黒本2024_IA_第5回_D2_1_Q4": {
+   "patterns": [
+    "IA.quadratic.P04",
+    "IA.quadratic.P13"
+   ],
+   "skills": [
+    "IA.quadratic.S10",
+    "IA.quadratic.S08",
+    "IA.quadratic.S09",
+    "IA.quadratic.S03"
+   ]
+  },
+  "黒本2025_IA_第1回_D2_1_Q1": {
+   "patterns": [
+    "IA.quadratic.P04",
+    "IA.quadratic.P12"
+   ],
+   "skills": [
+    "IA.quadratic.S08",
+    "IA.quadratic.S09"
+   ]
+  },
+  "黒本2025_IA_第1回_D2_1_Q2": {
+   "patterns": [
+    "IA.quadratic.P04",
+    "IA.quadratic.P12"
+   ],
+   "skills": [
+    "IA.quadratic.S08",
+    "IA.quadratic.S04",
+    "IA.quadratic.S09"
+   ]
+  },
+  "黒本2025_IA_第1回_D2_1_Q3": {
+   "patterns": [
+    "IA.quadratic.P04",
+    "IA.quadratic.P12"
+   ],
+   "skills": [
+    "IA.quadratic.S08",
+    "IA.quadratic.S16",
+    "IA.quadratic.S09"
+   ]
+  },
+  "黒本2025_IA_第2回_D2_1_Q1": {
+   "patterns": [
+    "IA.quadratic.P04"
+   ],
+   "skills": [
+    "IA.quadratic.S01",
+    "IA.quadratic.S04",
+    "IA.quadratic.S08",
+    "IA.quadratic.S09"
+   ]
+  },
+  "黒本2025_IA_第2回_D2_1_Q2": {
+   "patterns": [
+    "IA.quadratic.P04"
+   ],
+   "skills": [
+    "IA.quadratic.S08",
+    "IA.quadratic.S01",
+    "IA.quadratic.S09"
+   ]
+  },
+  "黒本2025_IA_第2回_D2_1_Q3": {
+   "patterns": [
+    "IA.quadratic.P04"
+   ],
+   "skills": [
+    "IA.quadratic.S05",
+    "IA.quadratic.S08",
+    "IA.quadratic.S13",
+    "IA.quadratic.S09"
+   ]
+  },
+  "黒本2025_IA_第3回_D2_1_Q1": {
+   "patterns": [
+    "IA.quadratic.P06"
+   ],
+   "skills": [
+    "IA.quadratic.S11",
+    "IA.quadratic.S12",
+    "IA.quadratic.S21"
+   ]
+  },
+  "黒本2025_IA_第3回_D2_1_Q2": {
+   "patterns": [
+    "IA.quadratic.P06"
+   ],
+   "skills": [
+    "IA.quadratic.S11",
+    "IA.quadratic.S12",
+    "IA.quadratic.S21"
+   ]
+  },
+  "黒本2025_IA_第3回_D2_1_Q3": {
+   "patterns": [
+    "IA.quadratic.P06"
+   ],
+   "skills": [
+    "IA.quadratic.S11",
+    "IA.quadratic.S06",
+    "IA.quadratic.S05",
+    "IA.quadratic.S12",
+    "IA.quadratic.S21"
+   ]
+  },
+  "黒本2025_IA_第4回_D2_1_Q1": {
+   "patterns": [
+    "IA.quadratic.P07"
+   ],
+   "skills": [
+    "IA.quadratic.S01",
+    "IA.quadratic.S09",
+    "IA.quadratic.S13",
+    "IA.quadratic.S21"
+   ]
+  },
+  "黒本2025_IA_第4回_D2_1_Q2": {
+   "patterns": [
+    "IA.quadratic.P07"
+   ],
+   "skills": [
+    "IA.quadratic.S01",
+    "IA.quadratic.S12",
+    "IA.quadratic.S09",
+    "IA.quadratic.S13",
+    "IA.quadratic.S21"
+   ]
+  },
+  "黒本2025_IA_第4回_D2_1_Q3": {
+   "patterns": [
+    "IA.quadratic.P07"
+   ],
+   "skills": [
+    "IA.quadratic.S05",
+    "IA.quadratic.S13",
+    "IA.quadratic.S09",
+    "IA.quadratic.S21"
+   ]
+  },
+  "黒本2025_IA_第4回_D2_1_Q4": {
+   "patterns": [
+    "IA.quadratic.P07"
+   ],
+   "skills": [
+    "IA.quadratic.S10",
+    "IA.quadratic.S04",
+    "IA.quadratic.S09",
+    "IA.quadratic.S13",
+    "IA.quadratic.S21"
+   ]
+  },
+  "黒本2025_IA_第4回_D2_1_Q5": {
+   "patterns": [
+    "IA.quadratic.P07"
+   ],
+   "skills": [
+    "IA.quadratic.S05",
+    "IA.quadratic.S13",
+    "IA.quadratic.S09",
+    "IA.quadratic.S21"
+   ]
+  },
+  "黒本2026_IA_第1回_D2_1_Q1": {
+   "patterns": [
+    "IA.quadratic.P05"
+   ],
+   "skills": [
+    "IA.quadratic.S01",
+    "IA.quadratic.S09"
+   ]
+  },
+  "黒本2026_IA_第1回_D2_1_Q2": {
+   "patterns": [
+    "IA.quadratic.P05"
+   ],
+   "skills": [
+    "IA.quadratic.S05",
+    "IA.quadratic.S09"
+   ]
+  },
+  "黒本2026_IA_第1回_D2_1_Q3": {
+   "patterns": [
+    "IA.quadratic.P05"
+   ],
+   "skills": [
+    "IA.quadratic.S05",
+    "IA.quadratic.S06",
+    "IA.quadratic.S09"
+   ]
+  },
+  "黒本2026_IA_第1回_D2_1_Q4": {
+   "patterns": [
+    "IA.quadratic.P05"
+   ],
+   "skills": [
+    "IA.quadratic.S13",
+    "IA.quadratic.S11",
+    "IA.quadratic.S09"
+   ]
+  },
+  "黒本2026_IA_第1回_D2_1_Q5": {
+   "patterns": [
+    "IA.quadratic.P05"
+   ],
+   "skills": [
+    "IA.quadratic.S13",
+    "IA.quadratic.S09"
+   ]
+  },
+  "黒本2026_IA_第2回_D2_1_Q1": {
+   "patterns": [
+    "IA.quadratic.P07"
+   ],
+   "skills": [
+    "IA.quadratic.S12",
+    "IA.quadratic.S21",
+    "IA.quadratic.S09",
+    "IA.quadratic.S13"
+   ]
+  },
+  "黒本2026_IA_第2回_D2_1_Q2": {
+   "patterns": [
+    "IA.quadratic.P07"
+   ],
+   "skills": [
+    "IA.quadratic.S12",
+    "IA.quadratic.S21",
+    "IA.quadratic.S09",
+    "IA.quadratic.S13"
+   ]
+  },
+  "黒本2026_IA_第2回_D2_1_Q3": {
+   "patterns": [
+    "IA.quadratic.P07"
+   ],
+   "skills": [
+    "IA.quadratic.S12",
+    "IA.quadratic.S21",
+    "IA.quadratic.S09",
+    "IA.quadratic.S13"
+   ]
+  },
+  "黒本2026_IA_第3回_D2_1_Q1": {
+   "patterns": [
+    "IA.quadratic.P04"
+   ],
+   "skills": [
+    "IA.quadratic.S09",
+    "IA.quadratic.S08"
+   ]
+  },
+  "黒本2026_IA_第3回_D2_1_Q2": {
+   "patterns": [
+    "IA.quadratic.P04"
+   ],
+   "skills": [
+    "IA.quadratic.S08",
+    "IA.quadratic.S04",
+    "IA.quadratic.S09"
+   ]
+  },
+  "黒本2026_IA_第3回_D2_1_Q3": {
+   "patterns": [
+    "IA.quadratic.P04"
+   ],
+   "skills": [
+    "IA.quadratic.S08",
+    "IA.quadratic.S04",
+    "IA.quadratic.S09"
+   ]
+  },
+  "黒本2026_IA_第4回_D2_1_Q1": {
+   "patterns": [
+    "IA.quadratic.P05"
+   ],
+   "skills": [
+    "IA.quadratic.S21",
+    "IA.quadratic.S09"
+   ]
+  },
+  "黒本2026_IA_第4回_D2_1_Q2": {
+   "patterns": [
+    "IA.quadratic.P05"
+   ],
+   "skills": [
+    "IA.quadratic.S08",
+    "IA.quadratic.S04",
+    "IA.quadratic.S09"
+   ]
+  },
+  "黒本2026_IA_第4回_D2_1_Q3": {
+   "patterns": [
+    "IA.quadratic.P05"
+   ],
+   "skills": [
+    "IA.quadratic.S09",
+    "IA.quadratic.S04"
+   ]
+  },
+  "黒本2026_IA_第4回_D2_1_Q4": {
+   "patterns": [
+    "IA.quadratic.P05"
+   ],
+   "skills": [
+    "IA.quadratic.S09",
+    "IA.quadratic.S04"
+   ]
+  }
+ }
+}

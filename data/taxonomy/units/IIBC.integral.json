@@ -1,0 +1,1489 @@
+{
+ "unit": "IIBC.integral",
+ "name": "数Ⅱ 積分",
+ "skills": [
+  {
+   "id": "IIBC.integral.S01",
+   "name": "1/6公式で放物線と直線(x軸)の面積",
+   "description": "2交点 α,β の間の面積は |a|(β−α)³/6。係数 a を落とさない。区間が2交点の間でない場合は使えない。",
+   "kind": "知識",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [
+    "X.calc_speed",
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "calc-s1",
+    "calc-m3",
+    "NEW:x軸の下にある部分の面積を −∫f(x)dx で出す(符号は区間の端の値で判定)",
+    "NEW:放物線と x軸で囲む面積 k(β−α)³/6 の係数 k を落とさない",
+    "NEW:直線で囲まれた部分は三角形の面積で処理する"
+   ],
+   "diagnostic_idea": "y=x² と y=x+2 で囲まれる面積を1/6公式で答えさせる。"
+  },
+  {
+   "id": "IIBC.integral.S02",
+   "name": "上の関数−下の関数・上下の判定",
+   "description": "区間内で上下を1点の値で確認して ∫(上−下) を立てる。符号を逆にしない。",
+   "kind": "読解",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [
+    "X.graph_thinking",
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "calc-m2",
+    "NEW:区間の1点で上下関係を確認してから∫(上−下)"
+   ],
+   "diagnostic_idea": "2曲線の差の符号を区間ごとに答えさせる。"
+  },
+  {
+   "id": "IIBC.integral.S03",
+   "name": "接線と放物線の差 a(x−t)² を積分する",
+   "description": "差を展開せず (x−t)² のまま積分して a(x−t)³/3。2接線と放物線で囲む面積は |a|(β−α)³/12。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.integral.S02"
+   ],
+   "cross_skills": [
+    "X.reuse_previous",
+    "X.calc_speed"
+   ],
+   "aliases": [
+    "calc-s2",
+    "calc-s10"
+   ],
+   "diagnostic_idea": "y=2x² の x=3 での接線と y軸で囲む面積を答えさせる。"
+  },
+  {
+   "id": "IIBC.integral.S04",
+   "name": "上下が入れ替わる面積を分割・差にして1本の積分にする",
+   "description": "交点で区間を分けて積分する。S−T は区間をつないで1本にし、自明な解を因数でくくる。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.integral.S01",
+    "IIBC.integral.S02"
+   ],
+   "cross_skills": [
+    "X.case_split",
+    "X.calc_speed"
+   ],
+   "aliases": [
+    "calc-s8"
+   ],
+   "diagnostic_idea": "S=∫₁³… と T=∫₃ᵗ… から S=T の t を出させる。"
+  },
+  {
+   "id": "IIBC.integral.S05",
+   "name": "面積が等しい ⇔ 定積分=0(符号付き面積)",
+   "description": "x軸の上下の面積が等しい、S=T は区間全体の定積分=0 と書ける。交点が無理数でも求めずに済む。",
+   "kind": "発想",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.integral.S04"
+   ],
+   "cross_skills": [
+    "X.reuse_previous",
+    "X.back_solve"
+   ],
+   "aliases": [
+    "calc-s7"
+   ],
+   "diagnostic_idea": "0≦x≦3 で y=x²−4x+k の上下の面積が等しい k を答えさせる。"
+  },
+  {
+   "id": "IIBC.integral.S06",
+   "name": "絶対値を含む積分(零点で分けて符号をつける)",
+   "description": "零点が区間の内か外かで場合分けし、負の部分は −∫。三角形の面積で検算する。",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.integral.S02"
+   ],
+   "cross_skills": [
+    "X.case_split",
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "calc-s12",
+    "calc-m11"
+   ],
+   "diagnostic_idea": "∫₀³|2x−2|dx を三角形で検算しながら求めさせる。"
+  },
+  {
+   "id": "IIBC.integral.S07",
+   "name": "積分で定義された関数 ∫ₐˣf(t)dt の微分と代入",
+   "description": "両辺を微分して f(x)、x=a で左辺0を使う。S(x) の増減は f の符号で読む。",
+   "kind": "知識",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [
+    "X.reuse_previous",
+    "X.graph_thinking"
+   ],
+   "aliases": [
+    "calc-s6",
+    "NEW:S(x)=∫₀ˣf(t)dt の増減は f の符号で読む",
+    "NEW:符号付き面積と S(x) のグラフの対応"
+   ],
+   "diagnostic_idea": "∫ₐˣf(t)dt=x²−3x+2 から f と a を求めさせる。"
+  },
+  {
+   "id": "IIBC.integral.S08",
+   "name": "定積分は定数:積分を含む恒等式・積分方程式",
+   "description": "∫₀¹g(t)dt は定数 k とおく。∫_t^{t+1} の恒等式は各項を積分して係数比較。積分区間を ∫_k^b=∫_0^b−∫_0^k に分ける。",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.integral.S07"
+   ],
+   "cross_skills": [
+    "X.back_solve",
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "calc-s13",
+    "NEW:∫_t^{t+1} の定積分を (t+1)ⁿ⁺¹−tⁿ⁺¹ で計算し恒等式の係数比較で関数を決める",
+    "NEW:長さ1の区間の積分を並べて和を1つの定積分にまとめる",
+    "NEW:導関数と通る点から関数を決める(積分定数)",
+    "NEW:積分区間を ∫_k^b=∫_0^b−∫_0^k と分けて既知の関数で表す"
+   ],
+   "diagnostic_idea": "g(x)=3x²+4x∫₀¹g(t)dt の g を求めさせる。"
+  },
+  {
+   "id": "IIBC.integral.S09",
+   "name": "導関数が等しい2関数・積分定数の決定",
+   "description": "G′=F′ なら G=F+C(グラフは上下平行移動)。極値の条件から C を決め、F(0)=0 と下端0の関係を使う。",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.integral.S07"
+   ],
+   "cross_skills": [
+    "X.reuse_previous",
+    "X.graph_thinking"
+   ],
+   "aliases": [
+    "calc-m7",
+    "NEW:導関数が等しい2関数は定数差(グラフは上下平行移動)",
+    "NEW:平行移動した同形3次関数の差は2次式になる"
+   ],
+   "diagnostic_idea": "F と G=F+C の極大値が0となる C を求めさせる。"
+  },
+  {
+   "id": "IIBC.integral.S10",
+   "name": "面積を変数の関数にして最大・最小を求める",
+   "description": "面積 S(a) を a の関数に立て、微分・増減表または相加相乗で最小・最大。因数分解形に代入して計算する。",
+   "kind": "発想",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.integral.S01",
+    "IIBC.integral.S04"
+   ],
+   "cross_skills": [
+    "X.modeling",
+    "X.graph_thinking"
+   ],
+   "aliases": [
+    "calc-s5",
+    "calc-s4",
+    "eq-s6",
+    "NEW:面積を変数 t の関数にして増減表で最大を調べる",
+    "NEW:面積を a の関数にして因数分解形に代入して最大値を出す",
+    "NEW:等号条件から k を先に出し、最小値を代入して逆算で確かめる"
+   ],
+   "diagnostic_idea": "S(a)=4a/3+1/a の最小値を相加相乗で出させる。"
+  },
+  {
+   "id": "IIBC.integral.S11",
+   "name": "3次関数の対称性・極値の差を積分に使う",
+   "description": "3次関数は変曲点に関して点対称。軸から等距離の区間の積分の関係、極値の差 |a|(β−α)³/2 を使う。",
+   "kind": "発想",
+   "importance": "C",
+   "depends_on": [],
+   "cross_skills": [
+    "X.symmetry"
+   ],
+   "aliases": [
+    "calc-s11",
+    "NEW:3次関数のグラフの点対称性(変曲点)"
+   ],
+   "diagnostic_idea": "点対称な2区間の定積分の和を答えさせる。"
+  },
+  {
+   "id": "IIBC.integral.S12",
+   "name": "2曲線の接する条件・共有点と差の2次式",
+   "description": "値と傾きの一致、平行移動した同形3次関数の差は2次式、差の極値点で接線が平行、2点を通る放物線の決定。",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.integral.S02"
+   ],
+   "cross_skills": [
+    "X.reuse_previous",
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "calc-s14",
+    "calc-s3",
+    "NEW:2曲線の差の極値点では接線が平行になることを使う",
+    "NEW:零点と最高次係数から多項式を直接書く",
+    "NEW:曲線 y=f′(x) の接線は f″ で傾きを出す",
+    "NEW:2点を通る放物線の決定と、直線で分割した面積比は小さい方を求めて全体から引く",
+    "NEW:法線の傾き −1/f'(a)と点で直線を書く"
+   ],
+   "diagnostic_idea": "2点を通り x² の係数が与えられた放物線を求めさせる。"
+  },
+  {
+   "id": "IIBC.integral.S13",
+   "name": "領域(窓・折れ線)の境界を図から読む",
+   "description": "図形の境界が曲線か直線かを区間ごとに読み、三角形・長方形と放物線の面積に分ける。",
+   "kind": "読解",
+   "importance": "B",
+   "depends_on": [],
+   "cross_skills": [
+    "X.graph_thinking",
+    "X.modeling"
+   ],
+   "aliases": [
+    "calc-m12",
+    "geo-s4",
+    "vec-s8"
+   ],
+   "diagnostic_idea": "図の境界を区間ごとに式で書かせる。"
+  },
+  {
+   "id": "IIBC.integral.S14",
+   "name": "積分で表した量の大小・増減の判定",
+   "description": "増加関数の定積分の大小比較で解を区間に挟む、3次関数と x軸の共有点の個数を極値の符号で判定する。",
+   "kind": "発想",
+   "importance": "C",
+   "depends_on": [
+    "IIBC.integral.S07"
+   ],
+   "cross_skills": [
+    "X.estimation",
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "calc-m1",
+    "NEW:3次関数と x 軸の共有点の個数を極値の符号で判定する",
+    "NEW:増加関数の定積分の大小比較で解を区間に挟む"
+   ],
+   "diagnostic_idea": "S(40) と 400 の大小で到達日を区間に絞らせる。"
+  },
+  {
+   "id": "IIBC.integral.S15",
+   "name": "定積分・展開の計算を正確に速く",
+   "description": "x/5 の積分は x²/10 など係数・通分の誤りを防ぐ。計算を早く終えて後半に時間を残す。",
+   "kind": "速度",
+   "importance": "B",
+   "depends_on": [],
+   "cross_skills": [
+    "X.calc_accuracy",
+    "X.calc_speed",
+    "X.skip_judgment"
+   ],
+   "aliases": [
+    "calc-m5",
+    "x-time",
+    "x-lastmark"
+   ],
+   "diagnostic_idea": "係数つきの定積分だけを時間制限つきで連続して答えさせる。"
+  },
+  {
+   "id": "IIBC.integral.S16",
+   "name": "条件変更・一般化への対応",
+   "description": "誘導の計算が何に依存したかを並べ、条件が変わったとき結論が成り立つか判断する(S=α⁴/4 型)。",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.integral.S05"
+   ],
+   "cross_skills": [
+    "X.reuse_previous"
+   ],
+   "aliases": [
+    "x-generalize",
+    "NEW:結論が依存する条件を列挙して条件変更の影響を判定する"
+   ],
+   "diagnostic_idea": "条件が1つ変わった問題で前問の結論の使える部分を選ばせる。"
+  },
+  {
+   "id": "IIBC.integral.S17",
+   "name": "会話文・選択肢の誘導を読んで方針を選ぶ",
+   "description": "会話文や選択肢から S(x) と面積の対応などの方針を読み取る。選択肢を消去して絞る。",
+   "kind": "読解",
+   "importance": "C",
+   "depends_on": [],
+   "cross_skills": [
+    "X.reading_dialogue",
+    "X.choice_elimination"
+   ],
+   "aliases": [
+    "x-dialog",
+    "x-elimination"
+   ],
+   "diagnostic_idea": "会話文の2人の考えの違いを選ばせる。"
+  }
+ ],
+ "patterns": [
+  {
+   "id": "IIBC.integral.P01",
+   "name": "放物線と直線・x軸で囲まれる面積(1/6公式)",
+   "description": "2交点の間の面積を |a|(β−α)³/6 で出す基本型。",
+   "typical_flow": "交点 → 区間確認 → 1/6公式(係数を落とさない)",
+   "key_skills": [
+    "IIBC.integral.S01",
+    "IIBC.integral.S02"
+   ],
+   "frequency_note": "本試・追試・黒本で毎回のように出題",
+   "question_ids": [
+    "IIB_2015_追試_D2_Q5",
+    "IIB_2021_追試_D2_2_Q2",
+    "黒本2023_IIB_第5回_D2_Q6",
+    "黒本2024_IIB_第4回_D2_Q3",
+    "黒本2024_IIB_第5回_D2_Q4",
+    "黒本2025_IIBC_第1回_D3_2_Q1",
+    "黒本2025_IIBC_第3回_D3_2_Q2"
+   ]
+  },
+  {
+   "id": "IIBC.integral.P02",
+   "name": "接線と放物線で囲まれる面積(差が a(x−t)²)",
+   "description": "接線と曲線の差を (x−t)² のまま積分する。2接線なら1/12。",
+   "typical_flow": "接線 → 差 → (x−t)² を積分",
+   "key_skills": [
+    "IIBC.integral.S03",
+    "IIBC.integral.S02"
+   ],
+   "frequency_note": "2017〜2021本試・黒本で頻出。新課程でも出る",
+   "question_ids": [
+    "IIB_2017_本試_D2_Q3",
+    "IIB_2018_本試_D2_1_Q2",
+    "IIB_2019_本試_D2_Q2",
+    "IIB_2020_本試_D2_Q3",
+    "IIB_2020_追試_D2_Q4",
+    "IIB_2021_本試_D2_Q2",
+    "黒本2023_IIB_第1回_D2_Q3",
+    "黒本2023_IIB_第4回_D2_Q3",
+    "黒本2024_IIB_第2回_D2_2_Q1",
+    "黒本2024_IIB_第2回_D2_2_Q2",
+    "黒本2025_IIBC_第4回_D3_Q4",
+    "黒本2026_IIBC_第1回_D3_2_Q2",
+    "黒本2026_IIBC_第3回_D3_1_Q2"
+   ]
+  },
+  {
+   "id": "IIBC.integral.P03",
+   "name": "上下が入れ替わる面積・区間の分割",
+   "description": "交点で区間を分けて上下を確かめ、面積を積分で立てる。",
+   "typical_flow": "上下判定 → 区間分割 → 積分",
+   "key_skills": [
+    "IIBC.integral.S02",
+    "IIBC.integral.S04"
+   ],
+   "frequency_note": "2020本試・2022本試・黒本",
+   "question_ids": [
+    "IIB_2015_追試_D2_Q6",
+    "IIB_2018_追試_D2_Q4",
+    "IIB_2020_本試_D2_Q4",
+    "IIB_2020_本試_D2_Q5",
+    "IIB_2022_本試_D2_2_Q2",
+    "IIB_2022_本試_D2_2_Q3",
+    "黒本2023_IIB_第1回_D2_Q4",
+    "黒本2026_IIBC_第2回_D3_1_Q2"
+   ]
+  },
+  {
+   "id": "IIBC.integral.P04",
+   "name": "S=T(上下の面積が等しい)⇔ 定積分=0",
+   "description": "符号付き面積と定積分の関係で、面積の等式・大小を1本の積分にまとめる。",
+   "typical_flow": "S−T を1本の積分に → 因数分解 → 解",
+   "key_skills": [
+    "IIBC.integral.S05",
+    "IIBC.integral.S04"
+   ],
+   "frequency_note": "2022本試・2024本試・2026本試(新課程でも出題)",
+   "question_ids": [
+    "IIBC_2025_本試_D3_Q6",
+    "IIBC_2026_本試_D3_Q3",
+    "IIB_2017_追試_D2_Q7",
+    "IIB_2017_追試_D2_Q8",
+    "IIB_2022_本試_D2_2_Q4",
+    "IIB_2024_本試_D2_Q2",
+    "黒本2026_IIBC_第3回_D3_2_Q2"
+   ]
+  },
+  {
+   "id": "IIBC.integral.P05",
+   "name": "絶対値・符号が変わる関数の積分",
+   "description": "零点で区間を分けて符号をつけ、絶対値を外す。",
+   "typical_flow": "零点 → 区間との位置で場合分け → 負の部分は −∫",
+   "key_skills": [
+    "IIBC.integral.S06"
+   ],
+   "frequency_note": "2025追試・黒本2025第2回・2026第4回(新課程で増加)",
+   "question_ids": [
+    "IIBC_2025_追試_D3_Q2",
+    "IIBC_2025_追試_D3_Q4",
+    "IIB_2021_追試_D2_2_Q2",
+    "黒本2025_IIBC_第2回_D3_2_Q1",
+    "黒本2026_IIBC_第4回_D3_2_Q2",
+    "黒本2026_IIBC_第4回_D3_2_Q3"
+   ]
+  },
+  {
+   "id": "IIBC.integral.P06",
+   "name": "積分で定義された関数 ∫ₐˣf(t)dt の微分・増減",
+   "description": "上端 x の積分を微分して f(x)、増減・極値を調べる。",
+   "typical_flow": "微分 → 符号 → 増減 → x=a 代入",
+   "key_skills": [
+    "IIBC.integral.S07"
+   ],
+   "frequency_note": "2018本試・2024本試・2025本試・2025追試・黒本2026第3回",
+   "question_ids": [
+    "IIBC_2025_本試_D3_Q5",
+    "IIBC_2025_追試_D3_Q1",
+    "IIB_2018_本試_D2_2_Q1",
+    "IIB_2021_追試_D2_1_Q1",
+    "IIB_2024_本試_D2_Q1",
+    "黒本2026_IIBC_第3回_D3_2_Q1"
+   ]
+  },
+  {
+   "id": "IIBC.integral.P07",
+   "name": "定積分を含む関数・積分方程式",
+   "description": "定積分を定数 k とおく、∫_t^{t+1} の恒等式、積分区間の分割。",
+   "typical_flow": "定数 k → 両辺を積分 → 方程式",
+   "key_skills": [
+    "IIBC.integral.S08"
+   ],
+   "frequency_note": "2023追試・黒本2025第3回・2026第4回",
+   "question_ids": [
+    "IIB_2023_追試_D2_2_Q1",
+    "IIB_2023_追試_D2_2_Q2",
+    "黒本2025_IIBC_第3回_D3_2_Q1",
+    "黒本2026_IIBC_第4回_D3_2_Q1",
+    "黒本2026_IIBC_第4回_D3_2_Q2",
+    "黒本2026_IIBC_第4回_D3_2_Q3"
+   ]
+  },
+  {
+   "id": "IIBC.integral.P08",
+   "name": "導関数・原始関数から関数を決める(積分定数)",
+   "description": "導関数が等しい G=F+C、導関数と通る点から関数を決める。",
+   "typical_flow": "積分 +C → 条件で C を決定",
+   "key_skills": [
+    "IIBC.integral.S09"
+   ],
+   "frequency_note": "2025本試(新課程)・黒本2026第2回",
+   "question_ids": [
+    "IIBC_2025_本試_D3_Q2",
+    "IIBC_2025_本試_D3_Q7",
+    "IIB_2021_追試_D2_1_Q2",
+    "黒本2026_IIBC_第2回_D3_1_Q1"
+   ]
+  },
+  {
+   "id": "IIBC.integral.P09",
+   "name": "面積を変数の関数にして最大・最小",
+   "description": "面積 S(t) を立て、増減表・相加相乗で最大・最小を求める。",
+   "typical_flow": "S(a) → 微分 or 相加相乗 → 代入",
+   "key_skills": [
+    "IIBC.integral.S10",
+    "IIBC.integral.S04"
+   ],
+   "frequency_note": "黒本2023〜2025・2026追試",
+   "question_ids": [
+    "黒本2023_IIB_第1回_D2_Q4",
+    "黒本2023_IIB_第2回_D2_Q3",
+    "黒本2024_IIB_第2回_D2_2_Q2",
+    "黒本2024_IIB_第4回_D2_Q5",
+    "黒本2025_IIBC_第1回_D3_2_Q2"
+   ]
+  },
+  {
+   "id": "IIBC.integral.P10",
+   "name": "3次関数の点対称性を積分に使う",
+   "description": "変曲点に関する対称性で区間ごとの積分の関係を作る。",
+   "typical_flow": "対称の中心 → 等距離の区間の積分の関係",
+   "key_skills": [
+    "IIBC.integral.S11"
+   ],
+   "frequency_note": "2024本試",
+   "question_ids": [
+    "IIB_2024_本試_D2_Q3"
+   ]
+  },
+  {
+   "id": "IIBC.integral.P11",
+   "name": "2曲線の交点・差の2次式・共有点と面積",
+   "description": "連立して交点を求め、差の式を因数分解して面積に使う。",
+   "typical_flow": "連立 → 差 → 因数分解 → 積分",
+   "key_skills": [
+    "IIBC.integral.S12",
+    "IIBC.integral.S01"
+   ],
+   "frequency_note": "2022本試・2022追試・黒本2023第3・5回",
+   "question_ids": [
+    "IIBC_2026_追試_D3_Q3",
+    "IIB_2022_本試_D2_2_Q1",
+    "IIB_2022_追試_D2_Q2",
+    "黒本2023_IIB_第3回_D2_Q2",
+    "黒本2023_IIB_第5回_D2_Q5",
+    "黒本2024_IIB_第3回_D2_Q1",
+    "黒本2026_IIBC_第2回_D3_1_Q1"
+   ]
+  },
+  {
+   "id": "IIBC.integral.P12",
+   "name": "図形領域(窓・通過領域・三角形との合成)の面積",
+   "description": "境界を図から読み、三角形・長方形と曲線下の面積に分ける。",
+   "typical_flow": "境界の式 → 区間分け → 合成",
+   "key_skills": [
+    "IIBC.integral.S13",
+    "IIBC.integral.S02"
+   ],
+   "frequency_note": "2016本試・2024追試・黒本2024第1回・2026第1回",
+   "question_ids": [
+    "IIB_2015_本試_D2_Q3",
+    "IIB_2016_本試_D2_Q2",
+    "IIB_2016_本試_D2_Q3",
+    "IIB_2019_本試_D2_Q2",
+    "IIB_2024_追試_D2_Q3",
+    "IIB_2024_追試_D2_Q4",
+    "黒本2024_IIB_第1回_D2_2_Q2",
+    "黒本2024_IIB_第1回_D2_2_Q3",
+    "黒本2026_IIBC_第1回_D3_2_Q3"
+   ]
+  },
+  {
+   "id": "IIBC.integral.P13",
+   "name": "定積分の計算と積分モデル(積算量)",
+   "description": "定積分の数値計算と、積算量が目標に達する時点の判定。",
+   "typical_flow": "不定積分 → 代入 → 方程式・大小比較",
+   "key_skills": [
+    "IIBC.integral.S14",
+    "IIBC.integral.S15"
+   ],
+   "frequency_note": "2023本試(新課程の題材)",
+   "question_ids": [
+    "IIB_2023_本試_D2_2_Q1",
+    "IIB_2023_本試_D2_2_Q2",
+    "IIB_2023_本試_D2_2_Q3"
+   ]
+  },
+  {
+   "id": "IIBC.integral.P14",
+   "name": "面積の一般化・条件変更",
+   "description": "誘導で使った事実を文字で一般化し、条件が変わったときの結論を判断する。",
+   "typical_flow": "依存条件の列挙 → 一般化 → 結論",
+   "key_skills": [
+    "IIBC.integral.S16"
+   ],
+   "frequency_note": "2026追試(S=α⁴/4)",
+   "question_ids": [
+    "IIBC_2026_追試_D3_Q4",
+    "IIBC_2026_追試_D3_Q5"
+   ]
+  },
+  {
+   "id": "IIBC.integral.P15",
+   "name": "2曲線で挟まれた帯状部分の面積(差を積分)",
+   "description": "2曲線の差を積分し、区間が動くときの面積を a の式にする。",
+   "typical_flow": "差 → 積分 → 区間の端で展開",
+   "key_skills": [
+    "IIBC.integral.S02",
+    "IIBC.integral.S01"
+   ],
+   "frequency_note": "2016本試",
+   "question_ids": [
+    "IIB_2016_本試_D2_Q1"
+   ]
+  }
+ ],
+ "question_map": {
+  "IIBC_2025_本試_D3_Q2": {
+   "patterns": [
+    "IIBC.integral.P08"
+   ],
+   "skills": [
+    "IIBC.integral.S07",
+    "IIBC.integral.S09",
+    "X.reuse_previous"
+   ]
+  },
+  "IIBC_2025_本試_D3_Q5": {
+   "patterns": [
+    "IIBC.integral.P06"
+   ],
+   "skills": [
+    "IIBC.integral.S07",
+    "X.reuse_previous"
+   ]
+  },
+  "IIBC_2025_本試_D3_Q6": {
+   "patterns": [
+    "IIBC.integral.P04"
+   ],
+   "skills": [
+    "IIBC.integral.S06",
+    "IIBC.integral.S05",
+    "X.case_split",
+    "X.reuse_previous"
+   ]
+  },
+  "IIBC_2025_本試_D3_Q7": {
+   "patterns": [
+    "IIBC.integral.P08"
+   ],
+   "skills": [
+    "IIBC.integral.S07",
+    "IIBC.integral.S09",
+    "X.reuse_previous"
+   ]
+  },
+  "IIBC_2025_追試_D3_Q1": {
+   "patterns": [
+    "IIBC.integral.P06"
+   ],
+   "skills": [
+    "IIBC.integral.S07",
+    "IIBC.integral.S01",
+    "IIBC.integral.S14",
+    "X.reuse_previous",
+    "X.calc_speed"
+   ]
+  },
+  "IIBC_2025_追試_D3_Q2": {
+   "patterns": [
+    "IIBC.integral.P05"
+   ],
+   "skills": [
+    "IIBC.integral.S06",
+    "IIBC.integral.S07",
+    "X.case_split",
+    "X.reuse_previous"
+   ]
+  },
+  "IIBC_2025_追試_D3_Q4": {
+   "patterns": [
+    "IIBC.integral.P05"
+   ],
+   "skills": [
+    "IIBC.integral.S06",
+    "IIBC.integral.S01",
+    "IIBC.integral.S16",
+    "X.case_split",
+    "X.calc_speed"
+   ]
+  },
+  "IIBC_2026_本試_D3_Q3": {
+   "patterns": [
+    "IIBC.integral.P04"
+   ],
+   "skills": [
+    "IIBC.integral.S05",
+    "IIBC.integral.S02",
+    "X.reuse_previous",
+    "X.graph_thinking"
+   ]
+  },
+  "IIBC_2026_追試_D3_Q3": {
+   "patterns": [
+    "IIBC.integral.P11"
+   ],
+   "skills": [
+    "IIBC.integral.S10",
+    "IIBC.integral.S12",
+    "X.modeling",
+    "X.reuse_previous"
+   ]
+  },
+  "IIBC_2026_追試_D3_Q4": {
+   "patterns": [
+    "IIBC.integral.P14"
+   ],
+   "skills": [
+    "IIBC.integral.S07",
+    "IIBC.integral.S16",
+    "IIBC.integral.S12",
+    "X.reuse_previous"
+   ]
+  },
+  "IIBC_2026_追試_D3_Q5": {
+   "patterns": [
+    "IIBC.integral.P14"
+   ],
+   "skills": [
+    "IIBC.integral.S16",
+    "IIBC.integral.S12",
+    "X.reuse_previous"
+   ]
+  },
+  "IIB_2015_本試_D2_Q3": {
+   "patterns": [
+    "IIBC.integral.P12"
+   ],
+   "skills": [
+    "IIBC.integral.S01",
+    "IIBC.integral.S13",
+    "X.calc_speed",
+    "X.graph_thinking"
+   ]
+  },
+  "IIB_2015_追試_D2_Q5": {
+   "patterns": [
+    "IIBC.integral.P01"
+   ],
+   "skills": [
+    "IIBC.integral.S01",
+    "IIBC.integral.S02",
+    "X.calc_speed",
+    "X.graph_thinking"
+   ]
+  },
+  "IIB_2015_追試_D2_Q6": {
+   "patterns": [
+    "IIBC.integral.P03"
+   ],
+   "skills": [
+    "IIBC.integral.S04",
+    "IIBC.integral.S01",
+    "X.case_split",
+    "X.calc_speed"
+   ]
+  },
+  "IIB_2016_本試_D2_Q1": {
+   "patterns": [
+    "IIBC.integral.P15"
+   ],
+   "skills": [
+    "IIBC.integral.S01",
+    "IIBC.integral.S04",
+    "X.calc_speed",
+    "X.case_split"
+   ]
+  },
+  "IIB_2016_本試_D2_Q2": {
+   "patterns": [
+    "IIBC.integral.P12"
+   ],
+   "skills": [
+    "IIBC.integral.S01",
+    "IIBC.integral.S17",
+    "X.calc_speed",
+    "X.reading_dialogue"
+   ]
+  },
+  "IIB_2016_本試_D2_Q3": {
+   "patterns": [
+    "IIBC.integral.P12"
+   ],
+   "skills": [
+    "IIBC.integral.S01",
+    "IIBC.integral.S05",
+    "X.calc_speed",
+    "X.reuse_previous"
+   ]
+  },
+  "IIB_2017_本試_D2_Q3": {
+   "patterns": [
+    "IIBC.integral.P02"
+   ],
+   "skills": [
+    "IIBC.integral.S04",
+    "IIBC.integral.S03",
+    "X.case_split",
+    "X.reuse_previous"
+   ]
+  },
+  "IIB_2017_追試_D2_Q7": {
+   "patterns": [
+    "IIBC.integral.P04"
+   ],
+   "skills": [
+    "IIBC.integral.S05",
+    "IIBC.integral.S06",
+    "X.reuse_previous",
+    "X.case_split"
+   ]
+  },
+  "IIB_2017_追試_D2_Q8": {
+   "patterns": [
+    "IIBC.integral.P04"
+   ],
+   "skills": [
+    "IIBC.integral.S05",
+    "IIBC.integral.S04",
+    "X.reuse_previous",
+    "X.case_split"
+   ]
+  },
+  "IIB_2018_本試_D2_1_Q2": {
+   "patterns": [
+    "IIBC.integral.P02"
+   ],
+   "skills": [
+    "IIBC.integral.S03",
+    "IIBC.integral.S01",
+    "IIBC.integral.S10",
+    "IIBC.integral.S04",
+    "X.reuse_previous",
+    "X.calc_speed"
+   ]
+  },
+  "IIB_2018_本試_D2_2_Q1": {
+   "patterns": [
+    "IIBC.integral.P06"
+   ],
+   "skills": [
+    "IIBC.integral.S07",
+    "IIBC.integral.S06",
+    "X.reuse_previous",
+    "X.case_split"
+   ]
+  },
+  "IIB_2018_追試_D2_Q4": {
+   "patterns": [
+    "IIBC.integral.P03"
+   ],
+   "skills": [
+    "IIBC.integral.S01",
+    "IIBC.integral.S15",
+    "X.calc_speed",
+    "X.calc_accuracy"
+   ]
+  },
+  "IIB_2019_本試_D2_Q2": {
+   "patterns": [
+    "IIBC.integral.P02",
+    "IIBC.integral.P12"
+   ],
+   "skills": [
+    "IIBC.integral.S01",
+    "IIBC.integral.S03",
+    "IIBC.integral.S02",
+    "IIBC.integral.S15",
+    "X.calc_speed",
+    "X.reuse_previous"
+   ]
+  },
+  "IIB_2020_本試_D2_Q3": {
+   "patterns": [
+    "IIBC.integral.P02"
+   ],
+   "skills": [
+    "IIBC.integral.S03",
+    "IIBC.integral.S01",
+    "X.reuse_previous",
+    "X.calc_speed"
+   ]
+  },
+  "IIB_2020_本試_D2_Q4": {
+   "patterns": [
+    "IIBC.integral.P03"
+   ],
+   "skills": [
+    "IIBC.integral.S01",
+    "IIBC.integral.S03",
+    "X.calc_speed",
+    "X.reuse_previous"
+   ]
+  },
+  "IIB_2020_本試_D2_Q5": {
+   "patterns": [
+    "IIBC.integral.P03"
+   ],
+   "skills": [
+    "IIBC.integral.S04",
+    "IIBC.integral.S03",
+    "X.case_split",
+    "X.reuse_previous"
+   ]
+  },
+  "IIB_2020_追試_D2_Q4": {
+   "patterns": [
+    "IIBC.integral.P02"
+   ],
+   "skills": [
+    "IIBC.integral.S01",
+    "IIBC.integral.S03",
+    "IIBC.integral.S12",
+    "X.calc_speed",
+    "X.reuse_previous"
+   ]
+  },
+  "IIB_2021_本試_D2_Q2": {
+   "patterns": [
+    "IIBC.integral.P02"
+   ],
+   "skills": [
+    "IIBC.integral.S03",
+    "IIBC.integral.S01",
+    "IIBC.integral.S04",
+    "X.reuse_previous",
+    "X.calc_speed"
+   ]
+  },
+  "IIB_2021_追試_D2_1_Q1": {
+   "patterns": [
+    "IIBC.integral.P06"
+   ],
+   "skills": [
+    "IIBC.integral.S07",
+    "IIBC.integral.S10",
+    "X.reuse_previous",
+    "X.modeling"
+   ]
+  },
+  "IIB_2021_追試_D2_1_Q2": {
+   "patterns": [
+    "IIBC.integral.P08"
+   ],
+   "skills": [
+    "IIBC.integral.S07",
+    "IIBC.integral.S14",
+    "X.reuse_previous",
+    "X.estimation"
+   ]
+  },
+  "IIB_2021_追試_D2_2_Q2": {
+   "patterns": [
+    "IIBC.integral.P01",
+    "IIBC.integral.P05"
+   ],
+   "skills": [
+    "IIBC.integral.S01",
+    "IIBC.integral.S06",
+    "X.calc_speed",
+    "X.case_split"
+   ]
+  },
+  "IIB_2022_本試_D2_2_Q1": {
+   "patterns": [
+    "IIBC.integral.P11"
+   ],
+   "skills": [
+    "IIBC.integral.S01",
+    "IIBC.integral.S04",
+    "X.calc_speed",
+    "X.case_split"
+   ]
+  },
+  "IIB_2022_本試_D2_2_Q2": {
+   "patterns": [
+    "IIBC.integral.P03"
+   ],
+   "skills": [
+    "IIBC.integral.S04",
+    "IIBC.integral.S01",
+    "X.case_split",
+    "X.calc_speed"
+   ]
+  },
+  "IIB_2022_本試_D2_2_Q3": {
+   "patterns": [
+    "IIBC.integral.P03"
+   ],
+   "skills": [
+    "IIBC.integral.S04",
+    "IIBC.integral.S01",
+    "X.case_split",
+    "X.calc_speed"
+   ]
+  },
+  "IIB_2022_本試_D2_2_Q4": {
+   "patterns": [
+    "IIBC.integral.P04"
+   ],
+   "skills": [
+    "IIBC.integral.S04",
+    "IIBC.integral.S05",
+    "X.case_split",
+    "X.reuse_previous"
+   ]
+  },
+  "IIB_2022_追試_D2_Q2": {
+   "patterns": [
+    "IIBC.integral.P11"
+   ],
+   "skills": [
+    "IIBC.integral.S01",
+    "IIBC.integral.S12",
+    "IIBC.integral.S09",
+    "X.calc_speed",
+    "X.reuse_previous"
+   ]
+  },
+  "IIB_2023_本試_D2_2_Q1": {
+   "patterns": [
+    "IIBC.integral.P13"
+   ],
+   "skills": [
+    "IIBC.integral.S07",
+    "IIBC.integral.S14",
+    "X.reuse_previous",
+    "X.estimation"
+   ]
+  },
+  "IIB_2023_本試_D2_2_Q2": {
+   "patterns": [
+    "IIBC.integral.P13"
+   ],
+   "skills": [
+    "IIBC.integral.S07",
+    "IIBC.integral.S17",
+    "X.reuse_previous",
+    "X.reading_dialogue"
+   ]
+  },
+  "IIB_2023_本試_D2_2_Q3": {
+   "patterns": [
+    "IIBC.integral.P13"
+   ],
+   "skills": [
+    "IIBC.integral.S05",
+    "IIBC.integral.S17",
+    "IIBC.integral.S14",
+    "X.reuse_previous",
+    "X.reading_dialogue"
+   ]
+  },
+  "IIB_2023_追試_D2_2_Q1": {
+   "patterns": [
+    "IIBC.integral.P07"
+   ],
+   "skills": [
+    "IIBC.integral.S08",
+    "X.back_solve"
+   ]
+  },
+  "IIB_2023_追試_D2_2_Q2": {
+   "patterns": [
+    "IIBC.integral.P07"
+   ],
+   "skills": [
+    "IIBC.integral.S08",
+    "X.back_solve"
+   ]
+  },
+  "IIB_2024_本試_D2_Q1": {
+   "patterns": [
+    "IIBC.integral.P06"
+   ],
+   "skills": [
+    "IIBC.integral.S07",
+    "IIBC.integral.S10",
+    "X.reuse_previous",
+    "X.modeling"
+   ]
+  },
+  "IIB_2024_本試_D2_Q2": {
+   "patterns": [
+    "IIBC.integral.P04"
+   ],
+   "skills": [
+    "IIBC.integral.S05",
+    "IIBC.integral.S04",
+    "IIBC.integral.S07",
+    "X.reuse_previous",
+    "X.case_split"
+   ]
+  },
+  "IIB_2024_本試_D2_Q3": {
+   "patterns": [
+    "IIBC.integral.P10"
+   ],
+   "skills": [
+    "IIBC.integral.S11",
+    "X.symmetry"
+   ]
+  },
+  "IIB_2024_追試_D2_Q3": {
+   "patterns": [
+    "IIBC.integral.P12"
+   ],
+   "skills": [
+    "IIBC.integral.S01",
+    "IIBC.integral.S06",
+    "X.calc_speed",
+    "X.case_split"
+   ]
+  },
+  "IIB_2024_追試_D2_Q4": {
+   "patterns": [
+    "IIBC.integral.P12"
+   ],
+   "skills": [
+    "IIBC.integral.S01",
+    "IIBC.integral.S04",
+    "X.calc_speed",
+    "X.case_split"
+   ]
+  },
+  "黒本2023_IIB_第1回_D2_Q3": {
+   "patterns": [
+    "IIBC.integral.P02"
+   ],
+   "skills": [
+    "IIBC.integral.S03",
+    "IIBC.integral.S01",
+    "IIBC.integral.S12",
+    "X.reuse_previous",
+    "X.calc_speed"
+   ]
+  },
+  "黒本2023_IIB_第1回_D2_Q4": {
+   "patterns": [
+    "IIBC.integral.P09",
+    "IIBC.integral.P03"
+   ],
+   "skills": [
+    "IIBC.integral.S04",
+    "IIBC.integral.S03",
+    "IIBC.integral.S10",
+    "X.case_split",
+    "X.reuse_previous"
+   ]
+  },
+  "黒本2023_IIB_第2回_D2_Q3": {
+   "patterns": [
+    "IIBC.integral.P09"
+   ],
+   "skills": [
+    "IIBC.integral.S04",
+    "IIBC.integral.S01",
+    "IIBC.integral.S10",
+    "X.case_split",
+    "X.calc_speed"
+   ]
+  },
+  "黒本2023_IIB_第3回_D2_Q2": {
+   "patterns": [
+    "IIBC.integral.P11"
+   ],
+   "skills": [
+    "IIBC.integral.S01",
+    "IIBC.integral.S06",
+    "IIBC.integral.S04",
+    "IIBC.integral.S12",
+    "X.calc_speed",
+    "X.case_split"
+   ]
+  },
+  "黒本2023_IIB_第4回_D2_Q3": {
+   "patterns": [
+    "IIBC.integral.P02"
+   ],
+   "skills": [
+    "IIBC.integral.S03",
+    "IIBC.integral.S01",
+    "X.reuse_previous",
+    "X.calc_speed"
+   ]
+  },
+  "黒本2023_IIB_第5回_D2_Q5": {
+   "patterns": [
+    "IIBC.integral.P11"
+   ],
+   "skills": [
+    "IIBC.integral.S01",
+    "IIBC.integral.S04",
+    "X.calc_speed",
+    "X.case_split"
+   ]
+  },
+  "黒本2023_IIB_第5回_D2_Q6": {
+   "patterns": [
+    "IIBC.integral.P01"
+   ],
+   "skills": [
+    "IIBC.integral.S01",
+    "IIBC.integral.S02",
+    "X.calc_speed",
+    "X.graph_thinking"
+   ]
+  },
+  "黒本2024_IIB_第1回_D2_2_Q2": {
+   "patterns": [
+    "IIBC.integral.P12"
+   ],
+   "skills": [
+    "IIBC.integral.S01",
+    "IIBC.integral.S03",
+    "IIBC.integral.S02",
+    "IIBC.integral.S15",
+    "X.calc_speed",
+    "X.reuse_previous"
+   ]
+  },
+  "黒本2024_IIB_第1回_D2_2_Q3": {
+   "patterns": [
+    "IIBC.integral.P12"
+   ],
+   "skills": [
+    "IIBC.integral.S06",
+    "IIBC.integral.S13",
+    "IIBC.integral.S15",
+    "X.case_split",
+    "X.graph_thinking"
+   ]
+  },
+  "黒本2024_IIB_第2回_D2_2_Q1": {
+   "patterns": [
+    "IIBC.integral.P02"
+   ],
+   "skills": [
+    "IIBC.integral.S03",
+    "IIBC.integral.S02",
+    "X.reuse_previous",
+    "X.graph_thinking"
+   ]
+  },
+  "黒本2024_IIB_第2回_D2_2_Q2": {
+   "patterns": [
+    "IIBC.integral.P02",
+    "IIBC.integral.P09"
+   ],
+   "skills": [
+    "IIBC.integral.S03",
+    "IIBC.integral.S01",
+    "IIBC.integral.S15",
+    "X.reuse_previous",
+    "X.calc_speed"
+   ]
+  },
+  "黒本2024_IIB_第3回_D2_Q1": {
+   "patterns": [
+    "IIBC.integral.P11"
+   ],
+   "skills": [
+    "IIBC.integral.S01",
+    "IIBC.integral.S03",
+    "X.calc_speed",
+    "X.reuse_previous"
+   ]
+  },
+  "黒本2024_IIB_第4回_D2_Q3": {
+   "patterns": [
+    "IIBC.integral.P01"
+   ],
+   "skills": [
+    "IIBC.integral.S01",
+    "IIBC.integral.S02",
+    "X.calc_speed",
+    "X.graph_thinking"
+   ]
+  },
+  "黒本2024_IIB_第4回_D2_Q5": {
+   "patterns": [
+    "IIBC.integral.P09"
+   ],
+   "skills": [
+    "IIBC.integral.S10",
+    "IIBC.integral.S03",
+    "X.modeling",
+    "X.reuse_previous"
+   ]
+  },
+  "黒本2024_IIB_第5回_D2_Q4": {
+   "patterns": [
+    "IIBC.integral.P01"
+   ],
+   "skills": [
+    "IIBC.integral.S01",
+    "IIBC.integral.S13",
+    "X.calc_speed",
+    "X.graph_thinking"
+   ]
+  },
+  "黒本2025_IIBC_第1回_D3_2_Q1": {
+   "patterns": [
+    "IIBC.integral.P01"
+   ],
+   "skills": [
+    "IIBC.integral.S01",
+    "IIBC.integral.S02",
+    "X.calc_speed",
+    "X.graph_thinking"
+   ]
+  },
+  "黒本2025_IIBC_第1回_D3_2_Q2": {
+   "patterns": [
+    "IIBC.integral.P09"
+   ],
+   "skills": [
+    "IIBC.integral.S10",
+    "IIBC.integral.S04",
+    "X.modeling",
+    "X.case_split"
+   ]
+  },
+  "黒本2025_IIBC_第2回_D3_2_Q1": {
+   "patterns": [
+    "IIBC.integral.P05"
+   ],
+   "skills": [
+    "IIBC.integral.S01",
+    "IIBC.integral.S04",
+    "IIBC.integral.S06",
+    "IIBC.integral.S02",
+    "X.calc_speed",
+    "X.case_split"
+   ]
+  },
+  "黒本2025_IIBC_第3回_D3_2_Q1": {
+   "patterns": [
+    "IIBC.integral.P07"
+   ],
+   "skills": [
+    "IIBC.integral.S08",
+    "IIBC.integral.S01",
+    "X.back_solve",
+    "X.calc_speed"
+   ]
+  },
+  "黒本2025_IIBC_第3回_D3_2_Q2": {
+   "patterns": [
+    "IIBC.integral.P01"
+   ],
+   "skills": [
+    "IIBC.integral.S01",
+    "IIBC.integral.S02",
+    "X.calc_speed",
+    "X.graph_thinking"
+   ]
+  },
+  "黒本2025_IIBC_第4回_D3_Q4": {
+   "patterns": [
+    "IIBC.integral.P02"
+   ],
+   "skills": [
+    "IIBC.integral.S03",
+    "IIBC.integral.S01",
+    "IIBC.integral.S15",
+    "X.reuse_previous",
+    "X.calc_speed"
+   ]
+  },
+  "黒本2026_IIBC_第1回_D3_2_Q2": {
+   "patterns": [
+    "IIBC.integral.P02"
+   ],
+   "skills": [
+    "IIBC.integral.S03",
+    "IIBC.integral.S01",
+    "X.reuse_previous",
+    "X.calc_speed"
+   ]
+  },
+  "黒本2026_IIBC_第1回_D3_2_Q3": {
+   "patterns": [
+    "IIBC.integral.P12"
+   ],
+   "skills": [
+    "IIBC.integral.S06",
+    "IIBC.integral.S01",
+    "X.case_split",
+    "X.calc_speed"
+   ]
+  },
+  "黒本2026_IIBC_第2回_D3_1_Q1": {
+   "patterns": [
+    "IIBC.integral.P08",
+    "IIBC.integral.P11"
+   ],
+   "skills": [
+    "IIBC.integral.S12",
+    "IIBC.integral.S08",
+    "X.reuse_previous",
+    "X.back_solve"
+   ]
+  },
+  "黒本2026_IIBC_第2回_D3_1_Q2": {
+   "patterns": [
+    "IIBC.integral.P03"
+   ],
+   "skills": [
+    "IIBC.integral.S06",
+    "IIBC.integral.S02",
+    "X.case_split",
+    "X.graph_thinking"
+   ]
+  },
+  "黒本2026_IIBC_第3回_D3_1_Q2": {
+   "patterns": [
+    "IIBC.integral.P02"
+   ],
+   "skills": [
+    "IIBC.integral.S03",
+    "IIBC.integral.S06",
+    "X.reuse_previous",
+    "X.case_split"
+   ]
+  },
+  "黒本2026_IIBC_第3回_D3_2_Q1": {
+   "patterns": [
+    "IIBC.integral.P06"
+   ],
+   "skills": [
+    "IIBC.integral.S07",
+    "IIBC.integral.S01",
+    "X.reuse_previous",
+    "X.calc_speed"
+   ]
+  },
+  "黒本2026_IIBC_第3回_D3_2_Q2": {
+   "patterns": [
+    "IIBC.integral.P04"
+   ],
+   "skills": [
+    "IIBC.integral.S05",
+    "IIBC.integral.S04",
+    "IIBC.integral.S17",
+    "X.reuse_previous",
+    "X.case_split"
+   ]
+  },
+  "黒本2026_IIBC_第4回_D3_2_Q1": {
+   "patterns": [
+    "IIBC.integral.P07"
+   ],
+   "skills": [
+    "IIBC.integral.S08",
+    "X.back_solve"
+   ]
+  },
+  "黒本2026_IIBC_第4回_D3_2_Q2": {
+   "patterns": [
+    "IIBC.integral.P05",
+    "IIBC.integral.P07"
+   ],
+   "skills": [
+    "IIBC.integral.S06",
+    "IIBC.integral.S08",
+    "X.case_split",
+    "X.back_solve"
+   ]
+  },
+  "黒本2026_IIBC_第4回_D3_2_Q3": {
+   "patterns": [
+    "IIBC.integral.P05",
+    "IIBC.integral.P07"
+   ],
+   "skills": [
+    "IIBC.integral.S06",
+    "IIBC.integral.S08",
+    "IIBC.integral.S15",
+    "X.case_split",
+    "X.back_solve"
+   ]
+  }
+ }
+}

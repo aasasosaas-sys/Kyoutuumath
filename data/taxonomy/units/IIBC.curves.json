@@ -1,0 +1,571 @@
+{
+ "unit": "IIBC.curves",
+ "name": "平面上の曲線(2次曲線・極座標)",
+ "skills": [
+  {
+   "id": "IIBC.curves.S01",
+   "name": "楕円の定義(距離の和一定)から a, 焦点を読む",
+   "description": "|z−c|+|z+c|=2a は焦点 ±c の楕円。2a は距離の和、b²=a²−c²。長軸の向きは分母の大きい方。(出題:新課程4問(本試0・追試1・黒本3)/全4問)",
+   "kind": "知識",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [
+    "X.graph_thinking"
+   ],
+   "aliases": [
+    "cplx-s6",
+    "cplx-m4"
+   ],
+   "diagnostic_idea": "「2点 (±2,0) からの距離の和が 6 の点の集合」の方程式だけを答えさせる。"
+  },
+  {
+   "id": "IIBC.curves.S02",
+   "name": "標準形に直して曲線の種類と焦点を判定する",
+   "description": "右辺を 1 にそろえ、2乗の項の符号と分母から楕円・双曲線・放物線を判別する。楕円の焦点は √|a²−b²|、双曲線は √(a²+b²)。放物線は平方完成。(出題:新課程1問(本試0・追試0・黒本1)/全1問)",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.curves.S01"
+   ],
+   "cross_skills": [
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "NEW:楕円の焦点 √(a²−b²) と放物線の平方完成による形の判定"
+   ],
+   "diagnostic_idea": "x²/2+y²=1 の焦点だけを答えさせる(長軸が x 軸方向かの判断を測る)。"
+  },
+  {
+   "id": "IIBC.curves.S03",
+   "name": "楕円・双曲線の焦点公式を混同しない",
+   "description": "楕円は a²−b²、双曲線は a²+b²。焦点が y 軸上の楕円・双曲線は a と b の向きに注意。(出題:新課程2問(本試0・追試1・黒本1)/全2問)",
+   "kind": "知識",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.curves.S02"
+   ],
+   "cross_skills": [
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "cplx-m9"
+   ],
+   "diagnostic_idea": "x²/4−y²/3=1 と x²/4+y²/3=1 の焦点を続けて答えさせ、混同を切り分ける。"
+  },
+  {
+   "id": "IIBC.curves.S04",
+   "name": "放物線の焦点・準線(y²=4px)",
+   "description": "y²=4px の焦点 (p,0)、準線 x=−p。焦点までの距離=準線までの距離。(出題:新課程1問(本試0・追試0・黒本1)/全1問)",
+   "kind": "知識",
+   "importance": "B",
+   "depends_on": [],
+   "cross_skills": [
+    "X.graph_thinking"
+   ],
+   "aliases": [
+    "cplx-s9"
+   ],
+   "diagnostic_idea": "y²=8x の焦点・準線を答えさせる。"
+  },
+  {
+   "id": "IIBC.curves.S05",
+   "name": "双曲線の焦点と漸近線(右辺0で漸近線)",
+   "description": "x²/a²−y²/b²=1 の焦点 (±√(a²+b²),0)、漸近線は右辺を 0 にして y=±(b/a)x。頂点・概形も。(出題:新課程1問(本試0・追試0・黒本1)/全1問)",
+   "kind": "知識",
+   "importance": "A",
+   "depends_on": [
+    "IIBC.curves.S03"
+   ],
+   "cross_skills": [
+    "X.graph_thinking"
+   ],
+   "aliases": [
+    "NEW:双曲線の焦点 √(a²+b²)・漸近線(右辺0)・概形"
+   ],
+   "diagnostic_idea": "x²/4−y²/16=1 の焦点と漸近線を答えさせる。"
+  },
+  {
+   "id": "IIBC.curves.S06",
+   "name": "焦点が y 軸上の双曲線(右辺 −1)を扱う",
+   "description": "x²/A²−y²/B²=−1 の焦点は (0,±√(A²+B²))。漸近線は y=±(B/A)x。焦点と漸近線から A, B を逆算する。(出題:新課程2問(本試0・追試0・黒本2)/全2問)",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.curves.S05"
+   ],
+   "cross_skills": [
+    "X.back_solve"
+   ],
+   "aliases": [
+    "cplx-s15"
+   ],
+   "diagnostic_idea": "焦点 (0,±√5)、漸近線 y=±2x の双曲線の式を求めさせる。"
+  },
+  {
+   "id": "IIBC.curves.S07",
+   "name": "焦点からの距離を a−ex で表す(完全平方に気づく)",
+   "description": "楕円上の点 P(x₀,y₀) と焦点 F(c,0) で PF=a−(c/a)x₀。y₀² を消して完全平方にし、正の根を取る。(出題:新課程1問(本試0・追試0・黒本1)/全1問)",
+   "kind": "手順",
+   "importance": "C",
+   "depends_on": [
+    "IIBC.curves.S01"
+   ],
+   "cross_skills": [
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "cplx-s12"
+   ],
+   "diagnostic_idea": "楕円 x²/9+y²/5=1 上の点と焦点 (2,0) の距離を x₀ で表させる。"
+  },
+  {
+   "id": "IIBC.curves.S08",
+   "name": "媒介変数表示から楕円の方程式を作る",
+   "description": "x=a cosθ, y=b sinθ から cos²θ+sin²θ=1 で x²/a²+y²/b²=1。w=z+1/z の像などで使う。(出題:新課程2問(本試1・追試0・黒本1)/全2問)",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.curves.S01"
+   ],
+   "cross_skills": [
+    "X.reuse_previous"
+   ],
+   "aliases": [
+    "cplx-s8"
+   ],
+   "diagnostic_idea": "x=3cosθ, y=2sinθ の方程式を答えさせる。"
+  },
+  {
+   "id": "IIBC.curves.S09",
+   "name": "極座標と直交座標を変換する",
+   "description": "x=r cosθ, y=r sinθ, x²+y²=r²。極方程式は両辺に r を掛けて直交座標に直す。点の変換では r と θ を正しく読む。(出題:新課程4問(本試0・追試3・黒本1)/全4問)",
+   "kind": "手順",
+   "importance": "A",
+   "depends_on": [],
+   "cross_skills": [
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "cplx-s7",
+    "NEW:極座標と直交座標の変換"
+   ],
+   "diagnostic_idea": "極座標 (2, π/3) を直交座標に、r=4sinθ を直交座標の式に直させる。"
+  },
+  {
+   "id": "IIBC.curves.S10",
+   "name": "絶対値のある極方程式を場合分けして図形を描く",
+   "description": "r=2|cosθ| は cosθ≧0 と <0 で場合分けすると x 軸の左右に円が1つずつ。片方だけを描かない。(出題:新課程1問(本試0・追試1・黒本0)/全1問)",
+   "kind": "発想",
+   "importance": "C",
+   "depends_on": [
+    "IIBC.curves.S09"
+   ],
+   "cross_skills": [
+    "X.case_split",
+    "X.graph_thinking"
+   ],
+   "aliases": [
+    "cplx-m7"
+   ],
+   "diagnostic_idea": "r=2|cosθ| の表す図形を、場合分けしてから選択肢で選ばせる。"
+  },
+  {
+   "id": "IIBC.curves.S11",
+   "name": "極方程式に定数を足すことの意味(平行移動ではない)",
+   "description": "r=f(θ)+1 は同じ向きに放射方向へ1伸ばす操作で、図形の平行移動ではない。(出題:新課程1問(本試0・追試1・黒本0)/全1問)",
+   "kind": "読解",
+   "importance": "C",
+   "depends_on": [
+    "IIBC.curves.S09",
+    "IIBC.curves.S10"
+   ],
+   "cross_skills": [
+    "X.graph_thinking"
+   ],
+   "aliases": [
+    "cplx-m8"
+   ],
+   "diagnostic_idea": "r=2cosθ と r=2cosθ+1 の図を比べ、平行移動かどうかを答えさせる。"
+  },
+  {
+   "id": "IIBC.curves.S12",
+   "name": "焦点を極とする放物線の極方程式と焦点弦",
+   "description": "焦点 O、準線 x=−p なら OP=PH から r=p/(1−cosθ)。焦点を通る弦は r(θ)+r(θ+π) を通分する。(出題:新課程2問(本試0・追試0・黒本2)/全2問)",
+   "kind": "発想",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.curves.S04",
+    "IIBC.curves.S09"
+   ],
+   "cross_skills": [
+    "X.reuse_previous"
+   ],
+   "aliases": [
+    "cplx-s16"
+   ],
+   "diagnostic_idea": "焦点を極、準線 x=−3 の放物線の極方程式を作らせる。"
+  },
+  {
+   "id": "IIBC.curves.S13",
+   "name": "直線と2次曲線が接する条件(連立して重解)",
+   "description": "連立して判別式=0。接点は重解 x=−b/(2a)。(出題:新課程1問(本試0・追試0・黒本1)/全1問)",
+   "kind": "手順",
+   "importance": "B",
+   "depends_on": [
+    "IIBC.curves.S03"
+   ],
+   "cross_skills": [
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "vec-s16",
+    "NEW:直線と2次曲線が接する ⇔ 連立方程式が重解(x=−b'/a で接点)"
+   ],
+   "diagnostic_idea": "y=kx+1 と x²/4−y²=1 が接する k を求めさせる。"
+  },
+  {
+   "id": "IIBC.curves.S14",
+   "name": "回転で xy 項を消して標準形にする",
+   "description": "x+yi=(cos(−θ)+i sin(−θ))(X+Yi) を代入して xy 項を消す。係数の和・積で検算。回転の向きを間違えない。(出題:新課程1問(本試0・追試0・黒本1)/全1問)",
+   "kind": "手順",
+   "importance": "C",
+   "depends_on": [
+    "IIBC.curves.S01"
+   ],
+   "cross_skills": [
+    "X.check_conditions",
+    "X.calc_accuracy"
+   ],
+   "aliases": [
+    "cplx-s11",
+    "cplx-m6"
+   ],
+   "diagnostic_idea": "5x²−2√3xy+3y²=6 に与えられた代入をして X,Y の式にさせる。"
+  },
+  {
+   "id": "IIBC.curves.S15",
+   "name": "三角方程式の解の個数と極方程式の最大・最小",
+   "description": "r=1+2|cosθ| の増減を |cosθ| で見て最大・最小をとる θ を単位円で数える。端点の重複に注意。(出題:新課程1問(本試0・追試1・黒本0)/全1問)",
+   "kind": "手順",
+   "importance": "C",
+   "depends_on": [
+    "IIBC.curves.S09"
+   ],
+   "cross_skills": [
+    "X.graph_thinking",
+    "X.check_conditions"
+   ],
+   "aliases": [
+    "trig-s7",
+    "NEW:単位円で三角方程式の解の個数を数える"
+   ],
+   "diagnostic_idea": "0≦θ<2π で |cosθ|=1/2 を満たす θ の個数を答えさせる。"
+  },
+  {
+   "id": "IIBC.curves.S16",
+   "name": "大問最後のマークの見切り",
+   "description": "配点が重く正答率の低い最終マークは、前半を取り切ってから戻る。独立して取れる部分だけ拾う。(出題:新課程2問(本試0・追試0・黒本2)/全2問)",
+   "kind": "速度",
+   "importance": "B",
+   "depends_on": [],
+   "cross_skills": [
+    "X.skip_judgment"
+   ],
+   "aliases": [
+    "x-lastmark"
+   ],
+   "diagnostic_idea": "独立した小問を前半で全問解いた後、最後の小問に残り時間を配分する練習(時間を測る)。"
+  }
+ ],
+ "patterns": [
+  {
+   "id": "IIBC.curves.P01",
+   "name": "楕円の定義・焦点・焦点との距離",
+   "description": "距離の和一定の式から楕円を同定し、a, 焦点を求め、点と焦点の距離を座標で表す。",
+   "typical_flow": "距離の和 → 2a → 焦点 → b² → 方程式 → 点と焦点の距離 a−ex",
+   "key_skills": [
+    "IIBC.curves.S01",
+    "IIBC.curves.S07"
+   ],
+   "question_ids": [
+    "IIBC_2025_追試_D7_Q1",
+    "黒本2026_IIBC_第1回_D7_1_Q1",
+    "黒本2026_IIBC_第1回_D7_1_Q2"
+   ],
+   "frequency_note": "3問(うち新課程3問)。2025追試・黒本2026第1回。"
+  },
+  {
+   "id": "IIBC.curves.P02",
+   "name": "w=z+a/z の像が描く楕円(媒介変数表示)",
+   "description": "|z|=r のとき w=z+a/z を cosθ, sinθ で表して楕円の方程式を求める。複素数平面側(complex_plane)の P03 と同じ素材。",
+   "typical_flow": "極形式 → 実部・虚部 → 係数 → cos²+sin²=1 → 楕円",
+   "key_skills": [
+    "IIBC.curves.S08",
+    "IIBC.curves.S01"
+   ],
+   "question_ids": [
+    "IIBC_2026_本試_D7_Q4",
+    "黒本2025_IIBC_第2回_D7_Q3"
+   ],
+   "frequency_note": "2問(うち新課程2問)。2026本試・黒本2025第2回。"
+  },
+  {
+   "id": "IIBC.curves.P03",
+   "name": "極座標への変換と極方程式の図形",
+   "description": "点の極座標⇔直交座標の変換、極方程式 r=f(θ) の図形を選ぶ。絶対値は場合分け。",
+   "typical_flow": "x=r cosθ, y=r sinθ → 極方程式の両辺に r → 直交座標の円 → 場合分け → 加減した曲線との比較",
+   "key_skills": [
+    "IIBC.curves.S09",
+    "IIBC.curves.S10",
+    "IIBC.curves.S11",
+    "IIBC.curves.S15"
+   ],
+   "question_ids": [
+    "IIBC_2026_追試_D7_Q1",
+    "IIBC_2026_追試_D7_Q2",
+    "IIBC_2026_追試_D7_Q3",
+    "IIBC_2026_追試_D7_Q4",
+    "黒本2026_IIBC_第3回_D7_2_Q1"
+   ],
+   "frequency_note": "5問(うち新課程5問)。2026追試で大問全体、黒本2026第3回で導入。新課程の頻出型。"
+  },
+  {
+   "id": "IIBC.curves.P04",
+   "name": "焦点を極とする放物線の極方程式・焦点弦",
+   "description": "焦点を原点にとり、準線との距離から極方程式を作り、焦点を通る弦の長さを求める。",
+   "typical_flow": "焦点・準線 → OP=PH → r=p/(1−cosθ) → θ と θ+π で弦の長さ → 通分",
+   "key_skills": [
+    "IIBC.curves.S04",
+    "IIBC.curves.S12",
+    "IIBC.curves.S09"
+   ],
+   "question_ids": [
+    "黒本2026_IIBC_第3回_D7_2_Q2",
+    "黒本2026_IIBC_第3回_D7_2_Q3"
+   ],
+   "frequency_note": "2問(うち新課程2問)。黒本2026第3回。"
+  },
+  {
+   "id": "IIBC.curves.P05",
+   "name": "回転で2次曲線を標準形にする",
+   "description": "xy 項のある2次曲線を回転して楕円の標準形に直し、最遠点などを求める。",
+   "typical_flow": "回転の式 → 代入 → 標準形 → 長軸・最遠点 → 元の向きに戻す",
+   "key_skills": [
+    "IIBC.curves.S14",
+    "IIBC.curves.S01"
+   ],
+   "question_ids": [
+    "黒本2025_IIBC_第3回_D7_Q2"
+   ],
+   "frequency_note": "1問(うち新課程1問)。黒本2025第3回(複素数平面との融合)。"
+  },
+  {
+   "id": "IIBC.curves.P06",
+   "name": "双曲線の焦点・漸近線と接線",
+   "description": "双曲線の焦点・漸近線・概形、与えられた傾きの接線を重解条件で求める。",
+   "typical_flow": "標準形 → c²=a²+b² → 右辺0で漸近線 → 連立して判別式=0 → 接点",
+   "key_skills": [
+    "IIBC.curves.S05",
+    "IIBC.curves.S13",
+    "IIBC.curves.S03"
+   ],
+   "question_ids": [
+    "黒本2026_IIBC_第2回_D7_2_Q1",
+    "黒本2026_IIBC_第2回_D7_2_Q2"
+   ],
+   "frequency_note": "2問(うち新課程2問)。黒本2026第2回。"
+  },
+  {
+   "id": "IIBC.curves.P07",
+   "name": "係数を変えた2次曲線の種類・焦点の判定",
+   "description": "式の係数を変えながら、楕円・放物線・双曲線(焦点が y 軸上を含む)の焦点を求める。",
+   "typical_flow": "標準形 → 種類判定 → 焦点公式 → 焦点と漸近線から式を逆算",
+   "key_skills": [
+    "IIBC.curves.S02",
+    "IIBC.curves.S03",
+    "IIBC.curves.S06",
+    "IIBC.curves.S04"
+   ],
+   "question_ids": [
+    "黒本2026_IIBC_第4回_D7_1_Q1",
+    "黒本2026_IIBC_第4回_D7_1_Q2"
+   ],
+   "frequency_note": "2問(うち新課程2問)。黒本2026第4回。"
+  },
+  {
+   "id": "IIBC.curves.P08",
+   "name": "(未出・重要)離心率・準線と2次曲線の統一的な扱い",
+   "description": "焦点までの距離と準線までの距離の比 e で楕円(e<1)・放物線(e=1)・双曲線(e>1)を統一し、極方程式 r=ℓ/(1+e cosθ) へつなげる。新課程の範囲に含まれ、黒本の焦点弦(P04)の一般化にあたる。",
+   "typical_flow": "PF/PH=e → 極方程式 → 種類判定 → 焦点弦の長さ 2ℓ/(1−e²cos²θ)",
+   "key_skills": [
+    "IIBC.curves.S12",
+    "IIBC.curves.S04",
+    "IIBC.curves.S02"
+   ],
+   "question_ids": [],
+   "frequency_note": "新課程の本試・追試ではまだ出ていない。黒本2026第3回の放物線で入口が出ている。"
+  },
+  {
+   "id": "IIBC.curves.P09",
+   "name": "(未出・重要)2次曲線の接線の方程式と共通接線",
+   "description": "楕円・双曲線・放物線上の点での接線、外部の点から引いた接線、共通接線を、重解条件や接線公式で求める。黒本の「傾き4の接線」(P06)の発展型。",
+   "typical_flow": "接線を y=kx+m とおく → 連立 → D=0 → k, m の条件 → 接点",
+   "key_skills": [
+    "IIBC.curves.S13",
+    "IIBC.curves.S05"
+   ],
+   "question_ids": [],
+   "frequency_note": "新課程の本試・追試では未出。黒本2026第2回で入口が出ている。"
+  }
+ ],
+ "question_map": {
+  "IIBC_2025_追試_D7_Q1": {
+   "patterns": [
+    "IIBC.curves.P01"
+   ],
+   "skills": [
+    "IIBC.curves.S01",
+    "IIBC.curves.S03"
+   ]
+  },
+  "IIBC_2026_本試_D7_Q4": {
+   "patterns": [
+    "IIBC.curves.P02"
+   ],
+   "skills": [
+    "IIBC.curves.S08"
+   ]
+  },
+  "IIBC_2026_追試_D7_Q1": {
+   "patterns": [
+    "IIBC.curves.P03"
+   ],
+   "skills": [
+    "IIBC.curves.S09"
+   ]
+  },
+  "IIBC_2026_追試_D7_Q2": {
+   "patterns": [
+    "IIBC.curves.P03"
+   ],
+   "skills": [
+    "IIBC.curves.S09",
+    "IIBC.curves.S10"
+   ]
+  },
+  "IIBC_2026_追試_D7_Q3": {
+   "patterns": [
+    "IIBC.curves.P03"
+   ],
+   "skills": [
+    "IIBC.curves.S15"
+   ]
+  },
+  "IIBC_2026_追試_D7_Q4": {
+   "patterns": [
+    "IIBC.curves.P03"
+   ],
+   "skills": [
+    "IIBC.curves.S11",
+    "IIBC.curves.S09",
+    "X.reuse_previous"
+   ]
+  },
+  "黒本2025_IIBC_第2回_D7_Q3": {
+   "patterns": [
+    "IIBC.curves.P02"
+   ],
+   "skills": [
+    "IIBC.curves.S08",
+    "IIBC.curves.S01",
+    "IIBC.curves.S03"
+   ]
+  },
+  "黒本2025_IIBC_第3回_D7_Q2": {
+   "patterns": [
+    "IIBC.curves.P05"
+   ],
+   "skills": [
+    "IIBC.curves.S14",
+    "IIBC.curves.S01",
+    "X.reuse_previous"
+   ]
+  },
+  "黒本2026_IIBC_第1回_D7_1_Q1": {
+   "patterns": [
+    "IIBC.curves.P01"
+   ],
+   "skills": [
+    "IIBC.curves.S01"
+   ]
+  },
+  "黒本2026_IIBC_第1回_D7_1_Q2": {
+   "patterns": [
+    "IIBC.curves.P01"
+   ],
+   "skills": [
+    "IIBC.curves.S07"
+   ]
+  },
+  "黒本2026_IIBC_第2回_D7_2_Q1": {
+   "patterns": [
+    "IIBC.curves.P06"
+   ],
+   "skills": [
+    "IIBC.curves.S05",
+    "IIBC.curves.S06"
+   ]
+  },
+  "黒本2026_IIBC_第2回_D7_2_Q2": {
+   "patterns": [
+    "IIBC.curves.P06"
+   ],
+   "skills": [
+    "IIBC.curves.S13",
+    "IIBC.curves.S16"
+   ]
+  },
+  "黒本2026_IIBC_第3回_D7_2_Q1": {
+   "patterns": [
+    "IIBC.curves.P03"
+   ],
+   "skills": [
+    "IIBC.curves.S09"
+   ]
+  },
+  "黒本2026_IIBC_第3回_D7_2_Q2": {
+   "patterns": [
+    "IIBC.curves.P04"
+   ],
+   "skills": [
+    "IIBC.curves.S12",
+    "IIBC.curves.S04"
+   ]
+  },
+  "黒本2026_IIBC_第3回_D7_2_Q3": {
+   "patterns": [
+    "IIBC.curves.P04"
+   ],
+   "skills": [
+    "IIBC.curves.S12",
+    "IIBC.curves.S16"
+   ]
+  },
+  "黒本2026_IIBC_第4回_D7_1_Q1": {
+   "patterns": [
+    "IIBC.curves.P07"
+   ],
+   "skills": [
+    "IIBC.curves.S02"
+   ]
+  },
+  "黒本2026_IIBC_第4回_D7_1_Q2": {
+   "patterns": [
+    "IIBC.curves.P07"
+   ],
+   "skills": [
+    "IIBC.curves.S06"
+   ]
+  }
+ }
+}
