@@ -36,6 +36,6 @@
 - 公開先: claude.ai の非公開 Artifact https://claude.ai/artifact/XGgbhXKvPpcTTLXcF4WTHh (更新は同じファイルパスで Artifact publish、files に bank.json と meta.json)。
 - 機能: db(学習記録・本人専用)、user、sample(AI面談・類題。ユーザーのプラン内)、downloads(JSON書き出し)。見た目は「共テ記録」を再現しなくてよい(ユーザー指示)。
 - 問題は PDF で印刷して紙で解き、マークだけアプリでつける(2026-12-02 ユーザー決定)。印刷物は本番の問題冊子・マークシートとそっくりにする。
-- 問題づくりはボタン → ページから Claude に依頼(sample)。指示文の原本は docs/AI_PROMPTS.md(`python3 tools/build_prompts.py` で app/prompts.json)。
+- 問題づくりはボタン → db に依頼文書 req_<id>(kind:'q', status pending→working→done, prompts[], result)を保存 → 予定タスク「数学問題作成」(trig_01SE3WThvwCYE5D7hUfHAHEd、毎時17分 7〜23時JST)が処理 → ページが取り込む(pollReqs)。ページを閉じても作られる(2026-12-03 ユーザー希望)。指示文の原本は docs/AI_PROMPTS.md(`python3 tools/build_prompts.py` で app/prompts.json)。
 - 苦手の原因の診断は最大5回(index.html の conclude)。苦手克服タブ: 単元ボタン → 苦手の確認→例題→知っておくべきスキル→本番レベル演習のプリント。
 - AIなしで作れる問題は index.html の GENS(数値を毎回変える型)。
