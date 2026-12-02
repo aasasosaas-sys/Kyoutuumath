@@ -1,0 +1,4940 @@
+{
+ "schema_version": 1,
+ "exam_id": "IIBC_2025_本試",
+ "source": {
+  "type": "past",
+  "year": 2025,
+  "subject": "IIBC",
+  "session": "本試",
+  "curriculum": "新",
+  "duplicate_of": null,
+  "drive_file_ids": [],
+  "average_score": 51.56,
+  "average_score_note": "記憶による参考値(未照合)。12項目版の分析ファイルに『51.56点(大学入試センター公表値)』と記載されているが、原資料では未確認。第1〜3問必答、第4〜7問から3問選択(大問の points 合計は 15+15+22+16×4=116 で、受験者の満点は100点)。drive_file_ids は既存ファイルに記載がなく未設定。"
+ },
+ "daimon": [
+  {
+   "id": "IIBC_2025_本試_D1",
+   "no": 1,
+   "sub": null,
+   "title": "三角関数(必答):sin(θ+π/6)=sin2θ と cos(θ+π/6)=cos2θ を単位円で解く",
+   "units": [
+    "IIBC.trig"
+   ],
+   "points": 15,
+   "recommended_time_sec": 510,
+   "structure": {
+    "dependencies": [
+     {
+      "from": "Q2",
+      "to": "Q3",
+      "kind": "発想",
+      "note": "Q2の『sin=y 座標』から、異なる2点は y 軸対称 → 角の和が π"
+     },
+     {
+      "from": "Q3",
+      "to": "Q4",
+      "kind": "発想",
+      "note": "Q3の『和が π』に周期 2π を加えて『和が 3π』にする"
+     },
+     {
+      "from": "Q1",
+      "to": "Q5",
+      "kind": "値",
+      "note": "角が等しい場合の解 θ=π/6 は sin でも cos でも同じ(セ=ア)"
+     },
+     {
+      "from": "Q3",
+      "to": "Q5",
+      "kind": "発想",
+      "note": "単位円の論法を x 座標(x 軸対称・和 2π)に置き換える"
+     }
+    ],
+    "independent": [
+     "Q1",
+     "Q2"
+    ],
+    "solvable_without_prev": [
+     "Q1",
+     "Q2",
+     "Q5"
+    ],
+    "recovery": [
+     {
+      "at": "Q4",
+      "how": "和の値が分からなくても、選択肢の π, 2π, 3π を代入して θ が (π/2, π] に入るものを選べば取れる"
+     },
+     {
+      "at": "Q5",
+      "how": "Q3〜Q4を落としても、cos=x 座標 → 角が等しいか和が 2π の倍数、という知識だけで独立に解ける"
+     }
+    ],
+    "high_value": [
+     "Q2",
+     "Q5"
+    ],
+    "low_efficiency": [],
+    "solve_order": [
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4",
+     "Q5"
+    ],
+    "chain_risk": "値の連鎖はない(各小問の θ は独立に求まる)。発想の連鎖として、Q2で sin と cos の対応を誤るとQ3〜Q5が全滅しうる(最大13点)。Q3は正しくQ4だけ誤る場合は一般角の発想不足、Q5だけ誤る場合は cos の対称条件の理解不足(後続問題自体の理解不足)と区別できる。"
+   },
+   "questions": [
+    {
+     "id": "IIBC_2025_本試_D1_Q1",
+     "marks": [
+      "ア",
+      "イ",
+      "ウ"
+     ],
+     "answers": {
+      "ア": "6",
+      "イ": "3",
+      "ウ": "2"
+     },
+     "points": 2,
+     "accuracy_rate": null,
+     "ocr_uncertain": true,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2025年度(令和7年度)大学入学共通テスト 数学Ⅱ・数学B・数学C 本試験(新課程初年度) 第1問(1)(i) ア〜ウ",
+      "unit": "IIBC.trig",
+      "related_units": [
+       "なし(三角関数の単元内で完結する)"
+      ],
+      "prerequisites": [
+       "有名角の三角比(sin(π/3)=√3/2)",
+       "一般角どうしが等しければ三角比も等しい"
+      ],
+      "formulas": [
+       "α=β ⇔ θ+π/6=2θ"
+      ],
+      "theorems": [
+       "なし"
+      ],
+      "difficulty": "A基本",
+      "standard_solution": "sin(θ+π/6)=sin2θ …① で α=θ+π/6, β=2θ とおく。α=β の場合 θ+π/6=2θ より θ=π/6(ア=6)。このとき sinα=sin(π/6+π/6)=sin(π/3)=√3/2(イ=3, ウ=2)。",
+      "efficient_solution": "θ=π/6 を β=2θ 側に入れて sin(π/3)=√3/2 と即答(α 側でも同じ値になることが検算)。",
+      "alt_solutions": [
+       "θ=π/6 を①の両辺に代入して両方 √3/2 になることを確かめる(答えの確認として有効)"
+      ],
+      "focus_points": [
+       "「二つの一般角 α と β が等しければ sinα=sinβ が成り立つ」",
+       "0≦θ≦π の範囲"
+      ],
+      "thought_process": "sinα=sinβ の解のうち最も単純なのは角そのものが等しい場合 → 問題文もまず α=β を指示 → θ+π/6=2θ の1次方程式 → θ=π/6(範囲内)→ sin の値は有名角。",
+      "why_formula": "sin の等式は『角が等しい』か『単位円で y 座標が等しい別の点』の2通りに分かれる。まず等しい場合を処理するのが誘導の順番で、これで解の1つ目が確定する。",
+      "formula_triggers": [
+       "sin A=sin B の形の三角方程式",
+       "問題文が角を α, β と置き換えている"
+      ],
+      "guidance_intent": "解の1つ目(α=β)を確定させ、(ii)以降の『α≠β だが sin が等しい場合』との対比を作る。",
+      "use_previous": "なし(大問の最初)。",
+      "skippable_calc": [
+       "sin(θ+π/6) 側と sin2θ 側の両方を計算する必要はない(一方で十分)"
+      ],
+      "unnecessary_values": [
+       "cos の値",
+       "加法定理による展開"
+      ],
+      "choice_methods": [
+       "なし(数値記入式)"
+      ],
+      "time_tips": [
+       {
+        "tip": "α=β の場合は1次方程式だけで解く",
+        "conditions": "角が θ の1次式どうしのとき",
+        "exceptions": "角が θ² などを含む場合は1次方程式にならない",
+        "risk": "これだけで終わりにして α+β=π 型の解を落とす(後続で回収する前提)"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "イ",
+        "wrong": "1(ウ=2)",
+        "thinking": "sin(π/3) と sin(π/6) を取り違えて 1/2"
+       },
+       {
+        "mark": "ア",
+        "wrong": "3",
+        "thinking": "θ ではなく 2θ=π/3 の値を答える"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "有名角の三角比の取り違え",
+        "category": "公式の暗記不足"
+       },
+       {
+        "cause": "求めるもの(θ)と途中の角(2θ)の取り違え",
+        "category": "問題文の読解不足"
+       }
+      ],
+      "inefficient_correct": [
+       "加法定理と2倍角で sin(θ+π/6)=2sinθcosθ を展開して解く(式が複雑になり時間がかかる)"
+      ],
+      "skills_needed": [
+       "trig-s3"
+      ],
+      "recommended_time": {
+       "sec": 45,
+       "reason": "1次方程式と有名角のみで2点。45秒。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "sin A=sin B、cos A=cos B 型の三角方程式すべての1つ目の解。",
+      "similar_patterns": [
+       "trig sinα=sinβ は『等しい』か『和が π(+2nπ)』"
+      ],
+      "diagnosis_method": "(A)『sin(π/3) の値』のみ(暗記)と、(B)『θ+π/6=2θ を解け』(立式)を分けて出す。A で誤る→『公式の暗記不足』、B は正しく本問で誤る→『問題文の読解不足』(θ と 2θ の取り違え)。",
+      "mastery_check_ideas": [
+       "0≦θ≦π で sin(θ+π/3)=sin2θ の α=β の場合の θ と sin の値。答え: θ=π/3、sin(2π/3)=√3/2",
+       "cos(θ+π/4)=cos2θ の α=β の場合の θ。答え: θ=π/4"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は公式正解表と一致(一次分析の照合表で全マーク○)。問題文・解答はOCRテキストから再構成。ア〜ウとエの配点内訳は解答PDFのOCRが崩れていて読めず、第1問合計15点から逆算した推定値(ア〜ウ計2点・エ3点)。"
+     }
+    },
+    {
+     "id": "IIBC_2025_本試_D1_Q2",
+     "marks": [
+      "エ"
+     ],
+     "answers": {
+      "エ": "2"
+     },
+     "points": 3,
+     "accuracy_rate": null,
+     "ocr_uncertain": true,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2025年度(令和7年度)大学入学共通テスト 数学Ⅱ・数学B・数学C 本試験(新課程初年度) 第1問(1)(ii) エ",
+      "unit": "IIBC.trig",
+      "related_units": [
+       "なし(三角関数の単元内で完結する)"
+      ],
+      "prerequisites": [
+       "単位円上の点 (cosθ, sinθ)",
+       "sin は y 座標、cos は x 座標"
+      ],
+      "formulas": [
+       "P(cosα, sinα), Q(cosβ, sinβ)"
+      ],
+      "theorems": [
+       "三角関数の定義(単位円)"
+      ],
+      "difficulty": "A基本",
+      "standard_solution": "単位円周上で角 α, β に対応する点を P, Q とすると、sinα, sinβ はそれぞれ P, Q の y 座標。よって sinα=sinβ ⇔ P と Q の y 座標が等しい(エ=②)。",
+      "efficient_solution": "『sin=y 座標』の定義を思い出すだけ。選択肢の『x 座標が等しい』は cos、『原点対称』は sin の符号が逆になるので消去。",
+      "alt_solutions": [
+       "なし(定義問題)"
+      ],
+      "focus_points": [
+       "花子「単位円を用いて考えてみようか」",
+       "選択肢:同じ点/x 座標が等しい/y 座標が等しい/原点対称 など"
+      ],
+      "thought_process": "sin を図で考える → 単位円 → 角 α の動径と円の交点の y 座標が sinα → sin が等しい ⇔ y 座標が等しい → 同じ高さの2点は同じ点か y 軸対称。",
+      "why_formula": "式の変形(和積公式など)より、単位円で『同じ高さ』と見るほうが解が2通り(同じ点・y 軸対称)あることが視覚的に分かり、次の α+β=π につながる。",
+      "formula_triggers": [
+       "sinα=sinβ を図形的に考えるよう会話文が指示"
+      ],
+      "guidance_intent": "sin=y 座標の対応を確認させ、次の『y 軸対称 ⇒ α+β=π』へ導く。",
+      "use_previous": "なし((i)の値は使わない)。",
+      "skippable_calc": [
+       "計算なし"
+      ],
+      "unnecessary_values": [
+       "P, Q の座標の具体値"
+      ],
+      "choice_methods": [
+       "③ 原点対称は sin の符号が反転するので消去、① x 座標は cos の条件なので消去"
+      ],
+      "time_tips": [
+       {
+        "tip": "sin→y 座標、cos→x 座標と即変換する",
+        "conditions": "単位円で角を考える問題",
+        "exceptions": "tan は傾き(y/x)であり座標ではない",
+        "risk": "sin と cos を逆に覚えていると全部逆になる"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "エ",
+        "wrong": "①(x 座標が等しい)",
+        "thinking": "sin と cos の対応を逆に覚えている"
+       },
+       {
+        "mark": "エ",
+        "wrong": "⓪(同じ点)",
+        "thinking": "α=β の場合だけを考え『常に成り立つ』条件を見落とす"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "sin と cos の単位円上の意味の混同",
+        "category": "基礎知識不足"
+       },
+       {
+        "cause": "必要十分条件として問われていることの読み落とし",
+        "category": "問題文の読解不足"
+       }
+      ],
+      "inefficient_correct": [
+       "和積公式 sinα−sinβ=2cos((α+β)/2)sin((α−β)/2)=0 から考える(数Ⅱ範囲外の公式で遠回り)"
+      ],
+      "skills_needed": [
+       "trig-s3",
+       "x-dialog"
+      ],
+      "recommended_time": {
+       "sec": 45,
+       "reason": "定義の確認のみで3点。45秒。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "単位円を使う三角方程式・不等式全般。",
+      "similar_patterns": [
+       "trig sinα=sinβ は『等しい』か『和が π(+2nπ)』"
+      ],
+      "diagnosis_method": "(A)『単位円上の点 (x, y) で sinθ はどちらか』(知識)と、(B)『y 座標が等しい2点の位置関係は?』(図形)を分ける。A で誤る→『基礎知識不足』、B で誤る→『図形的思考力の不足』。",
+      "mastery_check_ideas": [
+       "cosα=cosβ は単位円上でどういう条件か。答え: x 座標が等しい(同じ点か x 軸対称)",
+       "tanα=tanβ は単位円上でどういう条件か。答え: P, Q が原点を通る同一直線上(同じ点か原点対称)"
+      ]
+     },
+     "strategy_tags": [
+      "図形的処理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は公式正解表と一致(一次分析の照合表で全マーク○)。問題文・解答はOCRテキストから再構成。配点はOCR不確実(合計からの逆算)。"
+     }
+    },
+    {
+     "id": "IIBC_2025_本試_D1_Q3",
+     "marks": [
+      "オ",
+      "カ",
+      "キ",
+      "ク"
+     ],
+     "answers": {
+      "オ": "2",
+      "カ": "5",
+      "キ": "1",
+      "ク": "8"
+     },
+     "points": 3,
+     "accuracy_rate": null,
+     "ocr_uncertain": true,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2025年度(令和7年度)大学入学共通テスト 数学Ⅱ・数学B・数学C 本試験(新課程初年度) 第1問(1) オ〜ク",
+      "unit": "IIBC.trig",
+      "related_units": [
+       "なし(三角関数の単元内で完結する)"
+      ],
+      "prerequisites": [
+       "sin(π−x)=sin x",
+       "y 座標が等しい異なる2点は y 軸対称",
+       "角の範囲の計算"
+      ],
+      "formulas": [
+       "α+β=π",
+       "3θ+π/6=π"
+      ],
+      "theorems": [
+       "なし"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "0≦θ≦π/2 のとき π/6≦α≦2π/3、0≦β≦π。P, Q が y 座標の等しい異なる点なら y 軸対称なので α+β=π(オ=②)。θ+π/6+2θ=π → 3θ=5π/6 → θ=5π/18(カ=5, キク=18)。5π/18<9π/18=π/2 で範囲内。",
+      "efficient_solution": "α, β とも 0〜π(上半円)なので y 軸対称の相手は π−角 → α+β=π を即決 → 3θ=5π/6。",
+      "alt_solutions": [
+       "加法定理で展開して sinθ, cosθ の方程式を解く(極めて遠回り)"
+      ],
+      "focus_points": [
+       "「0≦θ≦π/2 のとき」",
+       "「0≦β≦π であるので」(β が上半円)",
+       "オの選択肢 0, π/2, π, 3π/2, 2π, …"
+      ],
+      "thought_process": "y 座標が等しく異なる2点 → y 軸対称 → 上半円どうしなら角の和は π(π−β の位置に α)→ α+β=π を θ の式にする → θ=5π/18 → 範囲 0≦θ≦π/2 を満たすか確認。",
+      "why_formula": "sinα=sinβ を単位円で見ると、α, β が同じ周回(0〜π)にある限り『和が π』しかない。問題文が β の範囲を与えているのは、まさにこの判断材料。",
+      "formula_triggers": [
+       "sinα=sinβ で α≠β",
+       "α, β の範囲がともに 0〜π に収まる"
+      ],
+      "guidance_intent": "y 軸対称 ⇒ 和が π を引き出す。次の π/2<θ≦π では β の範囲が変わって和が 3π になることへの布石。",
+      "use_previous": "(ii)の『y 座標が等しい』をそのまま使う。",
+      "skippable_calc": [
+       "θ が範囲内かの確認は分母を 18 にそろえて分子比較だけ"
+      ],
+      "unnecessary_values": [
+       "sinθ, cosθ の値"
+      ],
+      "choice_methods": [
+       "オは角の和の選択肢。上半円どうしの y 軸対称なので π"
+      ],
+      "time_tips": [
+       {
+        "tip": "角の範囲から α+β の候補(π の奇数倍)を逆算する",
+        "conditions": "α, β の範囲が θ の範囲から計算できるとき",
+        "exceptions": "範囲が複数周にまたがると候補が2つ以上ありうる(両方試す)",
+        "risk": "範囲を確認しないと 3π 型の解を見落とす/範囲外の解を採用する"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "オ",
+        "wrong": "①(π/2)",
+        "thinking": "cos の余角の関係 sin x=cos(π/2−x) と混同する"
+       },
+       {
+        "mark": "カ/キク",
+        "wrong": "π/3 など",
+        "thinking": "α=θ+π/6 の π/6 を落として 3θ=π とする"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "y 軸対称から和が π になることを導けない",
+        "category": "図形的思考力の不足"
+       },
+       {
+        "cause": "1次方程式の移項ミス",
+        "category": "計算能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "加法定理と2倍角で展開して sinθ, cosθ の連立に持ち込む"
+      ],
+      "skills_needed": [
+       "trig-s3",
+       "trig-s4"
+      ],
+      "recommended_time": {
+       "sec": 120,
+       "reason": "選択1つと1次方程式で3点。2分。"
+      },
+      "skip_criteria": "飛ばさない。1分半で和の値が決まらなければ、選択肢の値を1つずつ代入して θ が範囲内に入るか試す。",
+      "application": "sinA=sinB 型、cosA=cosB 型の三角方程式、2倍角を含む方程式。",
+      "similar_patterns": [
+       "trig sinα=sinβ は『等しい』か『和が π(+2nπ)』"
+      ],
+      "diagnosis_method": "(A)『0≦α, β≦π で sinα=sinβ, α≠β のとき α+β は?』(知識・図形)と、(B)『θ+π/6+2θ=π を解け』(計算)を分ける。A で誤る→『図形的思考力の不足』、B で誤る→『計算能力の不足』。",
+      "mastery_check_ideas": [
+       "0≦θ≦π/2 で sin(θ+π/3)=sin2θ の α≠β の解。答え: 3θ+π/3=π より θ=2π/9",
+       "0≦θ≦π/2 で sin(θ+π/4)=sin2θ の解をすべて。答え: θ=π/4(α=β と α+β=π が同じ解になる)"
+      ]
+     },
+     "strategy_tags": [
+      "図形的処理",
+      "逆算",
+      "誘導利用"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は公式正解表と一致(一次分析の照合表で全マーク○)。問題文・解答はOCRテキストから再構成。オの選択肢の並び(値の順)はOCR不確実だが、正解②=π は正解表と整合。"
+     }
+    },
+    {
+     "id": "IIBC_2025_本試_D1_Q4",
+     "marks": [
+      "ケ",
+      "コ",
+      "サ",
+      "シ",
+      "ス"
+     ],
+     "answers": {
+      "ケ": "6",
+      "コ": "1",
+      "サ": "7",
+      "シ": "1",
+      "ス": "8"
+     },
+     "points": 3,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2025年度(令和7年度)大学入学共通テスト 数学Ⅱ・数学B・数学C 本試験(新課程初年度) 第1問(1) ケ〜ス",
+      "unit": "IIBC.trig",
+      "related_units": [
+       "なし(三角関数の単元内で完結する)"
+      ],
+      "prerequisites": [
+       "一般角(周期 2π)",
+       "sin(3π−x)=sin x",
+       "角の範囲の計算"
+      ],
+      "formulas": [
+       "α+β=3π",
+       "3θ+π/6=3π"
+      ],
+      "theorems": [
+       "なし"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "π/2<θ≦π のとき 2π/3<α≦7π/6、π<β≦2π。y 座標が等しい異なる点で、角の範囲に合うように表すと α+β=3π(ケ=⑥)。3θ+π/6=3π → 3θ=17π/6 → θ=17π/18(コサ=17, シス=18)。π/2<17π/18≦π で範囲内。",
+      "efficient_solution": "α+β=3θ+π/6 の範囲は 5π/3<α+β≦19π/6。この中にある π の奇数倍は 3π だけ → 即決。",
+      "alt_solutions": [
+       "α+β=π と 3π の両方を試し、θ が (π/2, π] に入る方を選ぶ(π なら θ=5π/18 で範囲外)"
+      ],
+      "focus_points": [
+       "「π/2<θ≦π のとき」",
+       "「π<β≦2π」(β が下半円)",
+       "ケの選択肢に 3π"
+      ],
+      "thought_process": "β が下半円に移った → 和 π のままだと θ が範囲外 → 単位円の y 軸対称は角を 2π ずらしても同じ → 和は π+2π=3π → θ=17π/18 → 範囲確認。",
+      "why_formula": "sin の周期 2π を使えば y 軸対称の条件は α+β=π+2nπ。範囲から n を決めるのが最短で、範囲を無視すると解を落とす。",
+      "formula_triggers": [
+       "θ の範囲が分割され、後半の範囲で β が 2π 近くまで動く"
+      ],
+      "guidance_intent": "一般角の考え方(和が π+2nπ)を、範囲の情報から自分で n を選んで使えるかを見る。",
+      "use_previous": "前の小問(オ〜ク)の『y 軸対称 ⇒ 和が π』に周期 2π を加える。",
+      "skippable_calc": [
+       "α+β の範囲は端点だけ計算すれば十分"
+      ],
+      "unnecessary_values": [
+       "sin の値そのもの"
+      ],
+      "choice_methods": [
+       "ケの選択肢のうち、α+β の範囲 (5π/3, 19π/6] に入るのは 3π だけ"
+      ],
+      "time_tips": [
+       {
+        "tip": "α+β の範囲を出して π の奇数倍を探す",
+        "conditions": "sin の等式で y 軸対称を使う場面",
+        "exceptions": "cos の場合は x 軸対称で 2π の倍数を探す(奇数倍ではない)",
+        "risk": "sin と cos の候補(奇数倍/偶数倍)を取り違える"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ケ",
+        "wrong": "②(π)",
+        "thinking": "前と同じく和を π とし、θ=5π/18 が範囲外なので『解なし』にする"
+       },
+       {
+        "mark": "ケ",
+        "wrong": "④(2π)",
+        "thinking": "x 軸対称(cos の条件)と混同する"
+       },
+       {
+        "mark": "シス",
+        "wrong": "6",
+        "thinking": "17π/18 を 17π/6 と分母を誤る"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "一般角(+2π)の発想がない",
+        "category": "発想力不足"
+       },
+       {
+        "cause": "角の範囲の計算をしない",
+        "category": "条件整理能力の不足"
+       },
+       {
+        "cause": "cos の条件(x 軸対称)と混同する",
+        "category": "公式の意味の理解不足"
+       }
+      ],
+      "inefficient_correct": [
+       "加法定理で展開する",
+       "θ の範囲を細かく分けてグラフを描く"
+      ],
+      "skills_needed": [
+       "trig-s3",
+       "trig-s4",
+       "trig-s7"
+      ],
+      "recommended_time": {
+       "sec": 150,
+       "reason": "範囲の逆算が必要で3点。2分半。"
+      },
+      "skip_criteria": "2分たっても和の値が決まらなければ、選択肢の値を代入して θ が (π/2, π] に入るものを選ぶ。",
+      "application": "範囲が 2π を超える角の三角方程式、2倍角・3倍角を含む方程式。",
+      "similar_patterns": [
+       "trig 置き換えた角の範囲を作り直す",
+       "IIBC_2025_本試_D1_Q3"
+      ],
+      "diagnosis_method": "(A)『π<β≦2π のとき sinα=sinβ の y 軸対称の点の角を α の範囲 (2π/3, 7π/6] で表せ』(一般角)と、(B) α+β の範囲だけを求める問題(計算)を分ける。A で誤る→『発想力不足』、B で誤る→『条件整理能力の不足』。",
+      "mastery_check_ideas": [
+       "π/2<θ≦π で sin(θ+π/3)=sin2θ の解。答え: 3θ+π/3=3π より θ=8π/9",
+       "0≦θ≦π で sin(θ+π/3)=sin2θ の解をすべて。答え: θ=2π/9, π/3, 8π/9"
+      ]
+     },
+     "strategy_tags": [
+      "逆算",
+      "条件整理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は公式正解表と一致(一次分析の照合表で全マーク○)。問題文・解答はOCRテキストから再構成。"
+     }
+    },
+    {
+     "id": "IIBC_2025_本試_D1_Q5",
+     "marks": [
+      "セ",
+      "ソ",
+      "タ",
+      "チ",
+      "ツ"
+     ],
+     "answers": {
+      "セ": "6",
+      "ソ": "1",
+      "タ": "1",
+      "チ": "1",
+      "ツ": "8"
+     },
+     "points": 4,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2025年度(令和7年度)大学入学共通テスト 数学Ⅱ・数学B・数学C 本試験(新課程初年度) 第1問(2) セ〜ツ",
+      "unit": "IIBC.trig",
+      "related_units": [
+       "なし(三角関数の単元内で完結する)"
+      ],
+      "prerequisites": [
+       "cos は x 座標、x 座標が等しい異なる2点は x 軸対称",
+       "cosα=cosβ ⇔ α=β+2nπ または α+β=2nπ"
+      ],
+      "formulas": [
+       "2θ=θ+π/6",
+       "2θ+θ+π/6=2π"
+      ],
+      "theorems": [
+       "なし"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "0≦θ≦π で cos(θ+π/6)=cos2θ。角が等しい場合 θ=π/6(セ=6)。x 軸対称の場合 α+β=2nπ で、α+β=3θ+π/6 の範囲 [π/6, 19π/6] の中の 2π の倍数は 2π だけ → 3θ=11π/6 → θ=11π/18(ソタ=11, チツ=18)。4π では θ=23π/18>π で不適。",
+      "efficient_solution": "(1)の sin 版の議論を x 座標版に読み替え:『等しい』は(1)と同じ π/6、『和』は 2π。",
+      "alt_solutions": [
+       "和積・加法定理で展開(遠回り)",
+       "cos2θ−cos(θ+π/6)=0 をグラフで考える"
+      ],
+      "focus_points": [
+       "(2)の式が cos に変わっている",
+       "θ の範囲 0≦θ≦π(分割なし)"
+      ],
+      "thought_process": "cos の等式 → 単位円の x 座標 → 同じ点か x 軸対称 → 同じ点:角が等しい(θ=π/6)→ x 軸対称:角の和が 2π の倍数 → 範囲から 2π → θ=11π/18。",
+      "why_formula": "(1)と同じ単位円の論法で、y 軸→x 軸、π の奇数倍→2π の倍数に置き換えるだけ。新たに式変形を考える必要がない。",
+      "formula_triggers": [
+       "cosA=cosB の形",
+       "直前に sin 版を単位円で解いている"
+      ],
+      "guidance_intent": "(1)の論法を cos に移せるか(sin と cos の違いを理解しているか)を確認する。",
+      "use_previous": "(1)の α=β の解 θ=π/6 がそのまま セ に使える。単位円の考え方を x 座標に置き換える。",
+      "skippable_calc": [
+       "α+β の範囲は端点のみ計算"
+      ],
+      "unnecessary_values": [
+       "cos の値"
+      ],
+      "choice_methods": [
+       "なし(数値記入式)。ただし セ は(1)のアと同じ値と気づけば即答"
+      ],
+      "time_tips": [
+       {
+        "tip": "セは(1)のアと同じ値(角が等しい場合は sin でも cos でも同じ)",
+        "conditions": "角が等しい場合の解",
+        "exceptions": "和の場合は sin と cos で異なる(π と 2π)",
+        "risk": "和も(1)と同じ π として 5π/18 を答える"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ソタ/チツ",
+        "wrong": "5/18",
+        "thinking": "(1)の流れのまま和を π として 3θ=5π/6"
+       },
+       {
+        "mark": "ソタ/チツ",
+        "wrong": "−1/18 など",
+        "thinking": "和を 0 として負の解を出す"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "cos の対称条件(x 軸対称・和 2nπ)を sin と混同する",
+        "category": "公式の意味の理解不足"
+       },
+       {
+        "cause": "誘導の切り替わり(sin→cos)に気づかない",
+        "category": "誘導への対応力不足"
+       }
+      ],
+      "inefficient_correct": [
+       "加法定理で展開して cosθ の3次方程式を作る"
+      ],
+      "skills_needed": [
+       "trig-s9",
+       "trig-s4"
+      ],
+      "recommended_time": {
+       "sec": 150,
+       "reason": "4点。(1)の論法の置き換えで2分半。"
+      },
+      "skip_criteria": "セは即答。ソ〜ツで2分を超えたら、候補 θ=11π/18 を代入して cos の値が一致するか確かめてマーク。",
+      "application": "cosA=cosB 型、tanA=tanB 型の三角方程式。",
+      "similar_patterns": [
+       "trig cosA=cosB は A=±B+2nπ",
+       "IIBC_2025_本試_D1_Q3"
+      ],
+      "diagnosis_method": "(A)『cosα=cosβ, α≠β のとき α と β の関係』(知識)と、(B) 範囲から 2nπ の n を選ぶ問題(条件整理)を分ける。A で誤る→『公式の意味の理解不足』、B で誤る→『条件整理能力の不足』。",
+      "mastery_check_ideas": [
+       "0≦θ≦π で cos(θ+π/3)=cos2θ の解をすべて。答え: θ=π/3, 5π/9",
+       "0≦θ≦π で cos(θ+π/4)=cos2θ の解をすべて。答え: 角が等しい θ=π/4、和が 2π の 3θ+π/4=2π より θ=7π/12"
+      ]
+     },
+     "strategy_tags": [
+      "誘導利用",
+      "逆算"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は公式正解表と一致(一次分析の照合表で全マーク○)。問題文・解答はOCRテキストから再構成。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "IIBC_2025_本試_D2",
+   "no": 2,
+   "sub": null,
+   "title": "指数・対数(必答):水草の増加と常用対数表(倍率 r³=1.32、除去後に残す量)",
+   "units": [
+    "IIBC.exp_log"
+   ],
+   "points": 15,
+   "recommended_time_sec": 420,
+   "structure": {
+    "dependencies": [
+     {
+      "from": "Q1",
+      "to": "Q2",
+      "kind": "発想",
+      "note": "Q1の『3日で r³』と同じく14日で r¹⁴"
+     },
+     {
+      "from": "Q1",
+      "to": "Q3",
+      "kind": "値",
+      "note": "Q1の log r=0.0402 を14倍して使う"
+     },
+     {
+      "from": "Q3",
+      "to": "Q4",
+      "kind": "値",
+      "note": "Q3の log a=1.2154 を表で逆引きする"
+     }
+    ],
+    "independent": [],
+    "solvable_without_prev": [
+     "Q1",
+     "Q2"
+    ],
+    "recovery": [
+     {
+      "at": "Q3",
+      "how": "Q1のウエオカを誤っても、表で 1.32 の対数を読み直して3で割れば log r を取り戻せる"
+     },
+     {
+      "at": "Q4",
+      "how": "コの選択肢から log a=1.2154 を選べていれば、Q3の計算過程に関係なく逆引きできる"
+     }
+    ],
+    "high_value": [
+     "Q1",
+     "Q4"
+    ],
+    "low_efficiency": [],
+    "solve_order": [
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4"
+    ],
+    "chain_risk": "Q1の log r を誤る(0.0420 など)と Q3・Q4 の6点が連鎖失点する。Q3で log 60 の +1 を忘れると Q4 が 01 になる連鎖。Q3が正しく Q4 だけ誤る場合は逆引き・切り捨ての誤り(後続問題自体の理解不足)と区別できる。"
+   },
+   "questions": [
+    {
+     "id": "IIBC_2025_本試_D2_Q1",
+     "marks": [
+      "ア",
+      "イ",
+      "ウ",
+      "エ",
+      "オ",
+      "カ"
+     ],
+     "answers": {
+      "ア": "3",
+      "イ": "1",
+      "ウ": "0",
+      "エ": "4",
+      "オ": "0",
+      "カ": "2"
+     },
+     "points": 7,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2025年度(令和7年度)大学入学共通テスト 数学Ⅱ・数学B・数学C 本試験(新課程初年度) 第2問(1) ア〜カ",
+      "unit": "IIBC.exp_log",
+      "related_units": [
+       "なし(指数・対数の単元内で完結する)"
+      ],
+      "prerequisites": [
+       "一定倍率の繰り返しは累乗",
+       "常用対数表の読み方(1.32 → 行1.3・列2)",
+       "log r³=3 log r"
+      ],
+      "formulas": [
+       "r³=1.32",
+       "log₁₀r=(log₁₀1.32)/3=0.1206/3=0.0402"
+      ],
+      "theorems": [
+       "なし"
+      ],
+      "difficulty": "A基本",
+      "standard_solution": "1日ごとに r 倍なので 3日で r³ 倍。0, 3, 6, 9 日目の量 17.2, 22.7, 30.0, 39.6 は3日ごとに約1.32倍なので r³=1.32(ア=③)。常用対数表から log₁₀1.32=0.1206(イ=①)。3 log₁₀r=0.1206 より log₁₀r=0.0402(ウエオカ=0402)。",
+      "efficient_solution": "0.1206÷3 は 0.12÷3=0.04 と 0.0006÷3=0.0002 に分けて暗算 → 0.0402。",
+      "alt_solutions": [
+       "22.7/17.2 などを実際に割って 1.32 を確認してから進む(時間はかかるが倍率の検算になる)"
+      ],
+      "focus_points": [
+       "「1日ごとに一定の倍率 r で増える」",
+       "3日ごとのデータ",
+       "常用対数表"
+      ],
+      "thought_process": "一定倍率の繰り返し → 指数 → 3日で r³ → r³=1.32 → r を直接出すのは3乗根で難しい → 対数をとれば 3 log r=log 1.32 → 表で 0.1206 → 3で割る。",
+      "why_formula": "倍率の3乗根は手計算できないので、対数で割り算に変えるのが唯一の現実的な方法。表が与えられていることが合図。",
+      "formula_triggers": [
+       "一定倍率の増加(指数的変化)",
+       "常用対数表が付いている"
+      ],
+      "guidance_intent": "実データから倍率を指数で立式し、対数で1日あたりの値に直す。(2)で log r を14倍して使う準備。",
+      "use_previous": "なし(大問の最初)。",
+      "skippable_calc": [
+       "r の値そのもの(10^0.0402)は求めなくてよい"
+      ],
+      "unnecessary_values": [
+       "r の小数値",
+       "9日目以降の予測値"
+      ],
+      "choice_methods": [
+       "アは r³, 3r, r+3 などの選択肢。倍率の繰り返しは掛け算なので累乗",
+       "イは表の値の選択肢。1.32 の欄を見るだけ"
+      ],
+      "time_tips": [
+       {
+        "tip": "0.1206÷3 を位ごとに分けて暗算する",
+        "conditions": "割る数が小さく、各位が割り切れるとき",
+        "exceptions": "割り切れない場合(0.1206÷7 など)は筆算する",
+        "risk": "桁を誤って 0.0420 とする"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ア",
+        "wrong": "②(3r)",
+        "thinking": "3日分の増加を足し算で考える"
+       },
+       {
+        "mark": "ウエオカ",
+        "wrong": "0420",
+        "thinking": "0.1206÷3 の桁をずらす"
+       },
+       {
+        "mark": "イ",
+        "wrong": "0.1239 など",
+        "thinking": "表の列を1つずらして読む"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "倍率の繰り返しを累乗で表せない",
+        "category": "立式能力の不足"
+       },
+       {
+        "cause": "常用対数表の読み違い",
+        "category": "基礎知識不足"
+       },
+       {
+        "cause": "小数の割り算の桁ミス",
+        "category": "計算能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "データの比 22.7/17.2, 30.0/22.7, 39.6/30.0 をすべて計算して平均をとる"
+      ],
+      "skills_needed": [
+       "explog-s9",
+       "explog-s12"
+      ],
+      "recommended_time": {
+       "sec": 150,
+       "reason": "7点で計算は表引き1回と割り算1回。2分半。"
+      },
+      "skip_criteria": "飛ばさない((2)の前提で配点も大きい)。",
+      "application": "人口増加・細菌の増殖・複利・減衰(半減期)などの指数モデル全般。",
+      "similar_patterns": [
+       "explog 対数をとると直線になるモデル",
+       "explog 常用対数の小数部分から真数を逆引き"
+      ],
+      "diagnosis_method": "(A)『3日で1.32倍、1日あたり r 倍なら r と 1.32 の関係は?』(立式)と、(B)『log₁₀1.32=0.1206 のとき log₁₀r(r³=1.32)』(計算)を分ける。A で誤る→『立式能力の不足』、B で誤る→『計算能力の不足』。",
+      "mastery_check_ideas": [
+       "4日ごとに1.21倍になるとき log₁₀r を求めよ(log₁₀1.21=0.0828)。答え: 0.0207",
+       "5日ごとに2倍になるとき log₁₀r(log₁₀2=0.3010)。答え: 0.0602"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択",
+      "計算省略"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は公式正解表と一致(一次分析の照合表で全マーク○)。問題文・解答はOCRテキストから再構成。"
+     }
+    },
+    {
+     "id": "IIBC_2025_本試_D2_Q2",
+     "marks": [
+      "キ",
+      "ク",
+      "ケ"
+     ],
+     "answers": {
+      "キ": "3",
+      "ク": "6",
+      "ケ": "0"
+     },
+     "points": 2,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2025年度(令和7年度)大学入学共通テスト 数学Ⅱ・数学B・数学C 本試験(新課程初年度) 第2問(2) キ〜ケ",
+      "unit": "IIBC.exp_log",
+      "related_units": [
+       "なし(指数・対数の単元内で完結する)"
+      ],
+      "prerequisites": [
+       "14日で r¹⁴ 倍"
+      ],
+      "formulas": [
+       "a·r¹⁴=60"
+      ],
+      "theorems": [
+       "なし"
+      ],
+      "difficulty": "A基本",
+      "standard_solution": "除去後に a% を残すと、14日後には a·r¹⁴%。これがちょうど 60% になる条件は a·r¹⁴=60(キ=③ r¹⁴, クケ=60)。",
+      "efficient_solution": "(1)と同じく『日数=指数』。式を立てるだけ。",
+      "alt_solutions": [
+       "なし"
+      ],
+      "focus_points": [
+       "「14日ごとに除去」",
+       "「14日後にちょうど60%」"
+      ],
+      "thought_process": "a% から1日ごとに r 倍 → 14日で r¹⁴ 倍 → a·r¹⁴=60。",
+      "why_formula": "(1)の『1日ごとに r 倍』を14日分にするだけ。",
+      "formula_triggers": [
+       "日数と倍率の関係"
+      ],
+      "guidance_intent": "(1)の倍率を使って、残す量 a の条件式を作らせる。",
+      "use_previous": "(1)の r(1日あたりの倍率)を使う。",
+      "skippable_calc": [
+       "計算なし"
+      ],
+      "unnecessary_values": [
+       "a の値(次の小問)"
+      ],
+      "choice_methods": [
+       "キは r¹⁴, 14r などの選択肢。(1)のアと同じ判断"
+      ],
+      "time_tips": [
+       {
+        "tip": "日数をそのまま指数にする",
+        "conditions": "1日ごとの倍率が一定",
+        "exceptions": "倍率が途中で変わるモデルでは使えない",
+        "risk": "日数の数え間違い(13 か 14 か)"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "キ",
+        "wrong": "②(14r)",
+        "thinking": "足し算で考える"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "指数の立式ミス",
+        "category": "立式能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "なし"
+      ],
+      "skills_needed": [
+       "explog-s9"
+      ],
+      "recommended_time": {
+       "sec": 30,
+       "reason": "立式のみで2点。30秒。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "指数モデルの立式全般。",
+      "similar_patterns": [
+       "IIBC_2025_本試_D2_Q1"
+      ],
+      "diagnosis_method": "(1)のアと同じ型なので、アを正解してキを誤れば『問題文の読解不足』(何日後かの読み違い)。",
+      "mastery_check_ideas": [
+       "a% を残して10日後にちょうど50%になる式。答え: a·r¹⁰=50",
+       "毎日0.9倍に減る量が7日後に30になる初期量 b の式。答え: b·0.9⁷=30"
+      ]
+     },
+     "strategy_tags": [
+      "誘導利用"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は公式正解表と一致(一次分析の照合表で全マーク○)。問題文・解答はOCRテキストから再構成。"
+     }
+    },
+    {
+     "id": "IIBC_2025_本試_D2_Q3",
+     "marks": [
+      "コ"
+     ],
+     "answers": {
+      "コ": "3"
+     },
+     "points": 3,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2025年度(令和7年度)大学入学共通テスト 数学Ⅱ・数学B・数学C 本試験(新課程初年度) 第2問(2) コ",
+      "unit": "IIBC.exp_log",
+      "related_units": [
+       "なし(指数・対数の単元内で完結する)"
+      ],
+      "prerequisites": [
+       "log(xy)=log x+log y",
+       "log 60=log 6+1",
+       "log r¹⁴=14 log r"
+      ],
+      "formulas": [
+       "log₁₀a=log₁₀60−14 log₁₀r=1.7782−0.5628=1.2154"
+      ],
+      "theorems": [
+       "なし"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "a·r¹⁴=60 の常用対数をとると log a+14 log r=log 60。log 60=log 6+log 10=0.7782+1=1.7782、14 log r=14×0.0402=0.5628。よって log a=1.7782−0.5628=1.2154(コ=③)。",
+      "efficient_solution": "14×0.0402=0.56+0.0028=0.5628。log 60 は『6 の対数に 1 を足す』。",
+      "alt_solutions": [
+       "a=60/r¹⁴ として r を小数で求めて計算する(誤差が大きく非現実的)"
+      ],
+      "focus_points": [
+       "log 6=0.7782 が与えられている(log 60 ではない)",
+       "(1)の log r=0.0402"
+      ],
+      "thought_process": "a を求めたい → a·r¹⁴=60 は積なので対数で和に → log a=log 60−14 log r → log 60 は表に直接ないので log 6+1 → 引き算。",
+      "why_formula": "積・累乗を和・定数倍に変えるのが対数の役目。60 を 6×10 と分ける桁の処理が鍵。",
+      "formula_triggers": [
+       "積の形の方程式で未知数を出す",
+       "与えられた対数値が 6 で、必要なのは 60"
+      ],
+      "guidance_intent": "対数の性質(積→和、10倍→+1)を実際に使わせる。",
+      "use_previous": "(1)の log r=0.0402 を14倍して使う。",
+      "skippable_calc": [
+       "log a を出した段階で選択肢と照合すればよい"
+      ],
+      "unnecessary_values": [
+       "a の値(次の小問)"
+      ],
+      "choice_methods": [
+       "コは log a の値の選択肢。0.2154 と 1.2154 が並ぶ → log 60 の 1 を忘れたかどうかの分かれ目"
+      ],
+      "time_tips": [
+       {
+        "tip": "14×0.0402 を 0.04×14 と 0.0002×14 に分けて暗算",
+        "conditions": "掛ける数が小さい整数",
+        "exceptions": "なし",
+        "risk": "桁のずれ(0.05628 など)"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "コ",
+        "wrong": "0.2154 の選択肢",
+        "thinking": "log 60 を log 6 のまま使う(+1 を忘れる)"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "log 60=log 6+1 の桁処理を忘れる",
+        "category": "基礎知識不足"
+       },
+       {
+        "cause": "掛け算・引き算の計算ミス",
+        "category": "計算能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "r の値を表から逆引きして r¹⁴ を計算する"
+      ],
+      "skills_needed": [
+       "explog-s1",
+       "explog-s12"
+      ],
+      "recommended_time": {
+       "sec": 90,
+       "reason": "対数の計算1回で3点。1分半。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "常用対数による方程式・不等式、桁数の問題。",
+      "similar_patterns": [
+       "explog 常用対数の小数部分から真数を逆引き"
+      ],
+      "diagnosis_method": "(A)『log 6=0.7782 のとき log 60 は?』(知識)と、(B)『1.7782−14×0.0402』(計算)を分ける。A で誤る→『基礎知識不足』、B で誤る→『計算能力の不足』。",
+      "mastery_check_ideas": [
+       "log r=0.0207 のとき a·r¹⁰=50 の log a を求めよ(log 5=0.6990)。答え: 1.6990−0.207=1.4920",
+       "log 2=0.3010 のとき log 200 と log 0.02。答え: 2.3010, −1.6990"
+      ]
+     },
+     "strategy_tags": [
+      "計算省略",
+      "選択肢活用"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は公式正解表と一致(一次分析の照合表で全マーク○)。問題文・解答はOCRテキストから再構成。"
+     }
+    },
+    {
+     "id": "IIBC_2025_本試_D2_Q4",
+     "marks": [
+      "サ",
+      "シ"
+     ],
+     "answers": {
+      "サ": "1",
+      "シ": "6"
+     },
+     "points": 3,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2025年度(令和7年度)大学入学共通テスト 数学Ⅱ・数学B・数学C 本試験(新課程初年度) 第2問(2) サシ",
+      "unit": "IIBC.exp_log",
+      "related_units": [
+       "なし(指数・対数の単元内で完結する)"
+      ],
+      "prerequisites": [
+       "常用対数の整数部分・小数部分",
+       "対数表の逆引き",
+       "『超えない最大の整数』=切り捨て"
+      ],
+      "formulas": [
+       "a=10^1.2154=10×10^0.2154"
+      ],
+      "theorems": [
+       "なし"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "log a=1.2154=1+0.2154 なので a=10×10^0.2154。表で log 1.64=0.2148, log 1.65=0.2175 なので 1.64<10^0.2154<1.65、a は 16.4 と 16.5 の間。a 以下の最大の整数は 16(サシ=16)。",
+      "efficient_solution": "整数部分 1 → 『2桁の数』、小数部分 0.2154 → 表で 1.64 と 1.65 の間 → 16.4〜16.5 → 16。",
+      "alt_solutions": [
+       "a を 16, 17 として a·r¹⁴ を見積もる(遠回り)"
+      ],
+      "focus_points": [
+       "「a 以下の最大の整数」",
+       "log a=1.2154 の整数部分 1"
+      ],
+      "thought_process": "対数から真数へ → 小数部分を表で逆引き → 1.64〜1.65 → 整数部分 1 は10倍 → 16.4〜16.5 → 『以下の最大の整数』なので切り捨て 16。",
+      "why_formula": "表は 1.00〜9.99 の対数だけなので、整数部分と小数部分に分ける。条件『60% を超えない』から切り捨て。",
+      "formula_triggers": [
+       "対数の値から元の数を求める",
+       "整数で答える(超えない最大)"
+      ],
+      "guidance_intent": "対数表の逆引きと、現実の条件(60%を超えない)から切り捨てを判断させる。",
+      "use_previous": "前の小問の log a=1.2154 を使う。",
+      "skippable_calc": [
+       "16.4 と 16.5 の間のどこかまでは不要(16 が確定すれば十分)"
+      ],
+      "unnecessary_values": [
+       "a の小数点以下"
+      ],
+      "choice_methods": [
+       "なし(数値記入式)"
+      ],
+      "time_tips": [
+       {
+        "tip": "小数部分だけ表で逆引きし、整数部分で桁を決める",
+        "conditions": "常用対数表が 1.00〜9.99 の範囲",
+        "exceptions": "小数部分が表の値とちょうど一致しない場合は隣り合う2つで挟む",
+        "risk": "整数部分の扱いを誤ると 1.6 や 164 にする"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "サシ",
+        "wrong": "01",
+        "thinking": "log a=0.2154 と誤って a≒1.64 → 1"
+       },
+       {
+        "mark": "サシ",
+        "wrong": "17",
+        "thinking": "四捨五入や切り上げで 16.4 を 17 にする"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "対数の整数部分と真数の桁の対応を誤る",
+        "category": "基礎知識不足"
+       },
+       {
+        "cause": "『超えない』条件を読まず切り上げる",
+        "category": "問題文の読解不足"
+       }
+      ],
+      "inefficient_correct": [
+       "a=16, 17 を代入して a·r¹⁴ を計算し 60 と比べる"
+      ],
+      "skills_needed": [
+       "explog-s12",
+       "explog-s3"
+      ],
+      "recommended_time": {
+       "sec": 90,
+       "reason": "表の逆引きで3点。1分半。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "桁数・最高位の数字、指数モデルの到達時期の問題。",
+      "similar_patterns": [
+       "explog 桁数と最高位",
+       "explog 常用対数の小数部分から真数を逆引き"
+      ],
+      "diagnosis_method": "(A)『log x=1.2154 のとき x は何桁か』(桁の知識)と、(B)『log y=0.2154 となる y を表から』(逆引き)を分ける。A で誤る→『基礎知識不足』、B で誤る→『計算能力の不足』。最後の切り捨てだけ誤る→『問題文の読解不足』。",
+      "mastery_check_ideas": [
+       "log a=1.4920 のとき a 以下の最大の整数(log 3.10=0.4914, log 3.11=0.4928)。答え: 31",
+       "log b=2.3054 のとき b の整数部分は何桁か。答え: 3桁(b≒202)"
+      ]
+     },
+     "strategy_tags": [
+      "逆算",
+      "計算省略"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は公式正解表と一致(一次分析の照合表で全マーク○)。問題文・解答はOCRテキストから再構成。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "IIBC_2025_本試_D3",
+   "no": 3,
+   "sub": null,
+   "title": "微分・積分(必答):導関数が等しい F と G の極値・定積分と面積",
+   "units": [
+    "IIBC.differential",
+    "IIBC.integral"
+   ],
+   "points": 22,
+   "recommended_time_sec": 720,
+   "structure": {
+    "dependencies": [
+     {
+      "from": "Q1",
+      "to": "Q2",
+      "kind": "値",
+      "note": "Q1の極大点 x=−1 を G の極大点(k=−1)として C を決める"
+     },
+     {
+      "from": "Q3",
+      "to": "Q4",
+      "kind": "値",
+      "note": "符号変化から F の概形を決める"
+     },
+     {
+      "from": "Q3",
+      "to": "Q6",
+      "kind": "値",
+      "note": "0<x<k で f>0 から定積分=面積"
+     },
+     {
+      "from": "Q5",
+      "to": "Q7",
+      "kind": "式",
+      "note": "F(k)=∫₀ᵏ f と G=F+C を組み合わせる"
+     },
+     {
+      "from": "Q2",
+      "to": "Q7",
+      "kind": "発想",
+      "note": "(1)の具体例 F(−1)=1、G(0)=−1 で関係を検証できる"
+     }
+    ],
+    "independent": [
+     "Q1"
+    ],
+    "solvable_without_prev": [
+     "Q1",
+     "Q3",
+     "Q5"
+    ],
+    "recovery": [
+     {
+      "at": "Q7",
+      "how": "一般論が分からなくても、(1)の具体例(F の極大値1、G の極小値−1)から『−1 倍』を選べる"
+     },
+     {
+      "at": "Q4",
+      "how": "コ〜スの符号変化が分かれば、増減表を書いて概形を選べる"
+     }
+    ],
+    "high_value": [
+     "Q1",
+     "Q2"
+    ],
+    "low_efficiency": [
+     "Q7"
+    ],
+    "solve_order": [
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4",
+     "Q5",
+     "Q6",
+     "Q7"
+    ],
+    "chain_risk": "Q1の極大・極小の取り違えはQ2のキ・クケに連鎖(最大5点)。Q3の符号変化を逆にするとQ4のグラフ選択とQ6の面積の符号が連鎖して崩れる(最大4点)。Q7だけ誤る場合は G の条件の見落とし(後続問題自体の理解不足)と区別できる。"
+   },
+   "questions": [
+    {
+     "id": "IIBC_2025_本試_D3_Q1",
+     "marks": [
+      "ア",
+      "イ",
+      "ウ",
+      "エ"
+     ],
+     "answers": {
+      "ア": "6",
+      "イ": "6",
+      "ウ": "−",
+      "エ": "1"
+     },
+     "points": 4,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2025年度(令和7年度)大学入学共通テスト 数学Ⅱ・数学B・数学C 本試験(新課程初年度) 第3問(1) ア〜エ",
+      "unit": "IIBC.differential",
+      "related_units": [
+       "なし(微分の単元内で完結する)"
+      ],
+      "prerequisites": [
+       "多項式の微分",
+       "極値は導関数の符号変化"
+      ],
+      "formulas": [
+       "F(x)=2x³+3x² → f(x)=F′(x)=6x²+6x=6x(x+1)"
+      ],
+      "theorems": [
+       "なし"
+      ],
+      "difficulty": "A基本",
+      "standard_solution": "F(x)=2x³+3x² のとき f(x)=F′(x)=6x²+6x(ア=6, イ=6)=6x(x+1)。f は x=−1 で正→負、x=0 で負→正なので F は x=−1 で極大(ウエ=−1)、x=0 で極小。",
+      "efficient_solution": "f=6x(x+1) の2根 −1, 0。x³ の係数が正の3次関数は『左が極大・右が極小』→ x=−1 で極大。",
+      "alt_solutions": [
+       "増減表を書く(確実だが時間がかかる)"
+      ],
+      "focus_points": [
+       "F(x)=2x³+3x²",
+       "F は x=0 で極小値 0"
+      ],
+      "thought_process": "導関数を計算 → 因数分解 → 2根 → x³ の係数が正なので左の根で極大。",
+      "why_formula": "極値は導関数の符号変化で決まる。3次関数なら係数の符号で極大・極小の位置が決まる。",
+      "formula_triggers": [
+       "3次関数の極値"
+      ],
+      "guidance_intent": "基本の微分と極値の確認。",
+      "use_previous": "なし(大問の最初)。",
+      "skippable_calc": [
+       "極大値の値(この小問では不要)"
+      ],
+      "unnecessary_values": [
+       "F(−1) の値"
+      ],
+      "choice_methods": [
+       "なし(数値記入式)"
+      ],
+      "time_tips": [
+       {
+        "tip": "x³ の係数が正なら『小さい方の根で極大』と即判断",
+        "conditions": "3次関数で導関数が異なる2実数解をもつとき",
+        "exceptions": "x³ の係数が負なら逆",
+        "risk": "係数の符号を見落とすと極大・極小が逆になる"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ウエ",
+        "wrong": "0",
+        "thinking": "極小の位置と極大の位置を取り違える"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "極大・極小の判定の取り違え",
+        "category": "基礎知識不足"
+       }
+      ],
+      "inefficient_correct": [
+       "増減表を毎回書く"
+      ],
+      "skills_needed": [
+       "calc-s4"
+      ],
+      "recommended_time": {
+       "sec": 60,
+       "reason": "微分と極値の位置で4点。1分。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "3次関数の極値の問題全般。",
+      "similar_patterns": [
+       "calc 極値の条件から係数決定"
+      ],
+      "diagnosis_method": "(A) 導関数だけ、(B) 符号変化から極大・極小を判定するだけの問題を分ける。A で誤る→『計算能力の不足』、B で誤る→『基礎知識不足』。",
+      "mastery_check_ideas": [
+       "F(x)=−x³+3x² の極大・極小の x。答え: 極小 x=0、極大 x=2",
+       "F(x)=x³−3x の極大の x。答え: x=−1"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は公式正解表と一致(一次分析の照合表で全マーク○)。問題文・解答はOCRテキストから再構成。"
+     }
+    },
+    {
+     "id": "IIBC_2025_本試_D3_Q2",
+     "marks": [
+      "オ",
+      "カ",
+      "キ",
+      "ク",
+      "ケ"
+     ],
+     "answers": {
+      "オ": "2",
+      "カ": "3",
+      "キ": "0",
+      "ク": "−",
+      "ケ": "1"
+     },
+     "points": 5,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2025年度(令和7年度)大学入学共通テスト 数学Ⅱ・数学B・数学C 本試験(新課程初年度) 第3問(1) オ〜ケ",
+      "unit": "IIBC.integral",
+      "related_units": [
+       "IIBC.differential"
+      ],
+      "prerequisites": [
+       "導関数が等しい関数は定数差",
+       "極値の位置は導関数で決まる"
+      ],
+      "formulas": [
+       "G(x)=F(x)+C=2x³+3x²+C",
+       "G(−1)=0 → C=−1"
+      ],
+      "theorems": [
+       "なし"
+      ],
+      "difficulty": "A基本",
+      "standard_solution": "G′(x)=f(x)=F′(x) なので G(x)=2x³+3x²+C(オ=2, カ=3)。G は F と増減が同じなので極小は x=0(キ=0)、極大は x=−1(k=−1)。G は x=k で極大値0なので G(−1)=−2+3+C=0 → C=−1(クケ=−1)。",
+      "efficient_solution": "G は F を上下に平行移動したもの → 極値の位置は同じ → 極大点 x=−1 で値0 → C=−F(−1)=−1。",
+      "alt_solutions": [
+       "G を不定積分 ∫f(x)dx から求め直す(同じ結果)"
+      ],
+      "focus_points": [
+       "「G(x) の導関数も f(x)」",
+       "「G は x=k で極大値0」"
+      ],
+      "thought_process": "G′=F′ → G=F+C → 極値の x は F と同じ → G の極大は x=−1 → G(−1)=0 で C を決定。",
+      "why_formula": "導関数が等しい関数は定数差。平行移動なので極値の位置は不変。",
+      "formula_triggers": [
+       "導関数が同じ2つの関数",
+       "極値の値が条件として与えられる"
+      ],
+      "guidance_intent": "G=F+C の関係と、平行移動で極値の位置が変わらないことを理解させる。(2)で一般化する。",
+      "use_previous": "Q1の F の極大点 x=−1 を G の極大点として使う。",
+      "skippable_calc": [
+       "G の具体的なグラフ"
+      ],
+      "unnecessary_values": [
+       "G の極小値の値"
+      ],
+      "choice_methods": [
+       "なし(数値記入式)"
+      ],
+      "time_tips": [
+       {
+        "tip": "C は極大値0の条件から C=−F(極大点)",
+        "conditions": "G=F+C で極大点が分かっているとき",
+        "exceptions": "極大点が分からない場合は先に求める",
+        "risk": "G(0)=0 と取り違えて C=0 とする"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "クケ",
+        "wrong": "0",
+        "thinking": "G の条件を x=0 での値0 と取り違える"
+       },
+       {
+        "mark": "キ",
+        "wrong": "−1",
+        "thinking": "極小と極大の位置を取り違える"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "G の条件(x=k で極大値0)を読み違える",
+        "category": "問題文の読解不足"
+       },
+       {
+        "cause": "導関数が同じなら定数差という性質を使えない",
+        "category": "基礎知識不足"
+       }
+      ],
+      "inefficient_correct": [
+       "不定積分からやり直す"
+      ],
+      "skills_needed": [
+       "calc-s6",
+       "NEW:導関数が等しい2関数は定数差(グラフは上下平行移動)"
+      ],
+      "recommended_time": {
+       "sec": 75,
+       "reason": "5点。1分15秒。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "微積分の基本定理、原始関数の決定。",
+      "similar_patterns": [
+       "IIBC_2025_本試_D3_Q7"
+      ],
+      "diagnosis_method": "(A)『G′=F′ のとき G と F の関係は?』(知識)と、(B)『G(−1)=0 から C を求めよ』(計算)を分ける。A で誤る→『基礎知識不足』、B で誤る→『問題文の読解不足』。",
+      "mastery_check_ideas": [
+       "F(x)=−x³+3x² で G′=F′、G は極大値0のとき G(x)。答え: G=−x³+3x²−4",
+       "F(x)=x³−3x、G は x=1 で極小値0 のとき G。答え: G=x³−3x+2"
+      ]
+     },
+     "strategy_tags": [
+      "誘導利用"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は公式正解表と一致(一次分析の照合表で全マーク○)。問題文・解答はOCRテキストから再構成。"
+     }
+    },
+    {
+     "id": "IIBC_2025_本試_D3_Q3",
+     "marks": [
+      "コ",
+      "サ",
+      "シ",
+      "ス"
+     ],
+     "answers": {
+      "コ": "0",
+      "サ": "0",
+      "シ": "0",
+      "ス": "1"
+     },
+     "points": 2,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2025年度(令和7年度)大学入学共通テスト 数学Ⅱ・数学B・数学C 本試験(新課程初年度) 第3問(2)(i) コ〜ス",
+      "unit": "IIBC.differential",
+      "related_units": [
+       "なし(微分の単元内で完結する)"
+      ],
+      "prerequisites": [
+       "極小 ⇔ 導関数が負→正",
+       "極大 ⇔ 導関数が正→負"
+      ],
+      "formulas": [
+       "f(0)=0, f(k)=0"
+      ],
+      "theorems": [
+       "なし"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "F は x=0 で極小 → f(0)=0(コ=0)で、f は負→正(サ=⓪)。G は x=k で極大で、F′=G′ なので F も x=k で極大 → f(k)=0(シ=0)で、f は正→負(ス=①)。",
+      "efficient_solution": "極小=谷=減少→増加=導関数 負→正、極大=山=正→負。",
+      "alt_solutions": [
+       "なし"
+      ],
+      "focus_points": [
+       "「F(x) の導関数は f(x) であることに注意」",
+       "k>0"
+      ],
+      "thought_process": "極値 → 導関数=0 と符号変化 → 極小は負→正、極大は正→負 → G の極大の情報を F に移す。",
+      "why_formula": "極値の判定の定義そのもの。",
+      "formula_triggers": [
+       "極値と導関数の符号"
+      ],
+      "guidance_intent": "G の情報を F に移すことを確認させる。",
+      "use_previous": "Q2の『G と F は平行移動で極値の位置が同じ』を使う。",
+      "skippable_calc": [
+       "計算なし"
+      ],
+      "unnecessary_values": [
+       "f の具体的な式"
+      ],
+      "choice_methods": [
+       "サ・スは『負→正/正→負』の2択"
+      ],
+      "time_tips": [
+       {
+        "tip": "極小=谷=負→正と図で覚える",
+        "conditions": "極値の判定",
+        "exceptions": "なし",
+        "risk": "逆に覚えていると両方誤る"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "サ/ス",
+        "wrong": "①/⓪",
+        "thinking": "極小・極大と符号変化の対応を逆にする"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "極値と符号変化の対応の取り違え",
+        "category": "基礎知識不足"
+       }
+      ],
+      "inefficient_correct": [
+       "なし"
+      ],
+      "skills_needed": [
+       "calc-s4"
+      ],
+      "recommended_time": {
+       "sec": 45,
+       "reason": "2点。45秒。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "グラフの概形・増減の問題。",
+      "similar_patterns": [
+       "IIBC_2025_本試_D3_Q1"
+      ],
+      "diagnosis_method": "極値の判定だけを問う問題で誤る→『基礎知識不足』。",
+      "mastery_check_ideas": [
+       "極大 ⇔ 導関数は? 答え: 正→負",
+       "f(x)=−3x(x−2) の符号変化から極小の x。答え: x=0"
+      ]
+     },
+     "strategy_tags": [
+      "条件整理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は公式正解表と一致(一次分析の照合表で全マーク○)。問題文・解答はOCRテキストから再構成。"
+     }
+    },
+    {
+     "id": "IIBC_2025_本試_D3_Q4",
+     "marks": [
+      "セ"
+     ],
+     "answers": {
+      "セ": "3"
+     },
+     "points": 2,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2025年度(令和7年度)大学入学共通テスト 数学Ⅱ・数学B・数学C 本試験(新課程初年度) 第3問(2)(i) セ",
+      "unit": "IIBC.differential",
+      "related_units": [
+       "なし(微分の単元内で完結する)"
+      ],
+      "prerequisites": [
+       "3次関数のグラフの概形",
+       "極値と x 軸の関係"
+      ],
+      "formulas": [
+       "f(x)=c·x(x−k)(c<0)"
+      ],
+      "theorems": [
+       "なし"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "f は x=0 で負→正、x=k で正→負なので f(x)=c·x(x−k)(c<0)。F は x<0 で減少、0<x<k で増加、x>k で減少、F(0)=0 → 原点で x 軸に接し、x=k で極大(正)をとる3次関数(セ=③)。",
+      "efficient_solution": "『原点で x 軸に接する』+『極大が x>0』の2点だけで選択肢を判定。",
+      "alt_solutions": [
+       "増減表を書いて確認"
+      ],
+      "focus_points": [
+       "グラフの選択肢",
+       "k>0"
+      ],
+      "thought_process": "f の符号 → F の増減 → F(0)=0 の極小 → 原点で接する → 右に山 → 右下がり。",
+      "why_formula": "符号変化から概形を決める基本。",
+      "formula_triggers": [
+       "グラフの選択"
+      ],
+      "guidance_intent": "F の概形を把握させる。(ii)の面積の解釈につなぐ。",
+      "use_previous": "コ〜スの符号変化を使う。",
+      "skippable_calc": [
+       "グラフの細部は不要"
+      ],
+      "unnecessary_values": [
+       "極大値の値"
+      ],
+      "choice_methods": [
+       "2点(原点で接する・極大が右)だけで消去"
+      ],
+      "time_tips": [
+       {
+        "tip": "x 軸との接し方と極大の位置だけで選ぶ",
+        "conditions": "選択肢が概形のみ",
+        "exceptions": "目盛りが付いた選択肢では値も確認",
+        "risk": "係数の符号を誤ると右上がりを選ぶ"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "セ",
+        "wrong": "右上がりのグラフ",
+        "thinking": "x³ の係数を正と思い込む"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "符号変化から概形を組み立てられない",
+        "category": "図形的思考力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "増減表を書く"
+      ],
+      "skills_needed": [
+       "calc-s4"
+      ],
+      "recommended_time": {
+       "sec": 60,
+       "reason": "2点。1分。"
+      },
+      "skip_criteria": "1分で決まらなければ2点の判定だけでマーク。",
+      "application": "グラフの選択問題。",
+      "similar_patterns": [
+       "IIBC_2025_本試_D3_Q3"
+      ],
+      "diagnosis_method": "符号変化の問題(コ〜ス)を正解しセを誤る→『図形的思考力の不足』。",
+      "mastery_check_ideas": [
+       "f(x)=−3x(x−2) を導関数とし F(0)=0 の F の概形。答え: 原点で接し x=2 で極大 4",
+       "f(x)=3x(x−2)、F(0)=0 の概形。答え: x=0 で極大0、x=2 で極小 −4"
+      ]
+     },
+     "strategy_tags": [
+      "図形的処理",
+      "選択肢活用"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は公式正解表と一致(一次分析の照合表で全マーク○)。問題文・解答はOCRテキストから再構成。"
+     }
+    },
+    {
+     "id": "IIBC_2025_本試_D3_Q5",
+     "marks": [
+      "ソ",
+      "タ",
+      "チ",
+      "ツ"
+     ],
+     "answers": {
+      "ソ": "3",
+      "タ": "0",
+      "チ": "2",
+      "ツ": "0"
+     },
+     "points": 4,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2025年度(令和7年度)大学入学共通テスト 数学Ⅱ・数学B・数学C 本試験(新課程初年度) 第3問(2)(ii) ソ〜ツ",
+      "unit": "IIBC.integral",
+      "related_units": [
+       "IIBC.differential"
+      ],
+      "prerequisites": [
+       "F(x)=F(a)+∫ₐˣ f(t)dt",
+       "F(0)=0"
+      ],
+      "formulas": [
+       "F(x)=∫₀ˣ f(t)dt",
+       "F(k)=∫₀ᵏ f(t)dt"
+      ],
+      "theorems": [
+       "微分積分学の基本定理"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "F(0)=0 なので F(x)=∫₀ˣ f(t)dt(上端ソ=③ x、下端タ=⓪ 0)。極大値は F(k)=∫₀ᵏ f(t)dt(上端チ=② k、下端ツ=⓪ 0)。",
+      "efficient_solution": "F(0)=0 → 下端は 0。",
+      "alt_solutions": [
+       "なし"
+      ],
+      "focus_points": [
+       "「すべての実数 x に対して F(x)=∫…」",
+       "F(0)=0"
+      ],
+      "thought_process": "F′=f → F(x)=F(0)+∫₀ˣ f → F(0)=0 → 下端0。",
+      "why_formula": "微積分の基本定理。",
+      "formula_triggers": [
+       "定積分で関数を表す"
+      ],
+      "guidance_intent": "F を定積分で表し、極大値を面積に結びつける準備。",
+      "use_previous": "Q3の F(0)=0(極小値0)を使う。",
+      "skippable_calc": [
+       "計算なし"
+      ],
+      "unnecessary_values": [
+       "f の具体的な式"
+      ],
+      "choice_methods": [
+       "上端・下端の選択肢"
+      ],
+      "time_tips": [
+       {
+        "tip": "値が0になる点を下端にする",
+        "conditions": "F(a)=0 が分かっているとき",
+        "exceptions": "F(a)≠0 なら F(a) を足す",
+        "risk": "上端・下端を逆にマークする"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ソ/タ",
+        "wrong": "⓪/③",
+        "thinking": "上端と下端を逆にマークする"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "マークの順序の読み違い",
+        "category": "問題文の読解不足"
+       },
+       {
+        "cause": "微積分の基本定理の理解不足",
+        "category": "公式の意味の理解不足"
+       }
+      ],
+      "inefficient_correct": [
+       "なし"
+      ],
+      "skills_needed": [
+       "calc-s6"
+      ],
+      "recommended_time": {
+       "sec": 60,
+       "reason": "4点。1分。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "定積分で表された関数の問題。",
+      "similar_patterns": [
+       "calc ∫ₐˣ f(t)dt=式 は微分と x=a 代入"
+      ],
+      "diagnosis_method": "上端・下端の意味だけを問う問題で誤る→『公式の意味の理解不足』。",
+      "mastery_check_ideas": [
+       "F(2)=5、F′=f のとき F(x) を定積分で。答え: F(x)=5+∫₂ˣ f(t)dt",
+       "G(x)=∫₁ˣ(3t²−1)dt の G(1)。答え: 0"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は公式正解表と一致(一次分析の照合表で全マーク○)。問題文・解答はOCRテキストから再構成。"
+     }
+    },
+    {
+     "id": "IIBC_2025_本試_D3_Q6",
+     "marks": [
+      "テ",
+      "ト"
+     ],
+     "answers": {
+      "テ": "0",
+      "ト": "0"
+     },
+     "points": 2,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2025年度(令和7年度)大学入学共通テスト 数学Ⅱ・数学B・数学C 本試験(新課程初年度) 第3問(2)(ii) テ・ト",
+      "unit": "IIBC.integral",
+      "related_units": [
+       "なし(積分の単元内で完結する)"
+      ],
+      "prerequisites": [
+       "定積分と面積の関係(f≧0 なら定積分=面積)"
+      ],
+      "formulas": [
+       "∫₀ᵏ f(t)dt=面積(0<t<k で f>0)"
+      ],
+      "theorems": [
+       "なし"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "0<t<k で f(t)>0 なので ∫₀ᵏ f(t)dt は y=f(x) と x 軸で囲まれた部分の面積そのもの(テ=⓪ f(x)、ト=⓪ 面積)。",
+      "efficient_solution": "f の符号が正の区間 → 定積分=面積。",
+      "alt_solutions": [
+       "なし"
+      ],
+      "focus_points": [
+       "0<x<k で f>0"
+      ],
+      "thought_process": "定積分 → 面積との関係 → 符号を確認 → 正なのでそのまま面積。",
+      "why_formula": "符号付き面積の解釈。",
+      "formula_triggers": [
+       "定積分の値と面積"
+      ],
+      "guidance_intent": "定積分の図形的意味を確認させる。",
+      "use_previous": "Q3の f の符号(0<x<k で正)を使う。",
+      "skippable_calc": [
+       "計算なし"
+      ],
+      "unnecessary_values": [
+       "面積の具体値"
+      ],
+      "choice_methods": [
+       "面積の±の選択"
+      ],
+      "time_tips": [
+       {
+        "tip": "f の符号で定積分=±面積を判断",
+        "conditions": "f の符号が一定の区間",
+        "exceptions": "符号が変わる区間では分ける",
+        "risk": "符号を見落として −1 倍を選ぶ"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ト",
+        "wrong": "①(面積の−1倍)",
+        "thinking": "f<0 と勘違いする"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "定積分と面積の符号関係の理解不足",
+        "category": "公式の意味の理解不足"
+       }
+      ],
+      "inefficient_correct": [
+       "なし"
+      ],
+      "skills_needed": [
+       "calc-s12"
+      ],
+      "recommended_time": {
+       "sec": 45,
+       "reason": "2点。45秒。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "面積・定積分の問題。",
+      "similar_patterns": [
+       "calc ∫|f| は零点で分け"
+      ],
+      "diagnosis_method": "f の符号を問う問題と、定積分の意味を問う問題を分ける。",
+      "mastery_check_ideas": [
+       "f(x)=−3x(x−2) の ∫₀² f(x)dx と面積。答え: ともに 4",
+       "f(x)=3x(x−2) の ∫₀² f(x)dx。答え: −4(面積は4)"
+      ]
+     },
+     "strategy_tags": [
+      "図形的処理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は公式正解表と一致(一次分析の照合表で全マーク○)。問題文・解答はOCRテキストから再構成。"
+     }
+    },
+    {
+     "id": "IIBC_2025_本試_D3_Q7",
+     "marks": [
+      "ナ"
+     ],
+     "answers": {
+      "ナ": "2"
+     },
+     "points": 3,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2025年度(令和7年度)大学入学共通テスト 数学Ⅱ・数学B・数学C 本試験(新課程初年度) 第3問(2)(ii) ナ",
+      "unit": "IIBC.integral",
+      "related_units": [
+       "IIBC.differential"
+      ],
+      "prerequisites": [
+       "G=F+C",
+       "平行移動で極値の差は不変"
+      ],
+      "formulas": [
+       "C=−F(k)",
+       "G(0)=−F(k)"
+      ],
+      "theorems": [
+       "なし"
+      ],
+      "difficulty": "C難",
+      "standard_solution": "G=F+C、G(k)=0 → C=−F(k)。G の極小値 G(0)=F(0)+C=−F(k)。よって F の極大値 F(k)=G の極小値の −1 倍(ナ=②)。",
+      "efficient_solution": "F は [0, F(k)]、G は [−F(k), 0] を動く平行移動 → 極大値と極小値が入れ替わって符号反転。",
+      "alt_solutions": [
+       "具体例 F=2x³+3x² で確かめる((1)の結果:F(−1)=1、G(0)=−1)"
+      ],
+      "focus_points": [
+       "G は x=k で極大値0",
+       "F は x=0 で極小値0"
+      ],
+      "thought_process": "G=F+C → G(k)=0 から C=−F(k) → G(0)=−F(k) → 極小値=−極大値。",
+      "why_formula": "平行移動の関係と、極値が0という条件を組み合わせる。",
+      "formula_triggers": [
+       "2つの関数の極値の関係"
+      ],
+      "guidance_intent": "F と G の関係を極値で表させる。",
+      "use_previous": "Q2の G=F+C、Q5 の F(k)=∫₀ᵏ f を使う。(1)の具体例で検算できる。",
+      "skippable_calc": [
+       "一般論の証明は不要"
+      ],
+      "unnecessary_values": [
+       "F(k) の具体値"
+      ],
+      "choice_methods": [
+       "(1)の具体例 F(−1)=1、G(0)=−1 で選択肢を検証"
+      ],
+      "time_tips": [
+       {
+        "tip": "(1)の具体例で選択肢を検証する",
+        "conditions": "一般論の選択肢に具体例がある",
+        "exceptions": "(1)の具体例が k<0 のケースだが、関係式は k の符号によらない",
+        "risk": "具体例の値を取り違える"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ナ",
+        "wrong": "⓪(極小値そのもの)",
+        "thinking": "符号を考えない"
+       },
+       {
+        "mark": "ナ",
+        "wrong": "③(極大値の−1倍)",
+        "thinking": "G の極大値(0)と取り違える"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "G の条件(極大値0)の見落とし",
+        "category": "条件整理能力の不足"
+       },
+       {
+        "cause": "具体例で検証しない",
+        "category": "前問の利用不足"
+       }
+      ],
+      "inefficient_correct": [
+       "一般の f を c·x(x−k) とおいて積分計算する"
+      ],
+      "skills_needed": [
+       "calc-s6",
+       "NEW:導関数が等しい2関数は定数差(グラフは上下平行移動)"
+      ],
+      "recommended_time": {
+       "sec": 120,
+       "reason": "3点。2分。"
+      },
+      "skip_criteria": "2分で判断できなければ(1)の具体例で選択肢を検証してマーク。",
+      "application": "微積分の基本定理と極値の関係。",
+      "similar_patterns": [
+       "IIBC_2025_本試_D3_Q2"
+      ],
+      "diagnosis_method": "(A) 具体例(1)で関係を確かめる問題と、(B) 一般の場合の論証を分ける。A 正解・B 誤り→『誘導への対応力不足』。",
+      "mastery_check_ideas": [
+       "F(x)=−x³+3x²、G=F+C で G の極大値が0のとき G の極小値。答え: −4(F の極大値 4 の −1 倍)",
+       "F の極大値 3、G=F−3 のとき G の極小値(F の極小値 0)。答え: −3"
+      ]
+     },
+     "strategy_tags": [
+      "誘導利用",
+      "選択肢活用"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は公式正解表と一致(一次分析の照合表で全マーク○)。問題文・解答はOCRテキストから再構成。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "IIBC_2025_本試_D4",
+   "no": 4,
+   "sub": null,
+   "title": "数列(選択):格子点の個数(三角形・指数関数・放物線)",
+   "units": [
+    "IIBC.sequence"
+   ],
+   "points": 16,
+   "recommended_time_sec": 465,
+   "structure": {
+    "dependencies": [
+     {
+      "from": "Q1",
+      "to": "Q2",
+      "kind": "式",
+      "note": "Q1の a_k=3k−1 を k=1〜20 で足す"
+     },
+     {
+      "from": "Q1",
+      "to": "Q3",
+      "kind": "発想",
+      "note": "1列あたり(上端−1)個の数え方を指数関数に適用"
+     },
+     {
+      "from": "Q3",
+      "to": "Q4",
+      "kind": "発想",
+      "note": "同じ数え方を放物線に適用し、和から一般項へ逆算"
+     }
+    ],
+    "independent": [],
+    "solvable_without_prev": [
+     "Q1",
+     "Q3",
+     "Q4"
+    ],
+    "recovery": [
+     {
+      "at": "Q3",
+      "how": "Q1・Q2を誤っても、n=1, 2 を図で数えて選択肢を消去できる"
+     },
+     {
+      "at": "Q4",
+      "how": "n=1, 2, 3 の代入で連立方程式を作れば一般論なしで解ける"
+     }
+    ],
+    "high_value": [
+     "Q3"
+    ],
+    "low_efficiency": [
+     "Q4"
+    ],
+    "solve_order": [
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4"
+    ],
+    "chain_risk": "Q1で境界を含める(3k)と Q2 も連鎖して失点(最大7点)。同じ誤りを Q3・Q4 でも繰り返しやすい(連鎖ではなく同じ『境界の扱い』の弱点)。Q4 だけ誤りなら差分の発想不足(後続問題自体の理解不足)。"
+   },
+   "questions": [
+    {
+     "id": "IIBC_2025_本試_D4_Q1",
+     "marks": [
+      "ア",
+      "イ",
+      "ウ",
+      "エ",
+      "オ"
+     ],
+     "answers": {
+      "ア": "5",
+      "イ": "8",
+      "ウ": "0",
+      "エ": "3",
+      "オ": "0"
+     },
+     "points": 4,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2025年度(令和7年度)大学入学共通テスト 数学Ⅱ・数学B・数学C 本試験(新課程初年度) 第4問(1) ア〜オ(選択問題)",
+      "unit": "IIBC.sequence",
+      "related_units": [
+       "IIBC.coord_geometry"
+      ],
+      "prerequisites": [
+       "格子点の数え方(境界を含めない)",
+       "等差数列の定義"
+      ],
+      "formulas": [
+       "a_k=3k−1(直線 x=k 上で 0<y<3k の整数の個数)"
+      ],
+      "theorems": [
+       "なし"
+      ],
+      "difficulty": "A基本",
+      "standard_solution": "直線 y=3x、x 軸、x=21 で囲まれた三角形 T の内部で、直線 x=k 上の格子点は 0<y<3k を満たす整数 y で、y=1, 2, …, 3k−1 の 3k−1 個。a₂=5(ア)、a₃=8(イ)。a_{k+1}−a_k=3 なので、公差(ウ=⓪)3(エ)の等差数列(オ=⓪)。",
+      "efficient_solution": "問題文の例 a₁=2(y=1, 2)の数え方を k に一般化:上端 3k は境界なので含めず 3k−1。",
+      "alt_solutions": [
+       "図に k=2, 3 の格子点を描いて数える(確実だが一般化に使えない)"
+      ],
+      "focus_points": [
+       "「内部」(境界上の点を含まない)",
+       "例として示された a₁=2",
+       "x=21 も境界"
+      ],
+      "thought_process": "内部の格子点 → 縦の直線 x=k ごとに数える → y は 0 より大きく 3k より小さい整数 → 3k−1 個 → 差が一定の3なので等差数列。",
+      "why_formula": "2次元の個数を1列ずつの和にするのが格子点の定石。境界を含まない条件は不等号 < で処理する。",
+      "formula_triggers": [
+       "格子点の個数",
+       "問題文に具体例(a₁)が示されている"
+      ],
+      "guidance_intent": "a₁ の具体例を一般項 a_k に一般化させ、(1)の和、(2)(3)の型の土台を作る。",
+      "use_previous": "なし(大問の最初)。",
+      "skippable_calc": [
+       "k=4 以降の具体的な数え上げ"
+      ],
+      "unnecessary_values": [
+       "T の面積"
+      ],
+      "choice_methods": [
+       "ウ・オは数列の種類の選択肢。差が一定なので『公差』『等差数列』"
+      ],
+      "time_tips": [
+       {
+        "tip": "1列の個数は『上端の値−1』(下端 y=0 も上端も含まないとき)",
+        "conditions": "上端が整数で、両端とも境界(含まない)のとき",
+        "exceptions": "上端が整数でない(例 y=2.5x で k が奇数)と個数は切り捨て",
+        "risk": "上端を含めて 3k にする"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ア",
+        "wrong": "6 または 7",
+        "thinking": "境界 y=3k や y=0 を含めて数える"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "境界を含める",
+        "category": "条件整理能力の不足"
+       },
+       {
+        "cause": "例 a₁ の数え方を一般化できない",
+        "category": "誘導への対応力不足"
+       }
+      ],
+      "inefficient_correct": [
+       "全体を図示して一つずつ数える"
+      ],
+      "skills_needed": [
+       "NEW:格子点は1列ずつ数えて Σ(境界の扱いに注意)",
+       "x-generalize"
+      ],
+      "recommended_time": {
+       "sec": 75,
+       "reason": "4点。1分15秒。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "格子点の個数、領域内の整数解の個数。",
+      "similar_patterns": [
+       "seq 等差数列",
+       "x-generalize 具体例から一般化への誘導"
+      ],
+      "diagnosis_method": "(A) 直線 x=2 上の内部の格子点を数えさせる(具体)、(B) x=k 上の個数を k で表させる(一般化)を分ける。A で誤る→『条件整理能力の不足』(境界)、B で誤る→『誘導への対応力不足』。",
+      "mastery_check_ideas": [
+       "y=2x, x 軸, x=11 で囲まれた三角形の内部で直線 x=k 上の格子点の個数。答え: 2k−1",
+       "y=4x, x 軸, x=5 の内部で x=3 上の格子点の個数。答え: 11"
+      ]
+     },
+     "strategy_tags": [
+      "条件整理",
+      "誘導利用"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は公式正解表と一致(一次分析の照合表で全マーク○)。問題文・解答はOCRテキストから再構成。"
+     }
+    },
+    {
+     "id": "IIBC_2025_本試_D4_Q2",
+     "marks": [
+      "カ",
+      "キ",
+      "ク"
+     ],
+     "answers": {
+      "カ": "6",
+      "キ": "1",
+      "ク": "0"
+     },
+     "points": 3,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2025年度(令和7年度)大学入学共通テスト 数学Ⅱ・数学B・数学C 本試験(新課程初年度) 第4問(1) カキク(選択問題)",
+      "unit": "IIBC.sequence",
+      "related_units": [
+       "なし(数列の単元内で完結する)"
+      ],
+      "prerequisites": [
+       "等差数列の和",
+       "k の範囲は 1〜20(x=21 は境界)"
+      ],
+      "formulas": [
+       "Σ_{k=1}^{20}(3k−1)=3·(20·21/2)−20=610",
+       "和=項数×(初項+末項)/2=20×(2+59)/2"
+      ],
+      "theorems": [
+       "なし"
+      ],
+      "difficulty": "A基本",
+      "standard_solution": "内部の格子点は x=1, 2, …, 20 の列にある(x=21 は境界)。Σ_{k=1}^{20}(3k−1)=3×210−20=610(カキク=610)。",
+      "efficient_solution": "等差数列の和=項数×(初項+末項)÷2=20×(2+59)÷2=10×61=610。",
+      "alt_solutions": [
+       "Σk の公式で 3Σk−Σ1 を計算(標準)"
+      ],
+      "focus_points": [
+       "x=21 も境界",
+       "等差数列(前小問)"
+      ],
+      "thought_process": "全体の個数 → 列ごとの和 → k は 1〜20 → 等差数列の和の公式。",
+      "why_formula": "初項と末項が分かる等差数列は『(初項+末項)×項数÷2』が最短。",
+      "formula_triggers": [
+       "等差数列の和"
+      ],
+      "guidance_intent": "(1)の一般項を使って和を求めさせる。",
+      "use_previous": "前小問の a_k=3k−1 を使う。",
+      "skippable_calc": [
+       "Σ の展開(初項・末項の公式で済む)"
+      ],
+      "unnecessary_values": [
+       "各列の内訳"
+      ],
+      "choice_methods": [
+       "なし(数値記入式)"
+      ],
+      "time_tips": [
+       {
+        "tip": "初項+末項の公式で和を出す",
+        "conditions": "等差数列で初項・末項・項数が分かるとき",
+        "exceptions": "等差数列でない場合は使えない",
+        "risk": "項数を 21 にする"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "カキク",
+        "wrong": "670",
+        "thinking": "k を 1〜21 まで足す"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "境界 x=21 を含める",
+        "category": "条件整理能力の不足"
+       },
+       {
+        "cause": "Σ の計算ミス",
+        "category": "計算能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "20 項を1つずつ足す"
+      ],
+      "skills_needed": [
+       "seq-s10"
+      ],
+      "recommended_time": {
+       "sec": 60,
+       "reason": "3点。1分。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "等差数列の和全般。",
+      "similar_patterns": [
+       "seq 項数が奇数の和は項数×中央項"
+      ],
+      "diagnosis_method": "Σ_{k=1}^{20}(3k−1) の計算だけを出して正解し、本問で誤る→『条件整理能力の不足』(項数)。",
+      "mastery_check_ideas": [
+       "y=2x, x 軸, x=11 で囲まれた三角形の内部の格子点の総数。答え: Σ_{k=1}^{10}(2k−1)=100",
+       "Σ_{k=1}^{15}(4k+1)。答え: 495"
+      ]
+     },
+     "strategy_tags": [
+      "計算省略"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は公式正解表と一致(一次分析の照合表で全マーク○)。問題文・解答はOCRテキストから再構成。"
+     }
+    },
+    {
+     "id": "IIBC_2025_本試_D4_Q3",
+     "marks": [
+      "ケ",
+      "コ",
+      "サ"
+     ],
+     "answers": {
+      "ケ": "7",
+      "コ": "1",
+      "サ": "7"
+     },
+     "points": 6,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2025年度(令和7年度)大学入学共通テスト 数学Ⅱ・数学B・数学C 本試験(新課程初年度) 第4問(2) ケ〜サ(選択問題)",
+      "unit": "IIBC.sequence",
+      "related_units": [
+       "IIBC.exp_log"
+      ],
+      "prerequisites": [
+       "等比数列の和",
+       "格子点(境界を除く)"
+      ],
+      "formulas": [
+       "x=k 上の個数 2^k−1",
+       "Σ_{k=1}^{n}2^k=2^{n+1}−2",
+       "Σ_{k=1}^{n}(2^k−1)=2^{n+1}−n−2"
+      ],
+      "theorems": [
+       "なし"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "y=2^x, x 軸, y 軸, x=n+1 で囲まれた図形 U の内部。x=k(1≦k≦n)上で 0<y<2^k の整数は 2^k−1 個(ケ=⑦)。和は k=1〜n(コ=① n)。Σ(2^k−1)=(2^{n+1}−2)−n=2^{n+1}−n−2(サ=⑦)。",
+      "efficient_solution": "選択肢に n=1(1個)、n=2(1+3=4個)を代入して一致する式を選ぶ:2^{n+1}−n−2 は n=1 で 1、n=2 で 4。",
+      "alt_solutions": [
+       "Σ を公式で計算(標準)"
+      ],
+      "focus_points": [
+       "y 軸 x=0 と x=n+1 も境界",
+       "選択肢が n の式"
+      ],
+      "thought_process": "(1)と同じ型 → 1列あたり(上端−1)→ 2^k−1 → k は 1〜n → 等比数列の和から n を引く。",
+      "why_formula": "(1)と同じ発想で、和が等比数列に変わるだけ。選択肢の式は n=1, 2 で消去できる。",
+      "formula_triggers": [
+       "上端が 2^k の格子点",
+       "選択肢が n の式"
+      ],
+      "guidance_intent": "(1)の型を指数関数の場合に適用させる。",
+      "use_previous": "(1)の『1列あたり上端−1』の数え方を使う。",
+      "skippable_calc": [
+       "Σ の公式計算(選択肢に代入で十分)"
+      ],
+      "unnecessary_values": [
+       "U の面積"
+      ],
+      "choice_methods": [
+       "サは n=1 で 1、n=2 で 4 になる選択肢を選ぶ"
+      ],
+      "time_tips": [
+       {
+        "tip": "選択肢に n=1, 2 を代入して消去",
+        "conditions": "選択肢が n の式で、小さい n で数えられるとき",
+        "exceptions": "2つの n で区別できない選択肢があれば n=3 も",
+        "risk": "n=1 だけで決めると誤る"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ケ",
+        "wrong": "⑥(2^k)",
+        "thinking": "境界 y=2^k を含める"
+       },
+       {
+        "mark": "サ",
+        "wrong": "2^{n+1}−2 系",
+        "thinking": "−1 を足し忘れ、または等比数列の和の初項ずれ"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "境界を含める",
+        "category": "条件整理能力の不足"
+       },
+       {
+        "cause": "等比数列の和の公式の誤り",
+        "category": "公式の暗記不足"
+       }
+      ],
+      "inefficient_correct": [
+       "Σ を展開して公式で丁寧に計算する(代入の方が速い)"
+      ],
+      "skills_needed": [
+       "seq-s4",
+       "NEW:格子点は1列ずつ数えて Σ(境界の扱いに注意)"
+      ],
+      "recommended_time": {
+       "sec": 150,
+       "reason": "6点。2分半。"
+      },
+      "skip_criteria": "2分で式が決まらなければ n=1, 2 の代入で選択肢を消去。",
+      "application": "指数関数・放物線の下の格子点の個数。",
+      "similar_patterns": [
+       "seq 選択肢は n=1, 2 の代入で消去",
+       "IIBC_2025_本試_D4_Q1"
+      ],
+      "diagnosis_method": "(A) 等比数列の和 Σ2^k だけ、(B) 1列の個数だけを問う。A で誤る→『公式の暗記不足』、B で誤る→『条件整理能力の不足』。",
+      "mastery_check_ideas": [
+       "y=3^x, x 軸, y 軸, x=n+1 の内部の格子点の個数。答え: Σ(3^k−1)=(3^{n+1}−3)/2−n(n=1 で 2、n=2 で 10)",
+       "Σ_{k=1}^{5}(2^k−1)。答え: 57"
+      ]
+     },
+     "strategy_tags": [
+      "選択肢活用",
+      "誘導利用"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は公式正解表と一致(一次分析の照合表で全マーク○)。問題文・解答はOCRテキストから再構成。"
+     }
+    },
+    {
+     "id": "IIBC_2025_本試_D4_Q4",
+     "marks": [
+      "シ",
+      "ス",
+      "セ",
+      "ソ"
+     ],
+     "answers": {
+      "シ": "3",
+      "ス": "−",
+      "セ": "3",
+      "ソ": "2"
+     },
+     "points": 3,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2025年度(令和7年度)大学入学共通テスト 数学Ⅱ・数学B・数学C 本試験(新課程初年度) 第4問(3) シ〜ソ(選択問題)",
+      "unit": "IIBC.sequence",
+      "related_units": [
+       "IIBC.expr_proof"
+      ],
+      "prerequisites": [
+       "恒等式の係数比較",
+       "差分 n³−(n−1)³=3n²−3n+1"
+      ],
+      "formulas": [
+       "Σ_{k=1}^{n}(ak²+bk+c−1)=n³"
+      ],
+      "theorems": [
+       "なし"
+      ],
+      "difficulty": "C難",
+      "standard_solution": "放物線 y=ax²+bx+c の下、内部の格子点の個数は Σ_{k=1}^{n}(ak²+bk+c−1)。これがすべての n で n³ に等しいので、第 k 項は差分 k³−(k−1)³=3k²−3k+1。よって ak²+bk+c−1=3k²−3k+1 → a=3, b=−3, c=2(シ=3, スセ=−3, ソ=2)。",
+      "efficient_solution": "『和が n³』⇒『第 k 項は n³ の差分 3k²−3k+1』と一瞬で変換。c は −1 の分を足して 2。",
+      "alt_solutions": [
+       "n=1, 2, 3 を代入して連立方程式(a+b+c−1=1, 4a+2b+c−1=7, 9a+3b+c−1=19)",
+       "Σk², Σk の公式で展開し係数比較"
+      ],
+      "focus_points": [
+       "「すべての自然数 n に対して」",
+       "(1)(2)の『1列あたり上端−1』"
+      ],
+      "thought_process": "和が n の式で与えられる → 一般項は和の差 → n³−(n−1)³=3n²−3n+1 → 1列の個数 ak²+bk+c−1 と比較 → c の −1 に注意。",
+      "why_formula": "和から一般項を出す差分の発想が最短。Σ公式での展開は計算量が多い。",
+      "formula_triggers": [
+       "和が n の式で与えられ、一般項の係数を求める"
+      ],
+      "guidance_intent": "(1)(2)の型を逆向き(和→一般項)に使わせる。",
+      "use_previous": "(1)(2)の『1列あたり上端−1』をそのまま使う。",
+      "skippable_calc": [
+       "Σk², Σk の展開"
+      ],
+      "unnecessary_values": [
+       "放物線のグラフの詳細"
+      ],
+      "choice_methods": [
+       "なし(数値記入式)。判別式 9−24<0 で放物線が x 軸と交わらないこと(個数が正)を検算"
+      ],
+      "time_tips": [
+       {
+        "tip": "和が n³ なら第 k 項は 3k²−3k+1",
+        "conditions": "和が n の多項式で与えられ、初項からの和であるとき",
+        "exceptions": "和が n=0 で 0 にならない式(例 n³+1)では第1項を別扱い",
+        "risk": "c の −1 を忘れて c=1"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ソ",
+        "wrong": "1",
+        "thinking": "境界の −1 を忘れて ak²+bk+c=3k²−3k+1 とする"
+       },
+       {
+        "mark": "スセ",
+        "wrong": "−1 など",
+        "thinking": "Σk² の係数計算ミス"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "差分の発想がなく計算が長引く",
+        "category": "非効率な解法の選択"
+       },
+       {
+        "cause": "境界の −1 を忘れる",
+        "category": "条件整理能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "Σk², Σk の公式で展開して n³ と係数比較"
+      ],
+      "skills_needed": [
+       "seq-s7",
+       "NEW:格子点は1列ずつ数えて Σ(境界の扱いに注意)"
+      ],
+      "recommended_time": {
+       "sec": 180,
+       "reason": "3点だが論理の段階が多い。3分。"
+      },
+      "skip_criteria": "選択問題の最後で3点。2分で方針が立たなければ n=1, 2, 3 の代入連立に切り替え、それでも無理なら飛ばす。",
+      "application": "和から一般項、恒等式の係数決定。",
+      "similar_patterns": [
+       "seq 和から一般項(n=1 は別扱い)"
+      ],
+      "diagnosis_method": "(A)『Σ_{k=1}^{n} b_k=n³ のとき b_k』(差分)と、(B) 格子点の1列の個数(境界)を分ける。A で誤る→『発想力不足』、B で誤る→『条件整理能力の不足』。",
+      "mastery_check_ideas": [
+       "内部の格子点の個数が n³+n になる a, b, c。答え: 第 k 項 3k²−3k+2 なので a=3, b=−3, c=3",
+       "Σ_{k=1}^{n} b_k=n² のとき b_k。答え: 2k−1"
+      ]
+     },
+     "strategy_tags": [
+      "逆算",
+      "誘導利用"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は公式正解表と一致(一次分析の照合表で全マーク○)。問題文・解答はOCRテキストから再構成。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "IIBC_2025_本試_D5",
+   "no": 5,
+   "sub": null,
+   "title": "統計的な推測(選択):レモンの重さ(正規分布・信頼区間の幅・片側検定)",
+   "units": [
+    "IIBC.statistics"
+   ],
+   "points": 16,
+   "recommended_time_sec": 420,
+   "structure": {
+    "dependencies": [
+     {
+      "from": "Q2",
+      "to": "Q3",
+      "kind": "式",
+      "note": "幅の式 3.92σ/√n を使う"
+     },
+     {
+      "from": "Q2",
+      "to": "Q4",
+      "kind": "式",
+      "note": "W̄ の分布 N(m, σ²/n) に代入"
+     },
+     {
+      "from": "Q4",
+      "to": "Q5",
+      "kind": "値",
+      "note": "N(110, 1) で標準化"
+     },
+     {
+      "from": "Q5",
+      "to": "Q6",
+      "kind": "値",
+      "note": "p 値を有意水準と比較"
+     }
+    ],
+    "independent": [
+     "Q1"
+    ],
+    "solvable_without_prev": [
+     "Q1",
+     "Q2",
+     "Q4"
+    ],
+    "recovery": [
+     {
+      "at": "Q3",
+      "how": "キを誤っても、信頼区間の幅=2×1.96σ/√n の定義から直接立式できる"
+     },
+     {
+      "at": "Q5",
+      "how": "シを誤っても σ²/n=400/400=1 を自分で計算し直せる"
+     }
+    ],
+    "high_value": [
+     "Q1",
+     "Q3"
+    ],
+    "low_efficiency": [],
+    "solve_order": [
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4",
+     "Q5",
+     "Q6"
+    ],
+    "chain_risk": "Q4のシ(分散)を誤ると Q5・Q6 の4点が連鎖(チツはス〜タ全問正解が条件)。Q2の幅の定義を誤ると Q3 も 97 となって連鎖。Q5 が正しく Q6 だけ誤りなら片側・両側の判断ミス(後続問題自体の理解不足)。"
+   },
+   "questions": [
+    {
+     "id": "IIBC_2025_本試_D5_Q1",
+     "marks": [
+      "ア",
+      "イ",
+      "ウ",
+      "エ",
+      "オ"
+     ],
+     "answers": {
+      "ア": "4",
+      "イ": "3",
+      "ウ": "3",
+      "エ": "2",
+      "オ": "4"
+     },
+     "points": 4,
+     "accuracy_rate": null,
+     "ocr_uncertain": true,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2025年度(令和7年度)大学入学共通テスト 数学Ⅱ・数学B・数学C 本試験(新課程初年度) 第5問(1) アイウエ・オ(選択問題)",
+      "unit": "IIBC.statistics",
+      "related_units": [
+       "なし(統計の単元内で完結する)"
+      ],
+      "prerequisites": [
+       "正規分布の標準化 Z=(X−m)/σ",
+       "正規分布表の読み方",
+       "二項分布の平均 np"
+      ],
+      "formulas": [
+       "P(110≦X<140)=P(0≦Z<1.5)=0.4332",
+       "E(Y)=200000×0.4332=86640"
+      ],
+      "theorems": [
+       "なし"
+      ],
+      "difficulty": "A基本",
+      "standard_solution": "X~N(110, 20²)。P(110≦X<140)=P(0≦Z<1.5)=0.4332(アイウエ=4332)。Y~B(200000, 0.4332) なので E(Y)=200000×0.4332=86640(オ=④)。",
+      "efficient_solution": "下端 110 が平均なので、表の値 p(1.5)=0.4332 がそのまま答え。",
+      "alt_solutions": [
+       "P(Z<1.5)−P(Z<0)=0.9332−0.5(累積分布で考える)"
+      ],
+      "focus_points": [
+       "「110g以上140g未満」で 110 が平均",
+       "「P(110≦X<140)=P(110≦X≦140)」(連続型)",
+       "20万個"
+      ],
+      "thought_process": "区間の確率 → 標準化 → 下端が平均なので 0 から 1.5 → 表の値そのまま → 個数は二項分布 → 期待値 np。",
+      "why_formula": "平均を端点にもつ区間は表の値そのもので、引き算が不要。",
+      "formula_triggers": [
+       "正規分布の区間の確率",
+       "多数の個体の個数の期待値"
+      ],
+      "guidance_intent": "標準化と表、二項分布の平均の基本確認。",
+      "use_previous": "なし。",
+      "skippable_calc": [
+       "0.5 との足し引き(下端が平均なので不要)"
+      ],
+      "unnecessary_values": [
+       "Y の分散"
+      ],
+      "choice_methods": [
+       "オは個数の選択肢。0.4332×2×10⁵ を選ぶ。0.0668×2×10⁵=13360 などは誤答用"
+      ],
+      "time_tips": [
+       {
+        "tip": "下端(上端)が平均なら表の値そのもの",
+        "conditions": "区間の一端が平均",
+        "exceptions": "両端が平均と異なる場合は足し引きが必要",
+        "risk": "0.5 を足し引きして誤る"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "オ",
+        "wrong": "①(13360)",
+        "thinking": "0.5−0.4332 を確率と取り違える"
+       },
+       {
+        "mark": "アイウエ",
+        "wrong": "8664",
+        "thinking": "両側 P(−1.5≦Z≦1.5) と取り違える"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "正規分布表の意味(0 から z までの確率)の誤解",
+        "category": "基礎知識不足"
+       },
+       {
+        "cause": "区間と標準化の対応ミス",
+        "category": "計算能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "累積分布で計算し直す"
+      ],
+      "skills_needed": [
+       "stat-s3",
+       "stat-s2"
+      ],
+      "recommended_time": {
+       "sec": 120,
+       "reason": "4点。2分。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "正規分布の確率、二項分布の期待値。",
+      "similar_patterns": [
+       "stat 正規分布表は 0.5 から引く/足す"
+      ],
+      "diagnosis_method": "(A) 標準化だけ、(B) 表の読みだけを問う。A で誤る→『計算能力の不足』、B で誤る→『基礎知識不足』。",
+      "mastery_check_ideas": [
+       "X~N(60, 15²) で P(60≦X<90)。答え: P(0≦Z<2)=0.4772",
+       "X~N(110, 20²) で P(X≧140)。答え: 0.5−0.4332=0.0668"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択",
+      "選択肢活用"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は公式正解表と一致(一次分析の照合表で全マーク○)。問題文・解答はOCRテキストから再構成。アイウエの配点(2点)は合計16点からの逆算(OCR不確実)。"
+     }
+    },
+    {
+     "id": "IIBC_2025_本試_D5_Q2",
+     "marks": [
+      "カ",
+      "キ"
+     ],
+     "answers": {
+      "カ": "6",
+      "キ": "5"
+     },
+     "points": 3,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2025年度(令和7年度)大学入学共通テスト 数学Ⅱ・数学B・数学C 本試験(新課程初年度) 第5問(2) カ・キ(選択問題)",
+      "unit": "IIBC.statistics",
+      "related_units": [
+       "なし(統計の単元内で完結する)"
+      ],
+      "prerequisites": [
+       "標本平均の分布 N(m, σ²/n)",
+       "95% 信頼区間 x̄±1.96σ/√n"
+      ],
+      "formulas": [
+       "W̄~N(m, σ²/n)",
+       "幅=2×1.96σ/√n=3.92σ/√n"
+      ],
+      "theorems": [
+       "中心極限定理"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "標本平均 W̄ は近似的に N(m, σ²/n) に従う(カ=⑥)。95% 信頼区間は W̄±1.96σ/√n で、幅は 2×1.96σ/√n=3.92σ/√n(キ=⑤)。",
+      "efficient_solution": "『幅』=両側なので 1.96 の2倍。",
+      "alt_solutions": [
+       "なし"
+      ],
+      "focus_points": [
+       "太郎「幅を4g以下に」",
+       "選択肢 σ/n, σ²/n, σ/√n, 1.96, 3.92 など"
+      ],
+      "thought_process": "標本平均の分布 → 分散は σ²/n → 信頼区間 → 幅は片側の2倍。",
+      "why_formula": "公式の確認。『幅』の定義が鍵。",
+      "formula_triggers": [
+       "信頼区間の幅"
+      ],
+      "guidance_intent": "必要な標本の大きさを求める準備。",
+      "use_previous": "なし。",
+      "skippable_calc": [
+       "計算なし"
+      ],
+      "unnecessary_values": [
+       "具体的な信頼区間"
+      ],
+      "choice_methods": [
+       "キは 1.96 と 3.92 の選択。幅=2倍"
+      ],
+      "time_tips": [
+       {
+        "tip": "幅=2×1.96σ/√n と覚える",
+        "conditions": "95% 信頼区間",
+        "exceptions": "99% なら 2.58",
+        "risk": "片側の長さと混同"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "キ",
+        "wrong": "④(1.96)",
+        "thinking": "幅を片側の長さと取り違える"
+       },
+       {
+        "mark": "カ",
+        "wrong": "σ/√n や σ/n",
+        "thinking": "分散と標準偏差を混同"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "幅の定義の読み違い",
+        "category": "問題文の読解不足"
+       },
+       {
+        "cause": "分散と標準偏差の混同",
+        "category": "公式の暗記不足"
+       }
+      ],
+      "inefficient_correct": [
+       "なし"
+      ],
+      "skills_needed": [
+       "stat-s4",
+       "stat-s13"
+      ],
+      "recommended_time": {
+       "sec": 60,
+       "reason": "3点。1分。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "信頼区間の問題全般。",
+      "similar_patterns": [
+       "stat 信頼区間の幅は z/√n に比例"
+      ],
+      "diagnosis_method": "公式だけ問う問題で誤る→『公式の暗記不足』、公式は正しく幅で誤る→『問題文の読解不足』。",
+      "mastery_check_ideas": [
+       "σ=10, n=100 の 95% 信頼区間の幅。答え: 3.92",
+       "99% 信頼区間の幅を σ, n で。答え: 5.16σ/√n"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は公式正解表と一致(一次分析の照合表で全マーク○)。問題文・解答はOCRテキストから再構成。"
+     }
+    },
+    {
+     "id": "IIBC_2025_本試_D5_Q3",
+     "marks": [
+      "ク",
+      "ケ",
+      "コ"
+     ],
+     "answers": {
+      "ク": "3",
+      "ケ": "8",
+      "コ": "5"
+     },
+     "points": 3,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2025年度(令和7年度)大学入学共通テスト 数学Ⅱ・数学B・数学C 本試験(新課程初年度) 第5問(2) クケコ(選択問題)",
+      "unit": "IIBC.statistics",
+      "related_units": [
+       "なし(統計の単元内で完結する)"
+      ],
+      "prerequisites": [
+       "不等式の処理",
+       "切り上げ"
+      ],
+      "formulas": [
+       "3.92×20/√n≦4 ⇔ √n≧19.6 ⇔ n≧384.16"
+      ],
+      "theorems": [
+       "なし"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "3.92×20/√n≦4 → √n≧19.6 → n≧384.16。最小の整数 n₀=385(クケコ=385)。",
+      "efficient_solution": "19.6²=(20−0.4)²=400−16+0.16=384.16。",
+      "alt_solutions": [
+       "n の候補を代入して確認"
+      ],
+      "focus_points": [
+       "σ=20、幅4以下"
+      ],
+      "thought_process": "幅の式 ≦4 → √n の不等式 → 2乗 → 切り上げ。",
+      "why_formula": "不等式の処理が最短。",
+      "formula_triggers": [
+       "必要な標本の大きさ"
+      ],
+      "guidance_intent": "標本の大きさの決定。",
+      "use_previous": "前小問の幅 3.92σ/√n を使う。",
+      "skippable_calc": [
+       "19.6² を展開公式で暗算"
+      ],
+      "unnecessary_values": [
+       "信頼区間そのもの"
+      ],
+      "choice_methods": [
+       "なし(数値記入式)"
+      ],
+      "time_tips": [
+       {
+        "tip": "19.6²=(20−0.4)² で暗算",
+        "conditions": "20 に近い数の2乗",
+        "exceptions": "なし",
+        "risk": "切り捨てて 384 にする"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "クケコ",
+        "wrong": "384",
+        "thinking": "切り捨てる"
+       },
+       {
+        "mark": "クケコ",
+        "wrong": "097",
+        "thinking": "幅を片側で計算して n≧96.04"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "不等式の向きを見落として切り捨てる",
+        "category": "条件整理能力の不足"
+       },
+       {
+        "cause": "2乗の計算ミス",
+        "category": "計算能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "n を1つずつ試す"
+      ],
+      "skills_needed": [
+       "stat-s5"
+      ],
+      "recommended_time": {
+       "sec": 90,
+       "reason": "3点。1分半。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "必要な標本の大きさの問題。",
+      "similar_patterns": [
+       "stat 必要な標本の大きさ(切り上げ)"
+      ],
+      "diagnosis_method": "(A) 幅の式を立てるだけ、(B) √n≧19.6 から n を求めるだけを分ける。A で誤る→『立式能力の不足』、B で誤る→『計算能力の不足』。",
+      "mastery_check_ideas": [
+       "σ=10、95% 信頼区間の幅を4以下にする最小の n。答え: √n≧9.8 → n≧96.04 → 97",
+       "σ=20、幅2以下の最小 n。答え: √n≧39.2 → 1536.64 → 1537"
+      ]
+     },
+     "strategy_tags": [
+      "計算省略"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は公式正解表と一致(一次分析の照合表で全マーク○)。問題文・解答はOCRテキストから再構成。"
+     }
+    },
+    {
+     "id": "IIBC_2025_本試_D5_Q4",
+     "marks": [
+      "サ",
+      "シ"
+     ],
+     "answers": {
+      "サ": "0",
+      "シ": "5"
+     },
+     "points": 2,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2025年度(令和7年度)大学入学共通テスト 数学Ⅱ・数学B・数学C 本試験(新課程初年度) 第5問(3) サ・シ(選択問題)",
+      "unit": "IIBC.statistics",
+      "related_units": [
+       "なし(統計の単元内で完結する)"
+      ],
+      "prerequisites": [
+       "帰無仮説・対立仮説",
+       "標本平均の分布"
+      ],
+      "formulas": [
+       "W̄~N(110, 20²/400)=N(110, 1)"
+      ],
+      "theorems": [
+       "なし"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "『過去の平均より軽いといえるか』なので対立仮説は m<110(サ=⓪)。帰無仮説 m=110 の下で W̄~N(110, 20²/400)=N(110, 1)(シ=⑤)。",
+      "efficient_solution": "n=400 で分散 400/400=1。",
+      "alt_solutions": [
+       "なし"
+      ],
+      "focus_points": [
+       "「軽いといえるか」→ 片側",
+       "n=400"
+      ],
+      "thought_process": "主張したいこと(軽い)が対立仮説 → m<110 → 帰無仮説の下での分布 → 分散 σ²/n=1。",
+      "why_formula": "仮説検定の定型。",
+      "formula_triggers": [
+       "仮説検定"
+      ],
+      "guidance_intent": "片側検定の設定と分布の確認。",
+      "use_previous": "(2)のカ(W̄ の分布)を使う。",
+      "skippable_calc": [
+       "計算なし"
+      ],
+      "unnecessary_values": [
+       "p 値(次の小問)"
+      ],
+      "choice_methods": [
+       "シは N(110, 1), N(110, 20), N(110, 400) など。分散 σ²/n=1"
+      ],
+      "time_tips": [
+       {
+        "tip": "主張したいことを対立仮説にする",
+        "conditions": "片側検定",
+        "exceptions": "『異なるといえるか』は両側",
+        "risk": "両側の m≠110 を選ぶ"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "シ",
+        "wrong": "④ N(110, 20)",
+        "thinking": "標準偏差と分散の混同"
+       },
+       {
+        "mark": "サ",
+        "wrong": "①(m≠110)",
+        "thinking": "両側で考える"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "片側・両側の判断ミス",
+        "category": "問題文の読解不足"
+       },
+       {
+        "cause": "分散の計算ミス",
+        "category": "公式の暗記不足"
+       }
+      ],
+      "inefficient_correct": [
+       "なし"
+      ],
+      "skills_needed": [
+       "stat-s7"
+      ],
+      "recommended_time": {
+       "sec": 60,
+       "reason": "2点。1分。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "仮説検定全般。",
+      "similar_patterns": [
+       "stat 片側検定の定型"
+      ],
+      "diagnosis_method": "仮説の設定だけを問う問題と分布だけを問う問題を分ける。",
+      "mastery_check_ideas": [
+       "『重くなったといえるか』の対立仮説。答え: m>110",
+       "σ=30, n=900 の標本平均の分布。答え: N(m, 1)"
+      ]
+     },
+     "strategy_tags": [
+      "条件整理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は公式正解表と一致(一次分析の照合表で全マーク○)。問題文・解答はOCRテキストから再構成。"
+     }
+    },
+    {
+     "id": "IIBC_2025_本試_D5_Q5",
+     "marks": [
+      "ス",
+      "セ",
+      "ソ",
+      "タ"
+     ],
+     "answers": {
+      "ス": "0",
+      "セ": "3",
+      "ソ": "5",
+      "タ": "9"
+     },
+     "points": 2,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2025年度(令和7年度)大学入学共通テスト 数学Ⅱ・数学B・数学C 本試験(新課程初年度) 第5問(3) スセソタ(選択問題)",
+      "unit": "IIBC.statistics",
+      "related_units": [
+       "なし(統計の単元内で完結する)"
+      ],
+      "prerequisites": [
+       "標準化",
+       "正規分布表"
+      ],
+      "formulas": [
+       "P(W̄≦108.2)=P(Z≦−1.8)=0.5−0.4641=0.0359"
+      ],
+      "theorems": [
+       "なし"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "Z=(108.2−110)/1=−1.8。P(Z≦−1.8)=0.5−p(1.8)=0.5−0.4641=0.0359(スセソタ=0359)。",
+      "efficient_solution": "分散1なので標準化は引き算だけ。",
+      "alt_solutions": [
+       "なし"
+      ],
+      "focus_points": [
+       "標本平均 108.2",
+       "N(110, 1)"
+      ],
+      "thought_process": "標本平均が観測値以下になる確率 → 標準化 → 表 → 0.5 から引く。",
+      "why_formula": "片側の p 値の定型。",
+      "formula_triggers": [
+       "p 値の計算"
+      ],
+      "guidance_intent": "片側検定の p 値。",
+      "use_previous": "前小問の N(110, 1) を使う。",
+      "skippable_calc": [
+       "標準化の割り算(分散1)"
+      ],
+      "unnecessary_values": [
+       "両側の確率"
+      ],
+      "choice_methods": [
+       "なし(数値記入式)"
+      ],
+      "time_tips": [
+       {
+        "tip": "片側の裾の確率は 0.5−表の値",
+        "conditions": "片側",
+        "exceptions": "両側は2倍",
+        "risk": "表の値そのものを答える"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "スセソタ",
+        "wrong": "4641",
+        "thinking": "0.5 から引き忘れる"
+       },
+       {
+        "mark": "スセソタ",
+        "wrong": "0718",
+        "thinking": "両側で2倍する"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "裾の確率の計算ミス",
+        "category": "基礎知識不足"
+       }
+      ],
+      "inefficient_correct": [
+       "なし"
+      ],
+      "skills_needed": [
+       "stat-s3"
+      ],
+      "recommended_time": {
+       "sec": 60,
+       "reason": "2点。1分。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "p 値の計算。",
+      "similar_patterns": [
+       "stat 正規分布表は 0.5 から引く/足す"
+      ],
+      "diagnosis_method": "表の読みだけの問題で誤る→『基礎知識不足』。",
+      "mastery_check_ideas": [
+       "N(110, 1) で標本平均 108.5 のときの P(W̄≦108.5)。答え: 0.0668",
+       "P(Z≧2)。答え: 0.0228"
+      ]
+     },
+     "strategy_tags": [
+      "計算省略"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は公式正解表と一致(一次分析の照合表で全マーク○)。問題文・解答はOCRテキストから再構成。"
+     }
+    },
+    {
+     "id": "IIBC_2025_本試_D5_Q6",
+     "marks": [
+      "チ",
+      "ツ"
+     ],
+     "answers": {
+      "チ": "1",
+      "ツ": "0"
+     },
+     "points": 2,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2025年度(令和7年度)大学入学共通テスト 数学Ⅱ・数学B・数学C 本試験(新課程初年度) 第5問(3) チ・ツ(選択問題)",
+      "unit": "IIBC.statistics",
+      "related_units": [
+       "なし(統計の単元内で完結する)"
+      ],
+      "prerequisites": [
+       "p 値と有意水準の比較"
+      ],
+      "formulas": [
+       "0.0359<0.05 → 棄却"
+      ],
+      "theorems": [
+       "なし"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "p 値 0.0359(3.59%)は有意水準 5% より小さいので帰無仮説は棄却される(チ=①)。よって軽くなったと判断できる(ツ=⓪)。",
+      "efficient_solution": "p<0.05 → 棄却 → 対立仮説を採用。",
+      "alt_solutions": [
+       "なし"
+      ],
+      "focus_points": [
+       "有意水準 5%"
+      ],
+      "thought_process": "p 値と有意水準の比較 → 小さい → 棄却 → 対立仮説。",
+      "why_formula": "検定の結論の定型。",
+      "formula_triggers": [
+       "検定の結論"
+      ],
+      "guidance_intent": "結論の判断。",
+      "use_previous": "前小問の p 値を使う(全問正解時のみ得点)。",
+      "skippable_calc": [
+       "計算なし"
+      ],
+      "unnecessary_values": [
+       "なし"
+      ],
+      "choice_methods": [
+       "2択の組み合わせ"
+      ],
+      "time_tips": [
+       {
+        "tip": "p<α なら棄却",
+        "conditions": "有意水準 α",
+        "exceptions": "なし",
+        "risk": "逆に判断する"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "チ",
+        "wrong": "⓪(棄却されない)",
+        "thinking": "両側で 0.0718 と比較する"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "片側・両側の混同",
+        "category": "問題文の読解不足"
+       }
+      ],
+      "inefficient_correct": [
+       "なし"
+      ],
+      "skills_needed": [
+       "stat-s7"
+      ],
+      "recommended_time": {
+       "sec": 30,
+       "reason": "2点。30秒。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "仮説検定の結論。",
+      "similar_patterns": [
+       "stat 片側検定の定型"
+      ],
+      "diagnosis_method": "p 値が与えられて結論だけ問う問題で誤る→『基礎知識不足』。",
+      "mastery_check_ideas": [
+       "p 値 0.0668、有意水準 5% の結論。答え: 棄却されない(判断できない)",
+       "p 値 0.0228、有意水準 1% の結論。答え: 棄却されない"
+      ]
+     },
+     "strategy_tags": [
+      "条件整理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は公式正解表と一致(一次分析の照合表で全マーク○)。問題文・解答はOCRテキストから再構成。チ・ツはス〜タが全問正解の場合のみ得点(配点の扱いは一次分析の記録による)。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "IIBC_2025_本試_D6",
+   "no": 6,
+   "sub": null,
+   "title": "空間ベクトル(選択):球面上の正三角形の存在条件",
+   "units": [
+    "IIBC.vector"
+   ],
+   "points": 16,
+   "recommended_time_sec": 450,
+   "structure": {
+    "dependencies": [
+     {
+      "from": "Q1",
+      "to": "Q2",
+      "kind": "式",
+      "note": "内積の等式を成分の式にする"
+     },
+     {
+      "from": "Q2",
+      "to": "Q3",
+      "kind": "式",
+      "note": "②③に a=3/5 を代入"
+     },
+     {
+      "from": "Q3",
+      "to": "Q4",
+      "kind": "値",
+      "note": "x, y を①に代入して z² の符号"
+     },
+     {
+      "from": "Q5",
+      "to": "Q6",
+      "kind": "式",
+      "note": "z² の式から存在条件"
+     }
+    ],
+    "independent": [],
+    "solvable_without_prev": [
+     "Q1",
+     "Q5"
+    ],
+    "recovery": [
+     {
+      "at": "Q4",
+      "how": "(ii) は(3)の一般式を先に作ってから a を代入すれば計算が楽"
+     },
+     {
+      "at": "Q5",
+      "how": "(2)の a=3/5 で選択肢を検算できる"
+     }
+    ],
+    "high_value": [
+     "Q4"
+    ],
+    "low_efficiency": [],
+    "solve_order": [
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4",
+     "Q5",
+     "Q6"
+    ],
+    "chain_risk": "Q2の③の係数を誤ると Q3〜Q6 が連鎖(最大10点)。Q5 が正しく Q6 だけ誤りなら等号の扱い(後続問題自体の理解不足)。"
+   },
+   "questions": [
+    {
+     "id": "IIBC_2025_本試_D6_Q1",
+     "marks": [
+      "ア",
+      "イ"
+     ],
+     "answers": {
+      "ア": "1",
+      "イ": "4"
+     },
+     "points": 3,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2025年度(令和7年度)大学入学共通テスト 数学Ⅱ・数学B・数学C 本試験(新課程初年度) 第6問(1) ア・イ(選択問題)",
+      "unit": "IIBC.vector",
+      "related_units": [
+       "なし(ベクトルの単元内で完結する)"
+      ],
+      "prerequisites": [
+       "球面上の点 |OC|=1",
+       "合同な三角形の対応する角は等しい",
+       "内積=|a||b|cosθ"
+      ],
+      "formulas": [
+       "x²+y²+z²=1",
+       "OA·OC=OA·OB"
+      ],
+      "theorems": [
+       "三角形の合同条件(三辺相等)"
+      ],
+      "difficulty": "A基本",
+      "standard_solution": "C は球面 S 上なので |OC|=1(ア=1)、x²+y²+z²=1 …①。OA=OB=OC=1, AB=AC なので △OAB≡△OAC、∠AOB=∠AOC。|OA|=|OB|=|OC|=1 なので OA·OC=OA·OB(イ=④)。",
+      "efficient_solution": "半径1なので内積=cos(中心角)。角が等しい ⇔ 内積が等しい。",
+      "alt_solutions": [
+       "なし"
+      ],
+      "focus_points": [
+       "「対応する角の大きさも等しい」",
+       "半径1の球面"
+      ],
+      "thought_process": "正三角形 → AB=AC → 合同 → 中心角が等しい → 半径1なので内積が等しい。",
+      "why_formula": "角の条件を成分の式にするには内積が最短。",
+      "formula_triggers": [
+       "空間の角の条件"
+      ],
+      "guidance_intent": "角の条件を内積に翻訳させる。",
+      "use_previous": "なし(大問の最初)。",
+      "skippable_calc": [
+       "角の大きさ"
+      ],
+      "unnecessary_values": [
+       "AB の長さ"
+      ],
+      "choice_methods": [
+       "イは内積の組の選択肢。中心 O から出るベクトル同士の内積"
+      ],
+      "time_tips": [
+       {
+        "tip": "半径1なら内積=cos(中心角)",
+        "conditions": "単位球面上の点",
+        "exceptions": "半径が1でなければ r² を掛ける",
+        "risk": "辺ベクトルとの内積を選ぶ"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "イ",
+        "wrong": "⑤ など",
+        "thinking": "OA·AB のように辺ベクトルとの内積を選ぶ"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "角と内積の対応の誤り",
+        "category": "公式の意味の理解不足"
+       }
+      ],
+      "inefficient_correct": [
+       "余弦定理で角を出す"
+      ],
+      "skills_needed": [
+       "vec-s2",
+       "vec-s3"
+      ],
+      "recommended_time": {
+       "sec": 75,
+       "reason": "3点。1分15秒。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "球面上の点、空間の角の問題。",
+      "similar_patterns": [
+       "vec 大きさは2乗して内積で"
+      ],
+      "diagnosis_method": "内積の定義だけ問う問題で誤る→『基礎知識不足』、合同から角を出せない→『図形的思考力の不足』。",
+      "mastery_check_ideas": [
+       "半径1の球面上の A, B で ∠AOB=60° のとき OA·OB。答え: 1/2",
+       "半径2の球面上で ∠AOB=90° の OA·OB。答え: 0"
+      ]
+     },
+     "strategy_tags": [
+      "図形的処理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は公式正解表と一致(一次分析の照合表で全マーク○)。問題文・解答はOCRテキストから再構成。"
+     }
+    },
+    {
+     "id": "IIBC_2025_本試_D6_Q2",
+     "marks": [
+      "ウ",
+      "エ",
+      "オ"
+     ],
+     "answers": {
+      "ウ": "0",
+      "エ": "0",
+      "オ": "5"
+     },
+     "points": 3,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2025年度(令和7年度)大学入学共通テスト 数学Ⅱ・数学B・数学C 本試験(新課程初年度) 第6問(1) ウ〜オ(選択問題)",
+      "unit": "IIBC.vector",
+      "related_units": [
+       "なし(ベクトルの単元内で完結する)"
+      ],
+      "prerequisites": [
+       "内積の成分計算"
+      ],
+      "formulas": [
+       "OA·OC=x, OA·OB=a",
+       "OB·OC=ax+√(1−a²)y"
+      ],
+      "theorems": [
+       "なし"
+      ],
+      "difficulty": "A基本",
+      "standard_solution": "OA=(1,0,0) なので OA·OC=x、OA·OB=a。よって x=a(ウ=⓪)…②。同様に OB·OC=OA·OB より ax+√(1−a²)y=a(エ=⓪ a、オ=⑤ √(1−a²))…③。",
+      "efficient_solution": "OA=(1,0,0) の内積は x 成分を取り出すだけ。",
+      "alt_solutions": [
+       "なし"
+      ],
+      "focus_points": [
+       "A(1,0,0), B(a, √(1−a²), 0)"
+      ],
+      "thought_process": "内積の等式 → 成分 → 1次方程式。",
+      "why_formula": "成分計算。",
+      "formula_triggers": [
+       "内積の成分表示"
+      ],
+      "guidance_intent": "連立方程式を作らせる。",
+      "use_previous": "Q1の内積の等式を使う。",
+      "skippable_calc": [
+       "計算なし"
+      ],
+      "unnecessary_values": [
+       "z の値"
+      ],
+      "choice_methods": [
+       "エ・オは係数の選択肢"
+      ],
+      "time_tips": [
+       {
+        "tip": "基本ベクトルとの内積は成分を取り出すだけ",
+        "conditions": "OA=(1,0,0) など",
+        "exceptions": "なし",
+        "risk": "マーク順を逆にする"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "エ/オ",
+        "wrong": "逆",
+        "thinking": "x の係数と y の係数を逆にマークする"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "成分の対応ミス",
+        "category": "計算能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "なし"
+      ],
+      "skills_needed": [
+       "vec-s7"
+      ],
+      "recommended_time": {
+       "sec": 60,
+       "reason": "3点。1分。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "内積の成分計算。",
+      "similar_patterns": [
+       "vec 直交基底の係数は内積で取り出す"
+      ],
+      "diagnosis_method": "成分計算だけの問題で誤る→『計算能力の不足』。",
+      "mastery_check_ideas": [
+       "OB=(a, b, 0), OC=(x, y, z) の内積。答え: ax+by",
+       "OA=(0,0,1) と OC=(x,y,z) の内積。答え: z"
+      ]
+     },
+     "strategy_tags": [
+      "計算省略"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は公式正解表と一致(一次分析の照合表で全マーク○)。問題文・解答はOCRテキストから再構成。"
+     }
+    },
+    {
+     "id": "IIBC_2025_本試_D6_Q3",
+     "marks": [
+      "カ",
+      "キ",
+      "ク",
+      "ケ",
+      "コ"
+     ],
+     "answers": {
+      "カ": "3",
+      "キ": "5",
+      "ク": "3",
+      "ケ": "1",
+      "コ": "0"
+     },
+     "points": 2,
+     "accuracy_rate": null,
+     "ocr_uncertain": true,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2025年度(令和7年度)大学入学共通テスト 数学Ⅱ・数学B・数学C 本試験(新課程初年度) 第6問(2)(i) カ〜コ(選択問題)",
+      "unit": "IIBC.vector",
+      "related_units": [
+       "なし(ベクトルの単元内で完結する)"
+      ],
+      "prerequisites": [
+       "連立1次方程式"
+      ],
+      "formulas": [
+       "a=3/5, √(1−a²)=4/5",
+       "x=3/5, (3/5)(3/5)+(4/5)y=3/5 → y=3/10"
+      ],
+      "theorems": [
+       "なし"
+      ],
+      "difficulty": "A基本",
+      "standard_solution": "a=3/5 のとき √(1−a²)=4/5。②より x=3/5(カ/キ)。③より 9/25+(4/5)y=3/5 → (4/5)y=6/25 → y=3/10(ク/ケコ)。",
+      "efficient_solution": "一般式 y=a(1−a)/√(1−a²) に a=3/5 を代入:(3/5)(2/5)/(4/5)=3/10。",
+      "alt_solutions": [
+       "なし"
+      ],
+      "focus_points": [
+       "a=3/5"
+      ],
+      "thought_process": "a を代入して連立。",
+      "why_formula": "代入計算。",
+      "formula_triggers": [
+       "具体値の代入"
+      ],
+      "guidance_intent": "(3)の一般式の具体例。",
+      "use_previous": "Q2の②③を使う。",
+      "skippable_calc": [
+       "なし"
+      ],
+      "unnecessary_values": [
+       "z の値(次の小問)"
+      ],
+      "choice_methods": [
+       "なし(数値記入式)"
+      ],
+      "time_tips": [
+       {
+        "tip": "3:4:5 の直角三角形で √(1−a²) を即答",
+        "conditions": "a=3/5 など",
+        "exceptions": "なし",
+        "risk": "4/5 を 2/5 などと誤る"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ク/ケコ",
+        "wrong": "3/5",
+        "thinking": "③の計算ミス"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "分数計算のミス",
+        "category": "計算能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "なし"
+      ],
+      "skills_needed": [
+       "vec-s7"
+      ],
+      "recommended_time": {
+       "sec": 60,
+       "reason": "2点。1分。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "連立方程式。",
+      "similar_patterns": [
+       "IIBC_2025_本試_D6_Q5"
+      ],
+      "diagnosis_method": "計算ミスなら『計算能力の不足』。",
+      "mastery_check_ideas": [
+       "a=1/2 のとき x, y。答え: x=1/2, y=√3/6",
+       "a=0 のとき x, y。答え: 0, 0"
+      ]
+     },
+     "strategy_tags": [
+      "計算省略"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は公式正解表と一致(一次分析の照合表で全マーク○)。問題文・解答はOCRテキストから再構成。a=3/5 はOCR不確実(正解表と整合する値として復元)。"
+     }
+    },
+    {
+     "id": "IIBC_2025_本試_D6_Q4",
+     "marks": [
+      "サ",
+      "シ"
+     ],
+     "answers": {
+      "サ": "2",
+      "シ": "0"
+     },
+     "points": 4,
+     "accuracy_rate": null,
+     "ocr_uncertain": true,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2025年度(令和7年度)大学入学共通テスト 数学Ⅱ・数学B・数学C 本試験(新課程初年度) 第6問(2) サ・シ(選択問題)",
+      "unit": "IIBC.vector",
+      "related_units": [
+       "なし(ベクトルの単元内で完結する)"
+      ],
+      "prerequisites": [
+       "z² の符号で解の個数を判定"
+      ],
+      "formulas": [
+       "z²=1−x²−y²"
+      ],
+      "theorems": [
+       "なし"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "(i) z²=1−9/25−9/100=55/100>0 → z=±√55/10 の2つ → C はちょうど二つ(サ=②)。(ii) a<−1/2 の値では z²<0 → C は存在しない(シ=⓪)。",
+      "efficient_solution": "(3)の一般式 z²=(1+2a)(1−a)/(1+a) の符号だけで判定。",
+      "alt_solutions": [
+       "(ii) も具体的に計算する"
+      ],
+      "focus_points": [
+       "「①を満たす実数 z は」"
+      ],
+      "thought_process": "z²>0 なら2つ、=0 なら1つ、<0 ならなし。",
+      "why_formula": "z² の符号判定。",
+      "formula_triggers": [
+       "解の個数"
+      ],
+      "guidance_intent": "(3)の存在条件の具体例。",
+      "use_previous": "Q3の x, y を①に代入。",
+      "skippable_calc": [
+       "z の値そのもの"
+      ],
+      "unnecessary_values": [
+       "C の座標"
+      ],
+      "choice_methods": [
+       "個数の選択肢(なし/1/2)"
+      ],
+      "time_tips": [
+       {
+        "tip": "z² の符号だけで個数を判定",
+        "conditions": "z が1つの2次式で決まる",
+        "exceptions": "なし",
+        "risk": "±を見落として1つとする"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "サ",
+        "wrong": "①(ちょうど一つ)",
+        "thinking": "±の2つを見落とす"
+       },
+       {
+        "mark": "シ",
+        "wrong": "②",
+        "thinking": "z² の計算ミス"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "± の見落とし",
+        "category": "条件整理能力の不足"
+       },
+       {
+        "cause": "計算ミス",
+        "category": "計算能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "(ii) を具体的に全部計算する"
+      ],
+      "skills_needed": [
+       "vec-s16"
+      ],
+      "recommended_time": {
+       "sec": 120,
+       "reason": "4点。2分。"
+      },
+      "skip_criteria": "(ii) は(3)を先に解いて代入する方が速い。",
+      "application": "空間の点の存在条件。",
+      "similar_patterns": [
+       "vec 球面と直線が接する ⇔ 重解"
+      ],
+      "diagnosis_method": "z² の値を与えて個数だけ問う問題で誤る→『条件整理能力の不足』。",
+      "mastery_check_ideas": [
+       "a=1/2 のとき C の個数。答え: z²=2/3>0 で2つ",
+       "a=−1/2 のとき C の個数。答え: z²=0 で1つ"
+      ]
+     },
+     "strategy_tags": [
+      "条件整理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は公式正解表と一致(一次分析の照合表で全マーク○)。問題文・解答はOCRテキストから再構成。(ii) の a の値(負で a<−1/2)はOCR不確実。"
+     }
+    },
+    {
+     "id": "IIBC_2025_本試_D6_Q5",
+     "marks": [
+      "ス"
+     ],
+     "answers": {
+      "ス": "3"
+     },
+     "points": 2,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2025年度(令和7年度)大学入学共通テスト 数学Ⅱ・数学B・数学C 本試験(新課程初年度) 第6問(3) ス(選択問題)",
+      "unit": "IIBC.vector",
+      "related_units": [
+       "IIBC.expr_proof"
+      ],
+      "prerequisites": [
+       "因数分解"
+      ],
+      "formulas": [
+       "z²=(1−a)(1+2a)/(1+a)"
+      ],
+      "theorems": [
+       "なし"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "x=a, y=a(1−a)/√(1−a²)。z²=1−a²−a²(1−a)/(1+a)=[(1−a)(1+a)²−a²(1−a)]/(1+a)=(1−a)(1+2a)/(1+a)(ス=③)。",
+      "efficient_solution": "a=3/5 を各選択肢に代入して 55/100=11/20 になるものを選ぶ。",
+      "alt_solutions": [
+       "選択肢代入"
+      ],
+      "focus_points": [
+       "(2)の具体値"
+      ],
+      "thought_process": "一般の a で同じ計算 → (1−a) でくくる → (1+a)²−a²=1+2a。",
+      "why_formula": "(1−a) が共通因数。",
+      "formula_triggers": [
+       "文字の式の整理"
+      ],
+      "guidance_intent": "存在条件を出すための式。",
+      "use_previous": "(2)の a=3/5 で検算。",
+      "skippable_calc": [
+       "展開全部(代入検算で十分)"
+      ],
+      "unnecessary_values": [
+       "z"
+      ],
+      "choice_methods": [
+       "a=3/5 で 11/20 になる選択肢"
+      ],
+      "time_tips": [
+       {
+        "tip": "具体値で選択肢を検算",
+        "conditions": "前問に具体値がある",
+        "exceptions": "なし",
+        "risk": "具体値を誤ると全部ずれる"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ス",
+        "wrong": "⑤ など",
+        "thinking": "因数分解のミス"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "文字式の整理のミス",
+        "category": "計算能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "全部展開して因数分解し直す"
+      ],
+      "skills_needed": [
+       "x-elimination"
+      ],
+      "recommended_time": {
+       "sec": 90,
+       "reason": "2点。1分半。"
+      },
+      "skip_criteria": "1分半で式が出なければ a=3/5 の代入で選ぶ。",
+      "application": "文字を含む式の整理。",
+      "similar_patterns": [
+       "IIBC_2025_本試_D6_Q3"
+      ],
+      "diagnosis_method": "代入検算ができるのに式変形で誤る→『計算能力の不足』。",
+      "mastery_check_ideas": [
+       "a=0 のとき z²。答え: 1",
+       "(1+a)²−a² を因数分解。答え: 1+2a"
+      ]
+     },
+     "strategy_tags": [
+      "選択肢活用"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は公式正解表と一致(一次分析の照合表で全マーク○)。問題文・解答はOCRテキストから再構成。"
+     }
+    },
+    {
+     "id": "IIBC_2025_本試_D6_Q6",
+     "marks": [
+      "セ"
+     ],
+     "answers": {
+      "セ": "4"
+     },
+     "points": 2,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2025年度(令和7年度)大学入学共通テスト 数学Ⅱ・数学B・数学C 本試験(新課程初年度) 第6問(3) セ(選択問題)",
+      "unit": "IIBC.vector",
+      "related_units": [
+       "なし(ベクトルの単元内で完結する)"
+      ],
+      "prerequisites": [
+       "分数不等式の符号"
+      ],
+      "formulas": [
+       "z²≧0 ⇔ 1+2a≧0(−1<a<1)"
+      ],
+      "theorems": [
+       "なし"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "−1<a<1 で 1−a>0, 1+a>0 なので z²≧0 ⇔ 1+2a≧0 ⇔ a≧−1/2。よって −1/2≦a<1(セ=④)。",
+      "efficient_solution": "符号が確定している因数を外す。",
+      "alt_solutions": [
+       "なし"
+      ],
+      "focus_points": [
+       "−1<a<1"
+      ],
+      "thought_process": "z²≧0 → 正の因数を外す → 1+2a≧0。",
+      "why_formula": "符号判定。",
+      "formula_triggers": [
+       "存在条件"
+      ],
+      "guidance_intent": "存在条件のまとめ。",
+      "use_previous": "前小問の z² の式を使う。",
+      "skippable_calc": [
+       "なし"
+      ],
+      "unnecessary_values": [
+       "なし"
+      ],
+      "choice_methods": [
+       "範囲の選択肢。等号に注意"
+      ],
+      "time_tips": [
+       {
+        "tip": "符号確定の因数を外す",
+        "conditions": "範囲で符号が決まる因数",
+        "exceptions": "なし",
+        "risk": "等号を落とす"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "セ",
+        "wrong": "−1/2<a<1",
+        "thinking": "a=−1/2(z=0 で C が1つ)を除外する"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "等号の見落とし",
+        "category": "条件整理能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "なし"
+      ],
+      "skills_needed": [
+       "vec-s16"
+      ],
+      "recommended_time": {
+       "sec": 45,
+       "reason": "2点。45秒。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "存在条件の問題。",
+      "similar_patterns": [
+       "IIBC_2025_本試_D6_Q4"
+      ],
+      "diagnosis_method": "等号だけ誤る→『条件整理能力の不足』。",
+      "mastery_check_ideas": [
+       "(1−a)(1+3a)/(1+a)≧0(−1<a<1)の範囲。答え: −1/3≦a<1",
+       "a=−1/2 のとき C はいくつ。答え: 1つ"
+      ]
+     },
+     "strategy_tags": [
+      "条件整理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は公式正解表と一致(一次分析の照合表で全マーク○)。問題文・解答はOCRテキストから再構成。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "IIBC_2025_本試_D7",
+   "no": 7,
+   "sub": null,
+   "title": "複素数平面(選択):垂直条件と共役複素数による軌跡",
+   "units": [
+    "IIBC.complex_plane"
+   ],
+   "points": 16,
+   "recommended_time_sec": 420,
+   "structure": {
+    "dependencies": [
+     {
+      "from": "Q1",
+      "to": "Q2",
+      "kind": "値",
+      "note": "差を商にする"
+     },
+     {
+      "from": "Q3",
+      "to": "Q4",
+      "kind": "式",
+      "note": "w+w̄=0 を使う"
+     },
+     {
+      "from": "Q4",
+      "to": "Q5",
+      "kind": "値",
+      "note": "(i)の図をそのまま使う"
+     },
+     {
+      "from": "Q4",
+      "to": "Q6",
+      "kind": "値",
+      "note": "(i)の集合を −1 倍"
+     }
+    ],
+    "independent": [
+     "Q3"
+    ],
+    "solvable_without_prev": [
+     "Q1",
+     "Q3"
+    ],
+    "recovery": [
+     {
+      "at": "Q4",
+      "how": "Q1・Q2を誤っても、(2)の条件 w+w̄=0 を知っていれば(3)は独立に解ける"
+     },
+     {
+      "at": "Q6",
+      "how": "(i)を誤っても w″=1−2/z を直接計算すれば解ける"
+     }
+    ],
+    "high_value": [
+     "Q2",
+     "Q4"
+    ],
+    "low_efficiency": [
+     "Q6"
+    ],
+    "solve_order": [
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4",
+     "Q5",
+     "Q6"
+    ],
+    "chain_risk": "Q4の円を誤ると Q5・Q6 の4点が連鎖。Q4 が正しく Q5 だけ誤り(①を選ぶ)なら回転の性質の理解不足、Q6 だけ誤りなら変数置換の理解不足(後続問題自体の理解不足)。"
+   },
+   "questions": [
+    {
+     "id": "IIBC_2025_本試_D7_Q1",
+     "marks": [
+      "ア",
+      "イ",
+      "ウ",
+      "エ"
+     ],
+     "answers": {
+      "ア": "4",
+      "イ": "8",
+      "ウ": "4",
+      "エ": "2"
+     },
+     "points": 2,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2025年度(令和7年度)大学入学共通テスト 数学Ⅱ・数学B・数学C 本試験(新課程初年度) 第7問(1) ア〜エ(選択問題)",
+      "unit": "IIBC.complex_plane",
+      "related_units": [
+       "なし(複素数平面の単元内で完結する)"
+      ],
+      "prerequisites": [
+       "複素数の差"
+      ],
+      "formulas": [
+       "γ−α=4+8i, β−α=4−2i"
+      ],
+      "theorems": [
+       "なし"
+      ],
+      "difficulty": "A基本",
+      "standard_solution": "α=3+2i, β=7, γ=7+10i。γ−α=4+8i(ア=4, イ=8)、β−α=4−2i(ウ=4, エ=2)。",
+      "efficient_solution": "実部・虚部ごとに引く。",
+      "alt_solutions": [
+       "なし"
+      ],
+      "focus_points": [
+       "α, β, γ の値"
+      ],
+      "thought_process": "角を求める準備 → 差。",
+      "why_formula": "基本計算。",
+      "formula_triggers": [
+       "2点を結ぶベクトル"
+      ],
+      "guidance_intent": "商の準備。",
+      "use_previous": "なし。",
+      "skippable_calc": [
+       "なし"
+      ],
+      "unnecessary_values": [
+       "なし"
+      ],
+      "choice_methods": [
+       "なし(数値記入式)"
+      ],
+      "time_tips": [
+       {
+        "tip": "実部・虚部ごとに引く",
+        "conditions": "常に",
+        "exceptions": "なし",
+        "risk": "符号ミス"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "エ",
+        "wrong": "−2 の符号を落とす",
+        "thinking": "β−α の虚部の符号ミス"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "符号ミス",
+        "category": "計算能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "なし"
+      ],
+      "skills_needed": [
+       "cplx-s1"
+      ],
+      "recommended_time": {
+       "sec": 30,
+       "reason": "2点。30秒。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "複素数平面の基本計算。",
+      "similar_patterns": [
+       "cplx 商の偏角で角を求める"
+      ],
+      "diagnosis_method": "計算ミスなら『計算能力の不足』。",
+      "mastery_check_ideas": [
+       "α=1+i, β=4 の β−α。答え: 3−i",
+       "α=1+i, γ=3+7i の γ−α。答え: 2+6i"
+      ]
+     },
+     "strategy_tags": [
+      "計算省略"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は公式正解表と一致(一次分析の照合表で全マーク○)。問題文・解答はOCRテキストから再構成。"
+     }
+    },
+    {
+     "id": "IIBC_2025_本試_D7_Q2",
+     "marks": [
+      "オ",
+      "カ"
+     ],
+     "answers": {
+      "オ": "3",
+      "カ": "4"
+     },
+     "points": 4,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2025年度(令和7年度)大学入学共通テスト 数学Ⅱ・数学B・数学C 本試験(新課程初年度) 第7問(1) オ・カ(選択問題)",
+      "unit": "IIBC.complex_plane",
+      "related_units": [
+       "なし(複素数平面の単元内で完結する)"
+      ],
+      "prerequisites": [
+       "分母の実数化",
+       "偏角"
+      ],
+      "formulas": [
+       "(4+8i)/(4−2i)=2i",
+       "arg(2i)=π/2"
+      ],
+      "theorems": [
+       "なし"
+      ],
+      "difficulty": "A基本",
+      "standard_solution": "(4+8i)/(4−2i)=(2+4i)/(2−i)=(2+4i)(2+i)/5=10i/5=2i(オ=③)。偏角 π/2(カ=④)。",
+      "efficient_solution": "(2−i)·2i=2+4i と逆算で検算。",
+      "alt_solutions": [
+       "偏角を別々に求めて引く"
+      ],
+      "focus_points": [
+       "γ−α, β−α"
+      ],
+      "thought_process": "角 → 商の偏角 → 実数化。",
+      "why_formula": "商の偏角が2辺のなす角。",
+      "formula_triggers": [
+       "2辺のなす角"
+      ],
+      "guidance_intent": "垂直の判定の準備。",
+      "use_previous": "Q1の差を使う。",
+      "skippable_calc": [
+       "なし"
+      ],
+      "unnecessary_values": [
+       "絶対値"
+      ],
+      "choice_methods": [
+       "オの選択肢は 2i, −2i 等。逆算で検算"
+      ],
+      "time_tips": [
+       {
+        "tip": "答えの候補に分母を掛けて分子と比べる",
+        "conditions": "選択肢がある",
+        "exceptions": "なし",
+        "risk": "掛け算の符号ミス"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "オ",
+        "wrong": "⑦(−2i)",
+        "thinking": "共役を掛ける符号ミス"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "分母の実数化のミス",
+        "category": "計算能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "偏角を別々に計算"
+      ],
+      "skills_needed": [
+       "cplx-s1"
+      ],
+      "recommended_time": {
+       "sec": 75,
+       "reason": "4点。1分15秒。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "複素数の角の問題。",
+      "similar_patterns": [
+       "cplx 商の偏角で角を求める"
+      ],
+      "diagnosis_method": "実数化の計算問題だけで誤る→『計算能力の不足』。",
+      "mastery_check_ideas": [
+       "(2+6i)/(3−i)。答え: 2i",
+       "(1+3i)/(1−i)。答え: −1+2i"
+      ]
+     },
+     "strategy_tags": [
+      "選択肢活用"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は公式正解表と一致(一次分析の照合表で全マーク○)。問題文・解答はOCRテキストから再構成。"
+     }
+    },
+    {
+     "id": "IIBC_2025_本試_D7_Q3",
+     "marks": [
+      "キ",
+      "ク"
+     ],
+     "answers": {
+      "キ": "2",
+      "ク": "0"
+     },
+     "points": 2,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2025年度(令和7年度)大学入学共通テスト 数学Ⅱ・数学B・数学C 本試験(新課程初年度) 第7問(2) キ・ク(選択問題)",
+      "unit": "IIBC.complex_plane",
+      "related_units": [
+       "なし(複素数平面の単元内で完結する)"
+      ],
+      "prerequisites": [
+       "純虚数の条件",
+       "Re w=(w+w̄)/2"
+      ],
+      "formulas": [
+       "w+w̄=0(w≠0)"
+      ],
+      "theorems": [
+       "なし"
+      ],
+      "difficulty": "A基本",
+      "standard_solution": "偏角が π/2 または 3π/2 ⇔ w は純虚数(キ=②)⇔ w+w̄=0(ク=⓪)(w≠0)。",
+      "efficient_solution": "垂直 ⇔ 純虚数 ⇔ 実部0。",
+      "alt_solutions": [
+       "なし"
+      ],
+      "focus_points": [
+       "垂直"
+      ],
+      "thought_process": "垂直 → 偏角 ±π/2 → 純虚数 → 共役で表す。",
+      "why_formula": "共役で書けば計算に使える。",
+      "formula_triggers": [
+       "垂直条件"
+      ],
+      "guidance_intent": "(3)で使う条件。",
+      "use_previous": "Q2の結果を一般化。",
+      "skippable_calc": [
+       "なし"
+      ],
+      "unnecessary_values": [
+       "なし"
+      ],
+      "choice_methods": [
+       "2択"
+      ],
+      "time_tips": [
+       {
+        "tip": "垂直 ⇔ w+w̄=0",
+        "conditions": "w≠0",
+        "exceptions": "w=0 は除外",
+        "risk": "平行条件(実数)と混同"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "キ",
+        "wrong": "⓪(0でない実数)",
+        "thinking": "平行条件と混同"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "垂直と平行の条件の混同",
+        "category": "基礎知識不足"
+       }
+      ],
+      "inefficient_correct": [
+       "なし"
+      ],
+      "skills_needed": [
+       "cplx-s14"
+      ],
+      "recommended_time": {
+       "sec": 45,
+       "reason": "2点。45秒。"
+      },
+      "skip_criteria": "飛ばさない。",
+      "application": "垂直・平行条件。",
+      "similar_patterns": [
+       "cplx 商の偏角で角を求める"
+      ],
+      "diagnosis_method": "知識問題で誤る→『基礎知識不足』。",
+      "mastery_check_ideas": [
+       "3点が一直線上 ⇔ 商 w は? 答え: 実数(w−w̄=0)",
+       "w=1+i のとき w+w̄。答え: 2"
+      ]
+     },
+     "strategy_tags": [
+      "公式選択"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は公式正解表と一致(一次分析の照合表で全マーク○)。問題文・解答はOCRテキストから再構成。"
+     }
+    },
+    {
+     "id": "IIBC_2025_本試_D7_Q4",
+     "marks": [
+      "ケ",
+      "コ"
+     ],
+     "answers": {
+      "ケ": "6",
+      "コ": "0"
+     },
+     "points": 4,
+     "accuracy_rate": null,
+     "ocr_uncertain": false,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2025年度(令和7年度)大学入学共通テスト 数学Ⅱ・数学B・数学C 本試験(新課程初年度) 第7問(3)(i) ケ・コ(選択問題)",
+      "unit": "IIBC.complex_plane",
+      "related_units": [
+       "なし(複素数平面の単元内で完結する)"
+      ],
+      "prerequisites": [
+       "共役複素数の計算",
+       "|z+1|²=zz̄+z+z̄+1",
+       "除外点"
+      ],
+      "formulas": [
+       "(4/z−z)/(2−z)=1+2/z",
+       "|z|²+z+z̄=0 ⇔ |z+1|=1"
+      ],
+      "theorems": [
+       "なし"
+      ],
+      "difficulty": "B標準",
+      "standard_solution": "α=z, β=2, γ=4/z。(γ−α)/(β−α)=(4/z−z)/(2−z)=(2+z)/z=1+2/z。垂直 ⇔ (1+2/z)+(1+2/z̄)=0。zz̄ を掛けて 2zz̄+2z̄+2z=0 → |z|²+z+z̄=0 → |z+1|=1(ケ=⑥)。z≠0, ±2 なので円から 0, −2 を除いた図(コ=⓪)。",
+      "efficient_solution": "|z|²+z+z̄=0 を見たら即 |z+1|²=1。",
+      "alt_solutions": [
+       "z=x+yi とおいて計算"
+      ],
+      "focus_points": [
+       "誘導式 1+2/z",
+       "z≠0, 2, −2(3点が異なる・定義できる条件)"
+      ],
+      "thought_process": "垂直 → w+w̄=0 → zz̄ を掛ける → 平方完成 → 円 → 除外点。",
+      "why_formula": "共役のまま計算すれば成分計算より短い。",
+      "formula_triggers": [
+       "軌跡",
+       "垂直条件"
+      ],
+      "guidance_intent": "(2)の条件を使って軌跡を求めさせる。",
+      "use_previous": "Q3の w+w̄=0 を使う。",
+      "skippable_calc": [
+       "z=x+yi の展開"
+      ],
+      "unnecessary_values": [
+       "円のパラメータ表示"
+      ],
+      "choice_methods": [
+       "コは図の選択肢。除外点(白丸)の位置 0 と −2"
+      ],
+      "time_tips": [
+       {
+        "tip": "|z|²+az+āz̄=0 は |z+ā|=|a| と即平方完成",
+        "conditions": "この形の式",
+        "exceptions": "定数項があるとき半径が変わる",
+        "risk": "除外点を見落とす"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "ケ",
+        "wrong": "④(|z|=2)",
+        "thinking": "平方完成ミス"
+       },
+       {
+        "mark": "コ",
+        "wrong": "円全体の図",
+        "thinking": "除外点を見落とす"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "平方完成のミス",
+        "category": "計算能力の不足"
+       },
+       {
+        "cause": "除外点の見落とし",
+        "category": "条件整理能力の不足"
+       }
+      ],
+      "inefficient_correct": [
+       "z=x+yi で展開する"
+      ],
+      "skills_needed": [
+       "cplx-s2"
+      ],
+      "recommended_time": {
+       "sec": 150,
+       "reason": "4点。2分半。"
+      },
+      "skip_criteria": "2分で式が出なければ選択肢の円上の点を代入して検証。",
+      "application": "共役を用いた軌跡。",
+      "similar_patterns": [
+       "cplx zz̄ と z+z̄ の式は平方完成で円"
+      ],
+      "diagnosis_method": "(A) |z|²+z+z̄=0 を円の式に直すだけ、(B) 除外点だけを問う問題を分ける。A で誤る→『計算能力の不足』、B で誤る→『条件整理能力の不足』。",
+      "mastery_check_ideas": [
+       "α=z, β=1, γ=1/z で垂直となる z の軌跡。答え: |z+1/2|=1/2(0, −1 を除く)",
+       "|z|²−z−z̄=0 の表す図形。答え: |z−1|=1"
+      ]
+     },
+     "strategy_tags": [
+      "誘導利用",
+      "図形的処理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は公式正解表と一致(一次分析の照合表で全マーク○)。問題文・解答はOCRテキストから再構成。"
+     }
+    },
+    {
+     "id": "IIBC_2025_本試_D7_Q5",
+     "marks": [
+      "サ"
+     ],
+     "answers": {
+      "サ": "0"
+     },
+     "points": 2,
+     "accuracy_rate": null,
+     "ocr_uncertain": true,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2025年度(令和7年度)大学入学共通テスト 数学Ⅱ・数学B・数学C 本試験(新課程初年度) 第7問(3)(ii) サ(選択問題)",
+      "unit": "IIBC.complex_plane",
+      "related_units": [
+       "なし(複素数平面の単元内で完結する)"
+      ],
+      "prerequisites": [
+       "回転・相似で角は不変"
+      ],
+      "formulas": [
+       "w′=(γ′−α′)/(β′−α′)=w"
+      ],
+      "theorems": [
+       "なし"
+      ],
+      "difficulty": "C難",
+      "standard_solution": "α′=−z, β′=−2, γ′=−4/z(3点すべてを −1 倍=原点のまわりに π 回転)。w′=w で不変なので、条件は(i)と同じ |z+1|=1(0, −2 除く)→ サ=⓪。",
+      "efficient_solution": "全点を同じように回転しても角は変わらない → 計算不要。",
+      "alt_solutions": [
+       "w′ を計算する"
+      ],
+      "focus_points": [
+       "3点すべてに同じ変換"
+      ],
+      "thought_process": "全点に同じ回転 → 角不変 → 条件不変 → 図も(i)と同じ。",
+      "why_formula": "変換の意味で判断すると計算不要。",
+      "formula_triggers": [
+       "点の変換"
+      ],
+      "guidance_intent": "回転で角が不変であることの理解を問う。",
+      "use_previous": "(i)の結果をそのまま使う。",
+      "skippable_calc": [
+       "w′ の計算"
+      ],
+      "unnecessary_values": [
+       "なし"
+      ],
+      "choice_methods": [
+       "(i)と同じ図"
+      ],
+      "time_tips": [
+       {
+        "tip": "全点に同じ相似変換 → 角不変",
+        "conditions": "全点に同じ変換",
+        "exceptions": "一部の点だけの変換では不変でない",
+        "risk": "−1 倍だから図も原点対称と誤る"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "サ",
+        "wrong": "①",
+        "thinking": "−1 倍したから図も原点対称と誤る"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "全体の回転と変数置換の混同",
+        "category": "公式の意味の理解不足"
+       }
+      ],
+      "inefficient_correct": [
+       "w′ を計算し直す"
+      ],
+      "skills_needed": [
+       "cplx-s5"
+      ],
+      "recommended_time": {
+       "sec": 60,
+       "reason": "2点。1分。"
+      },
+      "skip_criteria": "1分で判断できなければ w′ を計算。",
+      "application": "複素数平面の変換。",
+      "similar_patterns": [
+       "cplx 点のまわりの回転"
+      ],
+      "diagnosis_method": "回転の性質だけを問う問題で誤る→『公式の意味の理解不足』。",
+      "mastery_check_ideas": [
+       "3点を i 倍しても角は変わるか。答え: 変わらない",
+       "3点を共役にすると角は? 答え: 向きが反転(偏角が −1 倍)"
+      ]
+     },
+     "strategy_tags": [
+      "図形的処理",
+      "見切り"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は公式正解表と一致(一次分析の照合表で全マーク○)。問題文・解答はOCRテキストから再構成。(3)(ii)(iii)の設定は正解表から再構成(OCR不確実)。"
+     }
+    },
+    {
+     "id": "IIBC_2025_本試_D7_Q6",
+     "marks": [
+      "シ"
+     ],
+     "answers": {
+      "シ": "1"
+     },
+     "points": 2,
+     "accuracy_rate": null,
+     "ocr_uncertain": true,
+     "old_curriculum_only": false,
+     "a": {
+      "source": "2025年度(令和7年度)大学入学共通テスト 数学Ⅱ・数学B・数学C 本試験(新課程初年度) 第7問(3)(iii) シ(選択問題)",
+      "unit": "IIBC.complex_plane",
+      "related_units": [
+       "なし(複素数平面の単元内で完結する)"
+      ],
+      "prerequisites": [
+       "変数置換で図形が移る"
+      ],
+      "formulas": [
+       "w″=1−2/z",
+       "|z−1|=1"
+      ],
+      "theorems": [
+       "なし"
+      ],
+      "difficulty": "C難",
+      "standard_solution": "(i)の z を −z に置き換えた設定。w″=(−4/z+z)/(2+z)=(z−2)/z=1−2/z → 実部0 ⇔ |z|²−z−z̄=0 ⇔ |z−1|=1(0, 2 除く)。(i)の図を虚軸対称(=原点対称)に移した図 → シ=①。",
+      "efficient_solution": "z を −z に置き換えると集合は −1 倍 → |z+1|=1 → |z−1|=1。",
+      "alt_solutions": [
+       "w″ を計算"
+      ],
+      "focus_points": [
+       "z を −z に置き換え"
+      ],
+      "thought_process": "変数置換 → 集合は −1 倍 → 円が移る → 除外点も移る。",
+      "why_formula": "変換の意味で判断。",
+      "formula_triggers": [
+       "変数の置換"
+      ],
+      "guidance_intent": "変数置換と全体の回転の違いを問う。",
+      "use_previous": "(i)の結果を −1 倍する。",
+      "skippable_calc": [
+       "w″ の計算"
+      ],
+      "unnecessary_values": [
+       "なし"
+      ],
+      "choice_methods": [
+       "除外点の位置(2 か −2 か)で判定"
+      ],
+      "time_tips": [
+       {
+        "tip": "z→−z の置換は集合を −1 倍",
+        "conditions": "変数の置換",
+        "exceptions": "全体の回転とは異なる",
+        "risk": "(i)と同じ図を選ぶ"
+       }
+      ],
+      "expected_wrong_answers": [
+       {
+        "mark": "シ",
+        "wrong": "⓪",
+        "thinking": "(i)と同じ図を選ぶ"
+       }
+      ],
+      "wrong_causes": [
+       {
+        "cause": "変数置換の意味の理解不足",
+        "category": "公式の意味の理解不足"
+       }
+      ],
+      "inefficient_correct": [
+       "w″ を計算"
+      ],
+      "skills_needed": [
+       "cplx-s5"
+      ],
+      "recommended_time": {
+       "sec": 60,
+       "reason": "2点。1分。"
+      },
+      "skip_criteria": "1分で判断できなければ w″ を計算。",
+      "application": "変換と軌跡。",
+      "similar_patterns": [
+       "IIBC_2025_本試_D7_Q5"
+      ],
+      "diagnosis_method": "(ii)と(iii)を並べて違いを説明させる。両方同じ答えにする→『公式の意味の理解不足』。",
+      "mastery_check_ideas": [
+       "|z+1|=1 の z を iz に置き換えた集合。答え: |iz+1|=1 ⇔ |z−i|=1",
+       "|z−2|=1 の z を −z にした集合。答え: |z+2|=1"
+      ]
+     },
+     "strategy_tags": [
+      "図形的処理"
+     ],
+     "verification": {
+      "status": "unverified",
+      "by": "",
+      "date": "",
+      "notes": "解答は公式正解表と一致(一次分析の照合表で全マーク○)。問題文・解答はOCRテキストから再構成。(3)(ii)(iii)の設定は正解表から再構成(OCR不確実)。"
+     }
+    }
+   ]
+  }
+ ]
+}
