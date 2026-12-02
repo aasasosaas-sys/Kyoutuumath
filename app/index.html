@@ -1,7 +1,7 @@
 <title>共テ数学 攻略ノート</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&family=Noto+Serif+JP:wght@400;700&family=STIX+Two+Text:ital,wght@0,400;0,700;1,400&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday: 受験勉強の道具。毎日開ける落ち着いた画面
    IDEA 共通テストの問題冊子とマークシート。問題は印刷して紙で、マークはこの画面で
@@ -96,17 +96,35 @@ textarea{font:inherit;font-size:15px;width:100%;border:1.5px solid var(--sub);bo
 .prog{height:8px;background:var(--paper);border-radius:4px;overflow:hidden}.prog i{display:block;height:100%;background:var(--shu);width:0;transition:width .3s}
 /* 印刷用ページ(A4、本番の問題冊子に合わせる) */
 #pages{position:absolute;left:-20000px;top:0}
-.pg{width:794px;height:1123px;background:#fff;color:#111;position:relative;padding:62px 72px 70px;font:15.5px/1.95 "Noto Serif JP",serif;overflow:hidden}
-.pg .hdl{text-align:center;font-size:12px;letter-spacing:.2em;color:#333;margin-bottom:12px}
-.pg .ft{position:absolute;bottom:26px;left:0;right:0;text-align:center;font-size:13px}
-.pg .cont{position:absolute;bottom:46px;right:72px;font-size:12px}
-.pg .body>*{margin:0 0 14px}
-.qh{display:flex;align-items:baseline;gap:14px;margin:4px 0 10px!important;font:700 19px/1.4 "Noto Serif JP",serif}
-.qh .n{border:2px solid #111;padding:0 10px}.qh small{font:400 13px "Noto Serif JP",serif}
-.qt{white-space:normal;text-indent:1em}
-.bx{display:inline-block;border:1.4px solid #111;padding:0 5px;margin:0 3px;font:700 14px/1.55 "BIZ UDPGothic",sans-serif;letter-spacing:3px;vertical-align:1px}
-.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.3;margin:0 2px}.fr>span:first-child{border-bottom:1.2px solid #111;padding-bottom:2px;margin-bottom:2px}
-.chs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px;padding-left:2em}
+/* 本番(2025 追試 数学Ⅰ,A)の実測: B5、本文 平成明朝W3 10pt・行送り約20pt、左右余白64pt、本文は左から108pt、
+   空欄は 34×16pt・線1.1pt・平成角ゴシックW5 10pt、柱はゴシック12pt、続く表示はゴシック8pt、ノンブル「― n ―」 */
+.pg{width:794px;height:1123px;background:#fff;color:#000;position:relative;padding:118px 98px 110px;font:400 15.4px/2.03 "Noto Serif JP",serif;overflow:hidden;font-kerning:normal;font-feature-settings:"palt" 0}
+.pg .hdl{position:absolute;top:70px;font:500 18.5px/1 "Noto Sans JP","BIZ UDPGothic",sans-serif;letter-spacing:.02em}
+.pg.odd .hdl{right:98px}.pg.even .hdl{left:98px}
+.pg .tab{display:none}
+.pg .ft{position:absolute;top:1043px;left:0;right:0;text-align:center;font:400 14px/1 "Noto Serif JP",serif;letter-spacing:.1em}
+.pg .cont{text-align:right;font:500 12.3px/1.6 "Noto Sans JP","BIZ UDPGothic",sans-serif;margin-top:4px!important}
+.pg .body>*{margin:0 0 15px}
+.qh{margin:4px 0 22px!important;font:700 20px/1.4 "Noto Sans JP","BIZ UDPGothic",sans-serif;letter-spacing:.06em}
+.qh small{font:400 15.4px "Noto Serif JP",serif;margin-left:.8em;letter-spacing:.05em}
+.qt{text-indent:1em;margin:0 0 0 68px!important}
+.qs{margin:26px 0 0 68px!important;padding-left:44px;text-indent:-44px}
+.qs .ql{display:inline-block;width:44px;text-indent:0;font-size:13.5px;letter-spacing:-.05em}
+.pg .ptl{text-align:center;font:700 34px/1.3 "Noto Sans JP",sans-serif;letter-spacing:.04em;margin:-20px 0 4px!important}.pg .pts{text-align:center;font:500 18px/1.4 "Noto Sans JP",sans-serif;margin:0 0 34px!important}
+.pg i,.v{font-family:"STIX Two Text","Times New Roman",serif;font-style:italic;padding:0 .06em}
+.op{margin:0 .28em}
+.rt{white-space:nowrap;font-family:"STIX Two Text","Noto Serif JP",serif}.rt>.rtb{display:inline-block;border-top:1px solid #000;padding:1px .12em 0;margin-left:-.12em;line-height:1.3}.rt>.rtb>.bx{margin:0 1px}.rt>.rtx{margin-left:-.1em}.rt>.rtb{text-indent:0}
+.bx{display:inline-block;box-sizing:border-box;min-width:52px;height:25px;border:1.7px solid #000;padding:0 6px;margin:0 4px;font:500 15.4px/21.6px "Noto Sans JP","BIZ UDPGothic",sans-serif;letter-spacing:.12em;text-indent:.12em;vertical-align:-5px;text-align:center}
+.fr{display:inline-block;vertical-align:middle;text-align:center;line-height:1.3;margin:0 4px;text-indent:0}.fr>span{display:block}.fr>span:first-child{border-bottom:1px solid #000;padding-bottom:3px;margin-bottom:3px}
+.agh{margin:18px 0 6px 68px!important}
+.chs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 28px;border:1px solid #000;padding:10px 18px;margin:0 0 18px 68px!important;text-indent:0}
+.chs>div{padding-left:1.6em;text-indent:-1.6em}
+.cover{position:absolute;inset:0;padding:70px 84px;font:14.5px/1.9 "Noto Serif JP",serif}
+.cover .warn{border:1.5px solid #000;text-align:center;padding:10px;font:700 15px/1.6 "BIZ UDPGothic",sans-serif;margin-bottom:60px}
+.cover .subj{text-align:center;font:700 34px/1.4 "Noto Serif JP",serif;letter-spacing:.3em;margin:30px 0 6px}
+.cover .ctl{text-align:center;font:400 17px/1.6 "Noto Serif JP",serif;margin-bottom:70px}
+.cover .nt{border:1px solid #000;padding:14px 22px}.cover .nt h4{text-align:center;font:700 15px "BIZ UDPGothic",sans-serif;margin:0 0 8px;letter-spacing:.4em}
+.cover .nt ol{margin:0;padding-left:1.6em}.cover .nt li{margin-bottom:6px}
 .sec{font:700 17px "Noto Serif JP",serif;border-bottom:2px solid #111;padding-bottom:2px}
 .card{border:1.2px solid #111;padding:8px 12px;font-size:14px;line-height:1.75}
 .card b{font-family:"BIZ UDPGothic",sans-serif}
@@ -223,17 +241,29 @@ const getSess=async id=>SESS[id]||(SESS[id]=await getDoc('ses_'+id));
 
 /* ===== 空欄 ⟦ ⟧ の読み取り ===== */
 const N=s=>Number(String(s).replace('−','-'));
+/* 本番の組版に近づける: 句読点「，」、欧文字は斜体、√ の後ろに横棒 */
+const ROMAN=/^(sin|cos|tan|log|lim|max|min|cm|km|kg|mL|sec)$/;
+function mathText(t){
+ t=t.replace(/、/g,'，').replace(/,\s?/g,'，');
+ t=esc(t).replace(/√(\d+|[A-Za-z])/g,'√<span class="rtb rtx">$1</span>').replace(/√<span/g,'<span class="rt">√<span').replace(/(<span class="rtb rtx">[^<]*<\/span>)/g,'$1</span>');
+ t=t.replace(/(<[^>]*>|&[#\w]+;)|([A-Za-z]+)/g,(m,tag,w)=>tag?tag:ROMAN.test(w)?w:`<i>${w}</i>`);
+ return t.replace(/(<[^>]*>|&[#\w]+;)|([=＝+＋×÷≦≧<>]|(?<=[\w)）>²³]\s?)[−-](?=\s*[\d\w(（√<]))/g,(m,tag,o)=>tag?tag:`<span class="op">${o==='-'?'−':o}</span>`);
+}
 function parseQ(q){
  let n=0,html='',ok=true;const groups=[],keys=[];
+ q=String(q).replace(/((?:⟦[^⟧]*⟧\s*)?√?\s*⟦[^⟧]*⟧)\s*\/\s*(⟦[^⟧]*⟧)/g,'\u0001$1\u0002$2\u0003');
  String(q).split(/⟦([^⟧]*)⟧/).forEach((p,i)=>{
-  if(i%2===0){html+=esc(p).replace(/\n/g,'<br>');return}
+  if(i%2===0){html+=mathText(p).replace(/\n/g,'\n');return}
   const s=p.replace(/[-‐ー–—]/g,'−').replace(/\s/g,'');
   if(!/^−?\d+(\/\d+)?$/.test(s))ok=false;
   const mk=str=>`<span class="bx">${[...str].map(ch=>{const k=K[n++]||'?';keys.push({k,v:ch,g:groups.length});return k}).join('')}</span>`;
   const f=s.split('/');
-  if(f.length===2){html+=`<span class="fr"><span>${mk(f[0])}</span><span>${mk(f[1])}</span></span>`;groups.push({s,val:N(f[0])/N(f[1])});if(N(f[1])<2)ok=false}
-  else{html+=mk(s);groups.push({s,val:N(s)})}
+  const rad=/√\s*$/.test(html);if(rad)html=html.replace(/√\s*$/,'');
+  const wrap=h=>rad?`<span class="rt">√<span class="rtb">${h}</span></span>`:h;
+  if(f.length===2){html+=wrap(`<span class="fr"><span>${mk(f[0])}</span><span>${mk(f[1])}</span></span>`);groups.push({s,val:N(f[0])/N(f[1])});if(N(f[1])<2)ok=false}
+  else{html+=wrap(mk(s));groups.push({s,val:N(s)})}
  });
+ html=html.replace(/\u0001/g,'<span class="fr"><span>').replace(/\u0002/g,'</span><span>').replace(/\u0003/g,'</span></span>');
  return{html,groups,keys,ok};
 }
 function fillQ(q,get){let n=0;return String(q).replace(/⟦([^⟧]*)⟧/g,(m,p)=>{const s=p.replace(/[-‐ー–—]/g,'−').replace(/\s/g,'');const f=s.split('/');const g=str=>[...str].map(()=>get(K[n++])??'□').join('');return f.length===2?`(${g(f[0])})/(${g(f[1])})`:`[${g(s)}]`})}
@@ -584,26 +614,35 @@ async function finishSet(set,open=true){
  SETS[set.id]=set;putDoc('set_'+set.id,set);flush();
  if(open)await showPreview(set,false);
 }
-function qBlock(it,i,subj){const p=parseQ(it.q);return`<div class="qh"><span class="n">第${i+1}問</span><small>(${esc(it.level||'標準')}・目安 ${Math.round((it.sec||120)/60)}分)</small></div><p class="qt">${p.html}</p>${it.choices?`<div class="chs">${it.choices.map((c,j)=>`<div>${'⓪①②③④⑤⑥⑦⑧⑨'[j]} ${esc(c)}</div>`).join('')}</div>`:''}`}
+const ZEN=n=>String(n).replace(/\d/g,d=>'０１２３４５６７８９'[d]);
+const MARU='⓪①②③④⑤⑥⑦⑧⑨';
+function qBody(html){
+ return html.split('\n').filter(x=>x.trim()).map((ln,k)=>{const m=ln.match(/^\s*[（(](\d)[）)]\s*(.*)$/);return m?`<p class="qs"><span class="ql">（${ZEN(m[1])}）</span>${m[2]}</p>`:`<p class="qt">${ln}</p>`}).join('');
+}
+function choiceBlank(it,p){if(!it.choices)return null;if(it.cb&&p.groups[it.cb-1])return it.cb-1;let g=-1;p.groups.forEach((x,k)=>{if(/^\d$/.test(x.s)&&+x.s<it.choices.length)g=k});return g<0?null:g}
+function qBlock(it,i,subj){const p=parseQ(it.q);const cg=choiceBlank(it,p);const lab=cg==null?'':p.keys.filter(k=>k.g===cg).map(k=>k.k).join('');
+ return`<div class="qh">第${ZEN(i+1)}問</div>${qBody(p.html)}${it.choices?`${lab?`<p class="agh"><span class="bx">${lab}</span> の解答群</p>`:''}<div class="chs">${it.choices.map((c,j)=>`<div>${MARU[j]}　${mathText(String(c).replace(/^\s*[⓪①②③④⑤⑥⑦⑧⑨]\s*/,''))}</div>`).join('')}</div>`:''}`}
 function blocks(set,withAns){
  const b=[];const S1=s=>`<p class="sec">${s}</p>`;
- b.push(`<p class="ttl">${esc(set.title)}</p>`);
+ if(withAns||set.kind==='print')b.push(`<p class="ttl">${esc(set.title)}</p>`);
  if(set.kind==='print'&&!withAns){
   b.push(S1('1 診断で分かったあなたの苦手'));b.push(`<div class="card">${esc(set.summary)}</div>`);
-  b.push(S1('2 例題'));set.examples.forEach((e,i)=>{const p=parseQ(e.q||'');b.push(`<p><b>例題${i+1}</b> ${p.html}</p>${e.choices?.length?`<div class="chs">${e.choices.map((c,j)=>`<div>${'⓪①②③④⑤'[j]} ${esc(c)}</div>`).join('')}</div>`:''}`);b.push(`<div class="sol">【解説】 ${esc(e.sol)}${p.groups.length?'\n【答え】 '+esc(p.groups.map(g=>g.s).join('、')):''}</div>`)});
+  b.push(S1('2 例題'));set.examples.forEach((e,i)=>{const p=parseQ(e.q||'');b.push(`<p><b>例題${i+1}</b> ${p.html.replace(/\n/g,'<br>')}</p>${e.choices?.length?`<div class="chs">${e.choices.map((c,j)=>`<div>${'⓪①②③④⑤'[j]} ${esc(c)}</div>`).join('')}</div>`:''}`);b.push(`<div class="sol">【解説】 ${esc(e.sol)}${p.groups.length?'\n【答え】 '+esc(p.groups.map(g=>g.s).join('、')):''}</div>`)});
   b.push(S1('3 知っておくべきスキル'));set.kskills.forEach(k=>b.push(`<div class="card"><b>${esc(k.name)}</b><br>${esc(k.point)}<br><b>使う場面</b> ${esc(k.when)}<br><b>落とし穴</b> ${esc(k.trap)}</div>`));
   b.push(S1('4 演習問題(本番レベル)'));
  }
- if(!withAns){b.push(`<p style="font-size:13px">解答は、アプリの「マーク」でマークしてください。空欄 ア、イウ などの1文字が1マーク(− または 0〜9)です。</p>`);set.items.forEach((it,i)=>b.push(qBlock(it,i,set.subj)))}
+ if(!withAns){set.items.forEach((it,i)=>b.push(qBlock(it,i,set.subj)))}
  else set.items.forEach((it,i)=>{const p=parseQ(it.q);b.push(`<p><b>第${i+1}問</b> ${esc(fillQ(it.q,(()=>{const m={};p.keys.forEach(k=>m[k.k]=k.v);return k=>m[k]})()))}</p>`);b.push(`<div class="sol">${esc(p.keys.map(k=>k.k+'='+k.v).join('  '))}${it.ok===false&&!solOpen(set,it)?'\n(解説は、苦手の原因がしぼれてから表示します)':it.sol?'\n'+esc(it.sol):''}</div>`)});
  return b;
 }
 const solOpen=(set,it)=>!['diag','follow'].includes(set.kind)||!S.dg[it.skill]||S.dg[it.skill].done;
 function paginate(set,withAns){
- const box=$('#pages');box.innerHTML='';const pages=[];const head=`${subjName(set.subj)}`;
- let pg,body;const np=()=>{pg=document.createElement('div');pg.className='pg';pg.innerHTML=`<div class="hdl">${esc(head)}</div><div class="body"></div><div class="ft">— ${pages.length+1} —</div>`;box.append(pg);body=pg.querySelector('.body');pages.push(pg)};np();
- const lim=1123-70-40;
- blocks(set,withAns).forEach(h=>{const t=document.createElement('div');t.innerHTML=h;const nodes=[...t.childNodes];nodes.forEach(n=>body.append(n));if(body.offsetTop+body.scrollHeight>lim&&body.childNodes.length>nodes.length){nodes.forEach(n=>n.remove());const prev=pg;np();prev.insertAdjacentHTML('beforeend','<div class="cont">(次ページに続く。)</div>');nodes.forEach(n=>body.append(n))}});
+ const box=$('#pages');box.innerHTML='';const pages=[];const head=subjName(set.subj);
+ if(!withAns&&set.kind!=='print'){const c=document.createElement('div');c.className='pg';c.innerHTML=`<div class="cover"><div class="warn">開始の合図があるまで，この問題冊子の中を見てはいけません。</div><div class="subj">${esc(head)}</div><div class="ctl">${esc(set.title)}(自作演習)<br>問題数 ${set.items.length} 問　目安 ${Math.round(set.items.reduce((a,x)=>a+(x.sec||120),0)/60)} 分</div><div class="nt"><h4>注意事項</h4><ol><li>解答は，問題冊子ではなくアプリの「マーク」の画面でマークすること。</li><li>問題の文中の <span class="bx">ア</span>，<span class="bx">イウ</span> などには，符号（−）又は数字（０～９）が入る。ア，イ，ウ，…の一つ一つは，これらのいずれか一つに対応する。</li><li>分数形で解答する場合，分数の符号は分子につけ，分母につけてはいけない。また，それ以上約分できない形で答えること。</li><li>根号を含む形で解答する場合，根号の中に現れる自然数が最小となる形で答えること。</li><li>問題を解くときは，「この問題に取り組む」を押してから始めると，問題ごとにかかった時間が記録される。</li></ol></div></div>`;box.append(c);pages.push(c)}
+ let pg,body,qn=0;const np=()=>{const n=pages.length+1;pg=document.createElement('div');pg.className='pg '+(n%2?'odd':'even');pg.innerHTML=`<div class="hdl">${esc(head).replace(/A$/,'Ａ').replace(/B$/,'Ｂ').replace(/C$/,'Ｃ')}</div><div class="tab"></div><div class="body"></div><div class="ft">— ${n} —</div>`;box.append(pg);body=pg.querySelector('.body');pages.push(pg)};np();
+ const lim=1123-110-26;
+ if(!withAns&&set.kind!=='print'){pg.querySelector('.hdl').remove();body.insertAdjacentHTML('beforeend',`<p class="ptl">${esc(head).replace(/A$/,'Ａ')}</p><p class="pts">（全　問　必　答）</p>`)}
+ blocks(set,withAns).forEach(h=>{const t=document.createElement('div');t.innerHTML=h;const nodes=[...t.childNodes];if(/class="qh"/.test(h))qn++;nodes.forEach(n=>body.append(n));if(body.offsetTop+body.scrollHeight>lim&&body.childNodes.length>nodes.length){nodes.forEach(n=>n.remove());const prev=pg;np();prev.querySelector('.body').insertAdjacentHTML('beforeend',`<div class="cont">（${esc(head)}${qn&&!/class="qh"/.test(h)?`第${ZEN(qn)}問`:''}は次ページに続く。）</div>`);nodes.forEach(n=>body.append(n))}});
  return pages;
 }
 async function showPreview(set,withAns){
@@ -619,8 +658,8 @@ const loadJs=src=>new Promise((ok,ng)=>{if(document.querySelector(`script[src="$
 async function savePdf(pages,name){
  const n=$('#pdfn');n.textContent='PDF を作っています…';
  try{await loadJs('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');await loadJs('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')}catch(e){n.textContent='PDF の部品を読み込めませんでした';return}
- const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4'});
- for(let i=0;i<pages.length;i++){n.textContent=`PDF を作っています… ${i+1}/${pages.length}`;const c=await window.html2canvas(pages[i],{scale:2,backgroundColor:'#ffffff'});if(i)pdf.addPage();pdf.addImage(c.toDataURL('image/jpeg',.9),'JPEG',0,0,210,297)}
+ const pdf=new window.jspdf.jsPDF({unit:'mm',format:[182,257]});
+ for(let i=0;i<pages.length;i++){n.textContent=`PDF を作っています… ${i+1}/${pages.length}`;const c=await window.html2canvas(pages[i],{scale:2.5,backgroundColor:'#ffffff'});if(i)pdf.addPage();pdf.addImage(c.toDataURL('image/jpeg',.92),'JPEG',0,0,182,257)}
  const dl=await window.claude?.use?.('downloads');const blob=pdf.output('blob');
  if(!dl){n.textContent='この画面では保存できません';return}
  try{await dl.save({filename:name,data:blob});n.textContent='保存しました。印刷して解いてください。'}catch(e){n.textContent=e.code==='declined'?'保存を取りやめました':'保存できませんでした'}
@@ -655,7 +694,7 @@ function stopRun(grade){clearInterval(tick);if(!cur)return;if(cur.active!=null)l
 function timeOn(ev,i){let s=0,o=null;ev.forEach(e=>{if(e.type==='open'&&e.i===i)o=e.s;else if((e.type==='leave'&&e.i===i||e.type==='finish')&&o!=null){s+=e.s-o;o=null}});return s}
 function gradeRun(){
  const set=cur.set;$('#mark-run').hidden=true;const g=$('#grade');g.hidden=false;
- set.items.forEach((it,i)=>{const ks=cur.keys[i];it.right=ks.filter(k=>cur.mk[i][k.k]===k.v).length;it.ok=it.right===ks.length;it.sec2=timeOn(cur.ev,i);if(it.ok)it.cause=null;else if(!it.cause)it.cause=it.checks&&CK.includes(it.checks)?it.checks:null});
+ set.items.forEach((it,i)=>{const ks=cur.keys[i];it.right=ks.filter(k=>cur.mk[i][k.k]===k.v).length;it.ok=it.right===ks.length;it.sec2=timeOn(cur.ev,i);if(it.ok)it.cause=null;else if(!it.cause){const wp=(it.parts||[]).find(pt=>ks.some(k=>(pt.b||[]).includes(k.g+1)&&cur.mk[i][k.k]!==k.v));it.cause=wp&&CK.includes(wp.checks)?wp.checks:it.checks&&CK.includes(it.checks)?it.checks:null;it.wrongPart=wp?(it.parts.indexOf(wp)+1):null}});
  const rg=()=>{g.innerHTML=`<h2>採点:${esc(set.title)}</h2><p class="muted">× の問題は、いちばん近い原因を選んでください(Claude が作った診断問題は、測っている原因が最初から選ばれています)。</p><div class="stack" id="glist">${set.items.map((it,i)=>{const ks=cur.keys[i];const yours=fillQ(it.q,k=>cur.mk[i][k]),right=fillQ(it.q,(m=>k=>m[k])(Object.fromEntries(ks.map(k=>[k.k,k.v]))));return`<div class="res" data-i="${i}"><div class="row" style="justify-content:space-between"><b style="color:var(${it.ok?'--ok':'--bad'})">第${i+1}問 ${it.ok?'○':'×'} ${it.right}/${ks.length}マーク</b><span class="muted">${Math.floor(it.sec2/60)}分${it.sec2%60}秒(目安 ${it.sec||120}秒)</span></div><div class="muted">${esc(sname(it.skill))}${it.purpose?' — '+esc(it.purpose):''}</div><dl class="ans"><dt>あなた</dt><dd>${esc(ks.map(k=>k.k+'='+(cur.mk[i][k.k]??'□')).join(' '))}</dd><dt>正答</dt><dd>${esc(ks.map(k=>k.k+'='+k.v).join(' '))}</dd></dl>${it.ok?'':`<div class="chips">${[...CK,'時間'].map(c=>`<button class="chip" data-c="${c}" aria-pressed="${it.cause===c}">${esc(CKL[c])}</button>`).join('')}</div>`}</div>`}).join('')}</div><div class="row" style="margin-top:16px"><button class="b" id="commit">結果を確定する</button></div>`;
   $('#glist').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;set.items[b.closest('.res').dataset.i].cause=b.dataset.c;rg()};
   $('#commit').onclick=commit};
