@@ -436,18 +436,19 @@ async function make(kind,o){
  await loadDeep();
  const N=parts.reduce((a,x)=>a+x.cnt,0);
  const promptFor=i=>{const pt=parts[i];return fillT(P.common,{subject:subjName(subj),request:reqFor(pt.sk,pt.cnt)+(parts.length>1?`\n(この依頼は全${parts.length}回に分けた${i+1}回目です。ほかの回と同じ問題にならないようにしてください。)`:''),material:material(pt.sk.length?pt.sk:unitsOf(subj).flatMap(u=>META.units[u].skills.filter(s=>META.skills[s].imp==='A')).slice(0,8)),record:record(pt.sk),schema})};
- if(db&&S.settings.mode!=='page'){
-  const id=Date.now().toString(36),t=Date.now();
-  const doc={kind:'q',t,status:'pending',title,N,what:'',meta:{kind,subj,round:o.round??null,unit:o.unit??null,tag:o.tag??null,cause:o.cause??null,diagFor:kind==='follow'?sk:null,ukey:o.ukey||null},prompts:parts.map((_,i)=>promptFor(i)),result:null};
+ let reqId=null;const rqDoc=()=>db.doc(`data/users/${uid}/req_${reqId}`);const rqSet=(st,what)=>{const r=(S.reqs||[]).find(z=>z.id===reqId);if(r){r.status=st;r.what=what||''}renderReqs()};
+ if(db){
+  const id=Date.now().toString(36),t=Date.now();reqId=id;
+  const doc={kind:'q',t,hb:t,status:sample?'page':'pending',title,N,what:'',meta:{kind,subj,round:o.round??null,unit:o.unit??null,tag:o.tag??null,cause:o.cause??null,diagFor:kind==='follow'?sk:null,ukey:o.ukey||null},prompts:parts.map((_,i)=>promptFor(i)),result:null};
   try{await db.doc(`data/users/${uid}/req_${id}`).set(doc)}catch(e){note('依頼を保存できませんでした('+(e?.code||'不明')+')。もう一度押してください。');return}
-  S.reqs=S.reqs||[];S.reqs.unshift({id,title,t,status:'pending',N});flush();renderReqs();pollLater();
-  $('#dlg-body').innerHTML=`<h3>作成を依頼しました</h3><p>${esc(title)}(${N}問)</p><p class="muted">Claude の予定タスク「数学問題作成」が、この依頼を読み取って問題を作ります。<b>このページを閉じても大丈夫です。</b>予定タスクは毎時17分ごろ(7時〜23時)に動きます。急ぐときは Claude アプリの予定タスク一覧で「数学問題作成」を開き「今すぐ実行」を押してください。</p><p class="muted">進み具合はホームの「問題作成の依頼」に出ます。できあがると自動で「マーク」の一覧に入ります。</p>`;
-  if(!$('#dlg').open)$('#dlg').showModal();return}
- JOB={state:'run',title,what:'依頼を送りました',time:'',pct:2,reports:[]};jobDlg();
+  S.reqs=S.reqs||[];S.reqs.unshift({id,title,t,status:doc.status,N});flush();renderReqs();
+  if(!sample){pollLater();$('#dlg-body').innerHTML=`<h3>作成を依頼しました</h3><p>${esc(title)}(${N}問)</p><p class="muted">Claude の予定タスク「数学問題作成」が、この依頼を読み取って問題を作ります。<b>このページを閉じても大丈夫です。</b>予定タスクは毎時17分ごろ(7時〜23時)に動きます。急ぐときは Claude アプリの予定タスク一覧で「数学問題作成」を開き「今すぐ実行」を押してください。</p><p class="muted">進み具合はホームの「問題作成の依頼」に出ます。できあがると自動で「マーク」の一覧に入ります。</p>`;
+  if(!$('#dlg').open)$('#dlg').showModal();return}}
+ JOB={state:'run',title,what:'依頼を送りました',time:'',pct:2,reports:[],reqId};jobDlg();
  S.jl=(S.jl||[]).slice(-9);const lg={t:Date.now(),kind,title,st:'run',parts:parts.length,ok:0};S.jl.push(lg);flush();
  ctl=new AbortController();let calls=0;
  const t0=Date.now(),PG=prog(N,kind,t0);let prev='',txt='';const upd=()=>PG.show(prev+txt,calls);JOB.abort=()=>ctl.abort();let tk=0;
- const timer=setInterval(()=>{tk++;if(tk%12===0){PG.report(prev+txt,calls);lg.el=Math.round((Date.now()-t0)/1000);lg.what=JOB?.what;flush()}else upd()},5000);upd();
+ const timer=setInterval(()=>{tk++;if(tk%12===0){PG.report(prev+txt,calls);if(reqId)rqDoc().update({hb:Date.now(),what:'このページで作成中: '+(JOB?.what||'')}).catch(()=>{});lg.el=Math.round((Date.now()-t0)/1000);lg.what=JOB?.what;flush()}else upd()},5000);upd();
  const tools=[{name:'calc',description:'数式を計算して数値を返す。使えるもの: 数字、+ - * / ^ ( )、sqrt abs sin cos tan(ラジアン) log(自然対数) log10 log2 exp pi comb(n,r) perm(n,r) fact(n)。',inputSchema:{type:'object',properties:{expr:{type:'string',description:'計算する式'}},required:['expr']},execute:({expr})=>{calls++;upd();try{return{value:calc(expr)}}catch(e){return{error:e.message}}}}];
  const good=[];let bad=0,r0=null,lastErr=null;
  for(let i=0;i<parts.length;i++){
@@ -458,7 +459,7 @@ async function make(kind,o){
    r0=r0||r;const items=(r?.items||[]).map(x=>({...x,choices:x.choices?.length?x.choices:null}));
    const g=items.filter(checkItem);good.push(...g);bad+=items.length-g.length;lg.ok=i+1;
   }catch(e){
-   if(e?.code==='cancelled'||e?.name==='AbortError'){clearInterval(timer);lg.st='stop';flush();JOB=null;renderJob();return}
+   if(e?.code==='cancelled'||e?.name==='AbortError'){clearInterval(timer);lg.st='stop';if(reqId){rqDoc().delete().catch(()=>{});S.reqs=S.reqs.filter(z=>z.id!==reqId);renderReqs()}flush();JOB=null;renderJob();return}
    lastErr=e;lg.err={code:e?.code||String(e?.name||'?'),msg:String(e?.message||'').slice(0,300),len:e?.text?.length||0,tail:(e?.text||'').slice(-300),at:i+1};flush();
    if(!['invalid_json','empty_completion','upstream_error'].includes(e?.code))break;
   }
@@ -467,11 +468,12 @@ async function make(kind,o){
  clearInterval(timer);lg.el=Math.round((Date.now()-t0)/1000);
  if(good.length){const per=(Date.now()-t0)/1000/Math.max(1,N);S.gs={per:Math.round(S.gs?.per?(S.gs.per+per)/2:per)}}
  if(!good.length){
+  if(reqId){try{await rqDoc().update({status:'pending',hb:Date.now(),what:'このページでは作れなかったので予定タスクに回しました'})}catch(x){}rqSet('pending','このページでは作れなかったので予定タスクに回しました');pollLater()}
   const e=lastErr||{code:'empty'};lg.st='err';if(!lastErr)lg.err={code:'empty',msg:`返ってきた ${bad} 問がすべて答えの確認に通りませんでした`};flush();
   const msg={rate_limited:'混み合っているか、Claude の使用量の上限に達しています。少し時間をおいてもう一度押してください。',not_granted:'このページが Claude を使うことが許可されていません。ページ右上の権限の設定で許可してください。',sampling_disabled:'このアカウントでは Claude を呼び出せません。',session_expired:'ログインし直してください。',invalid_json:'返ってきた内容が途中で切れたか、読み取れませんでした。もう一度押してください。',empty:'作られた問題がすべて答えの確認に通りませんでした。もう一度押してください。',empty_completion:'Claude から返事がありませんでした。もう一度押してください。',prompt_too_large:'依頼が長すぎました。範囲を狭めてください。',tools_unavailable:'この画面では計算ツールを使えません。',upstream_error:'通信が途中で切れました。もう一度押してください。',refused:'Claude が依頼を断りました。'}[e?.code]||'うまく作れませんでした。もう一度押してください。';
   const det=`エラーの種類: ${e?.code||e?.name||'不明'}${e?.message?' / '+String(e.message).slice(0,200):''}`;
-  JOB.state='err';JOB.msg=msg+'('+det+')';renderJob();if($('#dlg').open&&$('#pgt'))$('#dlg-body').innerHTML=`<p>${esc(msg)}</p><p class="muted">${esc(det)}</p>`;return}
- lg.st=lastErr?'part':'ok';lg.n=good.length;lg.drop=bad;flush();
+  JOB.state='err';JOB.msg=msg+'('+det+')'+(reqId?' 依頼は予定タスク「数学問題作成」に回しました(「今すぐ実行」で作れます)。':'');renderJob();if($('#dlg').open&&$('#pgt'))$('#dlg-body').innerHTML=`<p>${esc(msg)}</p><p class="muted">${esc(det)}</p>`;return}
+ lg.st=lastErr?'part':'ok';lg.n=good.length;lg.drop=bad;if(reqId){rqDoc().delete().catch(()=>{});S.reqs=S.reqs.filter(z=>z.id!==reqId);renderReqs()}flush();
  const set={title:r0?.title||title,kind,items:good,dropped:bad,round:o.round,unit:o.unit,tag:o.tag,cause:o.cause,diagFor:kind==='follow'?sk:null,ukey:o.ukey||null};
  if(kind==='print')Object.assign(set,{summary:r0?.summary||'',examples:r0?.examples||[],kskills:r0?.skills||[]});
  JOB.state='done';const showing=$('#dlg').open&&$('#pgt');finishSet(set,!!showing);JOB.setId=set.id;JOB.n=set.items.length;renderJob();
@@ -481,7 +483,7 @@ let pollT=null;
 const pollLater=(ms=30000)=>{clearTimeout(pollT);pollT=setTimeout(pollReqs,ms)};
 async function pollReqs(){
  if(!db)return;
- for(const r of (S.reqs||[]).filter(r=>['pending','working','done'].includes(r.status))){
+ for(const r of (S.reqs||[]).filter(r=>['pending','working','done','page'].includes(r.status)&&r.id!==(JOB?.state==='run'?JOB.reqId:null))){
   let d;try{const x=await db.doc(`data/users/${uid}/req_${r.id}`).get();if(!x.exists){r.status='gone';continue}d=x.data()}catch(e){continue}
   r.status=d.status;r.what=d.what||'';
   if(d.status==='done'){
@@ -501,7 +503,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&db)pollRe
 function renderReqs(){
  const box=$('#reqs');if(!box)return;const L=(S.reqs||[]).slice(0,6);
  if(!L.length){box.innerHTML='';return}
- const lab={pending:'受付済み・作成待ち',working:'作成中',done:'できあがり・取り込み中',taken:'できました',error:'作れませんでした'};
+ const lab={page:'このページで作成中(閉じた場合は予定タスクが続きを作ります)',pending:'予定タスクの作成待ち',working:'作成中',done:'できあがり・取り込み中',taken:'できました',error:'作れませんでした'};
  box.innerHTML=`<div class="panel job"><div class="row" style="justify-content:space-between"><h3>問題作成の依頼</h3><button class="g" id="rq-re">状態を確かめる</button></div><ul class="list">${L.map(r=>`<li><span><b>${esc(r.title)}</b>${r.n?`(${r.n}問)`:''}<br><small class="muted">${new Date(r.t).toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}に依頼・<b>${lab[r.status]||esc(r.status)}</b>${r.what?'・'+esc(r.what):''}</small></span><span class="row">${r.status==='taken'?`<button class="b" data-see="${r.setId}">問題を見る・PDF</button>`:''}${['taken','error'].includes(r.status)?`<button class="g" data-x="${r.id}">消す</button>`:''}</span></li>`).join('')}</ul>${L.some(r=>['pending','working'].includes(r.status))?'<p class="muted" style="margin:6px 0 0">予定タスク「数学問題作成」が毎時17分ごろ(7時〜23時)に処理します。このページを閉じても大丈夫です。急ぐときは Claude アプリで「今すぐ実行」を押してください。</p>':''}</div>`;
  box.onclick=async e=>{const b=e.target.closest('button');if(!b)return;
   if(b.id==='rq-re'){b.textContent='確かめています…';await pollReqs();return}
