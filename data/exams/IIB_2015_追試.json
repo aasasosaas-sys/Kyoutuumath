@@ -141,7 +141,7 @@
       "expected_wrong_answers": [
        {
         "mark": "オ",
-        "wrong": "1/2 とは書けないので 1 など",
+        "wrong": "1",
         "thinking": "log_√2 y=(1/2)log₂y と逆にする(底の変換の向き)"
        },
        {
@@ -533,7 +533,7 @@
        },
        {
         "mark": "タチ",
-        "wrong": "10/√3 → 6 など",
+        "wrong": "6",
         "thinking": "OA=5/sin(π/3) としてしまう"
        },
        {
