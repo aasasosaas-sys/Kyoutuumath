@@ -385,7 +385,7 @@
    "name": "選択肢を消去法で絞る",
    "description": "ありえない値(|r|>1)や定数倍・平行移動で変わらない量を先に消し、「すべて」「だけ」は反例 1 つで消す。",
    "kind": "速度",
-   "importance": "C",
+   "importance": "A",
    "depends_on": [],
    "cross_skills": [
     "X.choice_elimination"
@@ -959,7 +959,7 @@
    "skills": [
     "IA.data.S05",
     "IA.data.S01",
-    "X.choice_elimination"
+    "IA.data.S23"
    ]
   },
   "IA_2015_追試_D3_2_Q1": {
@@ -968,7 +968,7 @@
    ],
    "skills": [
     "IA.data.S07",
-    "X.choice_elimination"
+    "IA.data.S23"
    ]
   },
   "IA_2015_追試_D3_2_Q2": {
@@ -977,7 +977,7 @@
    ],
    "skills": [
     "IA.data.S20",
-    "X.choice_elimination"
+    "IA.data.S23"
    ]
   },
   "IA_2016_本試_D2_2_Q1": {
@@ -986,7 +986,7 @@
    ],
    "skills": [
     "IA.data.S07",
-    "X.choice_elimination"
+    "IA.data.S23"
    ]
   },
   "IA_2016_本試_D2_3_Q1": {
@@ -1033,7 +1033,7 @@
    "skills": [
     "IA.data.S03",
     "IA.data.S05",
-    "X.choice_elimination"
+    "IA.data.S23"
    ]
   },
   "IA_2016_追試_D2_3_Q2": {
@@ -1043,7 +1043,7 @@
    "skills": [
     "IA.data.S02",
     "IA.data.S01",
-    "X.choice_elimination"
+    "IA.data.S23"
    ]
   },
   "IA_2016_追試_D2_4_Q1": {
@@ -1053,7 +1053,7 @@
    "skills": [
     "IA.data.S11",
     "IA.data.S10",
-    "X.choice_elimination"
+    "IA.data.S23"
    ]
   },
   "IA_2016_追試_D2_4_Q2": {
@@ -1185,7 +1185,7 @@
     "IA.data.S03",
     "IA.data.S05",
     "IA.data.S01",
-    "X.choice_elimination"
+    "IA.data.S23"
    ]
   },
   "IA_2018_追試_D2_2_Q3": {
@@ -1194,7 +1194,7 @@
    ],
    "skills": [
     "IA.data.S13",
-    "X.choice_elimination"
+    "IA.data.S23"
    ]
   },
   "IA_2018_追試_D2_2_Q4": {
@@ -1203,7 +1203,7 @@
    ],
    "skills": [
     "IA.data.S11",
-    "X.choice_elimination"
+    "IA.data.S23"
    ]
   },
   "IA_2019_本試_D2_2_Q1": {
@@ -1420,7 +1420,7 @@
    ],
    "skills": [
     "IA.data.S09",
-    "X.choice_elimination"
+    "IA.data.S23"
    ]
   },
   "IA_2022_本試_D2_2_Q3": {
@@ -1438,7 +1438,7 @@
    "skills": [
     "IA.data.S07",
     "IA.data.S11",
-    "X.choice_elimination"
+    "IA.data.S23"
    ]
   },
   "IA_2022_追試_D2_2_Q1": {
@@ -1495,7 +1495,7 @@
    ],
    "skills": [
     "IA.data.S03",
-    "X.choice_elimination"
+    "IA.data.S23"
    ]
   },
   "IA_2023_本試_D2_1_Q3": {
@@ -1649,7 +1649,7 @@
    ],
    "skills": [
     "IA.data.S15",
-    "X.choice_elimination"
+    "IA.data.S23"
    ]
   },
   "IA_2025_本試_D2_2_Q1": {
@@ -1730,7 +1730,7 @@
    ],
    "skills": [
     "IA.data.S07",
-    "X.choice_elimination"
+    "IA.data.S23"
    ]
   },
   "IA_2026_本試_D2_2_Q2": {
@@ -1791,7 +1791,7 @@
    ],
    "skills": [
     "IA.data.S07",
-    "X.choice_elimination"
+    "IA.data.S23"
    ]
   },
   "IA_2026_追試_D2_2_Q4": {
@@ -1811,7 +1811,7 @@
     "IA.data.S05",
     "IA.data.S03",
     "IA.data.S01",
-    "X.choice_elimination"
+    "IA.data.S23"
    ]
   },
   "黒本2023_IA_第1回_D2_2_Q2": {
@@ -1848,7 +1848,7 @@
    "skills": [
     "IA.data.S11",
     "IA.data.S10",
-    "X.choice_elimination"
+    "IA.data.S23"
    ]
   },
   "黒本2023_IA_第2回_D2_2_Q3": {
@@ -2028,7 +2028,7 @@
    "skills": [
     "IA.data.S09",
     "IA.data.S07",
-    "X.choice_elimination"
+    "IA.data.S23"
    ]
   },
   "黒本2024_IA_第3回_D2_2_Q1": {
@@ -2092,7 +2092,7 @@
    ],
    "skills": [
     "IA.data.S08",
-    "X.choice_elimination"
+    "IA.data.S23"
    ]
   },
   "黒本2024_IA_第4回_D2_2_Q4": {
@@ -2101,7 +2101,7 @@
    ],
    "skills": [
     "IA.data.S11",
-    "X.choice_elimination"
+    "IA.data.S23"
    ]
   },
   "黒本2024_IA_第4回_D2_2_Q5": {
@@ -2119,7 +2119,7 @@
    ],
    "skills": [
     "IA.data.S03",
-    "X.choice_elimination"
+    "IA.data.S23"
    ]
   },
   "黒本2024_IA_第5回_D2_2_Q2": {
@@ -2137,7 +2137,7 @@
    "skills": [
     "IA.data.S09",
     "IA.data.S07",
-    "X.choice_elimination"
+    "IA.data.S23"
    ]
   },
   "黒本2024_IA_第5回_D2_2_Q4": {
@@ -2197,7 +2197,7 @@
    ],
    "skills": [
     "IA.data.S08",
-    "X.choice_elimination"
+    "IA.data.S23"
    ]
   },
   "黒本2025_IA_第2回_D2_2_Q3": {
@@ -2206,7 +2206,7 @@
    ],
    "skills": [
     "IA.data.S08",
-    "X.choice_elimination"
+    "IA.data.S23"
    ]
   },
   "黒本2025_IA_第2回_D2_2_Q4": {
@@ -2225,7 +2225,7 @@
    ],
    "skills": [
     "IA.data.S02",
-    "X.choice_elimination"
+    "IA.data.S23"
    ]
   },
   "黒本2025_IA_第3回_D2_2_Q2": {
@@ -2245,7 +2245,7 @@
    "skills": [
     "IA.data.S07",
     "IA.data.S08",
-    "X.choice_elimination"
+    "IA.data.S23"
    ]
   },
   "黒本2025_IA_第3回_D2_2_Q4": {
@@ -2377,7 +2377,7 @@
    ],
    "skills": [
     "IA.data.S07",
-    "X.choice_elimination"
+    "IA.data.S23"
    ]
   },
   "黒本2026_IA_第2回_D2_2_Q3": {
@@ -2473,7 +2473,7 @@
    "skills": [
     "IA.data.S07",
     "IA.data.S22",
-    "X.choice_elimination"
+    "IA.data.S23"
    ]
   },
   "黒本2026_IA_第4回_D2_2_Q4": {
