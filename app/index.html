@@ -388,7 +388,7 @@ const choiceOnly=(it,blanks)=>{if(!it.choices)return false;const p=parseQ(it.q),
 
 /* ===== 画面の切り替え ===== */
 function go(v){view=v;$$('main>section').forEach(s=>s.hidden=s.id!=='v-'+v);$$('#nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.more?['log','trash','set'].includes(v):b.dataset.v===v));render()}
-$('#nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.more){$('#nav').classList.toggle('more');return}$('#nav').classList.remove('more');if(cur&&!cur.done){if(!cur.warned){cur.warned=1;$('#run-title').textContent='マーク中です。もう一度押すと中断して移動します';return}stopRun(false)}go(b.dataset.v)};
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.more){$('#nav').classList.toggle('more');return}$('#nav').classList.remove('more');if(cur&&!cur.done){if(!cur.warned){cur.warned=1;$('#run-title').textContent='マーク中です。もう一度押すと中断して移動します';return}stopRun(false)}if(cur?.fix)cur=null;go(b.dataset.v)};
 const unitsOf=s=>Object.keys(META.units).filter(u=>u.startsWith(s+'.'));
 const uname=u=>META.units[u]?.name||u,sname=id=>META.skills[id]?.n||id;
 const subjName=s=>s==='IA'?'数学Ⅰ，数学A':'数学Ⅱ，数学B，数学C';
@@ -732,39 +732,49 @@ async function savePdf(pages,name){
 async function rMark(){
  if(cur)return;$('#mark-list').hidden=false;$('#mark-run').hidden=true;$('#grade').hidden=true;
  fillSk();const L=S.sets.filter(s=>s.subj===S.settings.subj&&!s.trash);const nf=needFollow(S.settings.subj),od=openDiag(S.settings.subj);
- $('#sets').innerHTML=L.length?L.map(s=>`<li><span><b>${esc(s.title)}</b><br><small class="muted">${new Date(s.t).toLocaleDateString('ja-JP')}・${s.n}問・${s.done?'採点済み':'まだマークしていない'}</small></span><span class="row"><button class="g" data-p="${s.id}">PDF</button>${s.done&&s.sk&&nf.some(id=>s.sk.includes(id))?`<button class="b" data-f="${s.id}">次の追加診断を作る</button>`:s.done&&s.sk&&od.some(id=>s.sk.includes(id))?'<span class="muted">追加診断 作成済み</span>':''}${s.done?`<button class="g" data-a="${s.id}">解答・解説</button>`:`<button class="b" data-m="${s.id}">マークを始める</button>`}</span></li>`).join(''):'<li>まだ問題がありません。「問題を作る」「苦手克服」「時短スキル」で作ってください。</li>';
- $('#sets').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.f){const s=S.sets.find(x=>x.id===b.dataset.f);if(s&&!s.sk){const f=await getSet(s.id);s.sk=f?[...new Set(f.items.map(x=>x.skill))]:[];flush()}const L=nf.filter(id=>(s?.sk||[]).includes(id)).slice(0,FOLLOW_N);if(!L.length){note('このセットの追加診断は依頼済みです。');rMark();return}make('follow',{skills:L});return}const id=b.dataset.p||b.dataset.a||b.dataset.m;const set=await getSet(id);if(!set){note('問題セットが見つかりません');return}if(b.dataset.m)startRun(id);else showPreview(set,!!b.dataset.a)};
+ $('#sets').innerHTML=L.length?L.map(s=>`<li><span><b>${esc(s.title)}</b><br><small class="muted">${new Date(s.t).toLocaleDateString('ja-JP')}・${s.n}問・${s.done?'採点済み':'まだマークしていない'}</small></span><span class="row"><button class="g" data-p="${s.id}">PDF</button>${s.done&&s.sk&&nf.some(id=>s.sk.includes(id))?`<button class="b" data-f="${s.id}">次の追加診断を作る</button>`:s.done&&s.sk&&od.some(id=>s.sk.includes(id))?'<span class="muted">追加診断 作成済み</span>':''}${s.done&&S.sessions[0]?.set===s.id?`<button class="g" data-fx="${s.id}">マークを直す</button>`:''}${s.done?`<button class="g" data-a="${s.id}">解答・解説</button>`:`<button class="b" data-m="${s.id}">マークを始める</button>`}</span></li>`).join(''):'<li>まだ問題がありません。「問題を作る」「苦手克服」「時短スキル」で作ってください。</li>';
+ $('#sets').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.f){const s=S.sets.find(x=>x.id===b.dataset.f);if(s&&!s.sk){const f=await getSet(s.id);s.sk=f?[...new Set(f.items.map(x=>x.skill))]:[];flush()}const L=nf.filter(id=>(s?.sk||[]).includes(id)).slice(0,FOLLOW_N);if(!L.length){note('このセットの追加診断は依頼済みです。');rMark();return}make('follow',{skills:L});return}if(b.dataset.fx){startFix(b.dataset.fx);return}const id=b.dataset.p||b.dataset.a||b.dataset.m;const set=await getSet(id);if(!set){note('問題セットが見つかりません');return}if(b.dataset.m)startRun(id);else showPreview(set,!!b.dataset.a)};
 }
+async function startFix(id){
+ const ss=S.sessions[0],full=ss&&ss.set===id?await getSess(ss.id):null,set=await getSet(id);
+ if(!full?.undo||!set){note('この採点は、マークを直す機能を入れる前の記録なので直せません。');return}
+ cur={set,id:full.id,t:full.t,mk:JSON.parse(JSON.stringify(full.mk||[])),ev:full.ev||[],total:full.total,done:true,fix:full,active:null,keys:set.items.map(it=>parseQ(it.q).keys),unsure:set.items.map((it,i)=>it.unsure?i:-1).filter(i=>i>=0)};
+ showFix();
+}
+function showFix(){$('#mark-list').hidden=true;$('#grade').hidden=true;$('#mark-run').hidden=false;$('#finish').textContent='採点し直す';$('#clock').textContent='修正中';$('#timer').classList.remove('over');rSheet()}
 async function startRun(id){
- const set=await getSet(id);if(!set)return;
+ const set=await getSet(id);if(!set)return;$('#finish').textContent='終了して採点';
  cur={set,unsure:[],id:Date.now().toString(36),t:Date.now(),mk:set.items.map(()=>({})),ev:[],active:null,start:performance.now(),done:false,keys:set.items.map(it=>parseQ(it.q).keys)};
  $('#mark-list').hidden=true;$('#grade').hidden=true;$('#mark-run').hidden=false;
  log('start',null);openQ(0);clearInterval(tick);tick=setInterval(clock,500);clock();
 }
 const el=()=>Math.round((performance.now()-cur.start)/1000);
-const log=(type,i,x)=>cur.ev.push({s:el(),type,i,...x});
+const log=(type,i,x)=>cur.done||cur.ev.push({s:el(),type,i,...x});
 const target=()=>cur.set.items.reduce((a,b)=>a+(b.sec||120),0);
 function clock(){if(!cur)return;const r=target()-el(),a=Math.abs(r);$('#clock').textContent=(r<0?'+':'')+String(Math.floor(a/60)).padStart(2,'0')+':'+String(a%60).padStart(2,'0');$('#timer').classList.toggle('over',r<0)}
-function openQ(i){if(cur.active===i)return;if(cur.active!=null)log('leave',cur.active);cur.active=i;log('open',i);rSheet()}
+function openQ(i){if(cur.active===i)return;if(cur.done){cur.active=i;return rSheet()}if(cur.active!=null)log('leave',cur.active);cur.active=i;log('open',i);rSheet()}
 function rSheet(){
- $('#run-title').textContent=`${cur.set.title}(目安 ${Math.round(target()/60)}分)`;
+ $('#run-title').textContent=cur.done?`マークの修正:${cur.set.title}(時間は計りません)`:`${cur.set.title}(目安 ${Math.round(target()/60)}分)`;
  const head=`<div class="mr hd2"><span>解答記号</span>${COLS.map(c=>`<span>${c}</span>`).join('')}</div>`;
  $('#sheet').innerHTML=cur.set.items.map((it,i)=>{const ks=cur.keys[i],m=cur.mk[i],n=ks.filter(k=>m[k.k]!=null).length;return`<div class="mq ${i===cur.active?'on':''}" id="mq${i}"><div class="mqh"><span>第${i+1}問 解答欄 <small>(${n}/${ks.length})</small></span><span><button data-u="${i}" class="${cur.unsure?.includes(i)?'on':''}" aria-pressed="${!!cur.unsure?.includes(i)}">自信なし</button> <button data-o="${i}" class="${i===cur.active?'on':''}">この問題に取り組む</button></span></div>${head}${ks.map(k=>`<div class="mr"><span class="k">${k.k}</span>${COLS.map(c=>`<button class="bb ${m[k.k]===c?'f':''}" data-i="${i}" data-k="${k.k}" data-c="${c}" aria-label="${k.k} ${c}">${c}</button>`).join('')}</div>`).join('')}</div>`}).join('');
 }
 $('#sheet').onclick=e=>{const b=e.target.closest('button');if(!b||!cur)return;if(b.dataset.u!=null){const u=cur.unsure=cur.unsure||[],n=+b.dataset.u;u.includes(n)?u.splice(u.indexOf(n),1):u.push(n);return rSheet()}if(b.dataset.o!=null)return openQ(+b.dataset.o);const i=+b.dataset.i,k=b.dataset.k,c=b.dataset.c;if(cur.active!==i)openQ(i);const m=cur.mk[i],old=m[k];if(old===c){delete m[k];log('erase',i,{k})}else{m[k]=c;log(old==null?'mark':'change',i,{k,v:c})}rSheet()};
 $('#finish').onclick=()=>stopRun(true);
-function stopRun(grade){clearInterval(tick);if(!cur)return;if(cur.active!=null)log('leave',cur.active);log('finish',null);cur.total=el();cur.done=true;if(grade)gradeRun();else cur=null}
+function stopRun(grade){clearInterval(tick);if(!cur)return;if(cur.done){if(grade)gradeRun();else cur=null;return}if(cur.active!=null)log('leave',cur.active);log('finish',null);cur.total=el();cur.done=true;if(grade)gradeRun();else cur=null}
 function timeOn(ev,i){let s=0,o=null;ev.forEach(e=>{if(e.type==='open'&&e.i===i)o=e.s;else if((e.type==='leave'&&e.i===i||e.type==='finish')&&o!=null){s+=e.s-o;o=null}});return s}
 function gradeRun(){
  const set=cur.set;$('#mark-run').hidden=true;const g=$('#grade');g.hidden=false;
  set.items.forEach((it,i)=>{const ks=cur.keys[i];it.right=ks.filter(k=>cur.mk[i][k.k]===k.v).length;it.ok=it.right===ks.length;it.okParts=(it.parts||[]).map((pt,j)=>ks.filter(k=>(pt.b||[]).includes(k.g+1)).every(k=>cur.mk[i][k.k]===k.v)&&ks.some(k=>(pt.b||[]).includes(k.g+1))?j:-1).filter(j=>j>=0);it.unsure=!!cur.unsure?.includes(i);it.byVal=null;if(!it.ok&&it.wrong){const nm=v=>String(v).replace(/[\s/√]/g,'').replace(/[−ー]/g,'-');for(const w of it.wrong){if(!CK.includes(w.c))continue;const mine=ks.filter(k=>k.g===w.b-1).map(k=>cur.mk[i][k.k]??'').join('');if(mine&&mine===nm(w.v)){it.cause=w.c;it.byVal=String(w.v);break}}}it.sec2=timeOn(cur.ev,i);if(it.ok)it.cause=null;else if(!it.cause){const wp=(it.parts||[]).find(pt=>ks.some(k=>(pt.b||[]).includes(k.g+1)&&cur.mk[i][k.k]!==k.v));it.cause=wp&&CK.includes(wp.checks)?wp.checks:it.checks&&CK.includes(it.checks)?it.checks:null;it.wrongPart=wp?(it.parts.indexOf(wp)+1):null}});
- const rg=()=>{g.innerHTML=`<h2>採点:${esc(set.title)}</h2><p class="muted">× の問題は、いちばん近い原因を選んでください(Claude が作った診断問題は、測っている原因が最初から選ばれています)。</p><div class="stack" id="glist">${set.items.map((it,i)=>{const ks=cur.keys[i];const slow=it.ok&&it.sec2>2*(it.sec||120);const yours=fillQ(it.q,k=>cur.mk[i][k]),right=fillQ(it.q,(m=>k=>m[k])(Object.fromEntries(ks.map(k=>[k.k,k.v]))));return`<div class="res" data-i="${i}"><div class="row" style="justify-content:space-between"><b style="color:var(${it.ok?'--ok':'--bad'})">第${i+1}問 ${it.ok?'○':'×'} ${it.right}/${ks.length}マーク</b><span class="muted">${Math.floor(it.sec2/60)}分${it.sec2%60}秒(目安 ${it.sec||120}秒)</span></div><div class="muted">${esc(sname(it.skill))}${it.purpose?' — '+esc(it.purpose):''}</div>${it.byVal?`<p class="muted" style="margin:4px 0">あなたの答え ${esc(it.byVal)} は「${esc(CKL[it.cause]||it.cause)}」でよく出る間違いの値です。</p>`:''}${it.ok&&it.unsure?'<p class="muted" style="margin:4px 0">正解ですが「自信なし」なので、まだできたことにはしません。</p>':''}${slow?'<p class="muted" style="margin:4px 0">正解ですが目安の2倍以上かかったので、まだできたことにはしません。</p>':''}<dl class="ans"><dt>あなた</dt><dd>${esc(ks.map(k=>k.k+'='+(cur.mk[i][k.k]??'□')).join(' '))}</dd><dt>正答</dt><dd>${esc(ks.map(k=>k.k+'='+k.v).join(' '))}</dd></dl>${it.ok?'':`<div class="chips">${[...CK,'時間'].map(c=>`<button class="chip" data-c="${c}" aria-pressed="${it.cause===c}">${esc(CKL[c])}</button>`).join('')}</div>`}</div>`}).join('')}</div><div class="row" style="margin-top:16px"><button class="b" id="commit">結果を確定する</button></div>`;
+ const rg=()=>{g.innerHTML=`<h2>採点:${esc(set.title)}</h2><p class="muted">× の問題は、いちばん近い原因を選んでください(Claude が作った診断問題は、測っている原因が最初から選ばれています)。</p><div class="stack" id="glist">${set.items.map((it,i)=>{const ks=cur.keys[i];const slow=it.ok&&it.sec2>2*(it.sec||120);const yours=fillQ(it.q,k=>cur.mk[i][k]),right=fillQ(it.q,(m=>k=>m[k])(Object.fromEntries(ks.map(k=>[k.k,k.v]))));return`<div class="res" data-i="${i}"><div class="row" style="justify-content:space-between"><b style="color:var(${it.ok?'--ok':'--bad'})">第${i+1}問 ${it.ok?'○':'×'} ${it.right}/${ks.length}マーク</b><span class="muted">${Math.floor(it.sec2/60)}分${it.sec2%60}秒(目安 ${it.sec||120}秒)</span></div><div class="muted">${esc(sname(it.skill))}${it.purpose?' — '+esc(it.purpose):''}</div>${it.byVal?`<p class="muted" style="margin:4px 0">あなたの答え ${esc(it.byVal)} は「${esc(CKL[it.cause]||it.cause)}」でよく出る間違いの値です。</p>`:''}${it.ok&&it.unsure?'<p class="muted" style="margin:4px 0">正解ですが「自信なし」なので、まだできたことにはしません。</p>':''}${slow?'<p class="muted" style="margin:4px 0">正解ですが目安の2倍以上かかったので、まだできたことにはしません。</p>':''}<dl class="ans"><dt>あなた</dt><dd>${esc(ks.map(k=>k.k+'='+(cur.mk[i][k.k]??'□')).join(' '))}</dd><dt>正答</dt><dd>${esc(ks.map(k=>k.k+'='+k.v).join(' '))}</dd></dl>${it.ok?'':`<div class="chips">${[...CK,'時間'].map(c=>`<button class="chip" data-c="${c}" aria-pressed="${it.cause===c}">${esc(CKL[c])}</button>`).join('')}</div>`}</div>`}).join('')}</div><div class="row" style="margin-top:16px"><button class="b" id="commit">結果を確定する</button><button class="g" id="refix">マークを直す</button></div>`;
   $('#glist').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;set.items[b.closest('.res').dataset.i].cause=b.dataset.c;rg()};
-  $('#commit').onclick=commit};
+  $('#commit').onclick=commit;$('#refix').onclick=showFix};
  rg();
 }
 function commit(){
  const set=cur.set,sid=cur.id,now=Date.now(),touched=new Set();
+ if(cur.fix){const u=cur.fix.undo;for(const k of['sk','dg','tt'])for(const id in u[k]||{}){if(u[k][id]==null)delete S[k][id];else S[k][id]=u[k][id]}S.sessions=S.sessions.filter(x=>x.id!==sid)}
+ const cl=x=>x==null?null:JSON.parse(JSON.stringify(x)),undo={sk:{},dg:{},tt:{}};
+ set.items.forEach(it=>{undo.sk[it.skill]=cl(S.sk[it.skill]);undo.dg[it.skill]=cl(S.dg[it.skill]);const tg=set.tag||it.tg;if(tg&&(set.kind==='time'||it.tg))undo.tt[tg]=cl(S.tt[tg])});
  set.items.forEach(it=>{const id=it.skill;if(!META.skills[id])return;const o=S.sk[id]=S.sk[id]||{h:[]};o.h.push({t:now,ok:it.ok,u:it.unsure?1:0,sec:it.sec2,tgt:it.sec||120,c:it.cause||null,sid});if(o.h.length>20)o.h.splice(0,o.h.length-20);
   if(set.kind==='time'||it.tg){const tg=set.tag||it.tg;if(tg){const t=S.tt[tg]=S.tt[tg]||[];t.push({ok:it.ok,fast:it.ok&&it.sec2<=(it.sec||90),t:now});if(t.length>40)t.shift()}}
   const d=S.dg[id];
@@ -776,7 +786,7 @@ function commit(){
  const ix=S.sets.find(s=>s.id===set.id);if(ix){ix.done=true;ix.ok=ok}
  const sum={id:sid,set:set.id,t:cur.t,title:set.title,subj:set.subj,n:set.items.length,ok,total:cur.total};
  S.sessions.unshift(sum);if(S.sessions.length>300)S.sessions.length=300;
- const full={...sum,ev:cur.ev,mk:cur.mk};SESS[sid]=full;putDoc('ses_'+sid,full);putDoc('set_'+set.id,set);flush();
+ const full={...sum,ev:cur.ev,mk:cur.mk,undo};SESS[sid]=full;putDoc('ses_'+sid,full);putDoc('set_'+set.id,set);flush();
  const opened=Object.entries(S.dg).filter(([id,d])=>!d.done&&set.items.some(x=>x.skill===id)).map(x=>x[0]);
  const fin=[...touched].filter(id=>S.dg[id].done);
  cur=null;
