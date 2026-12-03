@@ -692,7 +692,7 @@ const solOpen=(set,it)=>!['diag','follow'].includes(set.kind)||!S.dg[it.skill]||
 function paginate(set,withAns){
  const box=$('#pages');box.innerHTML='';const pages=[];const head=subjName(set.subj);
  if(!withAns&&set.kind!=='print'){const c=document.createElement('div');c.className='pg';c.innerHTML=`<div class="cover"><div class="warn">開始の合図があるまで，この問題冊子の中を見てはいけません。</div><div class="subj">${esc(head)}</div><div class="ctl">${esc(set.title)}(自作演習)<br>（全　問　必　答）<br>問題数 ${set.items.length} 問　目安 ${Math.round(set.items.reduce((a,x)=>a+(x.sec||120),0)/60)} 分</div><div class="nt"><h4>注意事項</h4><ol><li>解答は，問題冊子ではなくアプリの「マーク」の画面でマークすること。</li><li>問題の文中の <span class="bx">ア</span>，<span class="bx">イウ</span> などには，符号（−）又は数字（０～９）が入る。ア，イ，ウ，…の一つ一つは，これらのいずれか一つに対応する。</li><li>分数形で解答する場合，分数の符号は分子につけ，分母につけてはいけない。また，それ以上約分できない形で答えること。</li><li>根号を含む形で解答する場合，根号の中に現れる自然数が最小となる形で答えること。</li><li>問題を解くときは，「この問題に取り組む」を押してから始めると，問題ごとにかかった時間が記録される。</li></ol></div></div>`;box.append(c);pages.push(c)}
- let pg,body,qn=0;const np=()=>{const n=pages.length+1;pg=document.createElement('div');pg.className='pg '+(n%2?'odd':'even');pg.innerHTML=`<div class="hdl">${esc(head).replace(/A$/,'Ａ').replace(/B$/,'Ｂ').replace(/C$/,'Ｃ')}</div><div class="tab"></div><div class="body"></div><div class="ft">— ${n} —</div>`;box.append(pg);body=pg.querySelector('.body');pages.push(pg)};np();
+ let pg,body,qn=0;const np=()=>{const n=pages.length+1-(pages[0]?.querySelector('.cover')?1:0);pg=document.createElement('div');pg.className='pg '+(n%2?'odd':'even');pg.innerHTML=`<div class="hdl">${esc(head).replace(/A$/,'Ａ').replace(/B$/,'Ｂ').replace(/C$/,'Ｃ')}</div><div class="tab"></div><div class="body"></div><div class="ft">— ${n} —</div>`;box.append(pg);body=pg.querySelector('.body');pages.push(pg)};np();
  const lim=1123-110-26;
  /* 大問はどれも新しいページの一番上から始める(表紙のあとの1ページ目も題字を置かず第１問から)。長い大問だけ次のページに続く */
  /* 段落ごとに流し込む(本番どおり、問の途中でもページを分け、見出しや「の解答群」は次の段落と離さない) */
@@ -710,19 +710,23 @@ function paginate(set,withAns){
 }
 async function showPreview(set,withAns){
  await document.fonts.ready;const pages=paginate(set,withAns);
- $('#dlg-body').innerHTML=`<h3>${esc(set.title)}${withAns?' 解答・解説':''}</h3><p class="muted">${set.items.length} 問${set.dropped?`(答えの照合が合わなかった ${set.dropped} 問は取り除きました)`:''}。PDF を保存して印刷し、紙で解いてから「マークを始める」を押してください。</p><div class="pv" id="pv"></div><div class="row" style="margin-top:12px"><button class="b" id="pdf">PDF を保存</button>${withAns?'':'<button class="g" id="go-mark">マークを始める</button>'}<span class="muted" id="pdfn"></span></div>`;
+ $('#dlg-body').innerHTML=`<h3>${esc(set.title)}${withAns?' 解答・解説':''}</h3><p class="muted">${set.items.length} 問${set.dropped?`(答えの照合が合わなかった ${set.dropped} 問は取り除きました)`:''}。PDF を保存して印刷し(${withAns||set.kind==='print'?'B5':'B4 横に見開き2ページ'})、紙で解いてから「マークを始める」を押してください。</p><div class="pv" id="pv"></div><div class="row" style="margin-top:12px"><button class="b" id="pdf">PDF を保存</button>${withAns?'':'<button class="g" id="go-mark">マークを始める</button>'}<span class="muted" id="pdfn"></span></div>`;
  if(!$('#dlg').open)$('#dlg').showModal();
  const pv=$('#pv'),w=Math.min(pv.clientWidth-24,560),sc=w/794;
  pages.forEach(p=>{const o=document.createElement('div');o.className='pvp';o.style.width=w+'px';o.style.height=1123*sc+'px';const c=p.cloneNode(true);c.style.transform=`scale(${sc})`;c.style.transformOrigin='0 0';o.append(c);pv.append(o)});
- $('#pdf').onclick=()=>savePdf(pages,`${set.title}${withAns?'_解答':''}.pdf`.replace(/[\\/:*?"<>|\s]/g,'_'));
+ $('#pdf').onclick=()=>savePdf(pages,`${set.title}${withAns?'_解答':''}.pdf`.replace(/[\\/:*?"<>|\s]/g,'_'),!withAns&&set.kind!=='print');
  if(!withAns)$('#go-mark').onclick=()=>{$('#dlg').close();go('mark');startRun(set.id)};
 }
 const loadJs=src=>new Promise((ok,ng)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=ng;document.head.append(s)});
-async function savePdf(pages,name){
+/* two: 問題冊子は B4 横に見開き2ページ(左に奇数ページ、右に偶数ページ。表紙は1枚目に単独) */
+async function savePdf(pages,name,two){
  const n=$('#pdfn');n.textContent='PDF を作っています…';
  try{await loadJs('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');await loadJs('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')}catch(e){n.textContent='PDF の部品を読み込めませんでした';return}
- const pdf=new window.jspdf.jsPDF({unit:'mm',format:[182,257]});
- for(let i=0;i<pages.length;i++){n.textContent=`PDF を作っています… ${i+1}/${pages.length}`;const c=await window.html2canvas(pages[i],{scale:2.5,backgroundColor:'#ffffff'});if(i)pdf.addPage();pdf.addImage(c.toDataURL('image/jpeg',.92),'JPEG',0,0,182,257)}
+ const pdf=two?new window.jspdf.jsPDF({unit:'mm',format:[364,257],orientation:'landscape'}):new window.jspdf.jsPDF({unit:'mm',format:[182,257]});
+ const cover=two&&pages[0]?.querySelector('.cover')?1:0;
+ for(let i=0;i<pages.length;i++){n.textContent=`PDF を作っています… ${i+1}/${pages.length}`;const c=await window.html2canvas(pages[i],{scale:2.5,backgroundColor:'#ffffff'});const img=c.toDataURL('image/jpeg',.92);
+  if(!two){if(i)pdf.addPage();pdf.addImage(img,'JPEG',0,0,182,257);continue}
+  const right=i>=cover&&(i-cover)%2===1;if(i&&!right)pdf.addPage([364,257],'landscape');pdf.addImage(img,'JPEG',right?182:0,0,182,257)}
  const dl=await window.claude?.use?.('downloads');const blob=pdf.output('blob');
  if(!dl){n.textContent='この画面では保存できません';return}
  try{await dl.save({filename:name,data:blob});n.textContent='保存しました。印刷して解いてください。'}catch(e){n.textContent=e.code==='declined'?'保存を取りやめました':'保存できませんでした'}
