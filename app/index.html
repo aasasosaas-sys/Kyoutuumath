@@ -398,7 +398,9 @@ const inFlight=id=>S.sets.some(s=>s.kind==='follow'&&!s.done&&!s.trash&&(s.sk||[
 const needFollow=subj=>openDiag(subj).filter(id=>!inFlight(id)&&!(S.dg[id].req&&Date.now()-S.dg[id].req<2*864e5));
 /* 古いセットにはスキルの一覧がないので、問題から補う */
 let skFilling=false;
-function fillSk(){if(skFilling)return;const miss=S.sets.filter(s=>!s.sk&&!s.trash);if(!miss.length)return;skFilling=true;
+/* 追加診断ができたら、それより前の採点済みの診断(同じスキルを含むもの)はゴミ箱へ。元に戻したものは残す */
+function tidy(){let ch=0;S.sets.filter(f=>['follow','exam'].includes(f.kind)&&!f.trash&&f.sk).forEach(f=>S.sets.filter(x=>x!==f&&x.t<f.t&&x.done&&!x.trash&&!x.keep&&x.subj===f.subj&&['diag','gen','follow','exam'].includes(x.kind)&&(x.sk||[]).some(i=>f.sk.includes(i))).forEach(x=>{x.trash=true;x.trashT=Date.now();ch=1}));if(ch)flush()}
+function fillSk(){tidy();if(skFilling)return;const miss=S.sets.filter(s=>!s.sk&&!s.trash);if(!miss.length)return;skFilling=true;
  Promise.all(miss.map(async s=>{try{const f=await getSet(s.id);s.sk=f?[...new Set(f.items.map(x=>x.skill))]:[]}catch(e){}})).then(()=>{skFilling=false;flush();render()})}
 const FOLLOW_N=3;
 const choiceOnly=(it,blanks)=>{if(!it.choices)return false;const p=parseQ(it.q),cg=choiceBlank(it,p);if(cg==null)return false;const ks=blanks?p.keys.filter(k=>blanks.includes(k.g+1)):p.keys;return ks.length>0&&ks.every(k=>k.g===cg)};
@@ -459,7 +461,7 @@ function rTrash(){
  $('#trash').innerHTML=L.length?L.map(s=>`<li><span><b>${esc(s.title)}</b><br><small class="muted">${new Date(s.t).toLocaleDateString('ja-JP')}に作成・${s.n}問・${s.done?`採点済み(${s.ok??'—'}/${s.n})`:'マークしていない'}</small></span><span class="row"><button class="g" data-p="${s.id}">PDF</button><button class="g" data-r="${s.id}">元に戻す</button><button class="g" data-d="${s.id}">完全に削除</button></span></li>`).join(''):'<li>ゴミ箱は空です。</li>';
  $('#trash').onclick=async e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.p){const st=await getSet(b.dataset.p);if(st)showPreview(st,!!st.done);return}
-  if(b.dataset.r){const x=S.sets.find(z=>z.id===b.dataset.r);x.trash=false;flush();rTrash();return}
+  if(b.dataset.r){const x=S.sets.find(z=>z.id===b.dataset.r);x.trash=false;x.keep=1;flush();rTrash();return}
   if(b.dataset.d){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='もう一度押すと削除';return}
    const id=b.dataset.d;S.sets=S.sets.filter(z=>z.id!==id);delete SETS[id];flush();if(db)try{await db.doc(`data/users/${uid}/set_${id}`).delete()}catch(x){}rTrash()}};
 }
@@ -756,8 +758,8 @@ async function savePdf(pages,name,two){
 async function rMark(){
  if(cur)return;$('#mark-list').hidden=false;$('#mark-run').hidden=true;$('#grade').hidden=true;
  fillSk();const et=examTodo(S.settings.subj),exU=sk=>Object.keys(et).sort((a,b)=>et[b].filter(i=>sk.includes(i)).length-et[a].filter(i=>sk.includes(i)).length).find(u=>et[u].some(i=>sk.includes(i)));const L=S.sets.filter(s=>s.subj===S.settings.subj&&!s.trash);const nf=needFollow(S.settings.subj),od=openDiag(S.settings.subj);
- $('#sets').innerHTML=L.length?L.map(s=>`<li><span><b>${esc(s.title)}</b><br><small class="muted">${new Date(s.t).toLocaleDateString('ja-JP')}・${s.n}問・${s.done?'採点済み':'まだマークしていない'}</small></span><span class="row"><button class="g" data-p="${s.id}">PDF</button>${s.done&&s.sk&&(nf.some(id=>s.sk.includes(id))||exU(s.sk))?`<button class="b" data-f="${s.id}">次の追加診断を作る</button>`:s.done&&s.sk&&od.some(id=>s.sk.includes(id))?'<span class="muted">追加診断 作成済み</span>':''}${s.done&&S.sessions[0]?.set===s.id?`<button class="g" data-fx="${s.id}">マークを直す</button>`:''}${s.done?`<button class="g" data-a="${s.id}">解答・解説</button>`:`<button class="b" data-m="${s.id}">マークを始める</button>`}</span></li>`).join(''):'<li>まだ問題がありません。「問題を作る」「苦手克服」「時短スキル」で作ってください。</li>';
- $('#sets').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.f){const s=S.sets.find(x=>x.id===b.dataset.f);if(s&&!s.sk){const f=await getSet(s.id);s.sk=f?[...new Set(f.items.map(x=>x.skill))]:[];flush()}makeNext(S.settings.subj,s?.sk||[]);return}if(b.dataset.fx){startFix(b.dataset.fx);return}const id=b.dataset.p||b.dataset.a||b.dataset.m;const set=await getSet(id);if(!set){note('問題セットが見つかりません');return}if(b.dataset.m)startRun(id);else showPreview(set,!!b.dataset.a)};
+ $('#sets').innerHTML=L.length?L.map(s=>`<li><span><b>${esc(s.title)}</b><br><small class="muted">${new Date(s.t).toLocaleDateString('ja-JP')}・${s.n}問・${s.done?'採点済み':'まだマークしていない'}</small></span><span class="row"><button class="g" data-p="${s.id}">PDF</button>${s.done&&s.sk&&(['follow','exam'].includes(s.kind)?(nx=>nx.F.length||nx.exams.length)(nextDiag(S.settings.subj)):nf.some(id=>s.sk.includes(id))||exU(s.sk))?`<button class="b" data-f="${s.id}">次の追加診断を作る</button>`:s.done&&s.sk&&od.some(id=>s.sk.includes(id))?'<span class="muted">追加診断 作成済み</span>':''}${s.done&&S.sessions[0]?.set===s.id?`<button class="g" data-fx="${s.id}">マークを直す</button>`:''}${s.done?`<button class="g" data-a="${s.id}">解答・解説</button>`:`<button class="b" data-m="${s.id}">マークを始める</button>`}</span></li>`).join(''):'<li>まだ問題がありません。「問題を作る」「苦手克服」「時短スキル」で作ってください。</li>';
+ $('#sets').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.f){const s=S.sets.find(x=>x.id===b.dataset.f);if(s&&!s.sk){const f=await getSet(s.id);s.sk=f?[...new Set(f.items.map(x=>x.skill))]:[];flush()}makeNext(S.settings.subj,['follow','exam'].includes(s?.kind)?undefined:s?.sk||[]);return}if(b.dataset.fx){startFix(b.dataset.fx);return}const id=b.dataset.p||b.dataset.a||b.dataset.m;const set=await getSet(id);if(!set){note('問題セットが見つかりません');return}if(b.dataset.m)startRun(id);else showPreview(set,!!b.dataset.a)};
 }
 async function startFix(id){
  const ss=S.sessions[0],full=ss&&ss.set===id?await getSess(ss.id):null,set=await getSet(id);
