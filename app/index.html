@@ -268,9 +268,12 @@ const getSess=async id=>SESS[id]||(SESS[id]=await getDoc('ses_'+id));
 const N=s=>Number(String(s).replace('−','-'));
 /* 本番の組版に近づける: 句読点「，」、欧文字は斜体、√ の後ろに横棒 */
 const ROMAN=/^(sin|cos|tan|log|lim|max|min|cm|km|kg|mL|sec)$/;
-function mathText(t){
+function mathText(t){return mathText0(t).replace(/\u0004/g,'<span class="fr"><span>').replace(/\u0005/g,'</span><span>').replace(/\u0006/g,'</span></span>')}
+/* 本文の a/b を本番どおりの縦の分数に組む(外側のかっこは外す) */
+const FRX=/((?:[\w²³π√.]|\([^()]*\))+)\/((?:[\w²³π√.]|\([^()]*\))+)/g;
+function mathText0(t){
  t=t.replace(/、/g,'，').replace(/,\s?/g,'，');
- t=esc(t).replace(/√(\d+|[A-Za-z])/g,'√<span class="rtb rtx">$1</span>').replace(/√<span/g,'<span class="rt">√<span').replace(/(<span class="rtb rtx">[^<]*<\/span>)/g,'$1</span>');
+ t=esc(t).replace(FRX,(m,a,b)=>{const u=x=>/^\([^()]*\)$/.test(x)?x.slice(1,-1):x;return`\u0004${u(a)}\u0005${u(b)}\u0006`}).replace(/√(\d+|[A-Za-z])/g,'√<span class="rtb rtx">$1</span>').replace(/√<span/g,'<span class="rt">√<span').replace(/(<span class="rtb rtx">[^<]*<\/span>)/g,'$1</span>');
  t=t.replace(/(<[^>]*>|&[#\w]+;)|([A-Za-z]+)/g,(m,tag,w)=>tag?tag:ROMAN.test(w)?w:`<i>${w}</i>`);
  return t.replace(/(<[^>]*>|&[#\w]+;)|([=＝+＋×÷≦≧<>]|(?<=[\w)）>²³]\s?)[−-](?=\s*[\d\w(（√<]))/g,(m,tag,o)=>tag?tag:`<span class="op">${o==='-'?'−':o}</span>`);
 }
@@ -473,7 +476,9 @@ function record(skills){
  return r.join('\n')||'まだ記録はありません(初めての診断)。';
 }
 let ctl=null;
-async function make(kind,o){
+let making=false;
+async function make(kind,o){if(making)return;making=true;try{return await make0(kind,o)}finally{making=false}}
+async function make0(kind,o){
  if(JOB?.state==='run'){note('いま別の問題を作っています。ホームで進み具合を確かめられます。');return}
  const sample=await window.claude?.use?.('sample');
  if(!sample&&!db){note('この画面では Claude を呼び出せません(claude.ai で開いてください)。AIなしで作る方法は使えます。');return}
@@ -494,7 +499,7 @@ async function make(kind,o){
  else if(kind==='print')parts=[{sk,cnt:Math.min(3,Math.max(2,sk.length))+5}];
  else parts=[{sk,cnt:3},{sk,cnt:3}];
  if(kind==='diag')title=`${subjName(subj)} 診断テスト`;
- if(kind==='follow')title=`追加診断 第${o.round}回(最大5回)`;
+ if(kind==='follow')title=`追加診断 第${o.round-1}回(最大4回)`;
  if(kind==='print'){title=`苦手克服プリント ${uname(o.unit)}`;schema=P.schema_print}
  if(kind==='time')title=`時短特化「${o.tag}」`;
  if(kind==='cause')title=`誤りの型「${CKL[o.cause]||o.cause}」特化`;
@@ -558,7 +563,9 @@ async function fireTask(){
 }
 let pollT=null;
 const pollLater=(ms=30000)=>{clearTimeout(pollT);pollT=setTimeout(pollReqs,ms)};
-async function pollReqs(){
+let polling=false;
+async function pollReqs(){if(!db||polling)return;polling=true;try{await pollReqs0()}finally{polling=false}}
+async function pollReqs0(){
  if(!db)return;
  for(const r of (S.reqs||[]).filter(r=>['pending','working','done','page'].includes(r.status)&&r.id!==(JOB?.state==='run'?JOB.reqId:null))){
   let d;try{const x=await db.doc(`data/users/${uid}/req_${r.id}`).get();if(!x.exists){r.status='gone';continue}d=x.data()}catch(e){continue}
@@ -662,7 +669,7 @@ function blocks(set,withAns){
  if(withAns||set.kind==='print')b.push(`<p class="ttl">${esc(set.title)}</p>`);
  if(set.kind==='print'&&!withAns){
   b.push(S1('1 診断で分かったあなたの苦手'));b.push(`<div class="card">${esc(set.summary)}</div>`);
-  b.push(S1('2 例題'));set.examples.forEach((e,i)=>{const p=parseQ(e.q||'');b.push(`<p><b>例題${i+1}</b> ${p.html.replace(/\n/g,'<br>')}</p>${e.choices?.length?`<div class="chs">${e.choices.map((c,j)=>`<div>${'⓪①②③④⑤'[j]} ${esc(c)}</div>`).join('')}</div>`:''}`);b.push(`<div class="sol">【解説】 ${esc(e.sol)}${p.groups.length?'\n【答え】 '+esc(p.groups.map(g=>g.s).join('、')):''}</div>`)});
+  b.push(S1('2 例題'));set.examples.forEach((e,i)=>{const p=parseQ(e.q||'');b.push(`<p><b>例題${i+1}</b> ${p.html.replace(/\n/g,'<br>')}</p>${e.choices?.length?`<div class="chs">${e.choices.map((c,j)=>`<div>${'⓪①②③④⑤'[j]} ${mathText(String(c))}</div>`).join('')}</div>`:''}`);b.push(`<div class="sol">【解説】 ${esc(e.sol)}${p.groups.length?'\n【答え】 '+esc(p.groups.map(g=>g.s).join('、')):''}</div>`)});
   b.push(S1('3 知っておくべきスキル'));set.kskills.forEach(k=>b.push(`<div class="card"><b>${esc(k.name)}</b><br>${esc(k.point)}<br><b>使う場面</b> ${esc(k.when)}<br><b>落とし穴</b> ${esc(k.trap)}</div>`));
   b.push(S1('4 演習問題(本番レベル)'));
  }
@@ -673,14 +680,14 @@ function blocks(set,withAns){
 const solOpen=(set,it)=>!['diag','follow'].includes(set.kind)||!S.dg[it.skill]||S.dg[it.skill].done;
 function paginate(set,withAns){
  const box=$('#pages');box.innerHTML='';const pages=[];const head=subjName(set.subj);
- if(!withAns&&set.kind!=='print'){const c=document.createElement('div');c.className='pg';c.innerHTML=`<div class="cover"><div class="warn">開始の合図があるまで，この問題冊子の中を見てはいけません。</div><div class="subj">${esc(head)}</div><div class="ctl">${esc(set.title)}(自作演習)<br>問題数 ${set.items.length} 問　目安 ${Math.round(set.items.reduce((a,x)=>a+(x.sec||120),0)/60)} 分</div><div class="nt"><h4>注意事項</h4><ol><li>解答は，問題冊子ではなくアプリの「マーク」の画面でマークすること。</li><li>問題の文中の <span class="bx">ア</span>，<span class="bx">イウ</span> などには，符号（−）又は数字（０～９）が入る。ア，イ，ウ，…の一つ一つは，これらのいずれか一つに対応する。</li><li>分数形で解答する場合，分数の符号は分子につけ，分母につけてはいけない。また，それ以上約分できない形で答えること。</li><li>根号を含む形で解答する場合，根号の中に現れる自然数が最小となる形で答えること。</li><li>問題を解くときは，「この問題に取り組む」を押してから始めると，問題ごとにかかった時間が記録される。</li></ol></div></div>`;box.append(c);pages.push(c)}
+ if(!withAns&&set.kind!=='print'){const c=document.createElement('div');c.className='pg';c.innerHTML=`<div class="cover"><div class="warn">開始の合図があるまで，この問題冊子の中を見てはいけません。</div><div class="subj">${esc(head)}</div><div class="ctl">${esc(set.title)}(自作演習)<br>（全　問　必　答）<br>問題数 ${set.items.length} 問　目安 ${Math.round(set.items.reduce((a,x)=>a+(x.sec||120),0)/60)} 分</div><div class="nt"><h4>注意事項</h4><ol><li>解答は，問題冊子ではなくアプリの「マーク」の画面でマークすること。</li><li>問題の文中の <span class="bx">ア</span>，<span class="bx">イウ</span> などには，符号（−）又は数字（０～９）が入る。ア，イ，ウ，…の一つ一つは，これらのいずれか一つに対応する。</li><li>分数形で解答する場合，分数の符号は分子につけ，分母につけてはいけない。また，それ以上約分できない形で答えること。</li><li>根号を含む形で解答する場合，根号の中に現れる自然数が最小となる形で答えること。</li><li>問題を解くときは，「この問題に取り組む」を押してから始めると，問題ごとにかかった時間が記録される。</li></ol></div></div>`;box.append(c);pages.push(c)}
  let pg,body,qn=0;const np=()=>{const n=pages.length+1;pg=document.createElement('div');pg.className='pg '+(n%2?'odd':'even');pg.innerHTML=`<div class="hdl">${esc(head).replace(/A$/,'Ａ').replace(/B$/,'Ｂ').replace(/C$/,'Ｃ')}</div><div class="tab"></div><div class="body"></div><div class="ft">— ${n} —</div>`;box.append(pg);body=pg.querySelector('.body');pages.push(pg)};np();
  const lim=1123-110-26;
- if(!withAns&&set.kind!=='print'){pg.querySelector('.hdl').remove();body.insertAdjacentHTML('beforeend',`<p class="ptl">${esc(head).replace(/A$/,'Ａ')}</p><p class="pts">（全　問　必　答）</p>`)}
+ /* 大問はどれも新しいページの一番上から始める(表紙のあとの1ページ目も題字を置かず第１問から)。長い大問だけ次のページに続く */
  /* 段落ごとに流し込む(本番どおり、問の途中でもページを分け、見出しや「の解答群」は次の段落と離さない) */
  const over=()=>body.offsetTop+body.scrollHeight>lim;
  const sticky=n=>n.nodeType===1&&(n.classList.contains('qh')||n.classList.contains('agh')||n.classList.contains('sec'));
- blocks(set,withAns).forEach(h=>{const t=document.createElement('div');t.innerHTML=h;const isQ=/class="qh"/.test(h);if(isQ)qn++;
+ blocks(set,withAns).forEach(h=>{const t=document.createElement('div');t.innerHTML=h;const isQ=/class="qh"/.test(h);if(isQ){qn++;if(!withAns&&body.children.length)np()}
   [...t.childNodes].forEach(n=>{body.append(n);if(!over())return;
    const move=[n];let pv=n.previousSibling;while(pv&&sticky(pv)){move.unshift(pv);pv=pv.previousSibling}
    if(!pv)return; /* ページの先頭から入りきらないものはそのまま */
@@ -779,7 +786,7 @@ function rWeak(){
  $('#w-units').innerHTML=us.map(u=>{const ids=META.units[u].skills,w=ids.filter(i=>isWeak(state(i)));return`<button data-u="${u}"><b>${esc(uname(u))}</b><small>${w.length?`苦手 ${w.length}・原因判明 ${w.filter(i=>S.dg[i]?.done).length}`:'苦手はまだ見つかっていません'}</small></button>`}).join('');
  $('#w-units').onclick=e=>{const b=e.target.closest('button');if(!b)return;const u=b.dataset.u,ids=META.units[u].skills;let w=ids.filter(i=>isWeak(state(i))).sort((a,b)=>state(b)-state(a));if(!w.length)w=ids.filter(i=>META.skills[i].imp==='A').slice(0,4);const cs={};w.forEach(i=>(S.sk[i]?.h||[]).forEach(x=>x.c&&(cs[x.c]=(cs[x.c]||0)+1)));w.forEach(i=>S.dg[i]&&(S.dg[i].printed=true));flush();make('print',{unit:u,skills:w.slice(0,6),causes:Object.entries(cs).map(([c,n])=>`${CKL[c]||c}×${n}`).join('、')})};
  const all=us.flatMap(u=>META.units[u].skills).filter(i=>isWeak(state(i))||S.dg[i]&&!S.dg[i].done).sort((a,b)=>state(b)-state(a));
- $('#w-skills').innerHTML=all.length?all.map(i=>{const h=S.sk[i]?.h||[],st=state(i),d=S.dg[i],cs={};h.forEach(x=>x.c&&(cs[x.c]=(cs[x.c]||0)+1));return`<li class="wk ${st>=5?'hi':''}"><span><b>${esc(sname(i))}</b><span class="badge">${st>=5?'特別対策が必要':'注意'}</span><br><small class="muted">${esc(uname(META.skills[i].u))}・${h.filter(x=>!x.ok).length}問ミス・誤りの型: ${esc(Object.entries(cs).map(([c,n])=>`${CKL[c]||c}×${n}`).join('、')||'—')}<br>${d?(d.done?'原因: '+esc(d.res):`原因の診断 第${d.r}回まで(最大5回)`):''}</small></span><button class="b" data-s="${esc(i)}">${d&&!d.done?`第${d.r+1}回の追加診断を作る`:'特化問題集を作る'}</button></li>`}).join(''):'<li>苦手はまだ見つかっていません。まず診断テストを受けてください。</li>';
+ $('#w-skills').innerHTML=all.length?all.map(i=>{const h=S.sk[i]?.h||[],st=state(i),d=S.dg[i],cs={};h.forEach(x=>x.c&&(cs[x.c]=(cs[x.c]||0)+1));return`<li class="wk ${st>=5?'hi':''}"><span><b>${esc(sname(i))}</b><span class="badge">${st>=5?'特別対策が必要':'注意'}</span><br><small class="muted">${esc(uname(META.skills[i].u))}・${h.filter(x=>!x.ok).length}問ミス・誤りの型: ${esc(Object.entries(cs).map(([c,n])=>`${CKL[c]||c}×${n}`).join('、')||'—')}<br>${d?(d.done?'原因: '+esc(d.res):`原因の診断 第${d.r}回まで(最大5回)`):''}</small></span><button class="b" data-s="${esc(i)}">${d&&!d.done?`第${d.r}回の追加診断を作る`:'特化問題集を作る'}</button></li>`}).join(''):'<li>苦手はまだ見つかっていません。まず診断テストを受けてください。</li>';
  $('#w-skills').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.s,d=S.dg[i];if(d&&!d.done)make('follow',{skills:[i]});else make('print',{unit:META.skills[i].u,skills:[i],causes:''})};
  const cc={};us.flatMap(u=>META.units[u].skills).forEach(i=>(S.sk[i]?.h||[]).forEach(x=>{if(x.c&&!x.ok){(cc[x.c]=cc[x.c]||{n:0,s:new Set()}).n++;cc[x.c].s.add(i)}}));
  const ce=Object.entries(cc).filter(x=>x[1].n>=2).sort((a,b)=>b[1].n-a[1].n);
