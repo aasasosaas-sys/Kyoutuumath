@@ -243,7 +243,8 @@ const CKL={知識:'公式・知識があいまい',方針:'方針が立たない
 const TAGS=['公式選択','誘導利用','計算省略','選択肢活用','対称性','図形的処理','条件整理','逆算','見切り'];
 const K='アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワ';
 const COLS=['−','0','1','2','3','4','5','6','7','8','9'];
-let S={v:2,settings:{date:'2027-01-16',subj:'IA'},sk:{},dg:{},tt:{},sessions:[],sets:[]};
+const FRESH=()=>({v:2,settings:{date:'2027-01-16',subj:'IA'},sk:{},dg:{},tt:{},sessions:[],sets:[]});
+let S=FRESH();
 let SETS={},SESS={},view='home',cur=null,tick=null;
 
 /* ===== 保存(db があれば db、なければこのブラウザ) ===== */
@@ -258,7 +259,7 @@ async function initStore(){
  const[d,u]=await Promise.all([c.use('db'),c.use('user')]);if(!d||!u){note('記録はこのブラウザだけに保存しています。');return}
  const id=await u.id().catch(()=>null);if(!id)return;db=d;uid=id;
  const to=setTimeout(()=>note('保存先の読み込みに時間がかかっています。'),10000);
- try{const m=await db.doc(`data/users/${uid}/main`).get();clearTimeout(to);if(m.exists){const r=JSON.parse(m.data().json);if((r.sets||[]).length+(r.sessions||[]).length>=S.sets.length+S.sessions.length)S=Object.assign(S,r)}note('記録は claude.ai のアプリ用データベースに、あなた専用で保存しています。');flush();render();pollReqs()}catch(e){clearTimeout(to);note('データベースを読めませんでした。このブラウザに保存します。')}
+ try{const m=await db.doc(`data/users/${uid}/main`).get();clearTimeout(to);if(m.exists){const r=JSON.parse(m.data().json);if((r.rs||0)>(S.rs||0)){S=Object.assign(FRESH(),r);SETS={};SESS={}}else if((r.sets||[]).length+(r.sessions||[]).length>=S.sets.length+S.sessions.length)S=Object.assign(S,r)}note('記録は claude.ai のアプリ用データベースに、あなた専用で保存しています。');flush();render();pollReqs()}catch(e){clearTimeout(to);note('データベースを読めませんでした。このブラウザに保存します。')}
 }
 const getSet=async id=>SETS[id]||(SETS[id]=await getDoc('set_'+id));
 const getSess=async id=>SESS[id]||(SESS[id]=await getDoc('ses_'+id));
