@@ -51,7 +51,7 @@ button:disabled{opacity:.4;cursor:default}
 .cell{width:22px;height:22px;border-radius:6px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;padding:0}
 .cell.C{width:16px;height:16px;align-self:center}
 .cell:hover{border-color:var(--ink)}.cell:focus-visible{outline:3px solid var(--shu);outline-offset:1px}
-.st0{background:var(--paper)}.st1{background:var(--ok);border-color:var(--ok)}.st2{background:color-mix(in srgb,var(--ok) 60%,var(--card));border-color:var(--ok)}.st7{background:color-mix(in srgb,var(--ok) 22%,var(--card));border-color:var(--ok)}.st3{background:var(--mid);border-color:var(--mid)}.st4{background:color-mix(in srgb,var(--bad) 30%,var(--card));border-color:var(--bad)}.st5{background:var(--bad);border-color:var(--bad)}.st6{background:color-mix(in srgb,var(--bad) 70%,#000);border-color:color-mix(in srgb,var(--bad) 70%,#000)}
+.st0{background:var(--paper)}.st8{background:var(--ok);border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--card)}.st1{background:var(--ok);border-color:var(--ok)}.st2{background:color-mix(in srgb,var(--ok) 60%,var(--card));border-color:var(--ok)}.st7{background:color-mix(in srgb,var(--ok) 22%,var(--card));border-color:var(--ok)}.st3{background:var(--mid);border-color:var(--mid)}.st4{background:color-mix(in srgb,var(--bad) 30%,var(--card));border-color:var(--bad)}.st5{background:var(--bad);border-color:var(--bad)}.st6{background:color-mix(in srgb,var(--bad) 70%,#000);border-color:color-mix(in srgb,var(--bad) 70%,#000)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--sub);margin:4px 0 12px}
 .legend i{display:inline-block;width:13px;height:13px;border-radius:4px;border:1.5px solid var(--line);vertical-align:-2px;margin-right:5px}
 .seg{display:inline-flex;background:var(--paper);border-radius:12px;padding:3px;gap:2px}
@@ -237,7 +237,7 @@ textarea{font:inherit;font-size:15px;width:100%;border:1.5px solid var(--sub);bo
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let BANK=[],META=null,P=null;
-const ST=['未測定','定着確認済み','克服確認済み','対策中','苦手の可能性あり','苦手の可能性が高い','複数の診断で苦手を確認','正答あり(要確認)'];
+const ST=['未測定','定着確認済み','克服確認済み','対策中','苦手の可能性あり','苦手の可能性が高い','複数の診断で苦手を確認','正答あり(要確認)','本番レベルでも正解'];
 const CK=['知識','方針','計算','読解','条件'];
 const CKL={知識:'公式・知識があいまい',方針:'方針が立たない',計算:'計算ミス',読解:'問題文・誘導の読み違い',条件:'条件・範囲の見落とし',時間:'時間が足りない'};
 const TAGS=['公式選択','誘導利用','計算省略','選択肢活用','対称性','図形的処理','条件整理','逆算','見切り'];
@@ -354,7 +354,13 @@ const GBY={};GENS.forEach((g,i)=>(GBY[g.sk]=GBY[g.sk]||[]).push(i));
 function genItem(i){const g=GENS[i],r=g.f();return{skill:g.sk,purpose:META.skills[g.sk]?.n||'',checks:'',level:'標準',sec:90,q:r.q,choices:r.choices||null,sol:'',tg:g.tg,auto:true}}
 
 /* ===== スキルの状態と、苦手の原因をしぼる診断(最大5回) ===== */
-function state(id){
+/* 基本の診断で正解しているスキルは、最後の本番レベル確認(x:1)でも正解なら 8 */
+function state(id){const st=state0(id);if([1,2,7].includes(st)){const lx=[...S.sk[id].h].reverse().find(r=>r.x);if(lx&&lx.ok&&!lx.u)return 8}return st}
+/* 基本はできているが、本番レベルでまだ確かめていないスキル(単元ごと) */
+const examTodo=subj=>{const busy=new Set([...S.sets.filter(x=>x.kind==='exam'&&!x.done&&!x.trash).flatMap(x=>x.sk||[]),...(S.reqs||[]).filter(r=>r.kind==='exam'&&!['taken','error','gone'].includes(r.status)).flatMap(r=>r.sk||[])]);
+ const out={};unitsOf(subj).forEach(u=>{const ids=META.units[u].skills.filter(i=>[1,2,7].includes(state0(i))&&!(S.sk[i].h.some(r=>r.x))&&!busy.has(i));if(ids.length)out[u]=ids});return out};
+const makeExam=(u,ids)=>make('exam',{unit:u,skills:ids.slice(0,6)});
+function state0(id){
  const h=S.sk[id]?.h||[];if(!h.length)return 0;const last=h[h.length-1],prev=h[h.length-2];
  const missS=new Set(h.filter(r=>!r.ok).map(r=>r.sid)).size,l3=h.slice(-3);
  if(l3.length===3&&l3.every(r=>r.ok&&!r.u)&&new Set(l3.map(r=>r.sid)).size>=2)return h.some(r=>!r.ok)?2:1;
@@ -400,13 +406,14 @@ function rHome(){
  renderJob();renderReqs();
  const d=new Date(S.settings.date+'T00:00:00'),n=Math.ceil((d-new Date().setHours(0,0,0,0))/864e5);
  $('#days').textContent=isFinite(n)?Math.max(n,0):'—';$('#examdate').textContent=S.settings.date.replace(/-/g,'/')+'(設定で変更できます)';
- $('#legend').innerHTML=[[0,'未測定'],[1,'できている'],[7,'正解したが要確認'],[3,'対策中'],[4,'苦手かも'],[5,'苦手']].map(([i,t])=>`<span><i class="st${i}"></i>${t}</span>`).join('')+'<span>マスを押すと説明</span>';
+ $('#legend').innerHTML=[[0,'未測定'],[8,'本番レベルでもできる'],[1,'できている'],[7,'正解したが要確認'],[3,'対策中'],[4,'苦手かも'],[5,'苦手']].map(([i,t])=>`<span><i class="st${i}"></i>${t}</span>`).join('')+'<span>マスを押すと説明</span>';
  const subj=S.settings.subj;
  $('#map').innerHTML=unitsOf(subj).map(u=>{const ids=META.units[u].skills,w=ids.filter(i=>isWeak(state(i))).length,m=ids.filter(i=>state(i)).length;return`<div class="unit"><div class="nm">${esc(uname(u))}<small>測定 ${m}/${ids.length}・苦手 ${w}</small></div><div class="cells">${ids.map(i=>`<button class="cell st${state(i)} ${META.skills[i].imp==='C'?'C':''}" data-sk="${esc(i)}" title="${esc(sname(i))}" aria-label="${esc(sname(i))}:${ST[state(i)]}"></button>`).join('')}</div></div>`}).join('');
  $('#map').onclick=e=>{const b=e.target.closest('.cell');if(b)skillDlg(b.dataset.sk)};
  const items=[];const od=openDiag(subj);const unmarked=S.sets.filter(s=>!s.done&&!s.trash&&s.subj===subj);
  if(unmarked.length)items.push([`印刷した問題のマークがまだ ${unmarked.length} セットあります`,'マークする',()=>go('mark')]);
  const nf=needFollow(subj);if(nf.length)items.unshift([`次の追加診断がまだ作られていません(${nf.length} スキル。苦手の原因をしぼる・最大5回)`,nf.length>FOLLOW_N?`${FOLLOW_N} スキル分を作る`:'作る',()=>make('follow',{skills:nf.slice(0,FOLLOW_N)})]);
+ const et=examTodo(subj),eu=Object.keys(et);if(eu.length)items.push([`基本ができている単元 ${eu.length} 個を、本番レベルの大問で確かめる(次は「${uname(eu[0])}」)`,'作る',()=>makeExam(eu[0],et[eu[0]])]);
  const unA=unitsOf(subj).flatMap(u=>META.units[u].skills).filter(i=>!state(i)&&META.skills[i].imp==='A');
  if(unA.length)items.push([`まだ測っていない重要度Aのスキル ${unA.length} 個の診断`,'作る',()=>make('diag',{skills:unA.slice(0,8),minutes:30})]);
  const done=Object.entries(S.dg).filter(([id,d])=>d.done&&!d.printed&&id.startsWith(subj+'.')&&isWeak(state(id)));
@@ -454,7 +461,7 @@ function genSet(title,skills,n,kind='gen',tag=null,ukey=null){
 }
 /* 同じ範囲の診断がまだ終わっていない(マークしていない・原因をしぼっている途中)ときは、作る前に警告する */
 function warnSame(us,go2){
- const has=x=>(x.ukey||'').split('+').some(u=>us.includes(u)),uSk=new Set(us.flatMap(u=>META.units[u].skills));
+ const has=x=>(x.ukey||'').split('+').some(u=>us.includes(u))||(x.kind==='exam'&&us.includes(x.unit)),uSk=new Set(us.flatMap(u=>META.units[u].skills));
  const unm=S.sets.filter(x=>!x.trash&&!x.done&&(has(x)||(x.kind==='follow'&&(x.sk||[]).some(i=>uSk.has(i)))));
  const open=Object.keys(S.dg).filter(i=>!S.dg[i].done&&uSk.has(i));
  if(!unm.length&&!open.length)return go2();
@@ -501,6 +508,7 @@ async function make0(kind,o){
   if(kind==='follow')return fillT(P.follow,{round:o.round,skills:ps.map(s=>`  ${s} ${sname(s)}: ${S.dg[s]?S.dg[s].log.map(x=>`第${x.r}回 ${x.ok?'○':'×'}${x.c?'('+x.c+')':''}`).join('、'):'—'}`).join('\n'),candidates:ps.map(s=>`${sname(s)}: ${candidates(s).join('・')}`).join(' / ')});
   if(kind==='print')return fillT(P.print,{unit:uname(o.unit),example_count:Math.min(3,Math.max(2,ps.length)),item_count:5,skills:ps.map(s=>`  ${s} ${sname(s)}: ${ST[state(s)]}${S.dg[s]?.done?' / '+S.dg[s].res:''}`).join('\n'),causes:o.causes||'—'});
   if(kind==='time')return fillT(P.time,{tag:o.tag,count:cnt,slow:o.slow||'  (指定なし)',unit:o.unit?uname(o.unit):subjName(subj)+'の全単元',tips:(META.tips[o.tag]||[]).slice(0,8).map(t=>`  - ${t.tip}(条件: ${t.when||'—'} / 危険: ${t.risk||'—'})`).join('\n')});
+  if(kind==='exam')return fillT(P.exam,{subject:subjName(subj),unit:uname(o.unit),count:cnt,skills:ps.map(s=>`  ${s} ${sname(s)}(重要度${META.skills[s].imp})`).join('\n')});
   if(kind==='cause')return fillT(P.cause,{cause:CKL[o.cause]||o.cause,count:cnt,skills:ps.map(s=>`  ${s} ${sname(s)}`).join('\n')});
  };
  /* 1回の依頼を小さくする(長い返事が途中で切れたり時間切れになるのを防ぐ) */
@@ -508,11 +516,13 @@ async function make0(kind,o){
  if(kind==='diag'){parts=chunk(sk,4).map(c=>({sk:c,cnt:Math.max(1,Math.round(total*c.length/Math.max(1,sk.length)))}))}
  else if(kind==='follow'){o.round=Math.max(...sk.map(s=>(S.dg[s]?.r||1)))+1;sk.forEach(s=>{if(S.dg[s])S.dg[s].req=Date.now()});flush();parts=sk.map(s=>({sk:[s],cnt:candidates(s).length*2}))}
  else if(kind==='print')parts=[{sk,cnt:Math.min(3,Math.max(2,sk.length))+5}];
+ else if(kind==='exam')parts=[{sk,cnt:sk.length>3?2:1}];
  else parts=[{sk,cnt:3},{sk,cnt:3}];
  if(kind==='diag')title=`${subjName(subj)} 診断テスト`;
  if(kind==='follow')title=`追加診断 第${o.round-1}回(最大4回)`;
  if(kind==='print'){title=`苦手克服プリント ${uname(o.unit)}`;schema=P.schema_print}
  if(kind==='time')title=`時短特化「${o.tag}」`;
+ if(kind==='exam')title=`本番レベル確認 ${uname(o.unit)}`;
  if(kind==='cause')title=`誤りの型「${CKL[o.cause]||o.cause}」特化`;
  await loadDeep();
  const N=parts.reduce((a,x)=>a+x.cnt,0);
@@ -522,7 +532,7 @@ async function make0(kind,o){
   const id=Date.now().toString(36),t=Date.now();reqId=id;
   const doc={kind:'q',t,hb:t,status:'pending',title,N,what:'',meta:{kind,subj,round:o.round??null,unit:o.unit??null,tag:o.tag??null,cause:o.cause??null,diagFor:kind==='follow'?sk:null,ukey:o.ukey||null},prompts:parts.map((_,i)=>promptFor(i)),result:null};
   try{await db.doc(`data/users/${uid}/req_${id}`).set(doc)}catch(e){note('依頼を保存できませんでした('+(e?.code||'不明')+')。もう一度押してください。');return}
-  S.reqs=S.reqs||[];S.reqs.unshift({id,title,t,status:doc.status,N,kind,sk:kind==='follow'?sk:null});flush();renderReqs();
+  S.reqs=S.reqs||[];S.reqs.unshift({id,title,t,status:doc.status,N,kind,sk:['follow','exam'].includes(kind)?sk:null});flush();renderReqs();
   {pollLater(8000);$('#dlg-body').innerHTML=`<h3>作成を依頼しました</h3><p>${esc(title)}(${N}問)</p><p id="fire-st" class="muted">Claude のタスク「数学問題作成」を起動しています…</p>`;if(!$('#dlg').open)$('#dlg').showModal();
    const st=await fireTask();const el=$('#fire-st');const tx=st==='ok'?'作成を始めました。5〜10分ほどでできます。<b>このページを閉じても大丈夫です。</b>進み具合はホームの「問題作成の依頼」に出て、できあがると「マーク」の一覧に入ります。':fireFail(st);
    if(el)el.innerHTML=tx;else note(tx.replace(/<[^>]+>/g,''));return}}
@@ -663,7 +673,7 @@ async function finishSet(set,open=true){
   const nm=us.length===unitsOf(set.subj).length?'全単元':us.length>3?us.slice(0,3).map(uname).join('・')+` ほか${us.length-3}単元`:us.map(uname).join('・');
   set.title=`診断テスト(${nm})第${set.round}回`;
   prev.filter(x=>!x.trash).forEach(x=>{x.trash=true;x.trashT=Date.now()})}
- S.sets.unshift({id:set.id,t:set.t,title:set.title,kind:set.kind,subj:set.subj,n:set.items.length,done:false,ukey:set.ukey||null,round:set.round||null,sk:[...new Set(set.items.map(x=>x.skill))]});
+ S.sets.unshift({id:set.id,t:set.t,title:set.title,kind:set.kind,subj:set.subj,n:set.items.length,done:false,ukey:set.ukey||null,round:set.round||null,sk:[...new Set(set.items.flatMap(x=>[x.skill,...(x.parts||[]).map(pt=>pt.sk)]).filter(Boolean))]});
  SETS[set.id]=set;putDoc('set_'+set.id,set);flush();
  if(open)await showPreview(set,false);
 }
@@ -735,9 +745,9 @@ async function savePdf(pages,name,two){
 /* ===== マーク(本物そっくりのマークシート) ===== */
 async function rMark(){
  if(cur)return;$('#mark-list').hidden=false;$('#mark-run').hidden=true;$('#grade').hidden=true;
- fillSk();const L=S.sets.filter(s=>s.subj===S.settings.subj&&!s.trash);const nf=needFollow(S.settings.subj),od=openDiag(S.settings.subj);
- $('#sets').innerHTML=L.length?L.map(s=>`<li><span><b>${esc(s.title)}</b><br><small class="muted">${new Date(s.t).toLocaleDateString('ja-JP')}・${s.n}問・${s.done?'採点済み':'まだマークしていない'}</small></span><span class="row"><button class="g" data-p="${s.id}">PDF</button>${s.done&&s.sk&&nf.some(id=>s.sk.includes(id))?`<button class="b" data-f="${s.id}">次の追加診断を作る</button>`:s.done&&s.sk&&od.some(id=>s.sk.includes(id))?'<span class="muted">追加診断 作成済み</span>':''}${s.done&&S.sessions[0]?.set===s.id?`<button class="g" data-fx="${s.id}">マークを直す</button>`:''}${s.done?`<button class="g" data-a="${s.id}">解答・解説</button>`:`<button class="b" data-m="${s.id}">マークを始める</button>`}</span></li>`).join(''):'<li>まだ問題がありません。「問題を作る」「苦手克服」「時短スキル」で作ってください。</li>';
- $('#sets').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.f){const s=S.sets.find(x=>x.id===b.dataset.f);if(s&&!s.sk){const f=await getSet(s.id);s.sk=f?[...new Set(f.items.map(x=>x.skill))]:[];flush()}const L=nf.filter(id=>(s?.sk||[]).includes(id)).slice(0,FOLLOW_N);if(!L.length){note('このセットの追加診断は依頼済みです。');rMark();return}make('follow',{skills:L});return}if(b.dataset.fx){startFix(b.dataset.fx);return}const id=b.dataset.p||b.dataset.a||b.dataset.m;const set=await getSet(id);if(!set){note('問題セットが見つかりません');return}if(b.dataset.m)startRun(id);else showPreview(set,!!b.dataset.a)};
+ fillSk();const et=examTodo(S.settings.subj),exU=sk=>Object.keys(et).sort((a,b)=>et[b].filter(i=>sk.includes(i)).length-et[a].filter(i=>sk.includes(i)).length).find(u=>et[u].some(i=>sk.includes(i)));const L=S.sets.filter(s=>s.subj===S.settings.subj&&!s.trash);const nf=needFollow(S.settings.subj),od=openDiag(S.settings.subj);
+ $('#sets').innerHTML=L.length?L.map(s=>`<li><span><b>${esc(s.title)}</b><br><small class="muted">${new Date(s.t).toLocaleDateString('ja-JP')}・${s.n}問・${s.done?'採点済み':'まだマークしていない'}</small></span><span class="row"><button class="g" data-p="${s.id}">PDF</button>${s.done&&s.sk&&nf.some(id=>s.sk.includes(id))?`<button class="b" data-f="${s.id}">次の追加診断を作る</button>`:s.done&&s.sk&&od.some(id=>s.sk.includes(id))?'<span class="muted">追加診断 作成済み</span>':''}${s.done&&s.kind!=='exam'&&s.sk&&exU(s.sk)?`<button class="b" data-x="${s.id}">本番レベルで確かめる</button>`:''}${s.done&&S.sessions[0]?.set===s.id?`<button class="g" data-fx="${s.id}">マークを直す</button>`:''}${s.done?`<button class="g" data-a="${s.id}">解答・解説</button>`:`<button class="b" data-m="${s.id}">マークを始める</button>`}</span></li>`).join(''):'<li>まだ問題がありません。「問題を作る」「苦手克服」「時短スキル」で作ってください。</li>';
+ $('#sets').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.f){const s=S.sets.find(x=>x.id===b.dataset.f);if(s&&!s.sk){const f=await getSet(s.id);s.sk=f?[...new Set(f.items.map(x=>x.skill))]:[];flush()}const L=nf.filter(id=>(s?.sk||[]).includes(id)).slice(0,FOLLOW_N);if(!L.length){note('このセットの追加診断は依頼済みです。');rMark();return}make('follow',{skills:L});return}if(b.dataset.fx){startFix(b.dataset.fx);return}if(b.dataset.x){const s=S.sets.find(x=>x.id===b.dataset.x),u=exU(s?.sk||[]);if(u)makeExam(u,et[u]);return}const id=b.dataset.p||b.dataset.a||b.dataset.m;const set=await getSet(id);if(!set){note('問題セットが見つかりません');return}if(b.dataset.m)startRun(id);else showPreview(set,!!b.dataset.a)};
 }
 async function startFix(id){
  const ss=S.sessions[0],full=ss&&ss.set===id?await getSess(ss.id):null,set=await getSet(id);
@@ -778,8 +788,12 @@ function commit(){
  const set=cur.set,sid=cur.id,now=Date.now(),touched=new Set();
  if(cur.fix){const u=cur.fix.undo;for(const k of['sk','dg','tt'])for(const id in u[k]||{}){if(u[k][id]==null)delete S[k][id];else S[k][id]=u[k][id]}S.sessions=S.sessions.filter(x=>x.id!==sid)}
  const cl=x=>x==null?null:JSON.parse(JSON.stringify(x)),undo={sk:{},dg:{},tt:{}};
- set.items.forEach(it=>{undo.sk[it.skill]=cl(S.sk[it.skill]);undo.dg[it.skill]=cl(S.dg[it.skill]);const tg=set.tag||it.tg;if(tg&&(set.kind==='time'||it.tg))undo.tt[tg]=cl(S.tt[tg])});
- set.items.forEach(it=>{const id=it.skill;if(!META.skills[id])return;const o=S.sk[id]=S.sk[id]||{h:[]};o.h.push({t:now,ok:it.ok,u:it.unsure?1:0,sec:it.sec2,tgt:it.sec||120,c:it.cause||null,sid});if(o.h.length>20)o.h.splice(0,o.h.length-20);
+ set.items.forEach(it=>{if(set.kind==='exam')(it.parts||[]).forEach(pt=>{if(pt.sk){undo.sk[pt.sk]=cl(S.sk[pt.sk]);undo.dg[pt.sk]=cl(S.dg[pt.sk])}});undo.sk[it.skill]=cl(S.sk[it.skill]);undo.dg[it.skill]=cl(S.dg[it.skill]);const tg=set.tag||it.tg;if(tg&&(set.kind==='time'||it.tg))undo.tt[tg]=cl(S.tt[tg])});
+ set.items.forEach(it=>{if(set.kind==='exam'&&(it.parts||[]).some(pt=>META.skills[pt.sk])){const ps=it.parts.filter(pt=>META.skills[pt.sk]);
+   ps.forEach(pt=>{const id=pt.sk,j=it.parts.indexOf(pt),ok=!!it.okParts?.includes(j),c=ok?null:CK.includes(pt.checks)?pt.checks:null;const o=S.sk[id]=S.sk[id]||{h:[]};
+    o.h.push({t:now,ok,u:it.unsure?1:0,sec:Math.round(it.sec2/it.parts.length),tgt:Math.round((it.sec||900)/it.parts.length),c,sid,x:1});if(o.h.length>20)o.h.splice(0,o.h.length-20);
+    if(!ok&&(!S.dg[id]||S.dg[id].done))S.dg[id]={r:1,log:[{r:1,ok:false,c}],done:false,start:now}});return}
+  const id=it.skill;if(!META.skills[id])return;const o=S.sk[id]=S.sk[id]||{h:[]};o.h.push({t:now,ok:it.ok,u:it.unsure?1:0,sec:it.sec2,tgt:it.sec||120,c:it.cause||null,sid});if(o.h.length>20)o.h.splice(0,o.h.length-20);
   if(set.kind==='time'||it.tg){const tg=set.tag||it.tg;if(tg){const t=S.tt[tg]=S.tt[tg]||[];t.push({ok:it.ok,fast:it.ok&&it.sec2<=(it.sec||90),t:now});if(t.length>40)t.shift()}}
   const d=S.dg[id];
   if(set.kind==='follow'&&d&&!d.done){delete d.req;d.log.push({r:(d.r||1)+1,ok:it.ok,c:it.checks&&CK.includes(it.checks)?it.checks:it.cause||null,ch:choiceOnly(it),u:it.unsure?1:0,slow:it.ok&&it.sec2>2*(it.sec||120)?1:0,w:it.byVal?1:0});touched.add(id)}
