@@ -362,19 +362,20 @@ function conclude(id){
  const d=S.dg[id];if(!d||d.done)return;
  const cur=d.log.filter(x=>x.r===d.r),wrongC=cur.filter(x=>!x.ok&&x.c).map(x=>x.c),rightC=cur.filter(x=>x.ok&&x.c).map(x=>x.c);
  const cnt={};d.log.filter(x=>!x.ok&&x.c&&x.r>1).forEach(x=>cnt[x.c]=(cnt[x.c]||0)+1);
- const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
+ const srt=Object.entries(cnt).sort((a,b)=>b[1]-a[1]),top=srt[0],tie=srt[1]&&srt[1][1]===top[1];
  const allOk=r=>{const e=d.log.filter(x=>x.r===r);return e.length&&e.every(x=>x.ok)};
  const fin=t=>{d.done=true;d.res=t;d.end=Date.now()};
- if(d.r>=2&&new Set(wrongC).size===1&&rightC.length&&!rightC.includes(wrongC[0]))return fin(`原因は「${CKL[wrongC[0]]||wrongC[0]}」(第${d.r}回で、その原因を測る問題だけ誤り)`);
- if(top&&top[1]>=2)return fin(`原因は「${CKL[top[0]]||top[0]}」(${top[1]}回の診断で同じ原因の誤り)`);
+ if(d.r>=2&&new Set(wrongC).size===1&&wrongC.length>=2&&rightC.length&&!rightC.includes(wrongC[0]))return fin(`原因は「${CKL[wrongC[0]]||wrongC[0]}」(第${d.r}回で、その原因を測る問題だけ誤り)`);
+ if(top&&top[1]>=2&&!tie)return fin(`原因は「${CKL[top[0]]||top[0]}」(${top[1]}回の診断で同じ原因の誤り)`);
  if(d.r>=3&&allOk(d.r)&&allOk(d.r-1))return fin('2回続けて全問正解。最初の誤りは一時的なミスの可能性が高い');
  if(d.r>=5)fin(top?`一番疑わしい原因は「${CKL[top[0]]||top[0]}」(5回の診断で1つに絞りきれず)`:'5回の診断で原因が1つに絞れませんでした。AI面談で相談してください');
 }
-const candidates=id=>{const d=S.dg[id];if(!d)return CK;const cleared=CK.filter(c=>d.log.some(x=>x.c===c&&x.ok)&&!d.log.some(x=>x.c===c&&!x.ok&&x.r>1));const r=CK.filter(c=>!cleared.includes(c));return r.length?r:CK};
+const candidates=id=>{const d=S.dg[id];if(!d)return CK;const cleared=CK.filter(c=>d.log.some(x=>x.c===c&&x.ok&&!x.ch)&&!d.log.some(x=>x.c===c&&!x.ok&&x.r>1));const r=CK.filter(c=>!cleared.includes(c));return r.length?r:CK};
 const openDiag=subj=>Object.keys(S.dg).filter(id=>!S.dg[id].done&&id.startsWith(subj+'.'));
 /* 次の追加診断をまだ依頼していないスキル(結果の画面を離れても、ホームとマークの一覧から作れる) */
 const needFollow=subj=>openDiag(subj).filter(id=>!(S.dg[id].req&&Date.now()-S.dg[id].req<2*864e5));
-const FOLLOW_N=5;
+const FOLLOW_N=3;
+const choiceOnly=(it,blanks)=>{if(!it.choices)return false;const p=parseQ(it.q),cg=choiceBlank(it,p);if(cg==null)return false;const ks=blanks?p.keys.filter(k=>blanks.includes(k.g+1)):p.keys;return ks.length>0&&ks.every(k=>k.g===cg)};
 
 /* ===== 画面の切り替え ===== */
 function go(v){view=v;$$('main>section').forEach(s=>s.hidden=s.id!=='v-'+v);$$('#nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.more?['log','trash','set'].includes(v):b.dataset.v===v));render()}
@@ -474,7 +475,7 @@ async function make(kind,o){
  const total=o.count||sk.length;
  const reqFor=(ps,cnt)=>{
   if(kind==='diag')return fillT(P.diag,{subject:subjName(subj),skills:ps.map(s=>`  ${s} ${sname(s)}(重要度${META.skills[s].imp})`).join('\n'),count:cnt,minutes:o.minutes||30});
-  if(kind==='follow')return fillT(P.follow,{round:o.round,skills:ps.map(s=>`  ${s} ${sname(s)}: ${S.dg[s]?S.dg[s].log.map(x=>`第${x.r}回 ${x.ok?'○':'×'}${x.c?'('+x.c+')':''}`).join('、'):'—'}`).join('\n'),candidates:[...new Set(ps.flatMap(candidates))].join('・')});
+  if(kind==='follow')return fillT(P.follow,{round:o.round,skills:ps.map(s=>`  ${s} ${sname(s)}: ${S.dg[s]?S.dg[s].log.map(x=>`第${x.r}回 ${x.ok?'○':'×'}${x.c?'('+x.c+')':''}`).join('、'):'—'}`).join('\n'),candidates:ps.map(s=>`${sname(s)}: ${candidates(s).join('・')}`).join(' / ')});
   if(kind==='print')return fillT(P.print,{unit:uname(o.unit),example_count:Math.min(3,Math.max(2,ps.length)),item_count:5,skills:ps.map(s=>`  ${s} ${sname(s)}: ${ST[state(s)]}${S.dg[s]?.done?' / '+S.dg[s].res:''}`).join('\n'),causes:o.causes||'—'});
   if(kind==='time')return fillT(P.time,{tag:o.tag,count:cnt,slow:o.slow||'  (指定なし)',unit:o.unit?uname(o.unit):subjName(subj)+'の全単元',tips:(META.tips[o.tag]||[]).slice(0,8).map(t=>`  - ${t.tip}(条件: ${t.when||'—'} / 危険: ${t.risk||'—'})`).join('\n')});
   if(kind==='cause')return fillT(P.cause,{cause:CKL[o.cause]||o.cause,count:cnt,skills:ps.map(s=>`  ${s} ${sname(s)}`).join('\n')});
@@ -482,7 +483,7 @@ async function make(kind,o){
  /* 1回の依頼を小さくする(長い返事が途中で切れたり時間切れになるのを防ぐ) */
  let parts;
  if(kind==='diag'){parts=chunk(sk,4).map(c=>({sk:c,cnt:Math.max(1,Math.round(total*c.length/Math.max(1,sk.length)))}))}
- else if(kind==='follow'){o.round=Math.max(...sk.map(s=>(S.dg[s]?.r||1)))+1;sk.forEach(s=>{if(S.dg[s])S.dg[s].req=Date.now()});flush();parts=chunk(sk,2).map(c=>({sk:c,cnt:c.length*3}))}
+ else if(kind==='follow'){o.round=Math.max(...sk.map(s=>(S.dg[s]?.r||1)))+1;sk.forEach(s=>{if(S.dg[s])S.dg[s].req=Date.now()});flush();parts=sk.map(s=>({sk:[s],cnt:candidates(s).length*2}))}
  else if(kind==='print')parts=[{sk,cnt:Math.min(3,Math.max(2,sk.length))+5}];
  else parts=[{sk,cnt:3},{sk,cnt:3}];
  if(kind==='diag')title=`${subjName(subj)} 診断テスト`;
@@ -731,7 +732,7 @@ function stopRun(grade){clearInterval(tick);if(!cur)return;if(cur.active!=null)l
 function timeOn(ev,i){let s=0,o=null;ev.forEach(e=>{if(e.type==='open'&&e.i===i)o=e.s;else if((e.type==='leave'&&e.i===i||e.type==='finish')&&o!=null){s+=e.s-o;o=null}});return s}
 function gradeRun(){
  const set=cur.set;$('#mark-run').hidden=true;const g=$('#grade');g.hidden=false;
- set.items.forEach((it,i)=>{const ks=cur.keys[i];it.right=ks.filter(k=>cur.mk[i][k.k]===k.v).length;it.ok=it.right===ks.length;it.sec2=timeOn(cur.ev,i);if(it.ok)it.cause=null;else if(!it.cause){const wp=(it.parts||[]).find(pt=>ks.some(k=>(pt.b||[]).includes(k.g+1)&&cur.mk[i][k.k]!==k.v));it.cause=wp&&CK.includes(wp.checks)?wp.checks:it.checks&&CK.includes(it.checks)?it.checks:null;it.wrongPart=wp?(it.parts.indexOf(wp)+1):null}});
+ set.items.forEach((it,i)=>{const ks=cur.keys[i];it.right=ks.filter(k=>cur.mk[i][k.k]===k.v).length;it.ok=it.right===ks.length;it.okParts=(it.parts||[]).map((pt,j)=>ks.filter(k=>(pt.b||[]).includes(k.g+1)).every(k=>cur.mk[i][k.k]===k.v)&&ks.some(k=>(pt.b||[]).includes(k.g+1))?j:-1).filter(j=>j>=0);it.sec2=timeOn(cur.ev,i);if(it.ok)it.cause=null;else if(!it.cause){const wp=(it.parts||[]).find(pt=>ks.some(k=>(pt.b||[]).includes(k.g+1)&&cur.mk[i][k.k]!==k.v));it.cause=wp&&CK.includes(wp.checks)?wp.checks:it.checks&&CK.includes(it.checks)?it.checks:null;it.wrongPart=wp?(it.parts.indexOf(wp)+1):null}});
  const rg=()=>{g.innerHTML=`<h2>採点:${esc(set.title)}</h2><p class="muted">× の問題は、いちばん近い原因を選んでください(Claude が作った診断問題は、測っている原因が最初から選ばれています)。</p><div class="stack" id="glist">${set.items.map((it,i)=>{const ks=cur.keys[i];const yours=fillQ(it.q,k=>cur.mk[i][k]),right=fillQ(it.q,(m=>k=>m[k])(Object.fromEntries(ks.map(k=>[k.k,k.v]))));return`<div class="res" data-i="${i}"><div class="row" style="justify-content:space-between"><b style="color:var(${it.ok?'--ok':'--bad'})">第${i+1}問 ${it.ok?'○':'×'} ${it.right}/${ks.length}マーク</b><span class="muted">${Math.floor(it.sec2/60)}分${it.sec2%60}秒(目安 ${it.sec||120}秒)</span></div><div class="muted">${esc(sname(it.skill))}${it.purpose?' — '+esc(it.purpose):''}</div><dl class="ans"><dt>あなた</dt><dd>${esc(ks.map(k=>k.k+'='+(cur.mk[i][k.k]??'□')).join(' '))}</dd><dt>正答</dt><dd>${esc(ks.map(k=>k.k+'='+k.v).join(' '))}</dd></dl>${it.ok?'':`<div class="chips">${[...CK,'時間'].map(c=>`<button class="chip" data-c="${c}" aria-pressed="${it.cause===c}">${esc(CKL[c])}</button>`).join('')}</div>`}</div>`}).join('')}</div><div class="row" style="margin-top:16px"><button class="b" id="commit">結果を確定する</button></div>`;
   $('#glist').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;set.items[b.closest('.res').dataset.i].cause=b.dataset.c;rg()};
   $('#commit').onclick=commit};
@@ -742,8 +743,8 @@ function commit(){
  set.items.forEach(it=>{const id=it.skill;if(!META.skills[id])return;const o=S.sk[id]=S.sk[id]||{h:[]};o.h.push({t:now,ok:it.ok,sec:it.sec2,tgt:it.sec||120,c:it.cause||null,sid});if(o.h.length>20)o.h.splice(0,o.h.length-20);
   if(set.kind==='time'||it.tg){const tg=set.tag||it.tg;if(tg){const t=S.tt[tg]=S.tt[tg]||[];t.push({ok:it.ok,fast:it.ok&&it.sec2<=(it.sec||90),t:now});if(t.length>40)t.shift()}}
   const d=S.dg[id];
-  if(set.kind==='follow'&&d&&!d.done){delete d.req;d.log.push({r:(d.r||1)+1,ok:it.ok,c:it.cause||it.checks||null});touched.add(id)}
-  else if(!it.ok&&(!d||d.done)&&set.kind!=='print'){S.dg[id]={r:1,log:[{r:1,ok:false,c:it.cause||null}],done:false,start:now}}
+  if(set.kind==='follow'&&d&&!d.done){delete d.req;d.log.push({r:(d.r||1)+1,ok:it.ok,c:it.checks&&CK.includes(it.checks)?it.checks:it.cause||null,ch:choiceOnly(it)});touched.add(id)}
+  else if(!it.ok&&(!d||d.done)&&set.kind!=='print'){S.dg[id]={r:1,log:[{r:1,ok:false,c:it.cause||null},...(it.parts||[]).filter(pt=>CK.includes(pt.checks)&&it.okParts?.includes(it.parts.indexOf(pt))).map(pt=>({r:1,ok:true,c:pt.checks,ch:choiceOnly(it,pt.b)}))],done:false,start:now}}
  });
  touched.forEach(id=>{S.dg[id].r++;conclude(id)});
  const ok=set.items.filter(x=>x.ok).length;set.done=true;
