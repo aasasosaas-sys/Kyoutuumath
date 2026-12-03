@@ -374,7 +374,12 @@ function conclude(id){
 const candidates=id=>{const d=S.dg[id];if(!d)return CK;const cleared=CK.filter(c=>d.log.some(x=>x.c===c&&x.ok&&!x.ch&&!x.u&&!x.slow)&&!d.log.some(x=>x.c===c&&!x.ok&&x.r>1));const r=CK.filter(c=>!cleared.includes(c));return r.length?r:CK};
 const openDiag=subj=>Object.keys(S.dg).filter(id=>!S.dg[id].done&&id.startsWith(subj+'.'));
 /* 次の追加診断をまだ依頼していないスキル(結果の画面を離れても、ホームとマークの一覧から作れる) */
-const needFollow=subj=>openDiag(subj).filter(id=>!(S.dg[id].req&&Date.now()-S.dg[id].req<2*864e5));
+const inFlight=id=>S.sets.some(s=>s.kind==='follow'&&!s.done&&!s.trash&&(s.sk||[]).includes(id))||(S.reqs||[]).some(r=>r.kind==='follow'&&!['taken','error','gone'].includes(r.status)&&(r.sk||[]).includes(id));
+const needFollow=subj=>openDiag(subj).filter(id=>!inFlight(id)&&!(S.dg[id].req&&Date.now()-S.dg[id].req<2*864e5));
+/* 古いセットにはスキルの一覧がないので、問題から補う */
+let skFilling=false;
+function fillSk(){if(skFilling)return;const miss=S.sets.filter(s=>!s.sk&&!s.trash);if(!miss.length)return;skFilling=true;
+ Promise.all(miss.map(async s=>{try{const f=await getSet(s.id);s.sk=f?[...new Set(f.items.map(x=>x.skill))]:[]}catch(e){}})).then(()=>{skFilling=false;flush();render()})}
 const FOLLOW_N=3;
 const choiceOnly=(it,blanks)=>{if(!it.choices)return false;const p=parseQ(it.q),cg=choiceBlank(it,p);if(cg==null)return false;const ks=blanks?p.keys.filter(k=>blanks.includes(k.g+1)):p.keys;return ks.length>0&&ks.every(k=>k.g===cg)};
 
@@ -388,6 +393,7 @@ function segs(){$$('.seg.subj').forEach(el=>{el.innerHTML=['IA','IIBC'].map(s=>`
 function render(){if(!META)return;segs();({home:rHome,make:rMake,weak:rWeak,tips:rTips,mark:rMark,log:rLog,trash:rTrash,set:rSet}[view]||(()=>{}))()}
 
 function rHome(){
+ fillSk();
  renderJob();renderReqs();
  const d=new Date(S.settings.date+'T00:00:00'),n=Math.ceil((d-new Date().setHours(0,0,0,0))/864e5);
  $('#days').textContent=isFinite(n)?Math.max(n,0):'—';$('#examdate').textContent=S.settings.date.replace(/-/g,'/')+'(設定で変更できます)';
@@ -500,7 +506,7 @@ async function make(kind,o){
   const id=Date.now().toString(36),t=Date.now();reqId=id;
   const doc={kind:'q',t,hb:t,status:'pending',title,N,what:'',meta:{kind,subj,round:o.round??null,unit:o.unit??null,tag:o.tag??null,cause:o.cause??null,diagFor:kind==='follow'?sk:null,ukey:o.ukey||null},prompts:parts.map((_,i)=>promptFor(i)),result:null};
   try{await db.doc(`data/users/${uid}/req_${id}`).set(doc)}catch(e){note('依頼を保存できませんでした('+(e?.code||'不明')+')。もう一度押してください。');return}
-  S.reqs=S.reqs||[];S.reqs.unshift({id,title,t,status:doc.status,N});flush();renderReqs();
+  S.reqs=S.reqs||[];S.reqs.unshift({id,title,t,status:doc.status,N,kind,sk:kind==='follow'?sk:null});flush();renderReqs();
   {pollLater(8000);$('#dlg-body').innerHTML=`<h3>作成を依頼しました</h3><p>${esc(title)}(${N}問)</p><p id="fire-st" class="muted">Claude のタスク「数学問題作成」を起動しています…</p>`;if(!$('#dlg').open)$('#dlg').showModal();
    const st=await fireTask();const el=$('#fire-st');const tx=st==='ok'?'作成を始めました。5〜10分ほどでできます。<b>このページを閉じても大丈夫です。</b>進み具合はホームの「問題作成の依頼」に出て、できあがると「マーク」の一覧に入ります。':fireFail(st);
    if(el)el.innerHTML=tx;else note(tx.replace(/<[^>]+>/g,''));return}}
@@ -707,8 +713,8 @@ async function savePdf(pages,name){
 /* ===== マーク(本物そっくりのマークシート) ===== */
 async function rMark(){
  if(cur)return;$('#mark-list').hidden=false;$('#mark-run').hidden=true;$('#grade').hidden=true;
- const L=S.sets.filter(s=>s.subj===S.settings.subj&&!s.trash);const nf=needFollow(S.settings.subj);
- $('#sets').innerHTML=L.length?L.map(s=>`<li><span><b>${esc(s.title)}</b><br><small class="muted">${new Date(s.t).toLocaleDateString('ja-JP')}・${s.n}問・${s.done?'採点済み':'まだマークしていない'}</small></span><span class="row"><button class="g" data-p="${s.id}">PDF</button>${s.done&&(s.sk?nf.some(id=>s.sk.includes(id)):['diag','follow'].includes(s.kind)&&nf.length)?`<button class="b" data-f="${s.id}">次の追加診断を作る</button>`:''}${s.done?`<button class="g" data-a="${s.id}">解答・解説</button>`:`<button class="b" data-m="${s.id}">マークを始める</button>`}</span></li>`).join(''):'<li>まだ問題がありません。「問題を作る」「苦手克服」「時短スキル」で作ってください。</li>';
+ fillSk();const L=S.sets.filter(s=>s.subj===S.settings.subj&&!s.trash);const nf=needFollow(S.settings.subj),od=openDiag(S.settings.subj);
+ $('#sets').innerHTML=L.length?L.map(s=>`<li><span><b>${esc(s.title)}</b><br><small class="muted">${new Date(s.t).toLocaleDateString('ja-JP')}・${s.n}問・${s.done?'採点済み':'まだマークしていない'}</small></span><span class="row"><button class="g" data-p="${s.id}">PDF</button>${s.done&&s.sk&&nf.some(id=>s.sk.includes(id))?`<button class="b" data-f="${s.id}">次の追加診断を作る</button>`:s.done&&s.sk&&od.some(id=>s.sk.includes(id))?'<span class="muted">追加診断 作成済み</span>':''}${s.done?`<button class="g" data-a="${s.id}">解答・解説</button>`:`<button class="b" data-m="${s.id}">マークを始める</button>`}</span></li>`).join(''):'<li>まだ問題がありません。「問題を作る」「苦手克服」「時短スキル」で作ってください。</li>';
  $('#sets').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.f){const s=S.sets.find(x=>x.id===b.dataset.f);if(s&&!s.sk){const f=await getSet(s.id);s.sk=f?[...new Set(f.items.map(x=>x.skill))]:[];flush()}const L=nf.filter(id=>(s?.sk||[]).includes(id)).slice(0,FOLLOW_N);if(!L.length){note('このセットの追加診断は依頼済みです。');rMark();return}make('follow',{skills:L});return}const id=b.dataset.p||b.dataset.a||b.dataset.m;const set=await getSet(id);if(!set){note('問題セットが見つかりません');return}if(b.dataset.m)startRun(id);else showPreview(set,!!b.dataset.a)};
 }
 async function startRun(id){
