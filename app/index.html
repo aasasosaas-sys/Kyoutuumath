@@ -388,6 +388,10 @@ function conclude(id){
  const fin=t=>{d.done=true;d.res=t;d.end=Date.now()};
  if(d.r>=2&&new Set(wrongC).size===1&&wrongW>=2&&rightC.length&&!rightC.includes(wrongC[0]))return fin(`原因は「${CKL[wrongC[0]]||wrongC[0]}」(第${d.r}回で、その原因を測る問題だけ誤り${cur.some(x=>x.w&&!x.ok)?'・間違えた数字もその原因の典型':''})`);
  if(top&&top[1]>=2&&!tie)return fin(`原因は「${CKL[top[0]]||top[0]}」(この原因の問題を${d.log.filter(x=>!x.ok&&x.c===top[0]).length}問まちがえた${d.log.some(x=>!x.ok&&x.c===top[0]&&x.w)?'・間違えた数字もその原因の典型':''})`);
+ /* 原因が2つ(以上)同じくらい強いときは、両方を結論にする */
+ if(top&&tie&&top[1]>=2){const cs=srt.filter(x=>x[1]===top[1]).map(x=>`「${CKL[x[0]]||x[0]}」`);return fin(`原因は ${cs.join('と')} の${cs.length}つ(どれも同じくらい間違えた)`)}
+ /* 毎回ちがう原因で1回ずつ間違える → うっかりミス型 */
+ {const wr=d.log.filter(x=>!x.ok&&x.c),k=new Set(wr.map(x=>x.c));if(d.r>=3&&wr.length>=2&&k.size===wr.length&&!wr.some(x=>x.w))return fin(`うっかりミス型(${[...k].map(c=>'「'+(CKL[c]||c)+'」').join('、')}で1回ずつ間違えた。特定の原因ではなく、見直しの習慣が必要)`)}
  if(d.r>=3&&allOk(d.r)&&allOk(d.r-1))return fin('2回続けて全問正解。最初の誤りは一時的なミスの可能性が高い');
  if(d.r>=5)fin(top?`一番疑わしい原因は「${CKL[top[0]]||top[0]}」(5回の診断で1つに絞りきれず)`:'5回の診断で原因が1つに絞れませんでした。AI面談で相談してください');
 }
