@@ -434,8 +434,8 @@ function rMake(){
  $('#min').oninput=()=>$('#min-l').textContent=$('#min').value;
  $('#mk-ai').disabled=$('#mk-gen').disabled=!selU.size;
  const sk=()=>{const imp={A:0,B:1,C:2};return[...selU].flatMap(u=>META.units[u].skills).sort((a,b)=>(imp[META.skills[a].imp]-imp[META.skills[b].imp])||(state(a)?1:0)-(state(b)?1:0)||rnd()-.5)};
- $('#mk-ai').onclick=()=>{const m=+$('#min').value;make('diag',{skills:sk().slice(0,Math.round(m/4)),minutes:m,ukey:[...selU].sort().join('+')})};
- $('#mk-gen').onclick=()=>genSet('単元別診断(自動作成)',sk(),Math.round(+$('#min').value/2),'gen',null,[...selU].sort().join('+'));
+ $('#mk-ai').onclick=()=>warnSame([...selU],()=>{const m=+$('#min').value;make('diag',{skills:sk().slice(0,Math.round(m/4)),minutes:m,ukey:[...selU].sort().join('+')})});
+ $('#mk-gen').onclick=()=>warnSame([...selU],()=>genSet('単元別診断(自動作成)',sk(),Math.round(+$('#min').value/2),'gen',null,[...selU].sort().join('+')));
 }
 function rTrash(){
  const L=S.sets.filter(s=>s.trash).sort((a,b)=>(b.trashT||0)-(a.trashT||0));
@@ -451,6 +451,17 @@ function genSet(title,skills,n,kind='gen',tag=null,ukey=null){
  if(!pool.length){note('この範囲には自動作成できる問題の型がまだありません。Claude に作ってもらってください。');return}
  const items=[];for(let k=0;k<n;k++){const s=pool[k%pool.length];items.push(genItem(pick(GBY[s])))}
  finishSet({title,kind,items,tag,ukey});
+}
+/* 同じ範囲の診断がまだ終わっていない(マークしていない・原因をしぼっている途中)ときは、作る前に警告する */
+function warnSame(us,go2){
+ const has=x=>(x.ukey||'').split('+').some(u=>us.includes(u)),uSk=new Set(us.flatMap(u=>META.units[u].skills));
+ const unm=S.sets.filter(x=>!x.trash&&!x.done&&(has(x)||(x.kind==='follow'&&(x.sk||[]).some(i=>uSk.has(i)))));
+ const open=Object.keys(S.dg).filter(i=>!S.dg[i].done&&uSk.has(i));
+ if(!unm.length&&!open.length)return go2();
+ const L=[...unm.map(x=>`「${x.title}」をまだマークしていません`),...(open.length?[`原因をしぼっている途中のスキルが ${open.length} 個あります(${open.slice(0,4).map(sname).join('、')}${open.length>4?' ほか':''})`]:[])];
+ $('#dlg-body').innerHTML=`<h3>⚠ この範囲の診断がまだ終わっていません</h3><ul>${L.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><p class="muted">今つくると、同じ範囲の問題が重なります。先にマークと追加診断を最後まで終わらせるのがおすすめです。${unm.some(x=>x.kind!=='follow')?'(作ると、マークしていない前回の診断テストはゴミ箱に移ります)':''}</p><div class="row" style="margin-top:10px"><button class="b" id="w-mark">マークの一覧へ</button><button class="g" id="w-go">それでも作る</button><button class="g" id="w-no">やめる</button></div>`;
+ if(!$('#dlg').open)$('#dlg').showModal();
+ $('#w-mark').onclick=()=>{$('#dlg').close();go('mark')};$('#w-no').onclick=()=>$('#dlg').close();$('#w-go').onclick=()=>{$('#dlg').close();go2()};
 }
 function note(t){$('#dlg-body').innerHTML=`<p>${esc(t)}</p>`;$('#dlg').showModal()}
 
