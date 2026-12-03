@@ -105,6 +105,7 @@ textarea{font:inherit;font-size:15px;width:100%;border:1.5px solid var(--sub);bo
 .pg .ft{position:absolute;top:1043px;left:0;right:0;text-align:center;font:400 14px/1 "Noto Serif JP",serif;letter-spacing:.1em}
 .pg .cont{text-align:right;font:500 12.3px/1.6 "Noto Sans JP","BIZ UDPGothic",sans-serif;margin-top:4px!important}
 .pg .body>*{margin:0 0 15px}
+.body>.qh:not(:first-child){margin-top:44px!important}
 .qh{margin:4px 0 22px!important;font:700 20px/1.4 "Noto Sans JP","BIZ UDPGothic",sans-serif;letter-spacing:.06em}
 .qh small{font:400 15.4px "Noto Serif JP",serif;margin-left:.8em;letter-spacing:.05em}
 .qt{text-indent:1em;margin:0 0 0 68px!important}
@@ -642,7 +643,17 @@ function paginate(set,withAns){
  let pg,body,qn=0;const np=()=>{const n=pages.length+1;pg=document.createElement('div');pg.className='pg '+(n%2?'odd':'even');pg.innerHTML=`<div class="hdl">${esc(head).replace(/A$/,'Ａ').replace(/B$/,'Ｂ').replace(/C$/,'Ｃ')}</div><div class="tab"></div><div class="body"></div><div class="ft">— ${n} —</div>`;box.append(pg);body=pg.querySelector('.body');pages.push(pg)};np();
  const lim=1123-110-26;
  if(!withAns&&set.kind!=='print'){pg.querySelector('.hdl').remove();body.insertAdjacentHTML('beforeend',`<p class="ptl">${esc(head).replace(/A$/,'Ａ')}</p><p class="pts">（全　問　必　答）</p>`)}
- blocks(set,withAns).forEach(h=>{const t=document.createElement('div');t.innerHTML=h;const nodes=[...t.childNodes];if(/class="qh"/.test(h))qn++;nodes.forEach(n=>body.append(n));if(body.offsetTop+body.scrollHeight>lim&&body.childNodes.length>nodes.length){nodes.forEach(n=>n.remove());const prev=pg;np();prev.querySelector('.body').insertAdjacentHTML('beforeend',`<div class="cont">（${esc(head)}${qn&&!/class="qh"/.test(h)?`第${ZEN(qn)}問`:''}は次ページに続く。）</div>`);nodes.forEach(n=>body.append(n))}});
+ /* 段落ごとに流し込む(本番どおり、問の途中でもページを分け、見出しや「の解答群」は次の段落と離さない) */
+ const over=()=>body.offsetTop+body.scrollHeight>lim;
+ const sticky=n=>n.nodeType===1&&(n.classList.contains('qh')||n.classList.contains('agh')||n.classList.contains('sec'));
+ blocks(set,withAns).forEach(h=>{const t=document.createElement('div');t.innerHTML=h;const isQ=/class="qh"/.test(h);if(isQ)qn++;
+  [...t.childNodes].forEach(n=>{body.append(n);if(!over())return;
+   const move=[n];let pv=n.previousSibling;while(pv&&sticky(pv)){move.unshift(pv);pv=pv.previousSibling}
+   if(!pv)return; /* ページの先頭から入りきらないものはそのまま */
+   const cont=!(move[0].nodeType===1&&move[0].classList.contains('qh'));
+   move.forEach(x=>x.remove());const prev=pg;np();
+   if(cont)prev.querySelector('.body').insertAdjacentHTML('beforeend',`<div class="cont">（${esc(head)}${qn&&!withAns&&set.kind!=='print'?`第${ZEN(qn)}問`:''}は次ページに続く。）</div>`);
+   move.forEach(x=>body.append(x))})});
  return pages;
 }
 async function showPreview(set,withAns){
