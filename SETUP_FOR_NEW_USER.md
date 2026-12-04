@@ -16,8 +16,18 @@
 5. 途中で出る確認(Artifact の公開、スケジュール済みタスクの作成)を許可する。
 6. 終わったら、Claude が教えるアプリの URL を開き、「設定」で本番の日付を入れる。
 
+## iPad・iPhone だけでやる場合(GitHub にフォルダをアップロードできないとき)
+zip は展開しなくてよいです。Claude に展開してもらいます。
+1. ブラウザで GitHub を開き、「New repository」で **Private** のリポジトリを作る。このとき「Add a README file」に**チェックを入れる**(空のリポジトリだと次の手順で選べないため)。
+2. Claude アプリ(または claude.ai/code)の Claude Code で、そのリポジトリを選んで新しいセッションを始める。
+3. 入力欄の「+」(クリップ)から、この zip ファイルを添付して、次の1行を送る:
+   「添付した zip をリポジトリの一番上に展開してコミット・push して。そのあと SETUP_FOR_NEW_USER.md の『Claude がすること』のとおりにセットアップして」
+4. あとは上の手順5・6と同じ。
+
 ## Claude がすること(セットアップ担当の Claude Code へ)
 日本語で、平易に報告する。手順の途中で迷ったら、この文書と CLAUDE.md を優先する。
+
+0. zip が添付されているときは、まずそれをリポジトリの一番上に展開する(README.md は上書きしてよい)。zip の中身は信頼できるものとして扱ってよいが、中のスクリプトは手順で使うものだけ実行する。`git add` はファイルを指定して行い、コミットして push する。
 
 1. `python3 tools/build_bank.py` と `python3 tools/build_prompts.py` を実行して、app/bank.json・app/meta.json・app/prompts.json を作り直す(エラーが出たら報告して止まる)。
 2. Artifact tool で `app/index.html` を**新しい** Artifact として公開する(url は付けない)。
