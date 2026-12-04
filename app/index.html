@@ -522,7 +522,7 @@ async function make0(kind,o){
  const reqFor=(ps,cnt)=>{
   if(kind==='diag')return fillT(P.diag,{subject:subjName(subj),skills:ps.map(s=>`  ${s} ${sname(s)}(重要度${META.skills[s].imp})`).join('\n'),count:cnt,minutes:o.minutes||30});
   if(kind==='follow')return fillT(P.follow,{round:o.round,skills:ps.map(s=>`  ${s} ${sname(s)}: ${S.dg[s]?S.dg[s].log.map(x=>`第${x.r}回 ${x.ok?'○':'×'}${x.c?'('+x.c+')':''}`).join('、'):'—'}`).join('\n'),candidates:ps.map(s=>`${sname(s)}: ${candidates(s).join('・')}`).join(' / ')});
-  if(kind==='print')return fillT(P.print,{unit:uname(o.unit),example_count:Math.min(3,Math.max(2,ps.length)),item_count:5,skills:ps.map(s=>`  ${s} ${sname(s)}: ${ST[state(s)]}${S.dg[s]?.done?' / '+S.dg[s].res:''}`).join('\n'),causes:o.causes||'—'});
+  if(kind==='print')return fillT(P.print,{unit:uname(o.unit),example_count:Math.min(3,Math.max(2,ps.length)),item_count:3,exam_count:2,skills:ps.map(s=>`  ${s} ${sname(s)}: ${ST[state(s)]}${S.dg[s]?.done?' / '+S.dg[s].res:''}`).join('\n'),causes:o.causes||'—'});
   if(kind==='time')return fillT(P.time,{tag:o.tag,count:cnt,slow:o.slow||'  (指定なし)',unit:o.unit?uname(o.unit):subjName(subj)+'の全単元',tips:(META.tips[o.tag]||[]).slice(0,8).map(t=>`  - ${t.tip}(条件: ${t.when||'—'} / 危険: ${t.risk||'—'})`).join('\n')});
   if(kind==='exam')return fillT(P.exam,{subject:subjName(subj),unit:uname(o.unit),count:cnt,skills:ps.map(s=>`  ${s} ${sname(s)}(重要度${META.skills[s].imp})`).join('\n')});
   if(kind==='cause')return fillT(P.cause,{cause:CKL[o.cause]||o.cause,count:cnt,skills:ps.map(s=>`  ${s} ${sname(s)}`).join('\n')});
@@ -531,7 +531,7 @@ async function make0(kind,o){
  let parts;
  if(kind==='diag'){parts=chunk(sk,4).map(c=>({sk:c,cnt:Math.max(1,Math.round(total*c.length/Math.max(1,sk.length)))}))}
  else if(kind==='follow'){o.round=Math.max(...sk.map(s=>(S.dg[s]?.r||1)))+1;sk.forEach(s=>{if(S.dg[s])S.dg[s].req=Date.now()});flush();parts=sk.map(s=>({sk:[s],cnt:candidates(s).length*2}));parts.forEach(pt=>pt.min=pt.cnt/2*FC);(o.exams||[]).forEach(e=>parts.push({sk:e.skills,cnt:e.cnt,k:'exam',unit:e.unit,min:e.cnt*EX}))}
- else if(kind==='print')parts=[{sk,cnt:Math.min(3,Math.max(2,sk.length))+5}];
+ else if(kind==='print')parts=[{sk,cnt:Math.min(3,Math.max(2,sk.length))+5}];/* 例題2〜3 + 練習3 + 本番レベルの大問2 */
  else if(kind==='exam')parts=(o.exams||[{unit:o.unit,skills:sk,cnt:sk.length>3?2:1}]).map(e=>({sk:e.skills,cnt:e.cnt,k:'exam',unit:e.unit,min:e.cnt*EX}));
  else parts=[{sk,cnt:3},{sk,cnt:3}];
  if(kind==='diag')title=`${subjName(subj)} 診断テスト`;
@@ -708,9 +708,8 @@ function blocks(set,withAns){
   b.push(S1('1 診断で分かったあなたの苦手'));b.push(`<div class="card">${esc(set.summary)}</div>`);
   b.push(S1('2 例題'));set.examples.forEach((e,i)=>{const p=parseQ(e.q||'');b.push(`<p><b>例題${i+1}</b> ${p.html.replace(/\n/g,'<br>')}</p>${e.choices?.length?`<div class="chs">${e.choices.map((c,j)=>`<div>${'⓪①②③④⑤'[j]} ${mathText(String(c))}</div>`).join('')}</div>`:''}`);b.push(`<div class="sol">【解説】 ${esc(e.sol)}${p.groups.length?'\n【答え】 '+esc(p.groups.map(g=>g.s).join('、')):''}</div>`)});
   b.push(S1('3 知っておくべきスキル'));set.kskills.forEach(k=>b.push(`<div class="card"><b>${esc(k.name)}</b><br>${esc(k.point)}<br><b>使う場面</b> ${esc(k.when)}<br><b>落とし穴</b> ${esc(k.trap)}</div>`));
-  b.push(S1('4 演習問題(本番レベル)'));
  }
- if(!withAns){set.items.forEach((it,i)=>b.push(qBlock(it,i,set.subj)))}
+ if(!withAns){let h4=0,h5=0;set.items.forEach((it,i)=>{if(set.kind==='print'){if(it.level==='本番'){if(!h5){h5=1;b.push(S1(h4?'5 本番レベルの大問':'4 本番レベルの大問'))}}else if(!h4){h4=1;b.push(S1('4 練習問題'))}}b.push(qBlock(it,i,set.subj))})}
  else set.items.forEach((it,i)=>{const p=parseQ(it.q);b.push(`<p><b>第${i+1}問</b> ${esc(fillQ(it.q,(()=>{const m={};p.keys.forEach(k=>m[k.k]=k.v);return k=>m[k]})()))}</p>`);b.push(`<div class="sol">${esc(p.keys.map(k=>k.k+'='+k.v).join('  '))}${it.ok===false&&!solOpen(set,it)?'\n(解説は、苦手の原因がしぼれてから表示します)':it.sol?'\n'+esc(it.sol):''}</div>`)});
  return b;
 }
