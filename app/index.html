@@ -583,7 +583,7 @@ async function make0(kind,o){
   const det=`エラーの種類: ${e?.code||e?.name||'不明'}${e?.message?' / '+String(e.message).slice(0,200):''}`;
   JOB.state='err';JOB.msg=msg+'('+det+')'+(reqId?' 依頼は予定タスク「数学問題作成」に回しました(「今すぐ実行」で作れます)。':'');renderJob();if($('#dlg').open&&$('#pgt'))$('#dlg-body').innerHTML=`<p>${esc(msg)}</p><p class="muted">${esc(det)}</p>`;return}
  lg.st=lastErr?'part':'ok';lg.n=good.length;lg.drop=bad;if(reqId){rqDoc().delete().catch(()=>{});S.reqs=S.reqs.filter(z=>z.id!==reqId);renderReqs()}flush();
- const set={title:r0?.title||title,kind,items:good,dropped:bad,round:o.round,unit:o.unit,tag:o.tag,cause:o.cause,diagFor:kind==='follow'?sk:null,ukey:o.ukey||null};
+ const set={title:['follow','exam'].includes(kind)?title:r0?.title||title,kind,items:good,dropped:bad,round:o.round,unit:o.unit,tag:o.tag,cause:o.cause,diagFor:kind==='follow'?sk:null,ukey:o.ukey||null};
  if(kind==='print')Object.assign(set,{summary:r0?.summary||'',examples:r0?.examples||[],kskills:r0?.skills||[]});
  JOB.state='done';const showing=$('#dlg').open&&$('#pgt');finishSet(set,!!showing);JOB.setId=set.id;JOB.n=set.items.length;renderJob();
 }
@@ -612,7 +612,7 @@ async function pollReqs0(){
    let res=d.result;try{if(typeof res==='string')res=JSON.parse(res)}catch(e){res=null}
    const items=(res?.items||[]).map(x=>({...x,choices:x.choices?.length?x.choices:null})),good=items.filter(checkItem);
    if(!good.length){r.status='error';r.what=items.length?`作られた ${items.length} 問がすべて答えの確認に通りませんでした`:'問題が入っていませんでした';continue}
-   const m=d.meta||{},set={title:res.title||d.title,kind:m.kind,subj:m.subj,items:good,dropped:items.length-good.length,round:m.round,unit:m.unit,tag:m.tag,cause:m.cause,diagFor:m.diagFor,ukey:m.ukey};
+   const m=d.meta||{},set={title:['follow','exam'].includes(m.kind)?d.title:res.title||d.title,kind:m.kind,subj:m.subj,items:good,dropped:items.length-good.length,round:m.round,unit:m.unit,tag:m.tag,cause:m.cause,diagFor:m.diagFor,ukey:m.ukey};
    if(m.kind==='print')Object.assign(set,{summary:res.summary||'',examples:res.examples||[],kskills:res.skills||[]});
    await finishSet(set,false);r.status='taken';r.setId=set.id;r.n=good.length;r.what='';
    try{await db.doc(`data/users/${uid}/req_${r.id}`).delete()}catch(e){}
