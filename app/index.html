@@ -548,7 +548,7 @@ async function make0(kind,o){
   const id=Date.now().toString(36),t=Date.now();reqId=id;
   const doc={kind:'q',t,hb:t,status:'pending',title,N,what:'',meta:{kind,subj,round:o.round??null,unit:o.unit??null,tag:o.tag??null,cause:o.cause??null,diagFor:kind==='follow'?sk:null,ukey:o.ukey||null},prompts:parts.map((_,i)=>promptFor(i)),result:null};
   try{await db.doc(`data/users/${uid}/req_${id}`).set(doc)}catch(e){note('依頼を保存できませんでした('+(e?.code||'不明')+')。もう一度押してください。');return}
-  S.reqs=S.reqs||[];S.reqs.unshift({id,title,t,status:doc.status,N,kind,sk:['follow','exam'].includes(kind)?[...sk,...(o.exams||[]).flatMap(e=>e.skills)]:null});flush();renderReqs();
+  S.reqs=S.reqs||[];S.reqs.unshift({id,title,t,status:doc.status,N,kind,unit:o.unit||null,sk:['follow','exam'].includes(kind)?[...sk,...(o.exams||[]).flatMap(e=>e.skills)]:null});flush();renderReqs();
   {pollLater(8000);$('#dlg-body').innerHTML=`<h3>作成を依頼しました</h3><p>${esc(title)}(${N}問)</p><p id="fire-st" class="muted">Claude のタスク「数学問題作成」を起動しています…</p>`;if(!$('#dlg').open)$('#dlg').showModal();
    const st=await fireTask();const el=$('#fire-st');const tx=st==='ok'?'作成を始めました。5〜10分ほどでできます。<b>このページを閉じても大丈夫です。</b>進み具合はホームの「問題作成の依頼」に出て、できあがると「マーク」の一覧に入ります。':fireFail(st);
    if(el)el.innerHTML=tx;else note(tx.replace(/<[^>]+>/g,''));return}}
@@ -800,6 +800,16 @@ function gradeRun(){
   $('#commit').onclick=commit;$('#refix').onclick=showFix};
  rg();
 }
+/* 原因が確定したら、その単元の苦手克服プリントを自動で作る(一時的なミスは除く。同じ単元の作成中・未マークのプリントがあれば作らない) */
+async function autoPrint(ids){
+ const us=[...new Set(ids.filter(i=>S.dg[i]?.done&&!S.dg[i].printed&&!/^2回続けて全問正解/.test(S.dg[i].res||'')).map(i=>META.skills[i].u))];
+ for(const u of us){
+  if(S.sets.some(x=>x.kind==='print'&&x.unit===u&&!x.done&&!x.trash)||(S.reqs||[]).some(r=>r.kind==='print'&&r.unit===u&&!['taken','error','gone'].includes(r.status)))continue;
+  const w=META.units[u].skills.filter(i=>S.dg[i]?.done&&!S.dg[i].printed&&!/^2回続けて全問正解/.test(S.dg[i].res||'')).slice(0,6);if(!w.length)continue;
+  const cs={};w.forEach(i=>(S.sk[i]?.h||[]).forEach(x=>x.c&&(cs[x.c]=(cs[x.c]||0)+1)));w.forEach(i=>S.dg[i].printed=true);flush();
+  await make('print',{unit:u,skills:w,causes:Object.entries(cs).map(([c,n])=>`${CKL[c]||c}×${n}`).join('、')});
+ }
+}
 function commit(){
  const set=cur.set,sid=cur.id,now=Date.now(),touched=new Set();
  if(cur.fix){const u=cur.fix.undo;for(const k of['sk','dg','tt'])for(const id in u[k]||{}){if(u[k][id]==null)delete S[k][id];else S[k][id]=u[k][id]}S.sessions=S.sessions.filter(x=>x.id!==sid)}
@@ -825,8 +835,9 @@ function commit(){
  const opened=Object.entries(S.dg).filter(([id,d])=>!d.done&&set.items.some(x=>x.skill===id)).map(x=>x[0]);
  const fin=[...touched].filter(id=>S.dg[id].done);
  cur=null;
- $('#grade').innerHTML=`<h2>結果</h2><p><span class="big">${ok}</span> / ${set.items.length} 問 正解</p>${fin.length?`<h3>原因が分かったスキル</h3><ul>${fin.map(id=>`<li>${esc(sname(id))}: ${esc(S.dg[id].res)}</li>`).join('')}</ul>`:''}${opened.length?`<h3 style="margin-top:12px">原因をしぼっている途中のスキル</h3><ul>${opened.map(id=>`<li>${esc(sname(id))}(第${S.dg[id].r}回まで・最大5回)</li>`).join('')}</ul><div class="row"><button class="b" id="follow">次の追加診断を Claude に作ってもらう</button></div><p class="muted">あとで作るときは、ホームの「今日やること」か「マーク」の一覧から作れます。</p><p class="muted">解説は、原因がしぼれてから開きます。</p>`:nextDiag(set.subj,sks).u?'<h3 style="margin-top:12px">基本はできています</h3><div class="row"><button class="b" id="follow">次の追加診断(本番レベル)を作る</button></div>':''}<div class="row" style="margin-top:12px"><button class="g" id="ans">解答・解説を見る・印刷する</button><button class="g" id="back">一覧へ</button></div><h3 style="margin:18px 0 6px">取り組みの流れ</h3><div id="tl"></div>`;
+ $('#grade').innerHTML=`<h2>結果</h2><p><span class="big">${ok}</span> / ${set.items.length} 問 正解</p>${fin.length?`<h3>原因が分かったスキル</h3><ul>${fin.map(id=>`<li>${esc(sname(id))}: ${esc(S.dg[id].res)}</li>`).join('')}</ul>${fin.some(id=>!/^2回続けて全問正解/.test(S.dg[id].res||''))?`<p class="muted">原因が確定したので、苦手克服プリントを自動で作り始めます(できあがると「マーク」の一覧に入ります)。</p>`:''}`:''}${opened.length?`<h3 style="margin-top:12px">原因をしぼっている途中のスキル</h3><ul>${opened.map(id=>`<li>${esc(sname(id))}(第${S.dg[id].r}回まで・最大5回)</li>`).join('')}</ul><div class="row"><button class="b" id="follow">次の追加診断を Claude に作ってもらう</button></div><p class="muted">あとで作るときは、ホームの「今日やること」か「マーク」の一覧から作れます。</p><p class="muted">解説は、原因がしぼれてから開きます。</p>`:nextDiag(set.subj,sks).u?'<h3 style="margin-top:12px">基本はできています</h3><div class="row"><button class="b" id="follow">次の追加診断(本番レベル)を作る</button></div>':''}<div class="row" style="margin-top:12px"><button class="g" id="ans">解答・解説を見る・印刷する</button><button class="g" id="back">一覧へ</button></div><h3 style="margin:18px 0 6px">取り組みの流れ</h3><div id="tl"></div>`;
  drawTL($('#tl'),full,set.items.length);
+ autoPrint(fin);
  $('#back').onclick=()=>rMark();$('#ans').onclick=()=>showPreview(set,true);
  if($('#follow'))$('#follow').onclick=()=>makeNext(set.subj,sks);
 }
