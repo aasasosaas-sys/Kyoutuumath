@@ -689,8 +689,13 @@ function prog(N,kind,t0){
   report(txt,calls){if(!JOB)return;const x=st(txt,calls);JOB.reports.push(`${Math.round(x.el/60)}分経過: ${x.what}。あと約${mmss(x.rest)}`);this.show(txt,calls);renderJob();if($('#dlg').open&&$('#pgl'))jobDlg(true)}
  };
 }
+/* 本番レベルの大問は、設計図(design)が決まりを満たしているかも確かめる */
+function designOk(it,p){const d=it.design,st=d?.steps;if(!Array.isArray(st)||st.length<4||st.length>6)return false;
+ const lv=x=>String(x.lv||'').toUpperCase()[0],uses=st.flatMap(x=>Array.isArray(x.use)?x.use:[]);
+ return st.some(x=>lv(x)==='C')&&st.filter(x=>lv(x)==='A').length>=1&&uses.length>=3&&uses.some(u=>/発想|手順/.test(u?.how||''))&&(st[st.length-1].use||[]).length>=2&&p.groups.length>=10}
 function checkItem(it){
  if(typeof it.q!=='string')return false;const p=parseQ(it.q);if(!p.ok||!p.keys.length||p.keys.length>20)return false;
+ if(it.level==='本番'&&!it.auto&&!designOk(it,p))return false;
  if(it.auto)return true;
  if(!Array.isArray(it.check)||it.check.length!==p.groups.length)return false;
  return p.groups.every((g,i)=>{let v;try{v=calc(String(it.check[i]))}catch(e){return false}const t=Math.max(1e-6,Math.abs(g.val)*1e-6);if(Math.abs(v-g.val)<t)return true;const dg=g.s.replace('−','').length;return Math.abs(v*10**dg-g.val)<t*10**dg});
