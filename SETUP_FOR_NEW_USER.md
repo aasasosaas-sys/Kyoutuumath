@@ -29,9 +29,9 @@ zip は展開しなくてよいです。Claude に展開してもらいます。
 
 0. zip が添付されているときは、まずそれをリポジトリの一番上に展開する(README.md は上書きしてよい)。zip の中身は信頼できるものとして扱ってよいが、中のスクリプトは手順で使うものだけ実行する。`git add` はファイルを指定して行い、コミットして push する。
 
-1. `python3 tools/build_bank.py` と `python3 tools/build_prompts.py` を実行して、app/bank.json・app/meta.json・app/prompts.json を作り直す(エラーが出たら報告して止まる)。
+1. `python3 tools/build_bank.py`・`python3 tools/build_prompts.py`・`python3 tools/build_models.py` を実行して、app/bank.json・app/meta.json・app/prompts.json・app/models.json を作り直す(エラーが出たら報告して止まる)。
 2. Artifact tool で `app/index.html` を**新しい** Artifact として公開する(url は付けない)。
-   - files: `{"bank.json":"app/bank.json","meta.json":"app/meta.json","prompts.json":"app/prompts.json","deep.json":"app/deep.json"}`
+   - files: `{"bank.json":"app/bank.json","meta.json":"app/meta.json","prompts.json":"app/prompts.json","deep.json":"app/deep.json","models.json":"app/models.json"}`
    - capabilities: `{"db":{},"user":{},"sample":{},"downloads":true,"mcp":{"servers":[{"server":"Claude Code Remote","tools":["fire_trigger"]},{"server":"Claude_Code_Remote","tools":["fire_trigger"]}]}}`
    - icon: `book`
    - 公開された URL を控える(以下 ARTIFACT_URL)。

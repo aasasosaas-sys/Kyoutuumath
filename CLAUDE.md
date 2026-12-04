@@ -33,7 +33,7 @@
 
 ## アプリ(2026-12-02 Artifact 方式に決定)
 - 本体 `app/index.html`、問題データ `app/bank.json`・`app/meta.json`(`python3 tools/build_bank.py` で生成)。
-- 公開先: claude.ai の非公開 Artifact https://claude.ai/artifact/XGgbhXKvPpcTTLXcF4WTHh (更新は同じファイルパスで Artifact publish、files に bank.json と meta.json)。
+- 公開先: claude.ai の非公開 Artifact https://claude.ai/artifact/XGgbhXKvPpcTTLXcF4WTHh (更新は同じファイルパスで Artifact publish、files に bank.json・meta.json・prompts.json・deep.json・models.json。models.json は `python3 tools/build_models.py` で生成)。
 - 機能: db(学習記録・本人専用)、user、sample(AI面談・類題。ユーザーのプラン内)、downloads(JSON書き出し)。見た目は「共テ記録」を再現しなくてよい(ユーザー指示)。
 - 問題は PDF で印刷して紙で解き、マークだけアプリでつける(2026-12-02 ユーザー決定)。印刷物は本番の問題冊子・マークシートとそっくりにする。2025追試 数学ⅠA の実測(2026-12-03): B5、本文 DF平成明朝W3 10pt・行送り約20pt、左右余白64pt・本文は108pt から、空欄 34×16pt 線1.1pt DF平成角ゴシックW5 10pt、柱ゴシック12pt(奇数ページ右・偶数左)、「(…は次ページに続く。)」ゴシック8pt、数式の文字は斜体(EdMath)。代わりのフォントは Noto Serif JP / Noto Sans JP / STIX Two Text。診断の各問は小問ごとに parts(原因)を持ち、最初に間違えた小問から原因を自動で選ぶ。
 - 問題づくりはボタン → db に依頼文書 req_<id>(kind:'q', status pending→working→done, prompts[], result)を保存 → ページが mcp 機能(Claude Code Remote コネクタの fire_trigger)で手動専用タスク「数学問題作成」(trig_0171pGH2WDrQ9Fw6Y5myJhsV、定期実行なし)をすぐ起動 → タスクが作って result を書く → ページが取り込む(pollReqs)。起動できないときはユーザーが「今すぐ実行」を押す(2026-12-03 ユーザー決定)。指示文の原本は docs/AI_PROMPTS.md(`python3 tools/build_prompts.py` で app/prompts.json)。

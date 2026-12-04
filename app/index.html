@@ -490,7 +490,10 @@ function note(t){$('#dlg-body').innerHTML=`<p>${esc(t)}</p>`;$('#dlg').showModal
 
 /* ===== Claude への依頼(ボタンを押したときだけ) ===== */
 const fillT=(t,o)=>t.replace(/\{\{(\w+)\}\}/g,(m,k)=>o[k]??'');
-let DEEP=null;
+let DEEP=null,MODELS=null;
+async function loadModels(){if(!MODELS)try{MODELS=await fetch('models.json').then(r=>r.json())}catch(e){MODELS={}}return MODELS}
+/* 本番レベルの大問を作るときに渡す、実際の大問の設計図(同じ単元から2つ) */
+const modelText=(units)=>{const L=[...new Set(units)].flatMap(u=>(MODELS?.[u]||[]).slice(0,2)).slice(0,3);return L.length?'\n\n■ 本番の大問の設計図(実際の共通テスト・黒本の大問の流れ。この複雑さをまねる。問題文や数値はまねない)\n'+L.join('\n'):''};
 async function loadDeep(){if(!DEEP)try{DEEP=await fetch('deep.json').then(r=>r.json())}catch(e){DEEP={}}return DEEP}
 function deepText(skills){
  const out=[];skills.filter(s=>DEEP?.[s]).slice(0,8).forEach(s=>DEEP[s].slice(0,2).forEach(e=>{
@@ -540,9 +543,9 @@ async function make0(kind,o){
  if(kind==='time')title=`時短特化「${o.tag}」`;
  if(kind==='exam')title=`本番レベル確認 ${(o.exams||[{unit:o.unit}]).map(e=>uname(e.unit)).join('・')}`;
  if(kind==='cause')title=`誤りの型「${CKL[o.cause]||o.cause}」特化`;
- await loadDeep();
+ await loadDeep();await loadModels();
  const N=parts.reduce((a,x)=>a+x.cnt,0);
- const promptFor=i=>{const pt=parts[i];return fillT(P.common,{subject:subjName(subj),request:(pt.min?`(この回の問題は全体で約${Math.round(parts.reduce((a,x)=>a+(x.min||0),0))}分以内に収める。この部分の目安は約${Math.round(pt.min)}分。sec の合計をこれに合わせる。)\n`:'')+(pt.k==='exam'?fillT(P.exam,{subject:subjName(subj),unit:uname(pt.unit),count:pt.cnt,skills:pt.sk.map(s=>`  ${s} ${sname(s)}(重要度${META.skills[s].imp})`).join('\n')}):reqFor(pt.sk,pt.cnt))+(parts.length>1?`\n(この依頼は全${parts.length}回に分けた${i+1}回目です。ほかの回と同じ問題にならないようにしてください。)`:''),material:material(pt.sk.length?pt.sk:unitsOf(subj).flatMap(u=>META.units[u].skills.filter(s=>META.skills[s].imp==='A')).slice(0,8)),record:record(pt.sk),schema})};
+ const promptFor=i=>{const pt=parts[i];return fillT(P.common,{subject:subjName(subj),request:(pt.min?`(この回の問題は全体で約${Math.round(parts.reduce((a,x)=>a+(x.min||0),0))}分以内に収める。この部分の目安は約${Math.round(pt.min)}分。sec の合計をこれに合わせる。)\n`:'')+(pt.k==='exam'?fillT(P.exam,{subject:subjName(subj),unit:uname(pt.unit),count:pt.cnt,skills:pt.sk.map(s=>`  ${s} ${sname(s)}(重要度${META.skills[s].imp})`).join('\n')}):reqFor(pt.sk,pt.cnt))+(parts.length>1?`\n(この依頼は全${parts.length}回に分けた${i+1}回目です。ほかの回と同じ問題にならないようにしてください。)`:''),material:material(pt.sk.length?pt.sk:unitsOf(subj).flatMap(u=>META.units[u].skills.filter(s=>META.skills[s].imp==='A')).slice(0,8))+(pt.k==='exam'||kind==='print'?modelText(pt.unit?[pt.unit]:o.unit?[o.unit]:pt.sk.map(s=>META.skills[s]?.u)):''),record:record(pt.sk),schema})};
  let reqId=null;const rqDoc=()=>db.doc(`data/users/${uid}/req_${reqId}`);const rqSet=(st,what)=>{const r=(S.reqs||[]).find(z=>z.id===reqId);if(r){r.status=st;r.what=what||''}renderReqs()};
  if(db){
   const id=Date.now().toString(36),t=Date.now();reqId=id;
